@@ -1,0 +1,8 @@
+{
+  "name": "NoSpark.StageB",
+  "rootNamespace": "NoSpark.StageB",
+  "references": [
+    "NoSpark.Core"
+  ],
+  "autoReferenced": true
+}

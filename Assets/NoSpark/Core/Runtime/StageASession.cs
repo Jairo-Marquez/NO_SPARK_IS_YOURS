@@ -1,0 +1,495 @@
+using System.Collections.Generic;
+using System.Text;
+using UnityEngine;
+using UnityEngine.InputSystem;
+using UnityEngine.Rendering.Universal;
+
+namespace NoSpark.StageA
+{
+    [DisallowMultipleComponent]
+    public sealed class StageASession : MonoBehaviour
+    {
+        [Header("Referencias incluidas; no modificar ProjectSettings ni Packages")]
+        public StageAConfig config;
+        public InputActionAsset existingInput;
+        public Sprite provisionalCat;
+        public Material unlitMaterial;
+        public PlayerActor playerPrefab;
+        public EnemyActor podadorPrefab, artilleroPrefab, corredorPrefab;
+        public ProjectileActor projectilePrefab;
+        public ConductorPair conductorPrefab;
+        readonly List<EnemyActor> enemies = new List<EnemyActor>();
+        readonly List<ConductorPair> pairs = new List<ConductorPair>();
+        readonly List<ResinValve> valves = new List<ResinValve>();
+        readonly List<BridgeLink> bridges = new List<BridgeLink>();
+        readonly ExecutionHistory history = new ExecutionHistory();
+        ChannelState[] comparisonChannels;
+        EffectKind comparisonLaw;
+        LayoutKind comparisonLayout;
+        readonly List<ProjectileActor> shots = new List<ProjectileActor>();
+        readonly List<GameObject> flashes = new List<GameObject>();
+        readonly List<float> flashTimes = new List<float>();
+        readonly List<string> roomResults = new List<string>();
+        ChannelState[] drafts;
+        StageHUD hud;
+        DonationState donation;
+        long execution;
+        float suppression, noticeTime, roomStarted, roomEnemyDamage, roomNetworkDamage;
+        int totalArcs, totalJumps, totalImpacts, totalKills;
+        bool recorded, pasoPending;
+        string previousResult = "Aún no hay un ensayo anterior.";
+        public StageAConfig Config => config;
+        public bool IsComparison => config && config.comparison;
+        public IReadOnlyList<ResinValve> Valves => valves;
+        public string RoomName => IsComparison ? config.comparison.DisplayName : RoomLayout.Names[RoomIndex];
+        public Rect[] Covers(int room) => IsComparison ? config.comparison.Cover : RoomLayout.Cover(room);
+        public Vector2[] Conductors(int room, LayoutKind layout) => IsComparison ? config.comparison.Conductors(layout) : RoomLayout.Nodes(room, layout);
+        public float PlayerSpeedMultiplier
+        {
+            get
+            {
+                foreach (var valve in valves)
+                    if (valve.State.Phase == ValvePhase.Active && valve.Contains(Player.Position, Player.Radius)) return .75f;
+                return 1;
+            }
+        }
+        public StageInput Input { get; private set; }
+        public StageVisuals Visuals { get; private set; }
+        public Camera GameCamera { get; private set; }
+        public PlayerActor Player { get; private set; }
+        public Transform RoomRoot { get; private set; }
+        public IReadOnlyList<EnemyActor> Enemies => enemies;
+        public IReadOnlyList<ConductorPair> Pairs => pairs;
+        public ChannelState[] Channels { get; private set; }
+        public ChannelState[] Drafts => drafts;
+        public DonationState Donation => donation;
+        public TrialPhase Phase { get; private set; }
+        public int RoomIndex { get; private set; }
+        public bool InCombat => Phase == TrialPhase.Combat;
+        public bool PanelOpen { get; private set; }
+        public bool Paused { get; private set; }
+        public bool CanEdit => Phase == TrialPhase.Entry || Phase == TrialPhase.Workshop;
+        public EffectKind PreviewLaw { get; private set; }
+        public bool PreviewDonation => PreviewLaw != EffectKind.Neutro;
+        public int PreviewSource
+        {
+            get
+            {
+                if (!PreviewDonation || drafts == null) return -1;
+                int previous = donation.SourceChannel;
+                if (previous >= 0 && drafts[previous].Effect == PreviewLaw) return previous;
+                for (int i = 0; i < drafts.Length; i++) if (drafts[i].Effect == PreviewLaw) return i;
+                return -1;
+            }
+        }
+        public LayoutKind PreviewLayout { get; private set; }
+        public float Elapsed { get; private set; }
+        public string Notice { get; private set; } = "";
+        public string PreviousResult => previousResult;
+
+        void Start()
+        {
+            if (!config || !existingInput || !unlitMaterial || !playerPrefab || !podadorPrefab || !artilleroPrefab || !corredorPrefab || !projectilePrefab || !conductorPrefab)
+            { Debug.LogError("NO SPARK IS YOURS: referencia incompleta. Usa el menú Etapa A > Validar entrega.", this); enabled = false; return; }
+            if (IsComparison && !config.comparison.Validate(out string scenarioError))
+            { Debug.LogError(scenarioError, this); enabled = false; return; }
+            Input = new StageInput(existingInput);
+            Visuals = new StageVisuals(unlitMaterial, provisionalCat);
+            var cameraObject = new GameObject("Cámara del ensayo"); cameraObject.transform.SetParent(transform, false);
+            cameraObject.transform.localPosition = new Vector3(0, 0, -10);
+            GameCamera = cameraObject.AddComponent<Camera>(); GameCamera.orthographic = true;
+            GameCamera.clearFlags = CameraClearFlags.SolidColor; GameCamera.backgroundColor = new Color(.035f, .05f, .065f);
+            GameCamera.nearClipPlane = .1f; GameCamera.farClipPlane = 100;
+            cameraObject.AddComponent<UniversalAdditionalCameraData>().renderPostProcessing = false;
+            cameraObject.AddComponent<AudioListener>();
+            hud = gameObject.AddComponent<StageHUD>(); hud.Initialize(this);
+            NewTrial();
+        }
+        void Update()
+        {
+            if (Input == null) return;
+            GameCamera.orthographicSize = Mathf.Max(5.625f, 10f / Mathf.Max(.1f, GameCamera.aspect));
+            noticeTime -= Time.unscaledDeltaTime; if (noticeTime <= 0) Notice = "";
+            suppression = Mathf.Max(0, suppression - Time.unscaledDeltaTime);
+            if (Input.ResetPressed) { NewTrial(); return; }
+            if (Input.PausePressed)
+            {
+                if (PanelOpen) ClosePanel(); else Paused = !Paused;
+                Input.Flush();
+            }
+            if (Input.FramePressed)
+            {
+                if (PanelOpen) ClosePanel(); else { OpenPlan(); }
+            }
+            if (Input.InteractPressed && !Paused)
+            {
+                if (Phase == TrialPhase.Cleared && Vector2.Distance(Player.Position, RoomLayout.Exit) < 1.5f) Advance();
+                else if (CanEdit && Vector2.Distance(Player.Position, RoomLayout.Relay) < 1.5f) OpenPlan();
+            }
+            if (Input.StartPressed && CanEdit && !Paused) ConfirmAndStart();
+            bool blocked = Paused || PanelOpen || Phase == TrialPhase.Defeated || Phase == TrialPhase.Finished || suppression > 0;
+            Input.Poll(blocked, hud.PointerOverControls);
+        }
+        void FixedUpdate()
+        {
+            if (Input == null || Paused || PanelOpen || Phase == TrialPhase.Defeated || Phase == TrialPhase.Finished) return;
+            float dt = Time.fixedDeltaTime; Elapsed += dt;
+            foreach (var c in Channels) c.Tick(dt);
+            pasoPending = false;
+            Player.Tick(dt, InCombat); Physics2D.SyncTransforms();
+            bool a = Input.TakeA(), b = Input.TakeB();
+            if (InCombat)
+            {
+                if (a && Channels[0].Trigger == TriggerKind.Paso) Notify("Canal A usa Paso: se activa al terminar la esquiva.");
+                if (b && Channels[1].Trigger == TriggerKind.Paso) Notify("Canal B usa Paso: se activa al terminar la esquiva.");
+                // Stable A/B priority for activations generated during this same simulation step.
+                for (int i = 0; i < 2; i++)
+                    if ((Channels[i].Trigger == TriggerKind.Manual && (i == 0 ? a : b)) ||
+                        (Channels[i].Trigger == TriggerKind.Paso && pasoPending)) AbilityCaster.Cast(this, i);
+                foreach (var enemy in enemies) enemy.Status.BridgeActive = false;
+                for (int i = bridges.Count - 1; i >= 0; i--) if (!bridges[i].Tick(dt)) bridges.RemoveAt(i);
+                foreach (var enemy in enemies) enemy.Tick(dt);
+                Physics2D.SyncTransforms();
+                TickShots(dt);
+                foreach (var pair in pairs) { if (!InCombat) break; pair.Tick(dt); }
+                foreach (var valve in valves) { if (!InCombat) break; valve.Tick(dt); }
+                if (InCombat && enemies.TrueForAll(e => !e.Alive)) ResolveRoom();
+            }
+            TickFlashes(dt);
+        }
+        public void NewTrial()
+        {
+            if (Input == null) return;
+            if (recorded) previousResult = BuildSummary();
+            recorded = false; roomResults.Clear();
+            foreach (var shot in shots) if (shot) Destroy(shot.gameObject);
+            shots.Clear(); ClearRoom();
+            if (Player) { Player.gameObject.SetActive(false); Destroy(Player.gameObject); }
+            Channels = new[] {
+                new ChannelState(config.triggerA, config.shapeA, config.effectA, config.channelCapacity, config.channelRegen),
+                new ChannelState(config.triggerB, config.shapeB, config.effectB, config.channelCapacity, config.channelRegen)
+            };
+            donation = new DonationState();
+            if (IsComparison && comparisonChannels != null)
+            {
+                Channels = CopyChannels(comparisonChannels);
+                donation.TryConfirm(comparisonLaw, comparisonLayout, Channels, false, out _);
+            }
+            Phase = TrialPhase.Entry; RoomIndex = 0; Elapsed = 0;
+            totalArcs = totalJumps = totalImpacts = totalKills = 0;
+            roomEnemyDamage = roomNetworkDamage = 0; Paused = false;
+            Player = Instantiate(playerPrefab, transform); Player.name = "Protagonista felino (provisional)"; Player.Initialize(this, RoomLayout.Spawn);
+            BuildRoom(false); OpenPlan(); suppression = .1f; Input.Flush();
+            Notify(IsComparison ? "B1: configura el catálogo, conserva o cede Chispa/Resina. F inicia; R repite la misma sala." : "Elige conservar Chispa o cederla. F inicia el mismo conjunto fijo de amenazas.");
+        }
+        void BuildRoom(bool combat)
+        {
+            ClearRoom();
+            var root = new GameObject("Sala " + RoomName); root.transform.SetParent(transform, false); RoomRoot = root.transform;
+            Visuals.MakeSprite("Suelo", RoomRoot, Vector2.zero, new Vector2(19, 7.6f), new Color(.075f, .105f, .115f), -100);
+            for (int x = -9; x <= 9; x++) Visuals.Line("Junta de cerámica", RoomRoot, new Vector2(x, -3.7f), new Vector2(x, 3.7f), .012f, new Color(.13f, .18f, .18f), -90);
+            for (int y = -3; y <= 3; y++) Visuals.Line("Junta de cerámica", RoomRoot, new Vector2(-9.5f, y), new Vector2(9.5f, y), .012f, new Color(.13f, .18f, .18f), -90);
+            Wall(new Vector2(-9.7f, 0), new Vector2(.4f, 8.2f)); Wall(new Vector2(9.7f, 0), new Vector2(.4f, 8.2f));
+            Wall(new Vector2(0, 3.9f), new Vector2(19.8f, .4f)); Wall(new Vector2(0, -3.9f), new Vector2(19.8f, .4f));
+            foreach (var rect in Covers(RoomIndex)) Wall(rect.center, rect.size);
+            Visuals.Ring("Entrada despejada", RoomRoot, RoomLayout.Spawn, .6f, .045f, StageVisuals.Copper, -1, 20);
+            Visuals.Ring("Relé seguro", RoomRoot, RoomLayout.Relay, .48f, .12f, StageVisuals.Cyan, 2, 8);
+            Visuals.MakeSprite("Terminal del relé", RoomRoot, RoomLayout.Relay, new Vector2(.3f, .42f), StageVisuals.Copper, 3);
+            Visuals.Ring("Salida de ensayo", RoomRoot, RoomLayout.Exit, .55f, .12f, StageVisuals.Amber, 2, 4);
+            Vector2[] nodes = Conductors(RoomIndex, donation.Layout);
+            if (!IsComparison || donation.Law != EffectKind.Resina)
+            for (int i = 0; i < nodes.Length; i += 2)
+            {
+                var pair = Instantiate(conductorPrefab, RoomRoot); pair.name = "Pareja " + (i / 2 + 1);
+                pair.Initialize(this, nodes[i], nodes[i + 1], combat && donation.Law == EffectKind.Chispa); pairs.Add(pair);
+            }
+            if (IsComparison && donation.Law == EffectKind.Resina)
+            {
+                var positions = config.comparison.Valves(donation.Layout);
+                // The B1 fixture contains exactly two compatible devices: at most two environmental volumes.
+                for (int i = 0; i < positions.Length; i++)
+                {
+                    var go = new GameObject("Válvula " + (i + 1)); go.transform.SetParent(RoomRoot, false);
+                    var valve = go.AddComponent<ResinValve>();
+                    valve.Initialize(this, positions[i], config.comparison.StableId + "/valve/" + i, combat);
+                    valves.Add(valve);
+                }
+            }
+            if (combat)
+            {
+                var positions = IsComparison ? config.comparison.Enemies : RoomLayout.EnemyPositions(RoomIndex);
+                var kinds = IsComparison ? config.comparison.EnemyKinds : RoomLayout.Kinds(RoomIndex);
+                for (int i = 0; i < positions.Length; i++)
+                {
+                    var prefab = kinds[i] == EnemyKind.Podador ? podadorPrefab : kinds[i] == EnemyKind.Artillero ? artilleroPrefab : corredorPrefab;
+                    var actor = Instantiate(prefab, RoomRoot); actor.name = kinds[i].ToString(); actor.Initialize(this, positions[i], i); enemies.Add(actor);
+                }
+            }
+            Player.Teleport(RoomLayout.Spawn); Physics2D.SyncTransforms();
+        }
+        void Wall(Vector2 position, Vector2 size)
+        {
+            var wall = Visuals.MakeSprite("Muro sólido", RoomRoot, position, size, new Color(.23f, .28f, .28f), 0);
+            wall.gameObject.AddComponent<SolidWall>(); var box = wall.gameObject.AddComponent<BoxCollider2D>(); box.size = Vector2.one;
+            Visuals.Line("Remate de cobre", RoomRoot, position + new Vector2(-size.x / 2, size.y / 2), position + size / 2, .07f, StageVisuals.Copper, 1);
+        }
+        void ClearRoom()
+        {
+            foreach (var shot in shots) if (shot) shot.Despawn();
+            foreach (var flash in flashes) if (flash) Destroy(flash);
+            flashes.Clear(); flashTimes.Clear();
+            if (RoomRoot) { RoomRoot.gameObject.SetActive(false); Destroy(RoomRoot.gameObject); }
+            enemies.Clear(); pairs.Clear(); valves.Clear(); bridges.Clear(); history.Clear();
+        }
+        void StopHazards()
+        {
+            foreach (var shot in shots) shot.Despawn();
+            foreach (var pair in pairs) pair.Stop();
+            foreach (var valve in valves) valve.Stop();
+            foreach (var bridge in bridges) bridge.Stop(); bridges.Clear();
+            foreach (var enemy in enemies) enemy.Status.BridgeActive = false;
+            foreach (var enemy in enemies) enemy.ClearTelegraph();
+        }
+        void ResolveRoom()
+        {
+            RecordRoom("resuelta"); Phase = TrialPhase.Cleared; StopHazards();
+            foreach (var c in Channels) c.Restore(); Player.FinishRoom();
+            if (IsComparison) { recorded = true; Notify("Comparación resuelta. E en la salida muestra el resultado; R vuelve al panel con los mismos canales."); return; }
+            if (RoomIndex == 2)
+            {
+                donation.Recover(Channels); Phase = TrialPhase.Finished; recorded = true;
+                Notify("Ensayo completo. Chispa recuperada. R permite comparar otra decisión.");
+            }
+            else Notify(RoomIndex == 0 ? "Sala resuelta. Ve a la salida (rombo) y pulsa E para la revisión del taller." : "Sala resuelta. Ve a la salida y pulsa E para la tercera sala.");
+        }
+        void Advance()
+        {
+            if (Phase != TrialPhase.Cleared) return;
+            if (IsComparison) { donation.Recover(Channels); Phase = TrialPhase.Finished; recorded = true; return; }
+            if (RoomIndex == 0) { Phase = TrialPhase.Workshop; OpenPlan(); }
+            else StartRoom(2);
+        }
+        void StartRoom(int index)
+        {
+            RoomIndex = index; Phase = TrialPhase.Combat; PanelOpen = Paused = false;
+            foreach (var c in Channels) c.Restore(); Player.FinishRoom();
+            roomStarted = Elapsed; roomEnemyDamage = roomNetworkDamage = 0;
+            BuildRoom(true); suppression = .15f; Input.Flush(); Notify(IsComparison ? "Sala fija B1. Válvulas: un impacto crea charco; conductores: tres impactos crean arco. R repite." : RoomLayout.Lessons[index]);
+        }
+        public void OpenPlan()
+        {
+            ResetPreview(); PanelOpen = true; Input.Flush();
+        }
+        public void ClosePanel()
+        { ResetPreview(); PanelOpen = false; suppression = .15f; Input.Flush(); }
+        public void ResetPreview()
+        {
+            PreviewLaw = donation.Law; PreviewLayout = donation.Layout;
+            drafts = CopyChannels(Channels);
+        }
+        static ChannelState[] CopyChannels(ChannelState[] source)
+        {
+            var copy = new ChannelState[source.Length];
+            for (int i = 0; i < source.Length; i++)
+                copy[i] = new ChannelState(source[i].Trigger, source[i].Shape, source[i].Effect, source[i].Capacity, source[i].Regen) { Sealed = source[i].Sealed };
+            return copy;
+        }
+        public void SelectPlan(bool donate, LayoutKind layout) => SelectLaw(donate ? EffectKind.Chispa : EffectKind.Neutro, layout);
+        public void SelectLaw(EffectKind law, LayoutKind layout)
+        {
+            if (!CanEdit || (law == EffectKind.Resina && !IsComparison)) return;
+            PreviewLaw = law; PreviewLayout = layout;
+        }
+        public void CycleDraft(int index, int category)
+        {
+            if (!CanEdit || !IsComparison) return;
+            var c = drafts[index];
+            if (category == 0) c.Trigger = AbilityCatalog.Triggers[(System.Array.IndexOf(AbilityCatalog.Triggers, c.Trigger) + 1) % AbilityCatalog.Triggers.Length];
+            if (category == 1) c.Shape = AbilityCatalog.Shapes[(System.Array.IndexOf(AbilityCatalog.Shapes, c.Shape) + 1) % AbilityCatalog.Shapes.Length];
+            if (category == 2)
+            {
+                if (donation.Active && donation.SourceChannel == index)
+                { Notify("Casilla cedida reservada. Selecciona Conservar y confirma; R permite editarla en el siguiente ensayo."); return; }
+                c.Effect = AbilityCatalog.Effects[(System.Array.IndexOf(AbilityCatalog.Effects, c.Effect) + 1) % AbilityCatalog.Effects.Length];
+            }
+        }
+        public void SwapDraft(int category)
+        {
+            if (!CanEdit) return;
+            if (category == 0) { var v = drafts[0].Trigger; drafts[0].Trigger = drafts[1].Trigger; drafts[1].Trigger = v; }
+            if (category == 1) { var v = drafts[0].Shape; drafts[0].Shape = drafts[1].Shape; drafts[1].Shape = v; }
+            if (category == 2)
+            {
+                if (donation.Active) { Notify("La casilla cedida está sellada. Recupera Chispa al confirmar la revisión."); return; }
+                var v = drafts[0].Effect; drafts[0].Effect = drafts[1].Effect; drafts[1].Effect = v;
+            }
+        }
+        public void ConfirmAndStart()
+        {
+            if (!CanEdit) return;
+            bool workshop = Phase == TrialPhase.Workshop;
+            if (!donation.TryConfirm(PreviewLaw, PreviewLayout, drafts, workshop, out string error)) { Notify(error); return; }
+            Channels = drafts;
+            if (IsComparison)
+            {
+                comparisonChannels = CopyChannels(Channels); comparisonLaw = donation.Law; comparisonLayout = donation.Layout;
+            }
+            StartRoom(workshop ? 1 : 0);
+        }
+        public void TogglePause() { Paused = !Paused; Input.Flush(); }
+        public void TriggerPaso()
+        {
+            if (InCombat) pasoPending = true;
+        }
+        public void OriginalNeedleContact(HitInfo hit)
+        {
+            if (!InCombat || !history.FirstNeedleContact(hit)) return;
+            // Only an original basic needle can enter here; A before B on the same contact.
+            for (int i = 0; i < Channels.Length; i++)
+                if (Channels[i].Trigger == TriggerKind.Aguja) AbilityCaster.Cast(this, i);
+        }
+        public long NextExecution() { return ++execution; }
+        public void SpawnShot(Vector2 from, Vector2 direction, float speed, float range, HitInfo hit)
+        {
+            ProjectileActor shot = shots.Find(p => !p.Active);
+            if (!shot) { shot = Instantiate(projectilePrefab, transform); shots.Add(shot); }
+            shot.Launch(this, from, direction, speed, range, hit);
+        }
+        void TickShots(float dt)
+        {
+            float remaining = dt;
+            // Re-query after each terminal contact, since a dead target no longer blocks a later shot.
+            // Each contact retires one projectile, so this loop is bounded by the active pool size.
+            while (remaining > .000001f && InCombat)
+            {
+                ProjectileActor first = null; Collider2D target = null; float earliest = remaining + 1;
+                foreach (var shot in shots)
+                {
+                    if (!shot.PredictContact(remaining, out Collider2D collider, out float time)) continue;
+                    if (time < earliest - .000001f || (Mathf.Abs(time - earliest) <= .000001f && first != null && shot.Execution < first.Execution))
+                    { first = shot; target = collider; earliest = time; }
+                }
+                if (!first) { foreach (var shot in shots) shot.Advance(remaining); break; }
+                foreach (var shot in shots) shot.Advance(earliest);
+                first.ResolveContact(target); remaining = Mathf.Max(0, remaining - earliest);
+            }
+        }
+        public void ResolveHit(EnemyActor target, HitInfo hit)
+        {
+            if (!target.Alive || !InCombat) return;
+            bool marked = target.Marked && hit.DirectPlayer;
+            Vector2 origin = target.Position;
+            target.Damage(hit.Damage); // Always first, even when it kills the preparer.
+            if (!hit.DirectPlayer) return; // Terminal damage cannot apply states, react, or activate channels.
+            bool reacted = history.Reacted(hit.Execution, target.SpawnIndex);
+            if (target.Alive && !reacted && hit.Effect == EffectKind.Chispa && target.Status.ResinRemaining > 0)
+            {
+                var secondary = NearestEnemy(target, origin, StageRules.U(80));
+                if (target.Status.TryBridge(hit.Effect, secondary != null, false))
+                {
+                    history.RecordReaction(hit.Execution, target.SpawnIndex); reacted = true;
+                    bridges.Add(new BridgeLink(this, target, secondary, hit.Execution));
+                    Notify("Puente conductor: Resina consumida, ambos -30% durante 1,5 s; sin daño ni nueva marca.");
+                }
+            }
+            bool discharged = false;
+            // An existing mark responds to a direct hit independently of the incoming effect.
+            if (marked)
+            {
+                var nearest = NearestEnemy(target, origin, StageRules.U(70));
+                if (target.TryConsumeMark(nearest != null))
+                {
+                    ResolveHit(nearest, new HitInfo(hit.Execution, Team.Player, HitSource.SparkDischarge, 8,
+                        EffectKind.Neutro, hit.ChannelIndex, hit.Shape));
+                    totalJumps++; discharged = true;
+                    FlashLine(origin, nearest.Position, StageVisuals.Cyan);
+                }
+            }
+            if (reacted || !target.Alive) return;
+            switch (hit.Effect)
+            {
+                case EffectKind.Escarcha: target.ApplyFrost(); break;
+                case EffectKind.Resina: target.ApplyResin(); break;
+                case EffectKind.Chispa:
+                    // A failed secondary search retains the old mark and its remaining timer.
+                    if (!discharged && !marked) target.Mark();
+                    break;
+            }
+        }
+        EnemyActor NearestEnemy(EnemyActor excluded, Vector2 origin, float radius)
+        {
+            EnemyActor nearest = null; float best = radius;
+            foreach (var enemy in enemies)
+            {
+                if (!enemy.Alive || enemy == excluded) continue;
+                float distance = Vector2.Distance(origin, enemy.Position);
+                if (distance > radius) continue;
+                if (nearest == null || distance < best - .00001f ||
+                    (Mathf.Abs(distance - best) <= .00001f && enemy.SpawnIndex < nearest.SpawnIndex))
+                { best = distance; nearest = enemy; }
+            }
+            return nearest;
+        }
+        public void EnemyKilled(EnemyActor enemy) { totalKills++; }
+        public void NodeImpact() { totalImpacts++; }
+        public void ArcFired() { totalArcs++; }
+        public void PlayerDamage(float amount, HitSource source)
+        { if (source == HitSource.Arc) roomNetworkDamage += amount; else roomEnemyDamage += amount; }
+        public void Defeat()
+        {
+            if (!InCombat) return;
+            RecordRoom("derrota"); Phase = TrialPhase.Defeated; recorded = true; StopHazards();
+            donation.Recover(Channels); Notify("Integridad agotada. R reinicia el ensayo completo.");
+        }
+        void RecordRoom(string result)
+        {
+            string law = donation.Active ? donation.Law + " cedida / " + donation.Layout : "Efectos conservados";
+            roomResults.Add($"Sala {RoomIndex + 1}: {law} · {result} · {Elapsed - roomStarted:0.0}s · daño enemigo {roomEnemyDamage:0}, red {roomNetworkDamage:0}");
+        }
+        public string BuildSummary()
+        {
+            var text = new StringBuilder();
+            foreach (var row in roomResults) text.AppendLine(row);
+            text.Append($"Bajas: {totalKills} · impactos en red: {totalImpacts} · arcos: {totalArcs} · descargas personales: {totalJumps}");
+            return text.ToString();
+        }
+        public void Notify(string text) { Notice = text; noticeTime = 6; }
+        public void FlashRing(Vector2 center, float radius, Color color)
+        {
+            var go = new GameObject("Pulso visual"); go.transform.SetParent(RoomRoot, false);
+            Visuals.Ring("Pulso", go.transform, center, radius, .065f, color, 15); flashes.Add(go); flashTimes.Add(.2f);
+        }
+        public void FlashBeam(Vector2 from, Vector2 to, float width, Color color)
+        {
+            var go = new GameObject("Lanza · colisión instantánea"); go.transform.SetParent(RoomRoot, false);
+            Visuals.Line("Trazo", go.transform, from, to, width, color, 15);
+            Visuals.MakeSprite("Extremo", go.transform, from, Vector2.one * width, color, 15, true);
+            Visuals.MakeSprite("Extremo", go.transform, to, Vector2.one * width, color, 15, true);
+            flashes.Add(go); flashTimes.Add(.18f);
+        }
+        void FlashLine(Vector2 from, Vector2 to, Color color)
+        {
+            var go = new GameObject("Descarga terminal"); go.transform.SetParent(RoomRoot, false);
+            Visuals.Line("Descarga", go.transform, from, to, .08f, color, 15); flashes.Add(go); flashTimes.Add(.18f);
+        }
+        void TickFlashes(float dt)
+        {
+            for (int i = flashes.Count - 1; i >= 0; i--)
+            {
+                flashTimes[i] -= dt;
+                if (flashTimes[i] > 0) continue;
+                Destroy(flashes[i]); flashes.RemoveAt(i); flashTimes.RemoveAt(i);
+            }
+        }
+        void OnApplicationFocus(bool focus) { if (!focus && Input != null) { Paused = true; Input.Flush(); } }
+        void OnDestroy() { Input?.Dispose(); Visuals?.Dispose(); }
+        void OnDrawGizmos()
+        {
+            if (Application.isPlaying) return;
+            Gizmos.color = new Color(.2f, .8f, .8f); Gizmos.DrawWireCube(Vector3.zero, new Vector3(19, 7.6f, .1f));
+            foreach (var r in RoomLayout.Cover(0)) Gizmos.DrawWireCube(r.center, r.size);
+            Vector2[] n = RoomLayout.Nodes(0, LayoutKind.Cruce);
+            for (int i = 0; i < n.Length; i += 2) { Gizmos.DrawLine(n[i], n[i + 1]); Gizmos.DrawWireSphere(n[i], .32f); Gizmos.DrawWireSphere(n[i + 1], .32f); }
+        }
+    }
+}

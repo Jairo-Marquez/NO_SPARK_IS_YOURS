@@ -1,0 +1,14 @@
+{
+  "name": "NoSpark.StageA.Tests",
+  "references": [
+    "NoSpark.Core",
+    "Unity.InputSystem"
+  ],
+  "includePlatforms": [
+    "Editor"
+  ],
+  "optionalUnityReferences": [
+    "TestAssemblies"
+  ],
+  "autoReferenced": false
+}

@@ -1,0 +1,116 @@
+CORRECCIÓN B1
+
+MOVIMIENTOS (incluye .meta):
+Assets/NoSpark/StageA/Runtime/StageHUD.cs -> Assets/NoSpark/Core/Runtime/StageHUD.cs
+Assets/NoSpark/StageA/Runtime/StageHUD.cs.meta -> Assets/NoSpark/Core/Runtime/StageHUD.cs.meta
+Assets/NoSpark/StageA/Runtime/StageASession.cs -> Assets/NoSpark/Core/Runtime/StageASession.cs
+Assets/NoSpark/StageA/Runtime/StageASession.cs.meta -> Assets/NoSpark/Core/Runtime/StageASession.cs.meta
+Assets/NoSpark/StageA/Runtime/PlayerActor.cs -> Assets/NoSpark/Core/Runtime/PlayerActor.cs
+Assets/NoSpark/StageA/Runtime/PlayerActor.cs.meta -> Assets/NoSpark/Core/Runtime/PlayerActor.cs.meta
+Assets/NoSpark/StageA/Runtime/TrialScenario.cs -> Assets/NoSpark/StageB/Runtime/TrialScenario.cs
+Assets/NoSpark/StageA/Runtime/TrialScenario.cs.meta -> Assets/NoSpark/StageB/Runtime/TrialScenario.cs.meta
+Assets/NoSpark/StageA/Runtime/ConductorNode.cs -> Assets/NoSpark/Core/Runtime/ConductorNode.cs
+Assets/NoSpark/StageA/Runtime/ConductorNode.cs.meta -> Assets/NoSpark/Core/Runtime/ConductorNode.cs.meta
+Assets/NoSpark/StageA/Runtime/RoomLayout.cs -> Assets/NoSpark/Core/Runtime/RoomLayout.cs
+Assets/NoSpark/StageA/Runtime/RoomLayout.cs.meta -> Assets/NoSpark/Core/Runtime/RoomLayout.cs.meta
+Assets/NoSpark/StageA/Runtime/StagePhysics.cs -> Assets/NoSpark/Core/Runtime/StagePhysics.cs
+Assets/NoSpark/StageA/Runtime/StagePhysics.cs.meta -> Assets/NoSpark/Core/Runtime/StagePhysics.cs.meta
+Assets/NoSpark/StageA/Runtime/StageInput.cs -> Assets/NoSpark/Core/Runtime/StageInput.cs
+Assets/NoSpark/StageA/Runtime/StageInput.cs.meta -> Assets/NoSpark/Core/Runtime/StageInput.cs.meta
+Assets/NoSpark/StageA/Runtime/ProjectileActor.cs -> Assets/NoSpark/Core/Runtime/ProjectileActor.cs
+Assets/NoSpark/StageA/Runtime/ProjectileActor.cs.meta -> Assets/NoSpark/Core/Runtime/ProjectileActor.cs.meta
+Assets/NoSpark/StageA/Runtime/EnemyActor.cs -> Assets/NoSpark/Core/Runtime/EnemyActor.cs
+Assets/NoSpark/StageA/Runtime/EnemyActor.cs.meta -> Assets/NoSpark/Core/Runtime/EnemyActor.cs.meta
+Assets/NoSpark/StageA/Runtime/StageRules.cs -> Assets/NoSpark/Core/Runtime/StageRules.cs
+Assets/NoSpark/StageA/Runtime/StageRules.cs.meta -> Assets/NoSpark/Core/Runtime/StageRules.cs.meta
+Assets/NoSpark/StageA/Runtime/StatusEffects.cs -> Assets/NoSpark/Core/Runtime/StatusEffects.cs
+Assets/NoSpark/StageA/Runtime/StatusEffects.cs.meta -> Assets/NoSpark/Core/Runtime/StatusEffects.cs.meta
+Assets/NoSpark/StageA/Runtime/AbilityCaster.cs -> Assets/NoSpark/Core/Runtime/AbilityCaster.cs
+Assets/NoSpark/StageA/Runtime/AbilityCaster.cs.meta -> Assets/NoSpark/Core/Runtime/AbilityCaster.cs.meta
+Assets/NoSpark/StageA/Runtime/AbilityCatalog.cs -> Assets/NoSpark/Core/Runtime/AbilityCatalog.cs
+Assets/NoSpark/StageA/Runtime/AbilityCatalog.cs.meta -> Assets/NoSpark/Core/Runtime/AbilityCatalog.cs.meta
+Assets/NoSpark/StageA/Runtime/ResinValve.cs -> Assets/NoSpark/Core/Runtime/ResinValve.cs
+Assets/NoSpark/StageA/Runtime/ResinValve.cs.meta -> Assets/NoSpark/Core/Runtime/ResinValve.cs.meta
+Assets/NoSpark/StageA/Runtime/StageVisuals.cs -> Assets/NoSpark/Core/Runtime/StageVisuals.cs
+Assets/NoSpark/StageA/Runtime/StageVisuals.cs.meta -> Assets/NoSpark/Core/Runtime/StageVisuals.cs.meta
+Assets/NoSpark/StageA/Runtime/SolidWall.cs -> Assets/NoSpark/Core/Runtime/SolidWall.cs
+Assets/NoSpark/StageA/Runtime/SolidWall.cs.meta -> Assets/NoSpark/Core/Runtime/SolidWall.cs.meta
+Assets/NoSpark/StageA/Runtime/NoSpark.StageA.asmdef -> Assets/NoSpark/Core/Runtime/NoSpark.Core.asmdef
+Assets/NoSpark/StageA/Runtime/NoSpark.StageA.asmdef.meta -> Assets/NoSpark/Core/Runtime/NoSpark.Core.asmdef.meta
+Assets/NoSpark/StageA/Runtime/BridgeLink.cs -> Assets/NoSpark/Core/Runtime/BridgeLink.cs
+Assets/NoSpark/StageA/Runtime/BridgeLink.cs.meta -> Assets/NoSpark/Core/Runtime/BridgeLink.cs.meta
+Assets/NoSpark/StageA/Runtime/StageAConfig.cs -> Assets/NoSpark/Core/Runtime/StageAConfig.cs
+Assets/NoSpark/StageA/Runtime/StageAConfig.cs.meta -> Assets/NoSpark/Core/Runtime/StageAConfig.cs.meta
+Assets/NoSpark/StageA/Runtime/ConductorPair.cs -> Assets/NoSpark/Core/Runtime/ConductorPair.cs
+Assets/NoSpark/StageA/Runtime/ConductorPair.cs.meta -> Assets/NoSpark/Core/Runtime/ConductorPair.cs.meta
+
+ARCHIVOS INCLUIDOS NUEVOS/MODIFICADOS (66):
+Assets/NoSpark/Core.meta
+Assets/NoSpark/Core/Runtime.meta
+Assets/NoSpark/Core/Runtime/AbilityCaster.cs
+Assets/NoSpark/Core/Runtime/AbilityCaster.cs.meta
+Assets/NoSpark/Core/Runtime/AbilityCatalog.cs
+Assets/NoSpark/Core/Runtime/AbilityCatalog.cs.meta
+Assets/NoSpark/Core/Runtime/BridgeLink.cs
+Assets/NoSpark/Core/Runtime/BridgeLink.cs.meta
+Assets/NoSpark/Core/Runtime/ComparisonScenario.cs
+Assets/NoSpark/Core/Runtime/ComparisonScenario.cs.meta
+Assets/NoSpark/Core/Runtime/ConductorNode.cs
+Assets/NoSpark/Core/Runtime/ConductorNode.cs.meta
+Assets/NoSpark/Core/Runtime/ConductorPair.cs
+Assets/NoSpark/Core/Runtime/ConductorPair.cs.meta
+Assets/NoSpark/Core/Runtime/EnemyActor.cs
+Assets/NoSpark/Core/Runtime/EnemyActor.cs.meta
+Assets/NoSpark/Core/Runtime/NoSpark.Core.asmdef
+Assets/NoSpark/Core/Runtime/NoSpark.Core.asmdef.meta
+Assets/NoSpark/Core/Runtime/PlayerActor.cs
+Assets/NoSpark/Core/Runtime/PlayerActor.cs.meta
+Assets/NoSpark/Core/Runtime/ProjectileActor.cs
+Assets/NoSpark/Core/Runtime/ProjectileActor.cs.meta
+Assets/NoSpark/Core/Runtime/ResinValve.cs
+Assets/NoSpark/Core/Runtime/ResinValve.cs.meta
+Assets/NoSpark/Core/Runtime/RoomLayout.cs
+Assets/NoSpark/Core/Runtime/RoomLayout.cs.meta
+Assets/NoSpark/Core/Runtime/SolidWall.cs
+Assets/NoSpark/Core/Runtime/SolidWall.cs.meta
+Assets/NoSpark/Core/Runtime/StageAConfig.cs
+Assets/NoSpark/Core/Runtime/StageAConfig.cs.meta
+Assets/NoSpark/Core/Runtime/StageASession.cs
+Assets/NoSpark/Core/Runtime/StageASession.cs.meta
+Assets/NoSpark/Core/Runtime/StageHUD.cs
+Assets/NoSpark/Core/Runtime/StageHUD.cs.meta
+Assets/NoSpark/Core/Runtime/StageInput.cs
+Assets/NoSpark/Core/Runtime/StageInput.cs.meta
+Assets/NoSpark/Core/Runtime/StagePhysics.cs
+Assets/NoSpark/Core/Runtime/StagePhysics.cs.meta
+Assets/NoSpark/Core/Runtime/StageRules.cs
+Assets/NoSpark/Core/Runtime/StageRules.cs.meta
+Assets/NoSpark/Core/Runtime/StageVisuals.cs
+Assets/NoSpark/Core/Runtime/StageVisuals.cs.meta
+Assets/NoSpark/Core/Runtime/StatusEffects.cs
+Assets/NoSpark/Core/Runtime/StatusEffects.cs.meta
+Assets/NoSpark/StageA/Editor/NoSpark.StageA.Editor.asmdef
+Assets/NoSpark/StageA/Tests/Editor/NoSpark.StageA.Tests.asmdef
+Assets/NoSpark/StageB/Docs/ARCHIVOS_CORRECCION.txt
+Assets/NoSpark/StageB/Docs/ARCHIVOS_CORRECCION.txt.meta
+Assets/NoSpark/StageB/Docs/CORRECCION_B1.md
+Assets/NoSpark/StageB/Docs/CORRECCION_B1.md.meta
+Assets/NoSpark/StageB/Docs/LEEME_B1.md
+Assets/NoSpark/StageB/Docs/MIGRACION_B1.json
+Assets/NoSpark/StageB/Docs/MIGRACION_B1.json.meta
+Assets/NoSpark/StageB/Docs/REGLAS_Y_ARQUITECTURA_B1.md
+Assets/NoSpark/StageB/Docs/VERIFICACION_CORRECCION.json
+Assets/NoSpark/StageB/Docs/VERIFICACION_CORRECCION.json.meta
+Assets/NoSpark/StageB/Docs/aplicar_correccion_b1.py
+Assets/NoSpark/StageB/Docs/aplicar_correccion_b1.py.meta
+Assets/NoSpark/StageB/Editor/NoSpark.StageB.Editor.asmdef
+Assets/NoSpark/StageB/Runtime.meta
+Assets/NoSpark/StageB/Runtime/NoSpark.StageB.asmdef
+Assets/NoSpark/StageB/Runtime/NoSpark.StageB.asmdef.meta
+Assets/NoSpark/StageB/Runtime/TrialScenario.cs
+Assets/NoSpark/StageB/Runtime/TrialScenario.cs.meta
+Assets/NoSpark/StageB/Tests/Editor/NoSpark.StageB.Tests.asmdef
+Assets/NoSpark/StageB/Tests/Editor/StageB1IntegrationTests.cs
+
+No se eliminan recursos independientes; se retiran solo rutas de origen de movimientos.
+Escenas/datos/prefabs/arte A y B: sin cambios. Fuera de Assets: sin cambios.

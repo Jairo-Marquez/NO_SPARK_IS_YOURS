@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8156397e29ee5b769c57ad1db3b0d213, type: 3}
+  m_Name: StageB1_Default
+  m_EditorClassIdentifier: 
+  integrity: 100
+  moveSpeed: 150
+  needleDamage: 8
+  needleInterval: 0.25
+  needleSpeed: 420
+  needleRange: 330
+  dodgeDuration: 0.18
+  dodgeDistance: 48
+  dodgeInvulnerability: 0.12
+  dodgeCooldown: 1.1
+  channelCapacity: 50
+  channelRegen: 8
+  podadorHealth: 56
+  artilleroHealth: 48
+  corredorHealth: 64
+  enemyDamage: 10
+  enemyShotSpeed: 100
+  triggerA: 0
+  shapeA: 0
+  triggerB: 1
+  shapeB: 1
+  comparison: {fileID: 11400000, guid: bb3129cc774f5b0ba7b2cb85a8cbf970, type: 2}
+  effectA: 1
+  effectB: 3

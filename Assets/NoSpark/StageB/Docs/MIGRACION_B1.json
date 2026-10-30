@@ -1,0 +1,528 @@
+{
+  "base": "B1 incremental anterior",
+  "moves": [
+    {
+      "from": "Assets/NoSpark/StageA/Runtime/StageHUD.cs",
+      "to": "Assets/NoSpark/Core/Runtime/StageHUD.cs",
+      "sha256": "e515e4ce40d42a18b630e8cf1eeddb114192e39c550df5690a960eca1d513c25"
+    },
+    {
+      "from": "Assets/NoSpark/StageA/Runtime/StageHUD.cs.meta",
+      "to": "Assets/NoSpark/Core/Runtime/StageHUD.cs.meta",
+      "sha256": "7715629e30a55982c9e01dad513769f2918a9a49b7f1c4cb78ba8c939b3567f4"
+    },
+    {
+      "from": "Assets/NoSpark/StageA/Runtime/StageASession.cs",
+      "to": "Assets/NoSpark/Core/Runtime/StageASession.cs",
+      "sha256": "40b6d33e3d631971d94073cf09150bb135c01e9b934de9c81aae0a263cac5a13"
+    },
+    {
+      "from": "Assets/NoSpark/StageA/Runtime/StageASession.cs.meta",
+      "to": "Assets/NoSpark/Core/Runtime/StageASession.cs.meta",
+      "sha256": "0d6ba8ef5652a8fe204aa2d79904c44341b1ad1386d0ae07934a9442d34bc7aa"
+    },
+    {
+      "from": "Assets/NoSpark/StageA/Runtime/PlayerActor.cs",
+      "to": "Assets/NoSpark/Core/Runtime/PlayerActor.cs",
+      "sha256": "a36d135e92256c9f5645d457c40af3e8702ae541a00873a1926084b65f871131"
+    },
+    {
+      "from": "Assets/NoSpark/StageA/Runtime/PlayerActor.cs.meta",
+      "to": "Assets/NoSpark/Core/Runtime/PlayerActor.cs.meta",
+      "sha256": "e1a13e58b1a342565b02ff257b957e9438cdd5139882ec0faf5c3fbd39f48f97"
+    },
+    {
+      "from": "Assets/NoSpark/StageA/Runtime/TrialScenario.cs",
+      "to": "Assets/NoSpark/StageB/Runtime/TrialScenario.cs",
+      "sha256": "ecadc5e6b18b36e016f33e9699869f3519b9bef1f87d856dd151c6263091abaa"
+    },
+    {
+      "from": "Assets/NoSpark/StageA/Runtime/TrialScenario.cs.meta",
+      "to": "Assets/NoSpark/StageB/Runtime/TrialScenario.cs.meta",
+      "sha256": "800ae7187a289353f3c6b623895ff7e39997734bbe7fcdd310936635779ee60a"
+    },
+    {
+      "from": "Assets/NoSpark/StageA/Runtime/ConductorNode.cs",
+      "to": "Assets/NoSpark/Core/Runtime/ConductorNode.cs",
+      "sha256": "f95c871fb397df84fbb4bfd7f3bc7e5ad033c71e342560e00f457343ff0811bf"
+    },
+    {
+      "from": "Assets/NoSpark/StageA/Runtime/ConductorNode.cs.meta",
+      "to": "Assets/NoSpark/Core/Runtime/ConductorNode.cs.meta",
+      "sha256": "acc601c9249c9f30a19257cb49b8505f87e6181008a65317163d505fa5fe8aca"
+    },
+    {
+      "from": "Assets/NoSpark/StageA/Runtime/RoomLayout.cs",
+      "to": "Assets/NoSpark/Core/Runtime/RoomLayout.cs",
+      "sha256": "5073fcef520b1b421f5a708d2ec8292367edb568b752779116adcb777a152bb4"
+    },
+    {
+      "from": "Assets/NoSpark/StageA/Runtime/RoomLayout.cs.meta",
+      "to": "Assets/NoSpark/Core/Runtime/RoomLayout.cs.meta",
+      "sha256": "85c7960b544e697f42714b58fe9bc0dfe496ad01a03b210fee77b728ef394ffc"
+    },
+    {
+      "from": "Assets/NoSpark/StageA/Runtime/StagePhysics.cs",
+      "to": "Assets/NoSpark/Core/Runtime/StagePhysics.cs",
+      "sha256": "b38d91d6f39fc5ba3db61b9d951765972bcf2d0046ffb4fa84b09ae501a2c9ce"
+    },
+    {
+      "from": "Assets/NoSpark/StageA/Runtime/StagePhysics.cs.meta",
+      "to": "Assets/NoSpark/Core/Runtime/StagePhysics.cs.meta",
+      "sha256": "05faeef41691b240f16f0772c8ae6d5d2daf461ee7ae56fbf3374fa72fa10e6c"
+    },
+    {
+      "from": "Assets/NoSpark/StageA/Runtime/StageInput.cs",
+      "to": "Assets/NoSpark/Core/Runtime/StageInput.cs",
+      "sha256": "29a0ceb75cc230f72846bb29eac1f03118d50b03670b79833b08c514a8b4a8d3"
+    },
+    {
+      "from": "Assets/NoSpark/StageA/Runtime/StageInput.cs.meta",
+      "to": "Assets/NoSpark/Core/Runtime/StageInput.cs.meta",
+      "sha256": "40ed4fbda66ea04ecf721cec5d0a42092a6289fbee26874e19deb22c4ca474ce"
+    },
+    {
+      "from": "Assets/NoSpark/StageA/Runtime/ProjectileActor.cs",
+      "to": "Assets/NoSpark/Core/Runtime/ProjectileActor.cs",
+      "sha256": "10b4fbddf9e3f215f666443ac75b3a6d7bd4aa4ea1ff88ad1445a4df3fc88301"
+    },
+    {
+      "from": "Assets/NoSpark/StageA/Runtime/ProjectileActor.cs.meta",
+      "to": "Assets/NoSpark/Core/Runtime/ProjectileActor.cs.meta",
+      "sha256": "99cd50fa4c6773e7a47f75c420e1b7017d60d6006a20278fa8d2073026ebe50f"
+    },
+    {
+      "from": "Assets/NoSpark/StageA/Runtime/EnemyActor.cs",
+      "to": "Assets/NoSpark/Core/Runtime/EnemyActor.cs",
+      "sha256": "8f01760b808c47108d38240894a6a8ff1da0e1f1b25cac4c399509e10c5512bc"
+    },
+    {
+      "from": "Assets/NoSpark/StageA/Runtime/EnemyActor.cs.meta",
+      "to": "Assets/NoSpark/Core/Runtime/EnemyActor.cs.meta",
+      "sha256": "9737e346ff247b015181775d3bdbef0e1460a269a31d3d29e22e86492b11eeb8"
+    },
+    {
+      "from": "Assets/NoSpark/StageA/Runtime/StageRules.cs",
+      "to": "Assets/NoSpark/Core/Runtime/StageRules.cs",
+      "sha256": "ad60f828d96aa289261508333eb21d253827adf5f0cc0a378666e324dc889b16"
+    },
+    {
+      "from": "Assets/NoSpark/StageA/Runtime/StageRules.cs.meta",
+      "to": "Assets/NoSpark/Core/Runtime/StageRules.cs.meta",
+      "sha256": "671b212f19069b8f017e07597e84043d7caddb001fa5783ad0a381154a6da9b7"
+    },
+    {
+      "from": "Assets/NoSpark/StageA/Runtime/StatusEffects.cs",
+      "to": "Assets/NoSpark/Core/Runtime/StatusEffects.cs",
+      "sha256": "7a2ed09796e2365c406498ba9a1c59666375a66e582d7ac583bca5e1b8a70dc5"
+    },
+    {
+      "from": "Assets/NoSpark/StageA/Runtime/StatusEffects.cs.meta",
+      "to": "Assets/NoSpark/Core/Runtime/StatusEffects.cs.meta",
+      "sha256": "1fa6dbb8dd3a6e96e6ef5404f774e9be4f9711f9cf238bfc9a86ad3793f43967"
+    },
+    {
+      "from": "Assets/NoSpark/StageA/Runtime/AbilityCaster.cs",
+      "to": "Assets/NoSpark/Core/Runtime/AbilityCaster.cs",
+      "sha256": "0d7557eb1372cdcd60cba20e5e4248375ed11675f513c98ba66218ccc5ca7917"
+    },
+    {
+      "from": "Assets/NoSpark/StageA/Runtime/AbilityCaster.cs.meta",
+      "to": "Assets/NoSpark/Core/Runtime/AbilityCaster.cs.meta",
+      "sha256": "c58eb9824cc829af873254763f8089130451021bc623c9d8545bf0f74bb6f559"
+    },
+    {
+      "from": "Assets/NoSpark/StageA/Runtime/AbilityCatalog.cs",
+      "to": "Assets/NoSpark/Core/Runtime/AbilityCatalog.cs",
+      "sha256": "4b91222b10b7417660f2c42012b5ab5a3964f28baacda80fb7b361927f3561cb"
+    },
+    {
+      "from": "Assets/NoSpark/StageA/Runtime/AbilityCatalog.cs.meta",
+      "to": "Assets/NoSpark/Core/Runtime/AbilityCatalog.cs.meta",
+      "sha256": "72c0d87688721dacf549e7b048c29dfb6681d4f15d55448b8f7e8bbb1a41ed3a"
+    },
+    {
+      "from": "Assets/NoSpark/StageA/Runtime/ResinValve.cs",
+      "to": "Assets/NoSpark/Core/Runtime/ResinValve.cs",
+      "sha256": "0b8599b1956c37fc2f2bbd7b394585700b3dd54c93b31ea197e68dff916db496"
+    },
+    {
+      "from": "Assets/NoSpark/StageA/Runtime/ResinValve.cs.meta",
+      "to": "Assets/NoSpark/Core/Runtime/ResinValve.cs.meta",
+      "sha256": "09e88c1c8181e3c6eaa6968147309005f4a92f2a4a948894cca9fe53073094c1"
+    },
+    {
+      "from": "Assets/NoSpark/StageA/Runtime/StageVisuals.cs",
+      "to": "Assets/NoSpark/Core/Runtime/StageVisuals.cs",
+      "sha256": "9f2debc323c7411b68ba143c6038d09eb0ddbf9609fc2f9e443e123eb85e545c"
+    },
+    {
+      "from": "Assets/NoSpark/StageA/Runtime/StageVisuals.cs.meta",
+      "to": "Assets/NoSpark/Core/Runtime/StageVisuals.cs.meta",
+      "sha256": "ab76f9b68daab45a4423197592e841ca618224779a8dba06e4698679da9bf7d9"
+    },
+    {
+      "from": "Assets/NoSpark/StageA/Runtime/SolidWall.cs",
+      "to": "Assets/NoSpark/Core/Runtime/SolidWall.cs",
+      "sha256": "75f552668fbd50e64762717d822bfa33dce7decf0b6860efcba5265ae5ee39d1"
+    },
+    {
+      "from": "Assets/NoSpark/StageA/Runtime/SolidWall.cs.meta",
+      "to": "Assets/NoSpark/Core/Runtime/SolidWall.cs.meta",
+      "sha256": "aa8876a0bd6396e5461e10930e3fa110ccc739caf11c0f32e0eaee6bd0b670d7"
+    },
+    {
+      "from": "Assets/NoSpark/StageA/Runtime/NoSpark.StageA.asmdef",
+      "to": "Assets/NoSpark/Core/Runtime/NoSpark.Core.asmdef",
+      "sha256": "c8ab5d9b5d2287375c63eaa02d076c74bccff7f52a72e2557427d160ff1646b4"
+    },
+    {
+      "from": "Assets/NoSpark/StageA/Runtime/NoSpark.StageA.asmdef.meta",
+      "to": "Assets/NoSpark/Core/Runtime/NoSpark.Core.asmdef.meta",
+      "sha256": "2ec61cc09308295f382662d640ea86287a9f1f1d99fe7207491f3dd0c7d1e94d"
+    },
+    {
+      "from": "Assets/NoSpark/StageA/Runtime/BridgeLink.cs",
+      "to": "Assets/NoSpark/Core/Runtime/BridgeLink.cs",
+      "sha256": "d1832369475a91c3f52b16b64833f3207a7367cb7a5d8f29fc08edcc7e96093c"
+    },
+    {
+      "from": "Assets/NoSpark/StageA/Runtime/BridgeLink.cs.meta",
+      "to": "Assets/NoSpark/Core/Runtime/BridgeLink.cs.meta",
+      "sha256": "27c6d9bfe5d6b3e76ac16f4930ee2b8f32173e3e43b47cbbf0493c5ad233b2d0"
+    },
+    {
+      "from": "Assets/NoSpark/StageA/Runtime/StageAConfig.cs",
+      "to": "Assets/NoSpark/Core/Runtime/StageAConfig.cs",
+      "sha256": "27e9f4ac132b597a0c8d449d816188802f286b456ca78cfce5b2b9a40a3acb07"
+    },
+    {
+      "from": "Assets/NoSpark/StageA/Runtime/StageAConfig.cs.meta",
+      "to": "Assets/NoSpark/Core/Runtime/StageAConfig.cs.meta",
+      "sha256": "fa8a407a7ab41d2f25f30b1c05c86c28a51ceddeb84e3499a39990d65c3eeca8"
+    },
+    {
+      "from": "Assets/NoSpark/StageA/Runtime/ConductorPair.cs",
+      "to": "Assets/NoSpark/Core/Runtime/ConductorPair.cs",
+      "sha256": "b0feaf5ea3bf2df3e50d0d56cc1468eec1d6a82103fc47c2dc0186d5edf82577"
+    },
+    {
+      "from": "Assets/NoSpark/StageA/Runtime/ConductorPair.cs.meta",
+      "to": "Assets/NoSpark/Core/Runtime/ConductorPair.cs.meta",
+      "sha256": "270ca29bf3587230113d192c6aa3cc00ade30aa7d995d5e1db080db083af5cf2"
+    }
+  ],
+  "payload": [
+    {
+      "path": "Assets/NoSpark/Core.meta",
+      "sha256": "8ea13448054025c66fbc8972b5c876bd637310ef381ef2a61977928ec10eb1a8"
+    },
+    {
+      "path": "Assets/NoSpark/Core/Runtime.meta",
+      "sha256": "fdce5e63e7086bedde28d29392fca1cc1fa523dcda5cbb2515936e28c0780903"
+    },
+    {
+      "path": "Assets/NoSpark/Core/Runtime/AbilityCaster.cs",
+      "sha256": "0d7557eb1372cdcd60cba20e5e4248375ed11675f513c98ba66218ccc5ca7917"
+    },
+    {
+      "path": "Assets/NoSpark/Core/Runtime/AbilityCaster.cs.meta",
+      "sha256": "c58eb9824cc829af873254763f8089130451021bc623c9d8545bf0f74bb6f559"
+    },
+    {
+      "path": "Assets/NoSpark/Core/Runtime/AbilityCatalog.cs",
+      "sha256": "4b91222b10b7417660f2c42012b5ab5a3964f28baacda80fb7b361927f3561cb"
+    },
+    {
+      "path": "Assets/NoSpark/Core/Runtime/AbilityCatalog.cs.meta",
+      "sha256": "72c0d87688721dacf549e7b048c29dfb6681d4f15d55448b8f7e8bbb1a41ed3a"
+    },
+    {
+      "path": "Assets/NoSpark/Core/Runtime/BridgeLink.cs",
+      "sha256": "d1832369475a91c3f52b16b64833f3207a7367cb7a5d8f29fc08edcc7e96093c"
+    },
+    {
+      "path": "Assets/NoSpark/Core/Runtime/BridgeLink.cs.meta",
+      "sha256": "27c6d9bfe5d6b3e76ac16f4930ee2b8f32173e3e43b47cbbf0493c5ad233b2d0"
+    },
+    {
+      "path": "Assets/NoSpark/Core/Runtime/ComparisonScenario.cs",
+      "sha256": "dfbcc12eb82acf2b8c17cc8a26a10fbc5c9ce9f22548c607778e7f214d0aa6fd"
+    },
+    {
+      "path": "Assets/NoSpark/Core/Runtime/ComparisonScenario.cs.meta",
+      "sha256": "f2bb0d09eb355440ffacd249a27df656f6c6cadb2dbb1a56853aa59118831542"
+    },
+    {
+      "path": "Assets/NoSpark/Core/Runtime/ConductorNode.cs",
+      "sha256": "f95c871fb397df84fbb4bfd7f3bc7e5ad033c71e342560e00f457343ff0811bf"
+    },
+    {
+      "path": "Assets/NoSpark/Core/Runtime/ConductorNode.cs.meta",
+      "sha256": "acc601c9249c9f30a19257cb49b8505f87e6181008a65317163d505fa5fe8aca"
+    },
+    {
+      "path": "Assets/NoSpark/Core/Runtime/ConductorPair.cs",
+      "sha256": "b0feaf5ea3bf2df3e50d0d56cc1468eec1d6a82103fc47c2dc0186d5edf82577"
+    },
+    {
+      "path": "Assets/NoSpark/Core/Runtime/ConductorPair.cs.meta",
+      "sha256": "270ca29bf3587230113d192c6aa3cc00ade30aa7d995d5e1db080db083af5cf2"
+    },
+    {
+      "path": "Assets/NoSpark/Core/Runtime/EnemyActor.cs",
+      "sha256": "8f01760b808c47108d38240894a6a8ff1da0e1f1b25cac4c399509e10c5512bc"
+    },
+    {
+      "path": "Assets/NoSpark/Core/Runtime/EnemyActor.cs.meta",
+      "sha256": "9737e346ff247b015181775d3bdbef0e1460a269a31d3d29e22e86492b11eeb8"
+    },
+    {
+      "path": "Assets/NoSpark/Core/Runtime/NoSpark.Core.asmdef",
+      "sha256": "9faf966fee7dd23b6b3e11e9300f7770671ac6cfa854d4d8889b6917ecce357b"
+    },
+    {
+      "path": "Assets/NoSpark/Core/Runtime/NoSpark.Core.asmdef.meta",
+      "sha256": "2ec61cc09308295f382662d640ea86287a9f1f1d99fe7207491f3dd0c7d1e94d"
+    },
+    {
+      "path": "Assets/NoSpark/Core/Runtime/PlayerActor.cs",
+      "sha256": "a36d135e92256c9f5645d457c40af3e8702ae541a00873a1926084b65f871131"
+    },
+    {
+      "path": "Assets/NoSpark/Core/Runtime/PlayerActor.cs.meta",
+      "sha256": "e1a13e58b1a342565b02ff257b957e9438cdd5139882ec0faf5c3fbd39f48f97"
+    },
+    {
+      "path": "Assets/NoSpark/Core/Runtime/ProjectileActor.cs",
+      "sha256": "10b4fbddf9e3f215f666443ac75b3a6d7bd4aa4ea1ff88ad1445a4df3fc88301"
+    },
+    {
+      "path": "Assets/NoSpark/Core/Runtime/ProjectileActor.cs.meta",
+      "sha256": "99cd50fa4c6773e7a47f75c420e1b7017d60d6006a20278fa8d2073026ebe50f"
+    },
+    {
+      "path": "Assets/NoSpark/Core/Runtime/ResinValve.cs",
+      "sha256": "0b8599b1956c37fc2f2bbd7b394585700b3dd54c93b31ea197e68dff916db496"
+    },
+    {
+      "path": "Assets/NoSpark/Core/Runtime/ResinValve.cs.meta",
+      "sha256": "09e88c1c8181e3c6eaa6968147309005f4a92f2a4a948894cca9fe53073094c1"
+    },
+    {
+      "path": "Assets/NoSpark/Core/Runtime/RoomLayout.cs",
+      "sha256": "5073fcef520b1b421f5a708d2ec8292367edb568b752779116adcb777a152bb4"
+    },
+    {
+      "path": "Assets/NoSpark/Core/Runtime/RoomLayout.cs.meta",
+      "sha256": "85c7960b544e697f42714b58fe9bc0dfe496ad01a03b210fee77b728ef394ffc"
+    },
+    {
+      "path": "Assets/NoSpark/Core/Runtime/SolidWall.cs",
+      "sha256": "75f552668fbd50e64762717d822bfa33dce7decf0b6860efcba5265ae5ee39d1"
+    },
+    {
+      "path": "Assets/NoSpark/Core/Runtime/SolidWall.cs.meta",
+      "sha256": "aa8876a0bd6396e5461e10930e3fa110ccc739caf11c0f32e0eaee6bd0b670d7"
+    },
+    {
+      "path": "Assets/NoSpark/Core/Runtime/StageAConfig.cs",
+      "sha256": "c151aac212bce16fb49e05780fb1a34f8f1abf7997d757ef4c035f0c53ec2b67"
+    },
+    {
+      "path": "Assets/NoSpark/Core/Runtime/StageAConfig.cs.meta",
+      "sha256": "fa8a407a7ab41d2f25f30b1c05c86c28a51ceddeb84e3499a39990d65c3eeca8"
+    },
+    {
+      "path": "Assets/NoSpark/Core/Runtime/StageASession.cs",
+      "sha256": "99081d5fa22d2680a2559ba2679897f0288ba0a8c7ffea0a4616f348d81c80a1"
+    },
+    {
+      "path": "Assets/NoSpark/Core/Runtime/StageASession.cs.meta",
+      "sha256": "0d6ba8ef5652a8fe204aa2d79904c44341b1ad1386d0ae07934a9442d34bc7aa"
+    },
+    {
+      "path": "Assets/NoSpark/Core/Runtime/StageHUD.cs",
+      "sha256": "e515e4ce40d42a18b630e8cf1eeddb114192e39c550df5690a960eca1d513c25"
+    },
+    {
+      "path": "Assets/NoSpark/Core/Runtime/StageHUD.cs.meta",
+      "sha256": "7715629e30a55982c9e01dad513769f2918a9a49b7f1c4cb78ba8c939b3567f4"
+    },
+    {
+      "path": "Assets/NoSpark/Core/Runtime/StageInput.cs",
+      "sha256": "29a0ceb75cc230f72846bb29eac1f03118d50b03670b79833b08c514a8b4a8d3"
+    },
+    {
+      "path": "Assets/NoSpark/Core/Runtime/StageInput.cs.meta",
+      "sha256": "40ed4fbda66ea04ecf721cec5d0a42092a6289fbee26874e19deb22c4ca474ce"
+    },
+    {
+      "path": "Assets/NoSpark/Core/Runtime/StagePhysics.cs",
+      "sha256": "b38d91d6f39fc5ba3db61b9d951765972bcf2d0046ffb4fa84b09ae501a2c9ce"
+    },
+    {
+      "path": "Assets/NoSpark/Core/Runtime/StagePhysics.cs.meta",
+      "sha256": "05faeef41691b240f16f0772c8ae6d5d2daf461ee7ae56fbf3374fa72fa10e6c"
+    },
+    {
+      "path": "Assets/NoSpark/Core/Runtime/StageRules.cs",
+      "sha256": "ad60f828d96aa289261508333eb21d253827adf5f0cc0a378666e324dc889b16"
+    },
+    {
+      "path": "Assets/NoSpark/Core/Runtime/StageRules.cs.meta",
+      "sha256": "671b212f19069b8f017e07597e84043d7caddb001fa5783ad0a381154a6da9b7"
+    },
+    {
+      "path": "Assets/NoSpark/Core/Runtime/StageVisuals.cs",
+      "sha256": "9f2debc323c7411b68ba143c6038d09eb0ddbf9609fc2f9e443e123eb85e545c"
+    },
+    {
+      "path": "Assets/NoSpark/Core/Runtime/StageVisuals.cs.meta",
+      "sha256": "ab76f9b68daab45a4423197592e841ca618224779a8dba06e4698679da9bf7d9"
+    },
+    {
+      "path": "Assets/NoSpark/Core/Runtime/StatusEffects.cs",
+      "sha256": "7a2ed09796e2365c406498ba9a1c59666375a66e582d7ac583bca5e1b8a70dc5"
+    },
+    {
+      "path": "Assets/NoSpark/Core/Runtime/StatusEffects.cs.meta",
+      "sha256": "1fa6dbb8dd3a6e96e6ef5404f774e9be4f9711f9cf238bfc9a86ad3793f43967"
+    },
+    {
+      "path": "Assets/NoSpark/StageA/Editor/NoSpark.StageA.Editor.asmdef",
+      "sha256": "207292010666daf2dcfd3c048b1c74e1ed5d1ebc267c4ae51d88b36feab3ba63"
+    },
+    {
+      "path": "Assets/NoSpark/StageA/Tests/Editor/NoSpark.StageA.Tests.asmdef",
+      "sha256": "2a560e9d5b901b3f4647367a38e5dad630ee1fb70a193a5caa7c192d07abc93d"
+    },
+    {
+      "path": "Assets/NoSpark/StageB/Docs/ARCHIVOS_CORRECCION.txt",
+      "sha256": "737601e1e50ceb6bae474caee38593c6e761126c56ab8b64ef40e538ea2c34f1"
+    },
+    {
+      "path": "Assets/NoSpark/StageB/Docs/ARCHIVOS_CORRECCION.txt.meta",
+      "sha256": "9af9cd5cc7dfa2d65db9f889a8dd5dcc8e7f2bf86d7b7361b68cb091c74d7275"
+    },
+    {
+      "path": "Assets/NoSpark/StageB/Docs/CORRECCION_B1.md",
+      "sha256": "bad4495365c9c52dfba137b5144dca5763d5472721e10db99bf1139cfdc2d2e0"
+    },
+    {
+      "path": "Assets/NoSpark/StageB/Docs/CORRECCION_B1.md.meta",
+      "sha256": "3d2a18a68460888b7bcdcc0abd8f0631c27f708456fb9a614fd9d859b5b4d50a"
+    },
+    {
+      "path": "Assets/NoSpark/StageB/Docs/LEEME_B1.md",
+      "sha256": "d12a4b72b8c5b0ba6fcd8b72113f540cca3d554c199d125630ebbbfa2f8b46b7"
+    },
+    {
+      "path": "Assets/NoSpark/StageB/Docs/MIGRACION_B1.json.meta",
+      "sha256": "394e29fc6f4b796d14b02af1b3ee75e4a41f3afbb3520a950e1995ce51e712a1"
+    },
+    {
+      "path": "Assets/NoSpark/StageB/Docs/REGLAS_Y_ARQUITECTURA_B1.md",
+      "sha256": "17edb53a4f0f7fe5435c03fff39ebb3950c1b9cf6c98a031aa080ef213a113be"
+    },
+    {
+      "path": "Assets/NoSpark/StageB/Docs/VERIFICACION_CORRECCION.json",
+      "sha256": "98d1487fb19ade31bbc968d4470dedd06df8a434f7a8d23e7a111b04c9940fb9"
+    },
+    {
+      "path": "Assets/NoSpark/StageB/Docs/VERIFICACION_CORRECCION.json.meta",
+      "sha256": "7091858224d099c58484b499e25b18c6e747cbdc4526619be0569ab5a3224410"
+    },
+    {
+      "path": "Assets/NoSpark/StageB/Docs/aplicar_correccion_b1.py",
+      "sha256": "28375818738d5bd97e1157e8eb5309febbd87dbac477cf5430c1752a05eaf7e0"
+    },
+    {
+      "path": "Assets/NoSpark/StageB/Docs/aplicar_correccion_b1.py.meta",
+      "sha256": "53c45e413c5f5855338e95d097d0535431e936aa14fa047ef53cba75f10fb34f"
+    },
+    {
+      "path": "Assets/NoSpark/StageB/Editor/NoSpark.StageB.Editor.asmdef",
+      "sha256": "10a74854e080b93e8fe1d1fcdc1a7a66a8f3b2ac3c62a9825ba7b7aaaa32158f"
+    },
+    {
+      "path": "Assets/NoSpark/StageB/Runtime.meta",
+      "sha256": "0458bfbc9dbbe22076c41d8768d4b01361737706916da44ba46b44e9f14fd79e"
+    },
+    {
+      "path": "Assets/NoSpark/StageB/Runtime/NoSpark.StageB.asmdef",
+      "sha256": "ddaff5ca15e0e56efef5b7e108745252369d0dafbed6c4f1a9fadb42adb9bc2c"
+    },
+    {
+      "path": "Assets/NoSpark/StageB/Runtime/NoSpark.StageB.asmdef.meta",
+      "sha256": "8809e671b23e6ef3e408aaeaa262f86d6f400d0aa48e2dbd143c7bc93b95d18a"
+    },
+    {
+      "path": "Assets/NoSpark/StageB/Runtime/TrialScenario.cs",
+      "sha256": "8ed20feca8b3d81994678e47f8572a452b2120fb60aeb7315df381b3a7c3c9f3"
+    },
+    {
+      "path": "Assets/NoSpark/StageB/Runtime/TrialScenario.cs.meta",
+      "sha256": "800ae7187a289353f3c6b623895ff7e39997734bbe7fcdd310936635779ee60a"
+    },
+    {
+      "path": "Assets/NoSpark/StageB/Tests/Editor/NoSpark.StageB.Tests.asmdef",
+      "sha256": "e38aea13defe7e6af8ddbfecb862dbebc05e4006e1bc246b1dcc4e3dbe28acae"
+    },
+    {
+      "path": "Assets/NoSpark/StageB/Tests/Editor/StageB1IntegrationTests.cs",
+      "sha256": "367cf4c2bd489d75e6e8535e84d4c7214f28a7dadf5a55681c996b32048a0eeb"
+    }
+  ],
+  "expected_before": {
+    "Assets/NoSpark/StageA/Editor/NoSpark.StageA.Editor.asmdef": "45de3db47c90b0d79178954fa52e5365ed46b80b43a048458d9aef3b90c91880",
+    "Assets/NoSpark/StageA/Runtime/AbilityCaster.cs": "0d7557eb1372cdcd60cba20e5e4248375ed11675f513c98ba66218ccc5ca7917",
+    "Assets/NoSpark/StageA/Runtime/AbilityCaster.cs.meta": "c58eb9824cc829af873254763f8089130451021bc623c9d8545bf0f74bb6f559",
+    "Assets/NoSpark/StageA/Runtime/AbilityCatalog.cs": "4b91222b10b7417660f2c42012b5ab5a3964f28baacda80fb7b361927f3561cb",
+    "Assets/NoSpark/StageA/Runtime/AbilityCatalog.cs.meta": "72c0d87688721dacf549e7b048c29dfb6681d4f15d55448b8f7e8bbb1a41ed3a",
+    "Assets/NoSpark/StageA/Runtime/BridgeLink.cs": "d1832369475a91c3f52b16b64833f3207a7367cb7a5d8f29fc08edcc7e96093c",
+    "Assets/NoSpark/StageA/Runtime/BridgeLink.cs.meta": "27c6d9bfe5d6b3e76ac16f4930ee2b8f32173e3e43b47cbbf0493c5ad233b2d0",
+    "Assets/NoSpark/StageA/Runtime/ConductorNode.cs": "f95c871fb397df84fbb4bfd7f3bc7e5ad033c71e342560e00f457343ff0811bf",
+    "Assets/NoSpark/StageA/Runtime/ConductorNode.cs.meta": "acc601c9249c9f30a19257cb49b8505f87e6181008a65317163d505fa5fe8aca",
+    "Assets/NoSpark/StageA/Runtime/ConductorPair.cs": "b0feaf5ea3bf2df3e50d0d56cc1468eec1d6a82103fc47c2dc0186d5edf82577",
+    "Assets/NoSpark/StageA/Runtime/ConductorPair.cs.meta": "270ca29bf3587230113d192c6aa3cc00ade30aa7d995d5e1db080db083af5cf2",
+    "Assets/NoSpark/StageA/Runtime/EnemyActor.cs": "8f01760b808c47108d38240894a6a8ff1da0e1f1b25cac4c399509e10c5512bc",
+    "Assets/NoSpark/StageA/Runtime/EnemyActor.cs.meta": "9737e346ff247b015181775d3bdbef0e1460a269a31d3d29e22e86492b11eeb8",
+    "Assets/NoSpark/StageA/Runtime/NoSpark.StageA.asmdef": "c8ab5d9b5d2287375c63eaa02d076c74bccff7f52a72e2557427d160ff1646b4",
+    "Assets/NoSpark/StageA/Runtime/NoSpark.StageA.asmdef.meta": "2ec61cc09308295f382662d640ea86287a9f1f1d99fe7207491f3dd0c7d1e94d",
+    "Assets/NoSpark/StageA/Runtime/PlayerActor.cs": "a36d135e92256c9f5645d457c40af3e8702ae541a00873a1926084b65f871131",
+    "Assets/NoSpark/StageA/Runtime/PlayerActor.cs.meta": "e1a13e58b1a342565b02ff257b957e9438cdd5139882ec0faf5c3fbd39f48f97",
+    "Assets/NoSpark/StageA/Runtime/ProjectileActor.cs": "10b4fbddf9e3f215f666443ac75b3a6d7bd4aa4ea1ff88ad1445a4df3fc88301",
+    "Assets/NoSpark/StageA/Runtime/ProjectileActor.cs.meta": "99cd50fa4c6773e7a47f75c420e1b7017d60d6006a20278fa8d2073026ebe50f",
+    "Assets/NoSpark/StageA/Runtime/ResinValve.cs": "0b8599b1956c37fc2f2bbd7b394585700b3dd54c93b31ea197e68dff916db496",
+    "Assets/NoSpark/StageA/Runtime/ResinValve.cs.meta": "09e88c1c8181e3c6eaa6968147309005f4a92f2a4a948894cca9fe53073094c1",
+    "Assets/NoSpark/StageA/Runtime/RoomLayout.cs": "5073fcef520b1b421f5a708d2ec8292367edb568b752779116adcb777a152bb4",
+    "Assets/NoSpark/StageA/Runtime/RoomLayout.cs.meta": "85c7960b544e697f42714b58fe9bc0dfe496ad01a03b210fee77b728ef394ffc",
+    "Assets/NoSpark/StageA/Runtime/SolidWall.cs": "75f552668fbd50e64762717d822bfa33dce7decf0b6860efcba5265ae5ee39d1",
+    "Assets/NoSpark/StageA/Runtime/SolidWall.cs.meta": "aa8876a0bd6396e5461e10930e3fa110ccc739caf11c0f32e0eaee6bd0b670d7",
+    "Assets/NoSpark/StageA/Runtime/StageAConfig.cs": "27e9f4ac132b597a0c8d449d816188802f286b456ca78cfce5b2b9a40a3acb07",
+    "Assets/NoSpark/StageA/Runtime/StageAConfig.cs.meta": "fa8a407a7ab41d2f25f30b1c05c86c28a51ceddeb84e3499a39990d65c3eeca8",
+    "Assets/NoSpark/StageA/Runtime/StageASession.cs": "40b6d33e3d631971d94073cf09150bb135c01e9b934de9c81aae0a263cac5a13",
+    "Assets/NoSpark/StageA/Runtime/StageASession.cs.meta": "0d6ba8ef5652a8fe204aa2d79904c44341b1ad1386d0ae07934a9442d34bc7aa",
+    "Assets/NoSpark/StageA/Runtime/StageHUD.cs": "e515e4ce40d42a18b630e8cf1eeddb114192e39c550df5690a960eca1d513c25",
+    "Assets/NoSpark/StageA/Runtime/StageHUD.cs.meta": "7715629e30a55982c9e01dad513769f2918a9a49b7f1c4cb78ba8c939b3567f4",
+    "Assets/NoSpark/StageA/Runtime/StageInput.cs": "29a0ceb75cc230f72846bb29eac1f03118d50b03670b79833b08c514a8b4a8d3",
+    "Assets/NoSpark/StageA/Runtime/StageInput.cs.meta": "40ed4fbda66ea04ecf721cec5d0a42092a6289fbee26874e19deb22c4ca474ce",
+    "Assets/NoSpark/StageA/Runtime/StagePhysics.cs": "b38d91d6f39fc5ba3db61b9d951765972bcf2d0046ffb4fa84b09ae501a2c9ce",
+    "Assets/NoSpark/StageA/Runtime/StagePhysics.cs.meta": "05faeef41691b240f16f0772c8ae6d5d2daf461ee7ae56fbf3374fa72fa10e6c",
+    "Assets/NoSpark/StageA/Runtime/StageRules.cs": "ad60f828d96aa289261508333eb21d253827adf5f0cc0a378666e324dc889b16",
+    "Assets/NoSpark/StageA/Runtime/StageRules.cs.meta": "671b212f19069b8f017e07597e84043d7caddb001fa5783ad0a381154a6da9b7",
+    "Assets/NoSpark/StageA/Runtime/StageVisuals.cs": "9f2debc323c7411b68ba143c6038d09eb0ddbf9609fc2f9e443e123eb85e545c",
+    "Assets/NoSpark/StageA/Runtime/StageVisuals.cs.meta": "ab76f9b68daab45a4423197592e841ca618224779a8dba06e4698679da9bf7d9",
+    "Assets/NoSpark/StageA/Runtime/StatusEffects.cs": "7a2ed09796e2365c406498ba9a1c59666375a66e582d7ac583bca5e1b8a70dc5",
+    "Assets/NoSpark/StageA/Runtime/StatusEffects.cs.meta": "1fa6dbb8dd3a6e96e6ef5404f774e9be4f9711f9cf238bfc9a86ad3793f43967",
+    "Assets/NoSpark/StageA/Runtime/TrialScenario.cs": "ecadc5e6b18b36e016f33e9699869f3519b9bef1f87d856dd151c6263091abaa",
+    "Assets/NoSpark/StageA/Runtime/TrialScenario.cs.meta": "800ae7187a289353f3c6b623895ff7e39997734bbe7fcdd310936635779ee60a",
+    "Assets/NoSpark/StageA/Tests/Editor/NoSpark.StageA.Tests.asmdef": "a9ce4180801d53d9bbd0dea133c7b5b5d667eb5467cfbfaf7a1f61d6cdb61a2e",
+    "Assets/NoSpark/StageB/Docs/LEEME_B1.md": "b28b9ca50b22256de013bedf7c327fd8c7ee60637881a541e7aea6b0367ae55f",
+    "Assets/NoSpark/StageB/Docs/REGLAS_Y_ARQUITECTURA_B1.md": "a3346bc1487f2903ec5e3c9292a086ad87edc1cdfbbc4461c69d53baabb3575d",
+    "Assets/NoSpark/StageB/Editor/NoSpark.StageB.Editor.asmdef": "90e36f0a54a84a1ec88dd5adfbfb867dd5211d55c00a8e812e8dc9bf189b4f73",
+    "Assets/NoSpark/StageB/Tests/Editor/NoSpark.StageB.Tests.asmdef": "6492540dc53125db7cd6c2056377d2f74677c67ae24633f48e2f127e565ad21a",
+    "Assets/NoSpark/StageB/Tests/Editor/StageB1IntegrationTests.cs": "726dc507f4e1f971c3796a78c20684615a7d1327234482c78efa96df3ea75f6c"
+  }
+}
