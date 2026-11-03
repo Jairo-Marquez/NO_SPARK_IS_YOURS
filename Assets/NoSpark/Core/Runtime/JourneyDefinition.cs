@@ -14,6 +14,8 @@ namespace NoSpark.Core
         public abstract string Introduction { get; }
         public abstract string Completion { get; }
         public virtual Color FloorTint => new Color(.075f, .14f, .105f);
+        public virtual EncounterDefinition GetEncounter(int index) => null;
+        public virtual void DressRoom(StageASession session) { }
         public abstract bool Validate(out string error);
     }
 }

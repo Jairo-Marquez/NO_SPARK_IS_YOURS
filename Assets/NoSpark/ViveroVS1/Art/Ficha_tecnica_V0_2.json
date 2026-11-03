@@ -1,0 +1,257 @@
+{
+  "pack": "NO SPARK IS YOURS — Vivero Kit Piloto V0.2",
+  "status": "Prototipo técnico-artístico, no aprobado como arte definitivo ni probado en Unity",
+  "pixel_size": {
+    "width": 32,
+    "height": 32
+  },
+  "pixels_per_unit_pilot": 32,
+  "filter_mode": "Point (no filter)",
+  "compression": "None",
+  "mipmaps": false,
+  "palette": {
+    "void": "#10191E",
+    "floor": "#273339",
+    "floor2": "#303E43",
+    "floor3": "#36474B",
+    "seam": "#131E23",
+    "edge": "#425159",
+    "edge_light": "#617075",
+    "metal": "#47545C",
+    "bolt": "#8E9794",
+    "copper": "#AF6841",
+    "copper_hi": "#E3A06A",
+    "copper_shadow": "#633A2E",
+    "cyan": "#3DDBC9",
+    "cyan_hi": "#A0FFF0",
+    "cyan_lo": "#168A85",
+    "cyan_dim": "#23575B",
+    "green": "#4A8456",
+    "green_hi": "#7DAE6B",
+    "green_dark": "#2E543F",
+    "flower": "#C86B82",
+    "hazard": "#BE8951",
+    "glass": "#27505A",
+    "glass_hi": "#367C86",
+    "yellow": "#D19F54",
+    "shadow": "#10171A"
+  },
+  "sprites": [
+    {
+      "id": "Floor_01",
+      "category": "Floor",
+      "relative_path": "Sprites_32px/Floor_01.png",
+      "pixel_size": [
+        32,
+        32
+      ],
+      "layer_hint": "Base",
+      "role": "Suelo base de acero oscuro; caminable",
+      "alpha_nonopaque": false,
+      "sha256": "ec897fe7b9e150d0dfa3997e4c244167abbe7df05b1682bab4ff91b465a7038c"
+    },
+    {
+      "id": "Floor_02",
+      "category": "Floor",
+      "relative_path": "Sprites_32px/Floor_02.png",
+      "pixel_size": [
+        32,
+        32
+      ],
+      "layer_hint": "Base",
+      "role": "Rejilla metálica con energía tenue; caminable",
+      "alpha_nonopaque": false,
+      "sha256": "e75dcdef3b5e11599fa532ba02a911ca567454131251f4af73c726216430dd1c"
+    },
+    {
+      "id": "Floor_03",
+      "category": "Floor",
+      "relative_path": "Sprites_32px/Floor_03.png",
+      "pixel_size": [
+        32,
+        32
+      ],
+      "layer_hint": "Base",
+      "role": "Señalización de advertencia; caminable, sin daño por defecto",
+      "alpha_nonopaque": false,
+      "sha256": "d88bc5596e3849f2627e9055b73cf67d3c410e98c5848f524f268c0dad26982f"
+    },
+    {
+      "id": "Floor_04",
+      "category": "Floor",
+      "relative_path": "Sprites_32px/Floor_04.png",
+      "pixel_size": [
+        32,
+        32
+      ],
+      "layer_hint": "Base",
+      "role": "Cristal de cultivo encapsulado; caminable solo si la geometría lo permite",
+      "alpha_nonopaque": false,
+      "sha256": "d0db897d5359476685ea7893be225d301ae93cd124a7d8da01eede3f994f8f04"
+    },
+    {
+      "id": "Wall_01",
+      "category": "Wall",
+      "relative_path": "Sprites_32px/Wall_01.png",
+      "pixel_size": [
+        32,
+        32
+      ],
+      "layer_hint": "Wall",
+      "role": "Muro industrial con luminaria",
+      "alpha_nonopaque": false,
+      "sha256": "c82068914c6a92a917f90ddf2c16381e7d53362044d70b3e3b12ea046bea9972"
+    },
+    {
+      "id": "Wall_02",
+      "category": "Wall",
+      "relative_path": "Sprites_32px/Wall_02.png",
+      "pixel_size": [
+        32,
+        32
+      ],
+      "layer_hint": "Wall",
+      "role": "Muro acristalado con vegetación al fondo",
+      "alpha_nonopaque": false,
+      "sha256": "a85696ad04981e144e817af48a478760e11a72706f90354789cee35218db57cf"
+    },
+    {
+      "id": "Wall_03",
+      "category": "Wall",
+      "relative_path": "Sprites_32px/Wall_03.png",
+      "pixel_size": [
+        32,
+        32
+      ],
+      "layer_hint": "Wall",
+      "role": "Muro industrial con maquinaria y cobre",
+      "alpha_nonopaque": false,
+      "sha256": "5ef7687df055f669e19bb2aadf4176a3400d49f5a8b788bac9e03f8e095b9e7a"
+    },
+    {
+      "id": "Wall_04",
+      "category": "Wall",
+      "relative_path": "Sprites_32px/Wall_04.png",
+      "pixel_size": [
+        32,
+        32
+      ],
+      "layer_hint": "Wall",
+      "role": "Muro industrial invadido por plantas",
+      "alpha_nonopaque": false,
+      "sha256": "d0777ad9394c03e671adb776e8cfe8259f3f527bb005ee18e722505be67182ec"
+    },
+    {
+      "id": "Corner_01",
+      "category": "Corner",
+      "relative_path": "Sprites_32px/Corner_01.png",
+      "pixel_size": [
+        32,
+        32
+      ],
+      "layer_hint": "Wall",
+      "role": "Esquina de acero y cobre",
+      "alpha_nonopaque": false,
+      "sha256": "156ca287457b1bf72f6c9619b37d5d8e70e7e9a7768cac4e181e8bea56ebec33"
+    },
+    {
+      "id": "Corner_02",
+      "category": "Corner",
+      "relative_path": "Sprites_32px/Corner_02.png",
+      "pixel_size": [
+        32,
+        32
+      ],
+      "layer_hint": "Wall",
+      "role": "Esquina acristalada con vegetación",
+      "alpha_nonopaque": false,
+      "sha256": "f51820c5e220cd45a58fd1246dc7a311b7ee919a79cf1d8186d39cfbfc8e41bf"
+    },
+    {
+      "id": "Planter_01",
+      "category": "Planter",
+      "relative_path": "Sprites_32px/Planter_01.png",
+      "pixel_size": [
+        32,
+        32
+      ],
+      "layer_hint": "Props",
+      "role": "Jardinera biomecánica con flores rojas",
+      "alpha_nonopaque": true,
+      "sha256": "ef38d26fe2b81243cbab6b5f4e2b4207c612cb0fcc58fa0a5e41ce4281902da3"
+    },
+    {
+      "id": "Planter_02",
+      "category": "Planter",
+      "relative_path": "Sprites_32px/Planter_02.png",
+      "pixel_size": [
+        32,
+        32
+      ],
+      "layer_hint": "Props",
+      "role": "Jardinera con cápsula de cultivo",
+      "alpha_nonopaque": true,
+      "sha256": "0747ffd9807b6fa2f3f030b11b6cc3a5d98faace0ae97d3b49cb6e49f2dbe7e9"
+    },
+    {
+      "id": "Pipe_01",
+      "category": "Pipe",
+      "relative_path": "Sprites_32px/Pipe_01.png",
+      "pixel_size": [
+        32,
+        32
+      ],
+      "layer_hint": "Overlays",
+      "role": "Conducto doble recto de cobre; rotación opcional",
+      "alpha_nonopaque": true,
+      "sha256": "d13bc35dc1868576cbe96e98b17484d2bda27c0f7c447ab8d5c6f199a1016c84"
+    },
+    {
+      "id": "Pipe_02",
+      "category": "Pipe",
+      "relative_path": "Sprites_32px/Pipe_02.png",
+      "pixel_size": [
+        32,
+        32
+      ],
+      "layer_hint": "Overlays",
+      "role": "Codo de conducto de cobre; rotación opcional",
+      "alpha_nonopaque": true,
+      "sha256": "4b29c5175f0716ddb791ce447eb9f538d331a9c93e74f035b630537bcc485f2f"
+    },
+    {
+      "id": "Conductor_01",
+      "category": "Conductor",
+      "relative_path": "Sprites_32px/Conductor_01.png",
+      "pixel_size": [
+        32,
+        32
+      ],
+      "layer_hint": "Overlays",
+      "role": "Tramo recto de infraestructura visual, sin lógica",
+      "alpha_nonopaque": true,
+      "sha256": "7ff2213c351e24e1d5f274c50e2e1a7ed69e5fb6958b58ca640c44e12b3163cf"
+    },
+    {
+      "id": "Conductor_02",
+      "category": "Conductor",
+      "relative_path": "Sprites_32px/Conductor_02.png",
+      "pixel_size": [
+        32,
+        32
+      ],
+      "layer_hint": "Overlays",
+      "role": "Nodo de cuatro conexiones, solo decoración",
+      "alpha_nonopaque": true,
+      "sha256": "b60b9de114d0e7fdbe2c1fdadf555f09ee27fbef4a499bb02a83d2d94b3e85d6"
+    }
+  ],
+  "notes": [
+    "Unidades de 32 x 32 exactas y PNG RGBA; el atlas es 128 x 128.",
+    "Los suelos son opacos y los props, pipes y conductores se superponen con alfa.",
+    "No se incluyen colliders ni comportamiento; conservar las reglas y colisiones del juego.",
+    "Estos sprites se han redibujado de forma procedural como módulos simples; no son recortes de la lámina conceptual anterior.",
+    "Las paredes son proxies visuales, no geometría de escena final.",
+    "Probar costuras y lectura en Unity; no se asegura compatibilidad total sin integrar y observar en Editor."
+  ]
+}

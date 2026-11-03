@@ -25,6 +25,27 @@ namespace NoSpark.StageA
         readonly List<ConductorPair> pairs = new List<ConductorPair>();
         readonly List<ResinValve> valves = new List<ResinValve>();
         readonly List<BridgeLink> bridges = new List<BridgeLink>();
+        readonly List<GameObject> coverObjects = new List<GameObject>();
+        readonly RaycastHit2D[] interactionHits = new RaycastHit2D[64];
+        public IReadOnlyList<GameObject> CoverObjects => coverObjects;
+        public EncounterDefinition ObjectiveDefinition { get; private set; }
+        public EncounterState Objective { get; private set; }
+        public string ObjectiveStatus => Objective == null ? "" : Objective.Kind == EncounterKind.Combat ? "COMBATE · elimina las amenazas"
+            : Objective.Kind == EncounterKind.Rescue ? $"RESCATE · cierres {Objective.Count}/3 · eliminar enemigos es opcional"
+            : $"DESCONEXIÓN · cobertura {(Objective.CoverOffline ? "OFF" : "ON")} / instalación {(Objective.InstallationOffline ? "OFF" : "ON")} / núcleo {(Objective.CoreOffline ? "OFF" : "ON")}";
+        public string InteractionHint
+        {
+            get
+            {
+                if (Objective == null || !InCombat) return "";
+                if (Objective.Kind == EncounterKind.Combat) return "E en la salida cuando esté despejado";
+                int index = NearestInteraction();
+                if (index >= 0) return "E · " + InteractionLabel(index);
+                return Objective.Ready ? "E junto al rombo · confirmar extracción" : "Busca los tres marcadores I / II / III y pulsa E cerca";
+            }
+        }
+        string InteractionLabel(int index) => Objective.Kind == EncounterKind.Rescue ? "abrir cierre " + (index+1)
+            : index == 0 ? "desactivar cobertura" : index == 1 ? "apagar instalación local" : "apagar núcleo";
         readonly ExecutionHistory history = new ExecutionHistory();
         ChannelState[] comparisonChannels;
         EffectKind comparisonLaw;
@@ -141,7 +162,11 @@ namespace NoSpark.StageA
             }
             if (Input.InteractPressed && !Paused)
             {
-                if (Phase == TrialPhase.Cleared && Vector2.Distance(Player.Position, RoomLayout.Exit) < 1.5f)
+                if (InCombat && Objective != null && Objective.Kind != EncounterKind.Combat)
+                {
+                    if (!TryInteractObjective()) TryAdvanceAtExit();
+                }
+                else if (Phase == TrialPhase.Cleared && Vector2.Distance(Player.Position, RoomLayout.Exit) < 1.5f)
                 {
                     if (IsJourney) TryAdvanceAtExit(); else Advance();
                 }
@@ -174,7 +199,7 @@ namespace NoSpark.StageA
                 TickShots(dt);
                 foreach (var pair in pairs) { if (!InCombat) break; pair.Tick(dt); }
                 foreach (var valve in valves) { if (!InCombat) break; valve.Tick(dt); }
-                if (InCombat && enemies.TrueForAll(e => !e.Alive)) ResolveRoom();
+                if (InCombat && (Objective == null || Objective.Kind == EncounterKind.Combat) && enemies.TrueForAll(e => !e.Alive)) ResolveRoom();
             }
             TickFlashes(dt);
         }
@@ -207,6 +232,8 @@ namespace NoSpark.StageA
         void BuildRoom(bool combat)
         {
             ClearRoom();
+            ObjectiveDefinition = IsJourney && Phase != TrialPhase.Workshop ? journey.GetEncounter(RoomIndex) : null;
+            Objective = ObjectiveDefinition ? new EncounterState(ObjectiveDefinition.kind) : null;
             var root = new GameObject("Sala " + RoomName); root.transform.SetParent(transform, false); RoomRoot = root.transform;
             Visuals.MakeSprite("Suelo", RoomRoot, Vector2.zero, new Vector2(19, 7.6f), IsJourney ? journey.FloorTint : new Color(.075f, .105f, .115f), -100);
             for (int x = -9; x <= 9; x++) Visuals.Line("Junta de cerámica", RoomRoot, new Vector2(x, -3.7f), new Vector2(x, 3.7f), .012f, new Color(.13f, .18f, .18f), -90);
@@ -214,7 +241,7 @@ namespace NoSpark.StageA
             Wall(new Vector2(-9.7f, 0), new Vector2(.4f, 8.2f)); Wall(new Vector2(9.7f, 0), new Vector2(.4f, 8.2f));
             Wall(new Vector2(0, 3.9f), new Vector2(19.8f, .4f)); Wall(new Vector2(0, -3.9f), new Vector2(19.8f, .4f));
             bool workshop = IsJourney && Phase == TrialPhase.Workshop;
-            if (!workshop) foreach (var rect in Covers(RoomIndex)) Wall(rect.center, rect.size);
+            if (!workshop) foreach (var rect in Covers(RoomIndex)) coverObjects.Add(Wall(rect.center, rect.size));
             Visuals.Ring("Entrada despejada", RoomRoot, RoomLayout.Spawn, .6f, .045f, StageVisuals.Copper, -1, 20);
             Visuals.Ring("Relé seguro", RoomRoot, RoomLayout.Relay, .48f, .12f, StageVisuals.Cyan, 2, 8);
             Visuals.MakeSprite("Terminal del relé", RoomRoot, RoomLayout.Relay, new Vector2(.3f, .42f), StageVisuals.Copper, 3);
@@ -223,6 +250,7 @@ namespace NoSpark.StageA
             {
                 // A separate safe space: no enemies, residual projectiles or environmental devices.
                 Visuals.Ring("Mesa del taller", RoomRoot, new Vector2(0, 1), 1.1f, .12f, StageVisuals.Copper, 1, 6);
+                journey.DressRoom(this);
                 Player.Teleport(RoomLayout.Spawn); Physics2D.SyncTransforms(); return;
             }
             Vector2[] nodes = Conductors(RoomIndex, donation.Layout);
@@ -230,7 +258,9 @@ namespace NoSpark.StageA
             for (int i = 0; i < nodes.Length; i += 2)
             {
                 var pair = Instantiate(conductorPrefab, RoomRoot); pair.name = "Pareja " + (i / 2 + 1);
-                pair.Initialize(this, nodes[i], nodes[i + 1], combat && donation.Law == EffectKind.Chispa); pairs.Add(pair);
+                bool local = ObjectiveDefinition && ObjectiveDefinition.kind == EncounterKind.Disconnect && i/2 == ObjectiveDefinition.localPair;
+                pair.Initialize(this, nodes[i], nodes[i + 1], combat && (local || donation.Law == EffectKind.Chispa)); pairs.Add(pair);
+                if (local) pair.name = "Instalación local independiente de cesión";
             }
             if (UsesScenario && donation.Law == EffectKind.Resina)
             {
@@ -254,13 +284,20 @@ namespace NoSpark.StageA
                     var actor = Instantiate(prefab, RoomRoot); actor.name = kinds[i].ToString(); actor.Initialize(this, positions[i], i); enemies.Add(actor);
                 }
             }
+            if (IsJourney) journey.DressRoom(this);
+            if (Objective != null)
+            {
+                var markers = new GameObject("Objetivos y salida · sin colisiones"); markers.transform.SetParent(RoomRoot, false);
+                markers.AddComponent<EncounterView>().Initialize(this);
+            }
             Player.Teleport(RoomLayout.Spawn); Physics2D.SyncTransforms();
         }
-        void Wall(Vector2 position, Vector2 size)
+        GameObject Wall(Vector2 position, Vector2 size)
         {
             var wall = Visuals.MakeSprite("Muro sólido", RoomRoot, position, size, new Color(.23f, .28f, .28f), 0);
             wall.gameObject.AddComponent<SolidWall>(); var box = wall.gameObject.AddComponent<BoxCollider2D>(); box.size = Vector2.one;
             Visuals.Line("Remate de cobre", RoomRoot, position + new Vector2(-size.x / 2, size.y / 2), position + size / 2, .07f, StageVisuals.Copper, 1);
+            return wall.gameObject;
         }
         void ClearRoom()
         {
@@ -269,6 +306,7 @@ namespace NoSpark.StageA
             flashes.Clear(); flashTimes.Clear();
             if (RoomRoot) { RoomRoot.gameObject.SetActive(false); Destroy(RoomRoot.gameObject); }
             enemies.Clear(); pairs.Clear(); valves.Clear(); bridges.Clear(); history.Clear();
+            coverObjects.Clear(); Objective = null; ObjectiveDefinition = null;
         }
         void StopHazards()
         {
@@ -283,6 +321,8 @@ namespace NoSpark.StageA
         {
             if (IsJourney && !Progress.TryResolve()) return;
             RecordRoom("resuelta"); legacyPhase = TrialPhase.Cleared; StopHazards();
+            if (Objective != null && Objective.Kind != EncounterKind.Combat)
+                foreach (var enemy in enemies) enemy.gameObject.SetActive(false);
             foreach (var c in Channels) c.Restore(); Player.FinishRoom();
             if (IsJourney)
             {
@@ -303,9 +343,36 @@ namespace NoSpark.StageA
         }
         public bool TryAdvanceAtExit()
         {
+            if (Paused || PanelOpen || !Player || Vector2.Distance(Player.Position, RoomLayout.Exit) >= 1.5f) return false;
+            if (InCombat && Objective != null && Objective.TryExtract(true)) ResolveRoom();
             if (Phase != TrialPhase.Cleared || Paused || PanelOpen || !Player ||
                 Vector2.Distance(Player.Position, RoomLayout.Exit) >= 1.5f) return false;
             Advance(); return true;
+        }
+        int NearestInteraction()
+        {
+            if (Objective == null || Objective.Kind == EncounterKind.Combat || !Player) return -1;
+            int selected = -1; float nearest = 1.15f;
+            for (int i = 0; i < 3; i++)
+            {
+                float distance = Vector2.Distance(Player.Position, ObjectiveDefinition.interactions[i]);
+                if (Objective.Activated(i) || distance >= nearest || !StagePhysics.Visible(Player.Position, ObjectiveDefinition.interactions[i], interactionHits)) continue;
+                nearest = distance; selected = i;
+            }
+            return selected;
+        }
+        public bool TryInteractObjective()
+        {
+            if (!InCombat || Paused || PanelOpen || Objective == null) return false;
+            int index = NearestInteraction();
+            if (!Objective.TryActivate(index)) return false;
+            if (Objective.Kind == EncounterKind.Disconnect)
+            {
+                if (index == 0) { coverObjects[ObjectiveDefinition.removableCover].SetActive(false); Physics2D.SyncTransforms(); }
+                if (index == 1) pairs[ObjectiveDefinition.localPair].Stop();
+            }
+            Notify(InteractionLabel(index) + " · hecho. " + (Objective.Ready ? "Ve a la salida y confirma extracción con E." : $"Progreso {Objective.Count}/3."));
+            return true;
         }
         void Advance()
         {
@@ -336,6 +403,7 @@ namespace NoSpark.StageA
             BuildRoom(true); suppression = .15f; Input.Flush();
             Notify(IsJourney ? "VIVERO · " + RoomName + ". Despeja el encuentro; E en la salida continúa."
                 : IsComparison ? "Sala fija B1. Válvulas: un impacto crea charco; conductores: tres impactos crean arco. R repite." : RoomLayout.Lessons[index]);
+            if (Objective != null) Notify(RoomName + " · " + ObjectiveStatus + ". " + InteractionHint);
         }
         public void OpenPlan()
         {

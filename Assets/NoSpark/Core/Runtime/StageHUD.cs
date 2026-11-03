@@ -157,6 +157,13 @@ namespace NoSpark.StageA
                 else if (session.CanEdit) goal.text = "ZONA SEGURA · Tab / E en el relé: bastidor. F confirma y continúa. R reinicia todo Vivero.";
             }
             panel.SetActive(session.PanelOpen);
+            if (session.Objective != null && session.InCombat)
+            {
+                title.text = $"{session.RoomIndex+1}/{session.journey.RoomCount} · {session.RoomName}";
+                goal.fontSize = 16;
+                goal.text = session.ObjectiveStatus + " · " + session.InteractionHint;
+            }
+            else goal.fontSize = 18;
             pausePanel.SetActive(session.Paused && !session.PanelOpen);
             bool showResults = !session.PanelOpen && (session.Phase == TrialPhase.Defeated || session.Phase == TrialPhase.Finished);
             results.SetActive(showResults);
@@ -188,6 +195,9 @@ namespace NoSpark.StageA
             confirm.interactable = edit; swapTriggers.interactable = swapShapes.interactable = edit;
             swapEffects.interactable = edit && !session.Donation.Active;
             int first = session.IsJourney ? session.PreviewRoomIndex : session.Phase == TrialPhase.Workshop ? 1 : session.RoomIndex;
+            if (session.IsJourney && edit && session.journey.GetEncounter(first) &&
+                session.journey.GetEncounter(first).kind == NoSpark.Core.EncounterKind.Disconnect)
+                planNote.text = "Previsualiza las dos salas pendientes. Ámbar: instalación local II; cian: red cedida. F confirma; cancelar restaura el borrador.";
             map1.Paint(first, session.PreviewLayout, session.PreviewDonation);
             map2.Paint(Mathf.Min(session.IsJourney ? session.journey.RoomCount - 1 : 2, first + 1), session.PreviewLayout, session.PreviewDonation);
             pairs.text = session.Donation.RevisionUsed ? "Revisión utilizada." : "3 impactos · aviso 0,8 s · arco 18";
@@ -301,6 +311,8 @@ namespace NoSpark.StageA
                 bool resin = hud.session.IsComparison && law == EffectKind.Resina;
                 name.text = hud.session.IsComparison ? layout + (resin ? " · válvulas / radio real" : " · conductores")
                     : hud.session.RoomLabel(room) + (enabled ? " · " + layout : " · red apagada");
+                var objective = hud.session.IsJourney ? hud.session.journey.GetEncounter(room) : null;
+                if (objective) name.text = (objective.kind == NoSpark.Core.EncounterKind.Rescue ? "RESCATE · " : objective.kind == NoSpark.Core.EncounterKind.Disconnect ? "DESCONEXIÓN · " : "COMBATE · ") + hud.session.RoomLabel(room);
                 var covers = hud.session.Covers(room);
                 for (int i = 0; i < cover.Length; i++)
                 {
@@ -326,6 +338,7 @@ namespace NoSpark.StageA
                     var r = lines[i].rectTransform; r.pivot = new Vector2(0, .5f); r.anchoredPosition = new Vector2(a.x, -a.y);
                     r.sizeDelta = new Vector2(Vector2.Distance(a, b), 2); r.localRotation = Quaternion.Euler(0, 0, Mathf.Atan2(a.y - b.y, b.x - a.x) * Mathf.Rad2Deg);
                     lines[i].color = enabled ? StageVisuals.Cyan : new Color(.24f, .31f, .32f);
+                    if (objective && objective.kind == NoSpark.Core.EncounterKind.Disconnect && i == objective.localPair) lines[i].color = StageVisuals.Amber;
                 }
                 for (int i = 0; i < 4; i++)
                 {

@@ -1,0 +1,39 @@
+NO SPARK IS YOURS — VIVERO KIT ARTÍSTICO PILOTO V0.2
+=================================================
+
+ENTREGA REAL (NO ES SOLO UNA IMAGEN CONCEPTUAL)
+- 16 PNG de 32 x 32 píxeles RGBA en Sprites_32px/.
+- Atlas_16_tiles_128x128.png: sprites ordenados por filas, sin separaciones.
+- Lamina_16_modulos.png: catálogo visual ampliado con etiquetas (NO es un atlas de importación).
+- Sala_previa_16x9_1024x576.png y versión 2x con reescalado NEAREST.
+- Ficha_tecnica.json: nombres, roles, capas sugeridas y hashes.
+- build_vivero_kit.py: código reproducible de generación de los PNG.
+
+NOTA SOBRE EL ALCANCE
+Este es un kit técnico-artístico NUEVO de apariencia simplificada, basado en la paleta y familias de Vivero V0.1.
+No se han reducido las imágenes conceptuales de IA a 32 x 32: ese procedimiento perdería definición.
+Estos 16 sprites son exactos de 32 x 32, pero son prototipos (no arte final ni tilemap de producción validado).
+La preview es una maqueta artística, NO una escena jugable de Unity.
+
+IMPORTACIÓN PILOTO EN UNITY (CUANDO SE AUTORICE)
+- Copiar solo los 16 PNG a una carpeta nueva, nunca reemplazar Assets existentes.
+- Texture Type: Sprite (2D and UI); Sprite Mode: Single.
+- Pixels Per Unit: 32; Filter Mode: Point (no filter).
+- Compression: None; Generate Mip Maps: off; Mesh Type: Full Rect si se desea.
+- Sprite Atlas con padding adecuado si se empacan; vigilar bleeding.
+- Poner Floor_* como base. Plantas, Pipes y Conductors en layers visuales por encima.
+- No usar la forma visible de estas imágenes para inferir colisiones o reglas de habilidades.
+- En Unity hacer una escena NUEVA de prueba; no alterar Stage A / B1 ni Packages / ProjectSettings.
+- Las funciones lógicas de conductores deben continuar usando las implementaciones existentes del juego.
+
+COHERENCIA DE LA DIRECCIÓN ARTÍSTICA
+- Acero oscuro neutral en las áreas caminables para preservar legibilidad del combate.
+- Cobre y vegetación: puntos de interés y zonas laterales.
+- Cian intenso: acento de energía; reducirlo en decoraciones cuando interfiera con peligros y habilidad Chispa.
+- 32 PPU es un piloto, no un nuevo estándar oficial.
+
+PRUEBAS AUTOMÁTICAS EN ESTE PAQUETE
+- Exactamente 16 PNG independientes, cada uno 32 x 32 RGBA.
+- Atlas 128 x 128 RGBA.
+- Preview 1024 x 576 = 16:9.
+- PNG transparentes donde corresponde; no se ha tocado el proyecto Unity del usuario.
