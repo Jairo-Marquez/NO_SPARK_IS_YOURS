@@ -1,0 +1,19 @@
+using NoSpark.StageA;
+using UnityEngine;
+
+namespace NoSpark.Core
+{
+    // Optional data contract. A/B1 leave StageASession.journey null.
+    // Concrete districts depend on Core; Core never depends on their assemblies.
+    public abstract class JourneyDefinition : ScriptableObject
+    {
+        public abstract int RoomCount { get; }
+        // Zero based last combat room before the one safe workshop.
+        public abstract int WorkshopAfterRoom { get; }
+        public abstract ComparisonScenario GetRoom(int index);
+        public abstract string Introduction { get; }
+        public abstract string Completion { get; }
+        public virtual Color FloorTint => new Color(.075f, .14f, .105f);
+        public abstract bool Validate(out string error);
+    }
+}

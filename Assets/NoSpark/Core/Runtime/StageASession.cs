@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using System.Text;
+using NoSpark.Core;
 using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.Rendering.Universal;
@@ -11,6 +12,8 @@ namespace NoSpark.StageA
     {
         [Header("Referencias incluidas; no modificar ProjectSettings ni Packages")]
         public StageAConfig config;
+        [Header("Recorrido opcional; null conserva A y B1")]
+        public JourneyDefinition journey;
         public InputActionAsset existingInput;
         public Sprite provisionalCat;
         public Material unlitMaterial;
@@ -39,11 +42,17 @@ namespace NoSpark.StageA
         bool recorded, pasoPending;
         string previousResult = "Aún no hay un ensayo anterior.";
         public StageAConfig Config => config;
-        public bool IsComparison => config && config.comparison;
+        public bool IsJourney => journey != null;
+        public bool IsComparison => !IsJourney && config && config.comparison;
+        public bool UsesScenario => IsJourney || IsComparison;
+        public JourneyProgress Progress { get; private set; }
+        public ComparisonScenario Scenario(int room) => IsJourney ? journey.GetRoom(room) : config.comparison;
+        public int PreviewRoomIndex => IsJourney && Phase == TrialPhase.Workshop ? RoomIndex + 1 : RoomIndex;
+        public string RoomLabel(int room) => UsesScenario ? Scenario(room).DisplayName : RoomLayout.Names[room];
         public IReadOnlyList<ResinValve> Valves => valves;
-        public string RoomName => IsComparison ? config.comparison.DisplayName : RoomLayout.Names[RoomIndex];
-        public Rect[] Covers(int room) => IsComparison ? config.comparison.Cover : RoomLayout.Cover(room);
-        public Vector2[] Conductors(int room, LayoutKind layout) => IsComparison ? config.comparison.Conductors(layout) : RoomLayout.Nodes(room, layout);
+        public string RoomName => IsJourney && Phase == TrialPhase.Workshop ? "Vivero · Taller seguro" : RoomLabel(RoomIndex);
+        public Rect[] Covers(int room) => UsesScenario ? Scenario(room).Cover : RoomLayout.Cover(room);
+        public Vector2[] Conductors(int room, LayoutKind layout) => UsesScenario ? Scenario(room).Conductors(layout) : RoomLayout.Nodes(room, layout);
         public float PlayerSpeedMultiplier
         {
             get
@@ -63,8 +72,10 @@ namespace NoSpark.StageA
         public ChannelState[] Channels { get; private set; }
         public ChannelState[] Drafts => drafts;
         public DonationState Donation => donation;
-        public TrialPhase Phase { get; private set; }
-        public int RoomIndex { get; private set; }
+        TrialPhase legacyPhase;
+        int legacyRoomIndex;
+        public TrialPhase Phase => Progress != null ? Progress.Phase : legacyPhase;
+        public int RoomIndex => Progress != null ? Progress.RoomIndex : legacyRoomIndex;
         public bool InCombat => Phase == TrialPhase.Combat;
         public bool PanelOpen { get; private set; }
         public bool Paused { get; private set; }
@@ -93,6 +104,13 @@ namespace NoSpark.StageA
             { Debug.LogError("NO SPARK IS YOURS: referencia incompleta. Usa el menú Etapa A > Validar entrega.", this); enabled = false; return; }
             if (IsComparison && !config.comparison.Validate(out string scenarioError))
             { Debug.LogError(scenarioError, this); enabled = false; return; }
+            if (IsJourney)
+            {
+                if (config.comparison)
+                { Debug.LogError("Vivero: no mezcles un recorrido con el perfil de comparación B1.", this); enabled = false; return; }
+                if (!journey.Validate(out string journeyError))
+                { Debug.LogError(journeyError, this); enabled = false; return; }
+            }
             Input = new StageInput(existingInput);
             Visuals = new StageVisuals(unlitMaterial, provisionalCat);
             var cameraObject = new GameObject("Cámara del ensayo"); cameraObject.transform.SetParent(transform, false);
@@ -123,7 +141,10 @@ namespace NoSpark.StageA
             }
             if (Input.InteractPressed && !Paused)
             {
-                if (Phase == TrialPhase.Cleared && Vector2.Distance(Player.Position, RoomLayout.Exit) < 1.5f) Advance();
+                if (Phase == TrialPhase.Cleared && Vector2.Distance(Player.Position, RoomLayout.Exit) < 1.5f)
+                {
+                    if (IsJourney) TryAdvanceAtExit(); else Advance();
+                }
                 else if (CanEdit && Vector2.Distance(Player.Position, RoomLayout.Relay) < 1.5f) OpenPlan();
             }
             if (Input.StartPressed && CanEdit && !Paused) ConfirmAndStart();
@@ -175,27 +196,35 @@ namespace NoSpark.StageA
                 Channels = CopyChannels(comparisonChannels);
                 donation.TryConfirm(comparisonLaw, comparisonLayout, Channels, false, out _);
             }
-            Phase = TrialPhase.Entry; RoomIndex = 0; Elapsed = 0;
+            Progress = IsJourney ? new JourneyProgress(journey.RoomCount, journey.WorkshopAfterRoom) : null;
+            legacyPhase = TrialPhase.Entry; legacyRoomIndex = 0; Elapsed = 0;
             totalArcs = totalJumps = totalImpacts = totalKills = 0;
             roomEnemyDamage = roomNetworkDamage = 0; Paused = false;
             Player = Instantiate(playerPrefab, transform); Player.name = "Protagonista felino (provisional)"; Player.Initialize(this, RoomLayout.Spawn);
             BuildRoom(false); OpenPlan(); suppression = .1f; Input.Flush();
-            Notify(IsComparison ? "B1: configura el catálogo, conserva o cede Chispa/Resina. F inicia; R repite la misma sala." : "Elige conservar Chispa o cederla. F inicia el mismo conjunto fijo de amenazas.");
+            Notify(IsJourney ? journey.Introduction : IsComparison ? "B1: configura el catálogo, conserva o cede Chispa/Resina. F inicia; R repite la misma sala." : "Elige conservar Chispa o cederla. F inicia el mismo conjunto fijo de amenazas.");
         }
         void BuildRoom(bool combat)
         {
             ClearRoom();
             var root = new GameObject("Sala " + RoomName); root.transform.SetParent(transform, false); RoomRoot = root.transform;
-            Visuals.MakeSprite("Suelo", RoomRoot, Vector2.zero, new Vector2(19, 7.6f), new Color(.075f, .105f, .115f), -100);
+            Visuals.MakeSprite("Suelo", RoomRoot, Vector2.zero, new Vector2(19, 7.6f), IsJourney ? journey.FloorTint : new Color(.075f, .105f, .115f), -100);
             for (int x = -9; x <= 9; x++) Visuals.Line("Junta de cerámica", RoomRoot, new Vector2(x, -3.7f), new Vector2(x, 3.7f), .012f, new Color(.13f, .18f, .18f), -90);
             for (int y = -3; y <= 3; y++) Visuals.Line("Junta de cerámica", RoomRoot, new Vector2(-9.5f, y), new Vector2(9.5f, y), .012f, new Color(.13f, .18f, .18f), -90);
             Wall(new Vector2(-9.7f, 0), new Vector2(.4f, 8.2f)); Wall(new Vector2(9.7f, 0), new Vector2(.4f, 8.2f));
             Wall(new Vector2(0, 3.9f), new Vector2(19.8f, .4f)); Wall(new Vector2(0, -3.9f), new Vector2(19.8f, .4f));
-            foreach (var rect in Covers(RoomIndex)) Wall(rect.center, rect.size);
+            bool workshop = IsJourney && Phase == TrialPhase.Workshop;
+            if (!workshop) foreach (var rect in Covers(RoomIndex)) Wall(rect.center, rect.size);
             Visuals.Ring("Entrada despejada", RoomRoot, RoomLayout.Spawn, .6f, .045f, StageVisuals.Copper, -1, 20);
             Visuals.Ring("Relé seguro", RoomRoot, RoomLayout.Relay, .48f, .12f, StageVisuals.Cyan, 2, 8);
             Visuals.MakeSprite("Terminal del relé", RoomRoot, RoomLayout.Relay, new Vector2(.3f, .42f), StageVisuals.Copper, 3);
             Visuals.Ring("Salida de ensayo", RoomRoot, RoomLayout.Exit, .55f, .12f, StageVisuals.Amber, 2, 4);
+            if (workshop)
+            {
+                // A separate safe space: no enemies, residual projectiles or environmental devices.
+                Visuals.Ring("Mesa del taller", RoomRoot, new Vector2(0, 1), 1.1f, .12f, StageVisuals.Copper, 1, 6);
+                Player.Teleport(RoomLayout.Spawn); Physics2D.SyncTransforms(); return;
+            }
             Vector2[] nodes = Conductors(RoomIndex, donation.Layout);
             if (!IsComparison || donation.Law != EffectKind.Resina)
             for (int i = 0; i < nodes.Length; i += 2)
@@ -203,22 +232,22 @@ namespace NoSpark.StageA
                 var pair = Instantiate(conductorPrefab, RoomRoot); pair.name = "Pareja " + (i / 2 + 1);
                 pair.Initialize(this, nodes[i], nodes[i + 1], combat && donation.Law == EffectKind.Chispa); pairs.Add(pair);
             }
-            if (IsComparison && donation.Law == EffectKind.Resina)
+            if (UsesScenario && donation.Law == EffectKind.Resina)
             {
-                var positions = config.comparison.Valves(donation.Layout);
+                var positions = Scenario(RoomIndex).Valves(donation.Layout);
                 // The B1 fixture contains exactly two compatible devices: at most two environmental volumes.
                 for (int i = 0; i < positions.Length; i++)
                 {
                     var go = new GameObject("Válvula " + (i + 1)); go.transform.SetParent(RoomRoot, false);
                     var valve = go.AddComponent<ResinValve>();
-                    valve.Initialize(this, positions[i], config.comparison.StableId + "/valve/" + i, combat);
+                    valve.Initialize(this, positions[i], Scenario(RoomIndex).StableId + "/valve/" + i, combat);
                     valves.Add(valve);
                 }
             }
             if (combat)
             {
-                var positions = IsComparison ? config.comparison.Enemies : RoomLayout.EnemyPositions(RoomIndex);
-                var kinds = IsComparison ? config.comparison.EnemyKinds : RoomLayout.Kinds(RoomIndex);
+                var positions = UsesScenario ? Scenario(RoomIndex).Enemies : RoomLayout.EnemyPositions(RoomIndex);
+                var kinds = UsesScenario ? Scenario(RoomIndex).EnemyKinds : RoomLayout.Kinds(RoomIndex);
                 for (int i = 0; i < positions.Length; i++)
                 {
                     var prefab = kinds[i] == EnemyKind.Podador ? podadorPrefab : kinds[i] == EnemyKind.Artillero ? artilleroPrefab : corredorPrefab;
@@ -252,29 +281,61 @@ namespace NoSpark.StageA
         }
         void ResolveRoom()
         {
-            RecordRoom("resuelta"); Phase = TrialPhase.Cleared; StopHazards();
+            if (IsJourney && !Progress.TryResolve()) return;
+            RecordRoom("resuelta"); legacyPhase = TrialPhase.Cleared; StopHazards();
             foreach (var c in Channels) c.Restore(); Player.FinishRoom();
+            if (IsJourney)
+            {
+                Notify(RoomIndex == journey.RoomCount - 1
+                    ? "Tramo despejado. Ve al rombo y pulsa E para salir de Vivero."
+                    : RoomIndex == journey.WorkshopAfterRoom
+                    ? "Camino al taller despejado. Ve al rombo y pulsa E; podrás revisar una vez tu cesión."
+                    : "Encuentro resuelto. Ve al rombo y pulsa E para continuar. La integridad se conserva.");
+                return;
+            }
             if (IsComparison) { recorded = true; Notify("Comparación resuelta. E en la salida muestra el resultado; R vuelve al panel con los mismos canales."); return; }
             if (RoomIndex == 2)
             {
-                donation.Recover(Channels); Phase = TrialPhase.Finished; recorded = true;
+                donation.Recover(Channels); legacyPhase = TrialPhase.Finished; recorded = true;
                 Notify("Ensayo completo. Chispa recuperada. R permite comparar otra decisión.");
             }
             else Notify(RoomIndex == 0 ? "Sala resuelta. Ve a la salida (rombo) y pulsa E para la revisión del taller." : "Sala resuelta. Ve a la salida y pulsa E para la tercera sala.");
         }
+        public bool TryAdvanceAtExit()
+        {
+            if (Phase != TrialPhase.Cleared || Paused || PanelOpen || !Player ||
+                Vector2.Distance(Player.Position, RoomLayout.Exit) >= 1.5f) return false;
+            Advance(); return true;
+        }
         void Advance()
         {
             if (Phase != TrialPhase.Cleared) return;
-            if (IsComparison) { donation.Recover(Channels); Phase = TrialPhase.Finished; recorded = true; return; }
-            if (RoomIndex == 0) { Phase = TrialPhase.Workshop; OpenPlan(); }
+            if (IsJourney)
+            {
+                if (!Progress.TryAdvance()) return;
+                if (Phase == TrialPhase.Finished)
+                {
+                    donation.Recover(Channels); recorded = true; Input.Flush(); Notify(journey.Completion);
+                }
+                else if (Phase == TrialPhase.Workshop)
+                {
+                    BuildRoom(false); OpenPlan(); Notify("Taller seguro: conservar, recuperar Chispa o cambiar Cruce/Borde. Cancelar no gasta la revisión; F confirma y continúa.");
+                }
+                else StartRoom(RoomIndex);
+                return;
+            }
+            if (IsComparison) { donation.Recover(Channels); legacyPhase = TrialPhase.Finished; recorded = true; return; }
+            if (RoomIndex == 0) { legacyPhase = TrialPhase.Workshop; OpenPlan(); }
             else StartRoom(2);
         }
         void StartRoom(int index)
         {
-            RoomIndex = index; Phase = TrialPhase.Combat; PanelOpen = Paused = false;
+            legacyRoomIndex = index; legacyPhase = TrialPhase.Combat; PanelOpen = Paused = false;
             foreach (var c in Channels) c.Restore(); Player.FinishRoom();
             roomStarted = Elapsed; roomEnemyDamage = roomNetworkDamage = 0;
-            BuildRoom(true); suppression = .15f; Input.Flush(); Notify(IsComparison ? "Sala fija B1. Válvulas: un impacto crea charco; conductores: tres impactos crean arco. R repite." : RoomLayout.Lessons[index]);
+            BuildRoom(true); suppression = .15f; Input.Flush();
+            Notify(IsJourney ? "VIVERO · " + RoomName + ". Despeja el encuentro; E en la salida continúa."
+                : IsComparison ? "Sala fija B1. Válvulas: un impacto crea charco; conductores: tres impactos crean arco. R repite." : RoomLayout.Lessons[index]);
         }
         public void OpenPlan()
         {
@@ -326,10 +387,14 @@ namespace NoSpark.StageA
         }
         public void ConfirmAndStart()
         {
-            if (!CanEdit) return;
+            if (!CanEdit || Input == null || drafts == null) return;
             bool workshop = Phase == TrialPhase.Workshop;
             if (!donation.TryConfirm(PreviewLaw, PreviewLayout, drafts, workshop, out string error)) { Notify(error); return; }
             Channels = drafts;
+            if (IsJourney)
+            {
+                Progress.TryConfirm(); StartRoom(RoomIndex); return;
+            }
             if (IsComparison)
             {
                 comparisonChannels = CopyChannels(Channels); comparisonLaw = donation.Law; comparisonLayout = donation.Layout;
@@ -438,7 +503,8 @@ namespace NoSpark.StageA
         public void Defeat()
         {
             if (!InCombat) return;
-            RecordRoom("derrota"); Phase = TrialPhase.Defeated; recorded = true; StopHazards();
+            if (IsJourney) Progress.TryDefeat();
+            RecordRoom("derrota"); legacyPhase = TrialPhase.Defeated; recorded = true; StopHazards();
             donation.Recover(Channels); Notify("Integridad agotada. R reinicia el ensayo completo.");
         }
         void RecordRoom(string result)

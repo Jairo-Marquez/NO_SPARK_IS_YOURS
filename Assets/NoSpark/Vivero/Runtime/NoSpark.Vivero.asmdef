@@ -1,0 +1,6 @@
+{
+  "name": "NoSpark.Vivero",
+  "rootNamespace": "NoSpark.Vivero",
+  "references": ["NoSpark.Core"],
+  "autoReferenced": true
+}

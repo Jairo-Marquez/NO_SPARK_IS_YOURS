@@ -118,11 +118,13 @@ namespace NoSpark.StageA
         void BuildResults()
         {
             results = Box(canvas, 150, 135, 980, 450, new Color(.045f, .075f, .09f, .98f), true).gameObject;
-            Label(results.transform, "RESULTADO DEL ENSAYO", 25, 18, 930, 32, 26, StageVisuals.Cyan, true);
-            summary = Label(results.transform, "", 25, 68, 930, 165, 16, Color.white);
-            Label(results.transform, "ENSAYO ANTERIOR (misma geometría; compara también tu configuración)", 25, 238, 930, 25, 15, StageVisuals.Copper);
+            Label(results.transform, session.IsJourney ? "VIVERO · FIN DEL RECORRIDO" : "RESULTADO DEL ENSAYO", 25, 18, 930, 32, 26, StageVisuals.Cyan, true);
+            summary = Label(results.transform, "", 25, 68, 930, session.IsJourney ? 300 : 165, 16, Color.white);
+            if (!session.IsJourney)
+                Label(results.transform, "ENSAYO ANTERIOR (misma geometría; compara también tu configuración)", 25, 238, 930, 25, 15, StageVisuals.Copper);
             previous = Label(results.transform, "", 25, 272, 930, 112, 15, new Color(.76f, .8f, .8f));
-            ButtonAt(results.transform, "R · Volver a la entrada y comparar otra decisión", 25, 399, 930, 36, () => session.NewTrial());
+            if (session.IsJourney) previous.gameObject.SetActive(false);
+            ButtonAt(results.transform, session.IsJourney ? "R · Reiniciar Vivero desde la entrada" : "R · Volver a la entrada y comparar otra decisión", 25, 399, 930, 36, () => session.NewTrial());
         }
         void Update()
         {
@@ -145,6 +147,15 @@ namespace NoSpark.StageA
                 : session.Phase == TrialPhase.Cleared ? "SALA RESUELTA · Rombo de salida: E para continuar. La integridad no se restaura."
                 : session.CanEdit ? "ZONA SEGURA · Tab abre el bastidor; E junto al relé. F confirma e inicia. R reinicia todo el ensayo."
                 : "R reinicia el ensayo · Esc pausa · Tab consulta el bastidor";
+            if (session.IsJourney)
+            {
+                title.text = $"VIVERO · {session.Progress.ResolvedCount}/{session.journey.RoomCount} resueltas · {(int)session.Elapsed / 60:0}:{(int)session.Elapsed % 60:00}";
+                if (session.InCombat) goal.text = $"{session.RoomName} · AMENAZAS: {alive} · Despeja la sala.{network}";
+                else if (session.Phase == TrialPhase.Cleared)
+                    goal.text = session.RoomIndex == session.journey.RoomCount - 1 ? "VIVERO DESPEJADO · E junto al rombo confirma la salida del tramo."
+                        : "SALA RESUELTA · E junto al rombo continúa. Carga y recargas restauradas; integridad conservada.";
+                else if (session.CanEdit) goal.text = "ZONA SEGURA · Tab / E en el relé: bastidor. F confirma y continúa. R reinicia todo Vivero.";
+            }
             panel.SetActive(session.PanelOpen);
             pausePanel.SetActive(session.Paused && !session.PanelOpen);
             bool showResults = !session.PanelOpen && (session.Phase == TrialPhase.Defeated || session.Phase == TrialPhase.Finished);
@@ -152,6 +163,9 @@ namespace NoSpark.StageA
             if (showResults)
             {
                 summary.text = (session.Phase == TrialPhase.Finished ? "Ensayo completado. Efecto cedido recuperado.\n" : "Derrota. Últimos daños:\n" + session.Player.DamageHistory + "\n") + session.BuildSummary();
+                if (session.IsJourney)
+                    summary.text = (session.Phase == TrialPhase.Finished ? session.journey.Completion + "\n" : "Recorrido interrumpido. Últimos daños:\n" + session.Player.DamageHistory + "\n")
+                        + $"Tiempo activo: {session.Elapsed:0.0} s · {session.Progress.ResolvedCount}/{session.journey.RoomCount} encuentros resueltos.\n" + session.BuildSummary();
                 previous.text = session.PreviousResult;
             }
             if (!session.PanelOpen) return;
@@ -160,15 +174,22 @@ namespace NoSpark.StageA
             planTitle.text = !edit ? "BASTIDOR · CONSULTA PAUSADA" : session.Phase == TrialPhase.Workshop ? "TALLER DE ENSAYO · UNA REVISIÓN" : "ENTRADA SEGURA · EL PODER TIENE UN COSTE";
             planNote.text = edit ? "Previsualiza sin cambiar el estado real. Confirmar aplica la decisión y comienza el siguiente encuentro."
                 : "Solo consulta durante el combate. Tab o Esc cierra el panel y reanuda exactamente el mismo estado.";
+            if (session.IsJourney && edit)
+            {
+                planTitle.text = session.Phase == TrialPhase.Workshop ? "TALLER DE VIVERO · UNA REVISIÓN DE CESIÓN" : "VIVERO · ENTRADA SEGURA";
+                planNote.text = session.Phase == TrialPhase.Workshop
+                    ? "Revisa Chispa o Cruce/Borde para las dos salas siguientes. Conservar o cancelar es válido. No hay curación ni mejoras permanentes."
+                    : "Cuatro encuentros y un taller. Prueba conservar o ceder Chispa; consulta aquí las dos primeras salas. F inicia el recorrido.";
+            }
             planRule.text = session.PreviewDonation ? $"SELECCIÓN: Chispa cedida / {session.PreviewLayout}. Se sella la casilla; el canal conserva su forma y cuesta 6 menos."
                 : "SELECCIÓN: conservar. Chispa marca 3 s; otro impacto directo propio descarga 8 a un enemigo a 70 px.";
             planA.text = PreviewDescription(session.Drafts[0], "A", edit); planB.text = PreviewDescription(session.Drafts[1], "B", edit);
             foreach (var option in planOptions) option.interactable = edit;
             confirm.interactable = edit; swapTriggers.interactable = swapShapes.interactable = edit;
             swapEffects.interactable = edit && !session.Donation.Active;
-            int first = session.Phase == TrialPhase.Workshop ? 1 : session.RoomIndex;
+            int first = session.IsJourney ? session.PreviewRoomIndex : session.Phase == TrialPhase.Workshop ? 1 : session.RoomIndex;
             map1.Paint(first, session.PreviewLayout, session.PreviewDonation);
-            map2.Paint(Mathf.Min(2, first + 1), session.PreviewLayout, session.PreviewDonation);
+            map2.Paint(Mathf.Min(session.IsJourney ? session.journey.RoomCount - 1 : 2, first + 1), session.PreviewLayout, session.PreviewDonation);
             pairs.text = session.Donation.RevisionUsed ? "Revisión utilizada." : "3 impactos · aviso 0,8 s · arco 18";
         }
         void PaintComparisonPlan(bool edit)
@@ -279,7 +300,7 @@ namespace NoSpark.StageA
             {
                 bool resin = hud.session.IsComparison && law == EffectKind.Resina;
                 name.text = hud.session.IsComparison ? layout + (resin ? " · válvulas / radio real" : " · conductores")
-                    : RoomLayout.Names[room] + (enabled ? " · " + layout : " · red apagada");
+                    : hud.session.RoomLabel(room) + (enabled ? " · " + layout : " · red apagada");
                 var covers = hud.session.Covers(room);
                 for (int i = 0; i < cover.Length; i++)
                 {
