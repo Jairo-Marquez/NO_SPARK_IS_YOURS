@@ -16,6 +16,8 @@ namespace NoSpark.Core
         public virtual Color FloorTint => new Color(.075f, .14f, .105f);
         public virtual EncounterDefinition GetEncounter(int index) => null;
         public virtual void DressRoom(StageASession session) { }
+        public virtual void RoomResolved(StageASession session) { }
+        public virtual void ConfigureEnemy(EnemyActor actor) { }
         public abstract bool Validate(out string error);
     }
 }

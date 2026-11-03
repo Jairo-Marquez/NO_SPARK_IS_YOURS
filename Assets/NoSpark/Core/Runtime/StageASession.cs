@@ -194,7 +194,8 @@ namespace NoSpark.StageA
                         (Channels[i].Trigger == TriggerKind.Paso && pasoPending)) AbilityCaster.Cast(this, i);
                 foreach (var enemy in enemies) enemy.Status.BridgeActive = false;
                 for (int i = bridges.Count - 1; i >= 0; i--) if (!bridges[i].Tick(dt)) bridges.RemoveAt(i);
-                foreach (var enemy in enemies) enemy.Tick(dt);
+                int tickCount = enemies.Count;
+                for (int e=0;e<tickCount;e++) enemies[e].Tick(dt);
                 Physics2D.SyncTransforms();
                 TickShots(dt);
                 foreach (var pair in pairs) { if (!InCombat) break; pair.Tick(dt); }
@@ -281,7 +282,7 @@ namespace NoSpark.StageA
                 for (int i = 0; i < positions.Length; i++)
                 {
                     var prefab = kinds[i] == EnemyKind.Podador ? podadorPrefab : kinds[i] == EnemyKind.Artillero ? artilleroPrefab : corredorPrefab;
-                    var actor = Instantiate(prefab, RoomRoot); actor.name = kinds[i].ToString(); actor.Initialize(this, positions[i], i); enemies.Add(actor);
+                    var actor = Instantiate(prefab, RoomRoot); actor.name = kinds[i].ToString(); actor.kind = kinds[i]; if (IsJourney) journey.ConfigureEnemy(actor); actor.Initialize(this, positions[i], i); enemies.Add(actor);
                 }
             }
             if (IsJourney) journey.DressRoom(this);
@@ -320,6 +321,7 @@ namespace NoSpark.StageA
         void ResolveRoom()
         {
             if (IsJourney && !Progress.TryResolve()) return;
+            if (IsJourney) journey.RoomResolved(this);
             RecordRoom("resuelta"); legacyPhase = TrialPhase.Cleared; StopHazards();
             if (Objective != null && Objective.Kind != EncounterKind.Combat)
                 foreach (var enemy in enemies) enemy.gameObject.SetActive(false);
@@ -562,6 +564,13 @@ namespace NoSpark.StageA
                 { best = distance; nearest = enemy; }
             }
             return nearest;
+        }
+        public bool TrySpawnEnemy(EnemyKind kind, Vector2 position) {
+            if (!InCombat || !IsJourney) return false;
+            int alive=0; foreach(var enemy in enemies) if(enemy.Alive) alive++;
+            if(alive>=8 || Vector2.Distance(position,Player.Position)<2) return false;
+            var actor=Instantiate(podadorPrefab,RoomRoot); actor.kind=kind;
+            journey.ConfigureEnemy(actor); actor.Initialize(this,position,enemies.Count); enemies.Add(actor); return true;
         }
         public void EnemyKilled(EnemyActor enemy) { totalKills++; }
         public void NodeImpact() { totalImpacts++; }

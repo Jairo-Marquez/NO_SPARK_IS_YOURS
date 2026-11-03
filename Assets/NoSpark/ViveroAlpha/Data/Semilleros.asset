@@ -1,0 +1,41 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fd783592218351b1844eb39ea17e381e, type: 3}
+  m_Name: 02_Rescate
+  m_EditorClassIdentifier:
+  stableId: alpha-5
+  displayName: 06 - Semilleros
+  cover:
+  - {serializedVersion: 2, x: -4, y: -2.6, width: 1.2, height: 1.4}
+  - {serializedVersion: 2, x: -1, y: 1.2, width: 1.2, height: 1.4}
+  - {serializedVersion: 2, x: 3, y: -1, width: 1.2, height: 1.4}
+  enemies:
+  - {x: 0.6, y: 0.2}
+  - {x: 4.8, y: 1}
+  - {x: 5.6, y: -0.9}
+  enemyKinds: 040000000000000003000000
+  cruceConductors:
+  - {x: -5, y: -2.4}
+  - {x: 4.5, y: -2.4}
+  - {x: 0, y: -2.5}
+  - {x: 0, y: 2.5}
+  bordeConductors:
+  - {x: -6.2, y: 0.3}
+  - {x: -6.2, y: 2.8}
+  - {x: 5.6, y: -1.5}
+  - {x: 5.6, y: 2.7}
+  cruceValves:
+  - {x: -1.5, y: 0}
+  - {x: 2, y: 0}
+  bordeValves:
+  - {x: -1.5, y: 2}
+  - {x: 5.5, y: 1.7}

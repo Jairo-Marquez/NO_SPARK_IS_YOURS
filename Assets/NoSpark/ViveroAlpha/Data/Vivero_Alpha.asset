@@ -1,0 +1,33 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 870f4c28dc115925a78e853c78f41302, type: 3}
+  m_Name: Vivero_Alpha
+  m_EditorClassIdentifier:
+  rooms:
+  - {fileID: 11400000, guid: 53bfa3b08e575060b47bdaf724b9986e, type: 2}
+  - {fileID: 11400000, guid: a34bdfbd4585518eaaa91c6108ca7be6, type: 2}
+  - {fileID: 11400000, guid: 078f1d0e509d582bbc866394eea3b32e, type: 2}
+  - {fileID: 11400000, guid: 3c06672826295f4a829f11968499918a, type: 2}
+  - {fileID: 11400000, guid: cf1683281e025cb3895e2d0093d230e6, type: 2}
+  - {fileID: 11400000, guid: c1fe66c36da85101a1bd8be7c1422e58, type: 2}
+  - {fileID: 11400000, guid: 5b8a95b636c05c52a4ea22e55508c006, type: 2}
+  - {fileID: 11400000, guid: 80c5c3795a4e568b97a5f8d2a717a0b7, type: 2}
+  objectives:
+  - {fileID: 11400000, guid: 94936eaf6c285f6dabed72a647b9a182, type: 2}
+  - {fileID: 11400000, guid: 99153c5640635330b31ac0d2a6523f1d, type: 2}
+  - {fileID: 11400000, guid: 6295586211f55722994ea83b8fa75b26, type: 2}
+  - {fileID: 11400000, guid: 98b997c468dc5f58934cea9254a89cb4, type: 2}
+  - {fileID: 11400000, guid: 8d3bcdc9759158c49c835951aac4da3d, type: 2}
+  - {fileID: 11400000, guid: e685447ccdef5e75878fd39bd6f4dfa2, type: 2}
+  - {fileID: 11400000, guid: f0c699a3e9fa56e088da04bb5bdb1d23, type: 2}
+  - {fileID: 11400000, guid: 269b3b5aec895ed79a6eb29ecfa8e8e8, type: 2}
+  kit: {fileID: 11400000, guid: 216a86de1d3d50279925ca1f67b4a64f, type: 2}

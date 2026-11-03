@@ -7,6 +7,7 @@ namespace NoSpark.StageA
     {
         public EnemyKind kind;
         StageASession session;
+        EnemyBehaviour behaviour;
         Rigidbody2D body;
         SpriteRenderer core, healthFill;
         GameObject telegraph;
@@ -21,18 +22,19 @@ namespace NoSpark.StageA
         public float Health { get; private set; }
         public bool Alive => Health > 0;
         public Vector2 Position => body.position;
-        public float Radius => StageRules.U(11);
+        public float Radius => behaviour ? behaviour.Radius : StageRules.U(11);
         public bool Marked => sparkMark.Active;
         public bool Frosted => Status.FrostRemaining > 0;
         public int SpawnIndex { get; private set; }
 
         public void Initialize(StageASession owner, Vector2 position, int index)
         {
-            session = owner; SpawnIndex = index;
+            session = owner; SpawnIndex = index; behaviour = GetComponent<EnemyBehaviour>();
             body = GetComponent<Rigidbody2D>(); body.bodyType = RigidbodyType2D.Kinematic; body.gravityScale = 0;
             body.constraints = RigidbodyConstraints2D.FreezeRotation; body.position = position;
             var circle = GetComponent<CircleCollider2D>(); circle.radius = Radius; circle.isTrigger = true;
             maximum = kind == EnemyKind.Podador ? owner.Config.podadorHealth : kind == EnemyKind.Artillero ? owner.Config.artilleroHealth : owner.Config.corredorHealth;
+            if (behaviour) maximum = behaviour.MaximumHealth(owner.Config);
             Health = maximum; recovery = .7f + index * .22f;
             var v = session.Visuals;
             v.MakeSprite("Sombra", transform, new Vector2(0, -.12f), new Vector2(.8f, .3f), new Color(0, 0, 0, .35f), 4, true);
@@ -58,6 +60,7 @@ namespace NoSpark.StageA
             resinMarker = new GameObject("Resina - gota"); resinMarker.transform.SetParent(transform, false);
             v.MakeSprite("Gota", resinMarker.transform, new Vector2(-.5f, -.2f), new Vector2(.19f, .3f), AbilityCatalog.ColorFor(EffectKind.Resina), 13, true);
             sparkMarker.SetActive(false); frostMarker.SetActive(false); resinMarker.SetActive(false);
+            if (behaviour) behaviour.Initialize(owner, this);
         }
         public void Tick(float dt)
         {
@@ -66,7 +69,8 @@ namespace NoSpark.StageA
             core.color = Marked ? StageVisuals.Cyan : Frosted ? StageVisuals.Frost : StageVisuals.Amber;
             sparkMarker.SetActive(Marked); frostMarker.SetActive(Frosted);
             resinMarker.SetActive(Status.ResinRemaining > 0);
-            float speedFactor = 1 - Status.Slow;
+            float speedFactor = behaviour && behaviour.IsGuardian ? Mathf.Max(.9f,1-Status.Slow) : 1 - Status.Slow;
+            if (behaviour) { behaviour.Tick(dt,speedFactor); return; }
             Vector2 toPlayer = session.Player.Position - Position;
             if (state == 1)
             {

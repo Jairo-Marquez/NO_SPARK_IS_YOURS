@@ -188,6 +188,7 @@ namespace NoSpark.StageA
                     ? "Revisa Chispa o Cruce/Borde para las dos salas siguientes. Conservar o cancelar es válido. No hay curación ni mejoras permanentes."
                     : "Cuatro encuentros y un taller. Prueba conservar o ceder Chispa; consulta aquí las dos primeras salas. F inicia el recorrido.";
             }
+            if (session.IsJourney && edit && session.journey.RoomCount>4 && session.Phase==TrialPhase.Entry) planNote.text=session.journey.Introduction;
             planRule.text = session.PreviewDonation ? $"SELECCIÓN: Chispa cedida / {session.PreviewLayout}. Se sella la casilla; el canal conserva su forma y cuesta 6 menos."
                 : "SELECCIÓN: conservar. Chispa marca 3 s; otro impacto directo propio descarga 8 a un enemigo a 70 px.";
             planA.text = PreviewDescription(session.Drafts[0], "A", edit); planB.text = PreviewDescription(session.Drafts[1], "B", edit);

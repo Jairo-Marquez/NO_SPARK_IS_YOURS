@@ -10,7 +10,7 @@ namespace NoSpark.StageA
     public enum LayoutKind { Cruce, Borde }
     public enum Team { Player, Enemy, Environment }
     public enum HitSource { Needle, Channel, EnemyProjectile, EnemyMelee, SparkDischarge, Arc }
-    public enum EnemyKind { Podador, Artillero, Corredor }
+    public enum EnemyKind { Podador, Artillero, Corredor, Sembrador, Nido, Jardinero, Brote }
     public enum TrialPhase { Entry, Combat, Workshop, Cleared, Defeated, Finished }
 
     public static class StageRules
@@ -75,6 +75,7 @@ namespace NoSpark.StageA
         public float Protection { get; private set; }
         public IntegrityState(float maximum) { Maximum = maximum; Value = maximum; }
         public void Tick(float dt) { Protection = Math.Max(0, Protection - dt); }
+        public void Heal(float amount) { if(Value>0 && amount>0 && !float.IsNaN(amount)) Value=Math.Min(Maximum,Value+amount); }
         public bool TryDamage(float amount, bool dodgeInvulnerable = false)
         {
             if (dodgeInvulnerable || Protection > .00001f || Value <= 0 || amount <= 0 || float.IsNaN(amount)) return false;
