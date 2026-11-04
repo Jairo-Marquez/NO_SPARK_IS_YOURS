@@ -48,6 +48,7 @@ namespace NoSpark.ViveroBeta
         public int Route(int room)=> room>=0 && room<8 ? routes[room] : -1;
         public static string Describe(BuildPiece p)
         {
+            if(p.Role==PieceRole.Effect && (p.Value==1 || p.Value==2 || p.Value==4)){var entry=PlayerLanguage.Get(p.Value==1?"spark":p.Value==2?"frost":"ember");return entry.Name+": "+(PlayerLanguage.ShowDetails?entry.Detail:entry.Short);}
             if(p.Role==PieceRole.Shape){var spec=AbilityCatalog.Shape((ShapeKind)p.Value);return $"{p.Name}: daño {spec.Damage:0}, carga {spec.Cost:0}, recarga {spec.Cooldown:0.0}s, alcance/radio {spec.Range:0}px";}
             if(p.Role==PieceRole.Trigger)return p.Name+": "+(p.Value==(int)TriggerKind.Manual?"pulsación manual":p.Value==(int)TriggerKind.Paso?"final de esquiva":p.Value==(int)TriggerKind.Ritmo?"cada cuarta aguja básica; hasta cuatro marcas":"primer contacto de aguja original")+$" · recarga mínima {AbilityCatalog.TriggerCooldown((TriggerKind)p.Value):0.0}s";
             return p.Value==(int)EffectKind.Brasa?"Brasa: quemadura 3 daño/s durante 3s; refresca duración, suplemento 4":p.Value==(int)EffectKind.Chispa?"Chispa: marca 3s; siguiente impacto propio descarga 8 a un secundario a 70px; suplemento 6":p.Value==(int)EffectKind.Escarcha?"Escarcha: ralentiza 25% durante 2s; suplemento 4":"Neutro: sin suplemento";

@@ -9,7 +9,7 @@ namespace NoSpark.StageA
     public enum EffectKind { Neutro = 0, Chispa = 1, Escarcha = 2, Resina = 3, Brasa = 4 }
     public enum LayoutKind { Cruce, Borde }
     public enum Team { Player, Enemy, Environment }
-    public enum HitSource { Needle, Channel, EnemyProjectile, EnemyMelee, SparkDischarge, Arc }
+    public enum HitSource { Needle, Channel, EnemyProjectile, EnemyMelee, SparkDischarge, Arc, EnvironmentPulse }
     public enum EnemyKind { Podador, Artillero, Corredor, Sembrador, Nido, Jardinero, Brote, Remachador, Escudero, Prensa, Campana }
     public enum TrialPhase { Entry, Combat, Workshop, Cleared, Defeated, Finished }
 
@@ -116,7 +116,7 @@ namespace NoSpark.StageA
         {
             error = null;
             if (channels == null || channels.Length == 0 ||
-                (law != EffectKind.Neutro && law != EffectKind.Chispa && law != EffectKind.Resina) ||
+                (law != EffectKind.Neutro && law != EffectKind.Chispa && law != EffectKind.Resina && law != EffectKind.Brasa && law != EffectKind.Escarcha) ||
                 (layout != LayoutKind.Cruce && layout != LayoutKind.Borde))
             { error = "Cesión o trazado inválido."; return false; }
             int target = -1;

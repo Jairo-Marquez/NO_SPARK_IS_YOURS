@@ -43,6 +43,7 @@ namespace NoSpark.StageA
                 if (enemy.Alive && Vector2.Distance(position, enemy.Position) <= radius + enemy.Radius) session.ResolveHit(enemy, hit);
             foreach (var pair in session.Pairs)
                 if (Vector2.Distance(position, pair.A) <= radius + .32f || Vector2.Distance(position, pair.B) <= radius + .32f) pair.Receive(hit);
+            foreach(var device in session.Devices)if(Vector2.Distance(position,device.Position)<=radius+.3f)device.Receive(hit);
             foreach (var valve in session.Valves)
                 if (Vector2.Distance(position, valve.Position) <= radius + .32f) valve.Receive(hit);
         }
@@ -71,6 +72,7 @@ namespace NoSpark.StageA
                     session.ResolveHit(enemy, hit);
                     if (++pierced == 4) { wall = contacts[i].distance; break; }
                 }
+                var device=collider.GetComponent<EnvironmentalDevice>();if(device)device.Receive(hit);
                 var node = collider.GetComponent<ConductorNode>(); if (node) node.Pair.Receive(hit);
                 var valve = collider.GetComponent<ResinValve>(); if (valve) valve.Receive(hit);
             }

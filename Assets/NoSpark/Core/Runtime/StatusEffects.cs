@@ -8,8 +8,9 @@ namespace NoSpark.StageA
     {
         public float FrostRemaining { get; private set; }
         public float ResinRemaining { get; private set; }
+        public bool EnvironmentalFrost;
         public bool BridgeActive { get; set; }
-        public float Slow => BridgeActive ? .30f : FrostRemaining > 0 ? .25f : ResinRemaining > 0 ? .15f : 0;
+        public float Slow => BridgeActive ? .30f : (FrostRemaining > 0 || EnvironmentalFrost) ? .25f : ResinRemaining > 0 ? .15f : 0;
         public void Frost() { FrostRemaining = 2; }
         public void Resin() { ResinRemaining = 4; }
         public void Tick(float dt)

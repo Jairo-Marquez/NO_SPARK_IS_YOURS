@@ -34,6 +34,7 @@ namespace NoSpark.StageA
             {
                 Collider2D c = hits[i].collider;
                 bool valid = c.GetComponent<SolidWall>();
+                var device=c.GetComponent<EnvironmentalDevice>();if(device && device.Enabled)valid=true;
                 var node = c.GetComponent<ConductorNode>();
                 if (node && node.Pair.Enabled) valid = true;
                 var valve = c.GetComponent<ResinValve>();
@@ -55,6 +56,7 @@ namespace NoSpark.StageA
         }
         public void ResolveContact(Collider2D collision)
         {
+            var device=collision.GetComponent<EnvironmentalDevice>();if(device)device.Receive(hit);
             var enemy = collision.GetComponent<EnemyActor>();
             if (enemy) session.ResolveHit(enemy, hit);
             var player = collision.GetComponent<PlayerActor>();

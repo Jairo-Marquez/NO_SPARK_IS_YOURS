@@ -23,6 +23,8 @@ namespace NoSpark.Core
         public virtual void ReleaseRuntime() { }
         public virtual bool BlocksSimulation(StageASession session) => false;
         public virtual bool ExternalLoadout => false;
+        public virtual bool CanResolveCombat(StageASession session)=>true;
+        public virtual bool ExtendedLaws => false;
         public virtual string WorkshopName => "Vivero · Taller seguro";
         public virtual bool CanAdvance(StageASession session) => true;
         public virtual bool ControlsRestart => false;

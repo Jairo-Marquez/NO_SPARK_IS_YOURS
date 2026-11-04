@@ -10,7 +10,8 @@ namespace NoSpark.Operation
     [Serializable] public class CampaignProfile
     {
         public string id=Guid.NewGuid().ToString("N");
-        public bool firstRescue,foundryRestored;
+        public bool firstRescue,foundryRestored,tutorialSeen;
+        public bool viveroClue,foundryClue,viveroResearch,foundryResearch;
         public int shell;
         public bool CanUse(int choice)=>choice==0 || choice==1 && firstRescue || choice==2 && foundryRestored;
         public bool Select(int choice){if(!CanUse(choice))return false;shell=choice;return true;}

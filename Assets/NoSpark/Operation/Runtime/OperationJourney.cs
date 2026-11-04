@@ -20,6 +20,7 @@ namespace NoSpark.Operation
         public override int[] ExtraWorkshops=>new[]{11};
         public override int[] DistrictEntries=>new[]{8};
         public override bool ExternalLoadout=>true;
+        public override bool ExtendedLaws=>true;
         public override string WorkshopName=>Director!=null && Director.District==1?"Fundición · Taller seguro":"Vivero · Taller seguro";
         public override bool ControlsRestart=>true;
         public override bool CanAdvance(StageASession session)=>session.RoomIndex!=15;

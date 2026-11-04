@@ -23,6 +23,8 @@ namespace NoSpark.StageA
         public ConductorPair conductorPrefab;
         readonly List<EnemyActor> enemies = new List<EnemyActor>();
         readonly List<ConductorPair> pairs = new List<ConductorPair>();
+        readonly List<EnvironmentalDevice> devices=new List<EnvironmentalDevice>();
+        public IReadOnlyList<EnvironmentalDevice> Devices=>devices;
         readonly List<ResinValve> valves = new List<ResinValve>();
         readonly List<BridgeLink> bridges = new List<BridgeLink>();
         readonly List<GameObject> coverObjects = new List<GameObject>();
@@ -78,6 +80,7 @@ namespace NoSpark.StageA
         {
             get
             {
+                foreach(var device in devices)if(device.Cycle.Law==EffectKind.Escarcha && device.Contains(Player.Position,Player.Radius))return .75f;
                 foreach (var valve in valves)
                     if (valve.State.Phase == ValvePhase.Active && valve.Contains(Player.Position, Player.Radius)) return .75f;
                 return 1;
@@ -198,12 +201,13 @@ namespace NoSpark.StageA
                 foreach (var enemy in enemies) enemy.Status.BridgeActive = false;
                 for (int i = bridges.Count - 1; i >= 0; i--) if (!bridges[i].Tick(dt)) bridges.RemoveAt(i);
                 int tickCount = enemies.Count;
-                for (int e=0;e<tickCount;e++) enemies[e].Tick(dt);
+                for (int e=0;e<tickCount;e++){enemies[e].Status.EnvironmentalFrost=false;foreach(var device in devices)if(device.Cycle.Law==EffectKind.Escarcha && device.Contains(enemies[e].Position,enemies[e].Radius))enemies[e].Status.EnvironmentalFrost=true;enemies[e].Tick(dt);}
                 Physics2D.SyncTransforms();
                 TickShots(dt);
                 foreach (var pair in pairs) { if (!InCombat) break; pair.Tick(dt); }
                 foreach (var valve in valves) { if (!InCombat) break; valve.Tick(dt); }
-                if (InCombat && (Objective == null || Objective.Kind == EncounterKind.Combat) && enemies.TrueForAll(e => !e.Alive)) ResolveRoom();
+                foreach(var device in devices){if(!InCombat)break;device.Tick(dt);}
+                if (InCombat && (Objective == null || Objective.Kind == EncounterKind.Combat) && enemies.TrueForAll(e => !e.Alive) && (!IsJourney || journey.CanResolveCombat(this))) ResolveRoom();
             }
             TickFlashes(dt);
         }
@@ -302,6 +306,18 @@ namespace NoSpark.StageA
                     valves.Add(valve);
                 }
             }
+            if(combat && IsJourney && journey.ExtendedLaws && (donation.Law==EffectKind.Brasa || donation.Law==EffectKind.Escarcha))
+            {
+                int count=ObjectiveDefinition && ObjectiveDefinition.kind==EncounterKind.Disconnect?1:2;
+                var positions=Conductors(RoomIndex,donation.Layout);
+                for(int i=0;i<count;i++)
+                {
+                    Vector2 position=positions[i*2];
+                    if(Vector2.Distance(position,RoomLayout.Spawn)<2 || Vector2.Distance(position,RoomLayout.Exit)<2)continue;
+                    var go=new GameObject(donation.Law==EffectKind.Brasa?"Rejilla cedida":"Ventilación cedida");go.transform.SetParent(RoomRoot,false);
+                    var device=go.AddComponent<EnvironmentalDevice>();device.Initialize(this,position,donation.Law);devices.Add(device);
+                }
+            }
             if (combat)
             {
                 var positions = UsesScenario ? Scenario(RoomIndex).Enemies : RoomLayout.EnemyPositions(RoomIndex);
@@ -334,11 +350,12 @@ namespace NoSpark.StageA
             flashes.Clear(); flashTimes.Clear();
             if (RoomRoot) { RoomRoot.gameObject.SetActive(false); Destroy(RoomRoot.gameObject); }
             enemies.Clear(); pairs.Clear(); valves.Clear(); bridges.Clear(); history.Clear();
-            coverObjects.Clear(); Objective = null; ObjectiveDefinition = null;
+            devices.Clear(); coverObjects.Clear(); Objective = null; ObjectiveDefinition = null;
         }
         void StopHazards()
         {
             foreach (var shot in shots) shot.Despawn();
+            foreach(var device in devices)device.Stop();
             foreach (var pair in pairs) pair.Stop();
             foreach (var valve in valves) valve.Stop();
             foreach (var bridge in bridges) bridge.Stop(); bridges.Clear();
@@ -459,7 +476,7 @@ namespace NoSpark.StageA
         public void SelectPlan(bool donate, LayoutKind layout) => SelectLaw(donate ? EffectKind.Chispa : EffectKind.Neutro, layout);
         public void SelectLaw(EffectKind law, LayoutKind layout)
         {
-            if (!CanEdit || (law == EffectKind.Resina && !IsComparison)) return;
+            if (!CanEdit || (law == EffectKind.Resina && !IsComparison) || ((law==EffectKind.Brasa || law==EffectKind.Escarcha) && !(IsJourney && journey.ExtendedLaws))) return;
             PreviewLaw = law; PreviewLayout = layout;
         }
         public void CycleDraft(int index, int category)
@@ -623,6 +640,7 @@ namespace NoSpark.StageA
             !(ObjectiveDefinition && ObjectiveDefinition.kind==EncounterKind.Disconnect && pairs.IndexOf(pair)==ObjectiveDefinition.localPair);
         public void EnemyKilled(EnemyActor enemy) { totalKills++; }
         public void NodeImpact() { totalImpacts++; }
+        public int ArcCount=>totalArcs;
         public void ArcFired() { totalArcs++; }
         public void PlayerDamage(float amount, HitSource source)
         { if (source == HitSource.Arc) roomNetworkDamage += amount; else roomEnemyDamage += amount; }

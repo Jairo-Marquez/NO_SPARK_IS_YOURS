@@ -17,6 +17,7 @@ namespace NoSpark.Operation
         string runId;int runShell;bool hub=true,loaded,loadError,restoring,resultCommitted;
         static readonly Vector2[] ValvePoints={new Vector2(-4,2.8f),new Vector2(0,-2.8f),new Vector2(6,2.8f)};
         readonly RaycastHit2D[] valveHits=new RaycastHit2D[64];
+        bool showHelp,helpDetails;
         bool[] restoration=new bool[3];Vector2 scroll;int targetRelic,replacement=-1;
         public void Built(StageASession session,OperationJourney definition)
         {
@@ -29,6 +30,8 @@ namespace NoSpark.Operation
                 ReadableUI.TextScale=Save.textScale;ReadableUI.ReduceFlashes=Save.reduceFlashes;
             }
             if(s.RoomIndex==15)for(int i=0;i<3;i++)s.Visuals.Ring("Válvula segura "+(i+1),s.RoomRoot,ValvePoints[i],.45f,.12f,restoration[i]?StageVisuals.Cyan:StageVisuals.Copper,4,6);
+            var coach=s.GetComponent<FirstJourneyCoach>();if(!coach)coach=s.gameObject.AddComponent<FirstJourneyCoach>();coach.Bind(s,this);
+            if(s.RoomIndex==1 || s.RoomIndex==9)s.Visuals.Ring("Pista investigable · E junto al relé",s.RoomRoot,RoomLayout.Relay,.85f,.08f,StageVisuals.Amber,5,3);
             if(restoring)return;
             if(s.Phase==TrialPhase.Workshop){State.EnterWorkshop();Overlay=true;Message="Taller seguro · compras y una revisión de cesión.";SaveSafe();}
             else State.LeaveWorkshop();
@@ -39,6 +42,14 @@ namespace NoSpark.Operation
             State=new BetaState{ExtendedCatalog=true,FoundryUnlocked=Save.profile.foundryRestored};
             runId=Guid.NewGuid().ToString("N");runShell=Save.profile.shell;restoration=new bool[3];
             hub=false;Overlay=true;resultCommitted=false;replacement=-1;scroll=Vector2.zero;
+        }
+        public bool RecordResearch(int index)
+        {
+            bool old=index==0?Save.profile.viveroResearch:Save.profile.foundryResearch;
+            if(old)return true;
+            if(index==0)Save.profile.viveroResearch=true;else Save.profile.foundryResearch=true;
+            if(Write())return true;
+            if(index==0)Save.profile.viveroResearch=false;else Save.profile.foundryResearch=false;return false;
         }
         public bool UseStore(OperationSaveStore replacementStore)
         {if(!hub || replacementStore==null)return false;store=replacementStore;Save=store.Read(out _);loadError=false;return true;}
@@ -78,6 +89,8 @@ namespace NoSpark.Operation
         }
         void Update()
         {
+            if(s && s.Player && !Overlay && s.InCombat && (s.RoomIndex==1 || s.RoomIndex==9) && s.Input.InteractPressed && Vector2.Distance(s.Player.Position,RoomLayout.Relay)<1.2f)
+            {if(s.RoomIndex==1)Save.profile.viveroClue=true;else Save.profile.foundryClue=true;Message="Pista descubierta. Investigación disponible en el refugio al guardar el siguiente punto seguro.";s.Notify(Message);}
             if(!s || !s.Player || Overlay || s.Paused || s.PanelOpen || s.RoomIndex!=15 || s.Phase!=TrialPhase.Cleared || State.OfferPending)return;
             s.Notify("Campana vencida · abre las tres válvulas de cobre con E: "+Array.FindAll(restoration,v=>v).Length+"/3. Busca los hexágonos al norte y al sur.");
             if(s.Input.InteractPressed)for(int i=0;i<3;i++)
@@ -178,6 +191,11 @@ namespace NoSpark.Operation
         }
         void DrawHub()
         {
+            if(ReadableUI.Button(showHelp?"Cerrar ayuda":"Ayuda: efectos, máquinas y decisiones"))showHelp=!showHelp;
+            if(showHelp){PlayerLanguage.Glossary(ref helpDetails);return;}
+            if(Save.profile.viveroClue && ReadableUI.Button("Investigar la pista del Vivero · sesión independiente"))ResearchJourney.Launch(s,this,0);
+            if(Save.profile.foundryClue && ReadableUI.Button("Investigar la pista de Fundición · sesión independiente"))ResearchJourney.Launch(s,this,1);
+            GUILayout.Label("Investigaciones: "+(Save.profile.viveroResearch?"emblema de circuito conseguido":"circuito pendiente")+" / "+(Save.profile.foundryResearch?"emblema de horno conseguido":"horno pendiente"));
             GUILayout.Label("Operación disponible: ENCENDER LA FUNDICIÓN\nVivero → Jardinero → Fundición → Campana → tres válvulas → refugio. La integridad y la build se conservan entre distritos. El taller aparece después del cuarto encuentro de cada distrito.");
             GUILayout.Label($"Hitos permanentes: primer rescate {(Save.profile.firstRescue?"SÍ":"pendiente")} · Fundición restaurada {(Save.profile.foundryRestored?"SÍ":"pendiente")}");
             string[] shells={"Remendadora · 100 integridad / 8 carga/s","Corredora · 80 integridad / esquiva cada 0,85s","Custodia · 120 integridad / 6 carga/s"};
@@ -194,7 +212,7 @@ namespace NoSpark.Operation
             }
             if(ReadableUI.Button("INICIAR nueva operación (descarta el intento suspendido)"))StartOperation();
             GUI.enabled=true;
-            GUILayout.Label("Futuras operaciones: Devolver el agua / Recuperar el Archivo / Abrir el Vivero / Interrumpir Quietud. Contenido no implementado. Acumuladora: bloqueada hasta restaurar Embalse.\nInvestigaciones: pendientes de aprobar acertijos y premios concretos; no se conceden recompensas simuladas.");
+            GUILayout.Label("Futuras operaciones: Devolver el agua / Recuperar el Archivo / Abrir el Vivero / Interrumpir Quietud. Contenido no implementado. Acumuladora: bloqueada hasta restaurar Embalse.\nInvestigaciones piloto disponibles al descubrir sus pistas junto al relé. Propuestas revisables; solo conceden emblemas cosméticos únicos.");
             DrawOptions();
         }
         void DrawOptions()

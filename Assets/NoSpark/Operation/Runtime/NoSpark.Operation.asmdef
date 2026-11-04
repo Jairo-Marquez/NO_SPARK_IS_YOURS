@@ -1,1 +1,20 @@
-{"name":"NoSpark.Operation","references":["NoSpark.Core","NoSpark.ViveroBeta","NoSpark.ViveroAlpha","NoSpark.ViveroVS1"],"autoReferenced":true}
+{
+    "name": "NoSpark.Operation",
+    "rootNamespace": "",
+    "references": [
+        "NoSpark.Core",
+        "NoSpark.ViveroBeta",
+        "NoSpark.ViveroAlpha",
+        "NoSpark.ViveroVS1",
+        "Unity.InputSystem"
+    ],
+    "includePlatforms": [],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": true,
+    "defineConstraints": [],
+    "versionDefines": [],
+    "noEngineReferences": false
+}

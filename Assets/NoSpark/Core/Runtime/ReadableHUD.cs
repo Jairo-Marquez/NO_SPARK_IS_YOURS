@@ -4,7 +4,7 @@ namespace NoSpark.StageA
     // Used by Beta and the operation, without changing the independent regression scenes.
     public sealed class ReadableHUD : MonoBehaviour
     {
-        StageASession s;Vector2 scroll;bool settings;
+        StageASession s;Vector2 scroll;bool settings,help,details;
         public void Initialize(StageASession owner){s=owner;}
         void OnGUI()
         {
@@ -28,7 +28,9 @@ namespace NoSpark.StageA
                 ReadableUI.Backdrop(new Rect(8,8,ui.Width-16,ui.Height-16));
                 GUILayout.BeginArea(new Rect(20,16,ui.Width-40,ui.Height-32));scroll=GUILayout.BeginScrollView(scroll);
                 ReadableUI.Title(settings?"LECTURA Y CONTROLES":s.Paused?"PAUSA":s.Phase==TrialPhase.Defeated?"EXPEDICIÓN INTERRUMPIDA":s.Phase==TrialPhase.Finished?"OPERACIÓN RESUELTA":"BASTIDOR · tiempo detenido");
-                if(settings)
+                if(help)
+                {PlayerLanguage.Glossary(ref details);if(ReadableUI.Button("Volver a la decisión"))help=false;}
+                else if(settings)
                 {
                     GUILayout.Label("Escala de texto: se redistribuyen las líneas; desplázate para leer todas las opciones.");
                     if(ReadableUI.Button("Texto normal / grande / máximo"))ReadableUI.TextScale=ReadableUI.TextScale>=1.5f?1:ReadableUI.TextScale+.25f;
@@ -47,14 +49,26 @@ namespace NoSpark.StageA
                     GUILayout.Label($"Ley: {s.Donation.Law} · trazado {s.Donation.Layout} · revisión {(s.Donation.RevisionUsed?"gastada":"disponible en taller")}");
                     if(s.PanelOpen && s.CanEdit)
                     {
-                        GUILayout.Label("CONSERVAR: mantienes el efecto en tu canal. CEDER CHISPA: pierdes su propiedad personal en el canal sellado; activa parejas de conductores que dañan a cualquier bando, incluido tú. Cruce atraviesa la zona central; Borde desplaza la red al lateral. La reserva nunca ocupa la casilla cedida.");
-                        if(ReadableUI.Button("Conservar · seleccionar"))s.SelectPlan(false,s.PreviewLayout);
-                        if(ReadableUI.Button("Ceder Chispa · Cruce"))s.SelectPlan(true,LayoutKind.Cruce);
-                        if(ReadableUI.Button("Ceder Chispa · Borde"))s.SelectPlan(true,LayoutKind.Borde);
+                        GUILayout.Label(PlayerLanguage.Get("donate").Short);
+                        if(ReadableUI.Button(PlayerLanguage.Get("keep").Name))s.SelectLaw(EffectKind.Neutro,s.PreviewLayout);
+                        var laws=s.IsJourney && s.journey.ExtendedLaws?new[]{EffectKind.Chispa,EffectKind.Escarcha,EffectKind.Brasa}:new[]{EffectKind.Chispa};
+                        foreach(var law in laws)
+                        {
+                            bool equipped=System.Array.Exists(s.Drafts,c=>c.Effect==law);
+                            GUI.enabled=equipped;
+                            if(ReadableUI.Button("Entregar "+law+" a las máquinas"))s.SelectLaw(law,s.PreviewLayout);
+                        }
+                        GUI.enabled=true;
+                        if(ReadableUI.Button(PlayerLanguage.Get("cross").Name))s.SelectLaw(s.PreviewLaw,LayoutKind.Cruce);
+                        if(ReadableUI.Button(PlayerLanguage.Get("edge").Name))s.SelectLaw(s.PreviewLaw,LayoutKind.Borde);
+                        GUILayout.Label(s.PreviewDonation?PlayerLanguage.Get("donate").Detail:PlayerLanguage.Get("keep").Detail);
+                        if(s.PreviewDonation)GUILayout.Label("Efecto personal que pierdes: "+PlayerLanguage.Effect(s.PreviewLaw));
+                        if(s.UsesScenario){DecisionMap.Draw(s,LayoutKind.Cruce,ui.Width-90);DecisionMap.Draw(s,LayoutKind.Borde,ui.Width-90);}
                         GUILayout.Label($"Previsualización: {s.PreviewLaw} / {s.PreviewLayout}. Confirmar inicia el próximo encuentro. Cancelar restaura la selección confirmada sin gastar revisión.");
                         if(ReadableUI.Button("CONFIRMAR e iniciar · F"))s.ConfirmAndStart();
                         if(ReadableUI.Button("Cancelar previsualización"))s.ResetPreview();
                     }
+                    if(ReadableUI.Button("Ayuda: qué significa cada decisión"))help=true;
                     if(ReadableUI.Button("Opciones de lectura / controles"))settings=true;
                     if(ReadableUI.Button("Cerrar / continuar")){settings=false;if(s.PanelOpen)s.ClosePanel();if(s.Paused)s.TogglePause();}
                 }
