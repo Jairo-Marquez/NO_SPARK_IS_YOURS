@@ -1,0 +1,179 @@
+{
+  "version": 1,
+  "intro": [
+    "Trama está detenida. Quietud, una orden de protección, cerró compuertas y aisló barrios para impedir cambios.",
+    "Tu bastidor de cobre es compatible con las máquinas de la ciudad. Puedes usar un efecto o entregárselo al escenario, aceptando su riesgo.",
+    "Primero hay que encender Fundición: atravesar Vivero, vencer a Campana y abrir tres válvulas. El refugio mostrará lo que cambie. Camina con WASD y pulsa E cerca de alguien."
+  ],
+  "residents": [
+    {
+      "id": "maintenance",
+      "name": "Mantenedora del bastidor",
+      "role": "Ajuste y cuidado",
+      "variants": [
+        {
+          "when": "research",
+          "lines": [
+            "Has ensayado una investigación. Su emblema queda registrado; repetir no vuelve a pagarlo.",
+            "Una pista puede sobrevivir a una respuesta. Hay más ciudad por conocer."
+          ]
+        },
+        {
+          "when": "foundryRestored",
+          "lines": [
+            "El horno vuelve a dar calor. Las piezas de Fundición ya están habilitadas por tu restauración.",
+            "Custodia está disponible. No es una mejora sin coste: cambia integridad por regeneración."
+          ]
+        },
+        {
+          "when": "clue",
+          "lines": [
+            "Traes una pista del distrito. Puedes consultar su solución y aun así recibir su premio único.",
+            "El equipo de préstamo vuelve al terminar el ensayo; no se suma a tu inventario."
+          ]
+        },
+        {
+          "when": "firstRescue",
+          "lines": [
+            "El primer rescate ya figura en el registro. Corredora está disponible para otro intento.",
+            "No confundamos salvar a alguien con reparar toda su estación. Fundición aún espera si su horno sigue apagado."
+          ]
+        },
+        {
+          "when": "always",
+          "lines": [
+            "El cobre aún responde. Eso ya es más de lo que puedo decir de esta puerta.",
+            "Tu bastidor puede conservar un efecto o entregarlo a las máquinas. Prepararemos la carcasa del próximo intento; el suspendido permanece intacto."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "survey",
+      "name": "Observador de compuertas",
+      "role": "Mapa de Trama",
+      "variants": [
+        {
+          "when": "research",
+          "lines": [
+            "Has ensayado una investigación. Su emblema queda registrado; repetir no vuelve a pagarlo.",
+            "Una pista puede sobrevivir a una respuesta. Hay más ciudad por conocer."
+          ]
+        },
+        {
+          "when": "foundryRestored",
+          "lines": [
+            "El horno está encendido. La ciudad no está curada, pero una estación vuelve a responder.",
+            "Puedes repetir la operación. Restauración e intento son cosas distintas."
+          ]
+        },
+        {
+          "when": "clue",
+          "lines": [
+            "Traes una pista del distrito. Puedes consultar su solución y aun así recibir su premio único.",
+            "El equipo de préstamo vuelve al terminar el ensayo; no se suma a tu inventario."
+          ]
+        },
+        {
+          "when": "firstRescue",
+          "lines": [
+            "El primer rescate ya figura en el registro. Corredora está disponible para otro intento.",
+            "No confundamos salvar a alguien con reparar toda su estación. Fundición aún espera si su horno sigue apagado."
+          ]
+        },
+        {
+          "when": "always",
+          "lines": [
+            "Quietud quiso proteger cada barrio de todo cambio. Cerró también las salidas.",
+            "Vivero da paso a Fundición. El resto del mapa sigue fuera de nuestro alcance."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "archive",
+      "name": "Conservadora de registros",
+      "role": "Memoria y pistas",
+      "variants": [
+        {
+          "when": "research",
+          "lines": [
+            "Has ensayado una investigación. Su emblema queda registrado; repetir no vuelve a pagarlo.",
+            "Una pista puede sobrevivir a una respuesta. Hay más ciudad por conocer."
+          ]
+        },
+        {
+          "when": "foundryRestored",
+          "lines": [
+            "Antes registrábamos silencio. Ahora registramos trabajo.",
+            "He separado las notas del horno para que puedas comparar lo que había y lo que hiciste."
+          ]
+        },
+        {
+          "when": "clue",
+          "lines": [
+            "Traes una pista del distrito. Puedes consultar su solución y aun así recibir su premio único.",
+            "El equipo de préstamo vuelve al terminar el ensayo; no se suma a tu inventario."
+          ]
+        },
+        {
+          "when": "firstRescue",
+          "lines": [
+            "El primer rescate ya figura en el registro. Corredora está disponible para otro intento.",
+            "No confundamos salvar a alguien con reparar toda su estación. Fundición aún espera si su horno sigue apagado."
+          ]
+        },
+        {
+          "when": "always",
+          "lines": [
+            "Guardo lo que las máquinas todavía dicen. No todo es una orden.",
+            "Si encuentras una pista, vuelve a los registros. Investigar no es obligatorio para continuar."
+          ]
+        }
+      ]
+    }
+  ],
+  "records": [
+    {
+      "id": "quiet",
+      "title": "01 · La orden protectora",
+      "when": "always",
+      "lines": [
+        "Quietud evita el cambio. Las máquinas de mantenimiento se han convertido en guardianes; las estaciones reguladoras permanecen aisladas.",
+        "Cuatro estaciones y el Corazón son el horizonte. Este mapa solo permite la operación existente de Vivero y Fundición."
+      ]
+    },
+    {
+      "id": "rescue",
+      "title": "02 · Una salida abierta",
+      "when": "firstRescue",
+      "lines": [
+        "El primer rescate habilitó Corredora. La extracción no exigió destruir todas las amenazas.",
+        "La estación del Vivero no se declara restaurada por ese rescate."
+      ]
+    },
+    {
+      "id": "kiln",
+      "title": "03 · El horno vuelve",
+      "when": "foundryRestored",
+      "lines": [
+        "Campana fue vencida y las tres válvulas seguras se abrieron. Fundición está restaurada.",
+        "Custodia y las piezas del grupo están habilitadas por ese hito. Leer esta página no vuelve a concederlas."
+      ]
+    },
+    {
+      "id": "research",
+      "title": "04 · Notas de los ensayos",
+      "when": "clue",
+      "lines": [
+        "La pista abre una investigación dirigida con herramienta de préstamo. La solución completa es consultable sin perder premio.",
+        "Los emblemas del ensayo son cosméticos y únicos. Las notas permanecen aquí; todavía quedan preguntas sin respuesta."
+      ]
+    }
+  ],
+  "introRestored": [
+    "Trama está detenida. Quietud, una orden de protección, cerró compuertas y aisló barrios para impedir cambios.",
+    "Tu bastidor de cobre es compatible con las máquinas de la ciudad. Puedes usar un efecto o entregárselo al escenario, aceptando su riesgo.",
+    "Fundición ya está restaurada en tu perfil. El horno, la cerámica y las conversaciones del refugio reflejan ese logro. Puedes repetir la operación o reanudar el intento suspendido sin conceder de nuevo los hitos."
+  ]
+}

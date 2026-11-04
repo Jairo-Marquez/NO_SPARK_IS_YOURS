@@ -51,6 +51,39 @@ namespace NoSpark.Operation
             if(Write())return true;
             if(index==0)Save.profile.viveroResearch=false;else Save.profile.foundryResearch=false;return false;
         }
+        // World requests campaign actions; this class remains the only writer.
+        public bool InRefuge=>hub;
+        public bool WorldAttached {get;set;}
+        public bool CanUseCampaign=>!loadError;
+        public bool ReturnToRefuge()
+        {
+            if(hub)return true;
+            if(s.Phase==TrialPhase.Defeated){if(!resultCommitted)return false;hub=true;Overlay=true;return true;}
+            if(!SaveSafe())return false;
+            hub=true;Overlay=true;Message="Expedición suspendida. Reanudar conserva el mismo intento.";return true;
+        }
+        public bool SaveWorldPreferences(float scale,bool reduced)
+        {
+            if(!hub || loadError || scale<1 || scale>1.5f)return false;
+            float old=Save.textScale;bool flashes=Save.reduceFlashes;
+            Save.textScale=scale;Save.reduceFlashes=reduced;
+            if(Write())return true;Save.textScale=old;Save.reduceFlashes=flashes;return false;
+        }
+        public bool SelectWorldShell(int choice)
+        {
+            if(!hub || loadError)return false;int previous=Save.profile.shell;
+            if(!Save.profile.Select(choice))return false;
+            if(Write())return true;Save.profile.shell=previous;return false;
+        }
+        public bool MarkWorldSeen(string id)
+        {
+            if(!hub || loadError || Save.profile.worldVersion>1 || string.IsNullOrEmpty(id) || !id.StartsWith("world.",StringComparison.Ordinal) || id.Length>96)return false;
+            var old=Save.profile.worldSeen;int version=Save.profile.worldVersion;
+            var list=new System.Collections.Generic.List<string>(old??new string[0]);
+            if(list.Contains(id))return true;if(list.Count>=128)return false;
+            list.Add(id);Save.profile.worldSeen=list.ToArray();Save.profile.worldVersion=1;
+            if(Write())return true;Save.profile.worldSeen=old;Save.profile.worldVersion=version;return false;
+        }
         public bool UseStore(OperationSaveStore replacementStore)
         {if(!hub || replacementStore==null)return false;store=replacementStore;Save=store.Read(out _);loadError=false;return true;}
         public void StartOperation()
@@ -153,7 +186,7 @@ namespace NoSpark.Operation
         void OnApplicationQuit(){SaveSafe();}
         void OnGUI()
         {
-            if(!s || !s.Player)return;
+            if(!s || !s.Player || WorldAttached && hub)return;
             int depth=GUI.depth;GUI.depth=-2000;
             using(var ui=new ReadableUI())
             {
@@ -171,7 +204,7 @@ namespace NoSpark.Operation
                     GUILayout.Label(Message);
                     if(hub)DrawHub();
                     else if(s.Phase==TrialPhase.Defeated)
-                    {GUILayout.Label(s.Player.DamageHistory);if(ReadableUI.Button("Volver al refugio")){hub=true;Message="El perfil permanente se conserva.";}}
+                    {GUILayout.Label(s.Player.DamageHistory);if(ReadableUI.Button("Volver al refugio")){ReturnToRefuge();Message="El perfil permanente se conserva.";}}
                     else
                     {
                         GUILayout.Label($"{(District==0?"Vivero de cobre":"Fundición de barro")} · principal {Mathf.Min(7,s.RoomIndex%8+1)}/7 + guardián · {State.Money} remaches");
@@ -182,7 +215,7 @@ namespace NoSpark.Operation
                         if(s.RoomIndex!=15 || s.Phase!=TrialPhase.Cleared)
                             if(ReadableUI.Button("Confirmar decisiones y continuar"))if(!Continue())Message="Resuelve la oferta y elige una ruta antes de continuar.";
                         if(ReadableUI.Button("Guardar en este punto seguro"))Message=SaveSafe()?"Punto seguro guardado. Puedes cerrar y reanudar desde el refugio.":"Guardado no disponible aquí.";
-                        if(ReadableUI.Button("Guardar y volver al refugio"))if(SaveSafe()){hub=true;Message="Expedición suspendida. Reanudar conserva el mismo intento.";}
+                        if(ReadableUI.Button("Guardar y volver al refugio"))ReturnToRefuge();
                     }
                     GUILayout.EndScrollView();GUILayout.EndArea();
                 }

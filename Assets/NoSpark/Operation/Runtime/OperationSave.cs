@@ -12,6 +12,8 @@ namespace NoSpark.Operation
         public string id=Guid.NewGuid().ToString("N");
         public bool firstRescue,foundryRestored,tutorialSeen;
         public bool viveroClue,foundryClue,viveroResearch,foundryResearch;
+        // 0: legacy profile; 1: additive World narrative fields.
+        public int worldVersion;public string[] worldSeen;
         public int shell;
         public bool CanUse(int choice)=>choice==0 || choice==1 && firstRescue || choice==2 && foundryRestored;
         public bool Select(int choice){if(!CanUse(choice))return false;shell=choice;return true;}
@@ -166,6 +168,7 @@ namespace NoSpark.Operation
                 }
             }
             if(save!=null && save.schema>1)throw new NotSupportedException("Versión interior futura; se conserva la información.");
+            if(save!=null && save.profile!=null && save.profile.worldVersion>1)throw new NotSupportedException("Versión narrativa futura; se conserva el perfil.");
             if(save==null || !save.Validate())throw new InvalidDataException("Estado o versión interior incompatible.");
             if(save.run!=null && ((save.run.refundBefore==null)!=string.IsNullOrEmpty(save.run.refundAfter) ||
                 save.run.refundBefore!=null && !BetaState.TryRestore(save.run.refundBefore,out _)))throw new InvalidDataException("Recibo de taller inválido; no se descarta la expedición.");
