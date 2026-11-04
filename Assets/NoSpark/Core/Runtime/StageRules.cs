@@ -34,9 +34,10 @@ namespace NoSpark.StageA
         public readonly float Damage;
         public readonly int ChannelIndex; // -1 for basic attacks/environment; 0/1 for channel A/B.
         public readonly ShapeKind Shape;
+        public readonly bool DonatedDevice;
         public HitInfo(long execution, Team team, HitSource source, float damage, EffectKind effect = EffectKind.Neutro,
-            int channelIndex = -1, ShapeKind shape = ShapeKind.Dardo)
-        { Execution = execution; Faction = team; Source = source; Damage = damage; Effect = effect; ChannelIndex = channelIndex; Shape = shape; }
+            int channelIndex = -1, ShapeKind shape = ShapeKind.Dardo, bool donatedDevice = false)
+        { DonatedDevice=donatedDevice; Execution = execution; Faction = team; Source = source; Damage = damage; Effect = effect; ChannelIndex = channelIndex; Shape = shape; }
         public bool DirectPlayer => Faction == Team.Player && (Source == HitSource.Needle || Source == HitSource.Channel);
         public bool CanCharge => (Faction == Team.Player && (Source == HitSource.Needle || Source == HitSource.Channel)) ||
             (Faction == Team.Enemy && Source == HitSource.EnemyProjectile);

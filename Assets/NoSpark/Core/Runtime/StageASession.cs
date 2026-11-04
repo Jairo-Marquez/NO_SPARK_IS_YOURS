@@ -121,6 +121,7 @@ namespace NoSpark.StageA
 
         void Start()
         {
+            if (journey) journey=journey.CreateRuntime();
             if (!config || !existingInput || !unlitMaterial || !playerPrefab || !podadorPrefab || !artilleroPrefab || !corredorPrefab || !projectilePrefab || !conductorPrefab)
             { Debug.LogError("NO SPARK IS YOURS: referencia incompleta. Usa el menú Etapa A > Validar entrega.", this); enabled = false; return; }
             if (IsComparison && !config.comparison.Validate(out string scenarioError))
@@ -151,6 +152,7 @@ namespace NoSpark.StageA
             noticeTime -= Time.unscaledDeltaTime; if (noticeTime <= 0) Notice = "";
             suppression = Mathf.Max(0, suppression - Time.unscaledDeltaTime);
             if (Input.ResetPressed) { NewTrial(); return; }
+            if (IsJourney && journey.BlocksSimulation(this)) { Input.Flush(); return; }
             if (Input.PausePressed)
             {
                 if (PanelOpen) ClosePanel(); else Paused = !Paused;
@@ -179,6 +181,7 @@ namespace NoSpark.StageA
         void FixedUpdate()
         {
             if (Input == null || Paused || PanelOpen || Phase == TrialPhase.Defeated || Phase == TrialPhase.Finished) return;
+            if (IsJourney && journey.BlocksSimulation(this)) return;
             float dt = Time.fixedDeltaTime; Elapsed += dt;
             foreach (var c in Channels) c.Tick(dt);
             pasoPending = false;
@@ -209,6 +212,7 @@ namespace NoSpark.StageA
             if (Input == null) return;
             if (recorded) previousResult = BuildSummary();
             recorded = false; roomResults.Clear();
+            if(IsJourney)journey.BeginTrial();
             foreach (var shot in shots) if (shot) Destroy(shot.gameObject);
             shots.Clear(); ClearRoom();
             if (Player) { Player.gameObject.SetActive(false); Destroy(Player.gameObject); }
@@ -345,8 +349,10 @@ namespace NoSpark.StageA
         }
         public bool TryAdvanceAtExit()
         {
+            if (IsJourney && journey.BlocksSimulation(this)) return false;
             if (Paused || PanelOpen || !Player || Vector2.Distance(Player.Position, RoomLayout.Exit) >= 1.5f) return false;
             if (InCombat && Objective != null && Objective.TryExtract(true)) ResolveRoom();
+            if (IsJourney && journey.BlocksSimulation(this)) return false;
             if (Phase != TrialPhase.Cleared || Paused || PanelOpen || !Player ||
                 Vector2.Distance(Player.Position, RoomLayout.Exit) >= 1.5f) return false;
             Advance(); return true;
@@ -446,6 +452,7 @@ namespace NoSpark.StageA
         }
         public void SwapDraft(int category)
         {
+            if (IsJourney && journey.ExternalLoadout) return;
             if (!CanEdit) return;
             if (category == 0) { var v = drafts[0].Trigger; drafts[0].Trigger = drafts[1].Trigger; drafts[1].Trigger = v; }
             if (category == 1) { var v = drafts[0].Shape; drafts[0].Shape = drafts[1].Shape; drafts[1].Shape = v; }
@@ -457,6 +464,7 @@ namespace NoSpark.StageA
         }
         public void ConfirmAndStart()
         {
+            if (IsJourney && journey.BlocksSimulation(this)) return;
             if (!CanEdit || Input == null || drafts == null) return;
             bool workshop = Phase == TrialPhase.Workshop;
             if (!donation.TryConfirm(PreviewLaw, PreviewLayout, drafts, workshop, out string error)) { Notify(error); return; }
@@ -572,6 +580,18 @@ namespace NoSpark.StageA
             var actor=Instantiate(podadorPrefab,RoomRoot); actor.kind=kind;
             journey.ConfigureEnemy(actor); actor.Initialize(this,position,enemies.Count); enemies.Add(actor); return true;
         }
+        public bool TryApplyLoadout(ChannelState[] proposed) {
+            if ((!CanEdit && Phase!=TrialPhase.Cleared) || proposed==null || proposed.Length!=2 || Channels==null) return false;
+            for(int i=0;i<2;i++) {
+                var c=proposed[i];
+                if(c==null || !System.Enum.IsDefined(typeof(TriggerKind),c.Trigger) || !System.Enum.IsDefined(typeof(ShapeKind),c.Shape) || !System.Enum.IsDefined(typeof(EffectKind),c.Effect))return false;
+                if(donation.Active && donation.SourceChannel==i && c.Effect!=Channels[i].Effect)return false;
+            }
+            for(int i=0;i<2;i++) proposed[i].Sealed=donation.Active && donation.SourceChannel==i;
+            Channels=proposed; ResetPreview(); return true;
+        }
+        public bool IsDonatedPair(ConductorPair pair) => Donation.Active && Donation.Law==EffectKind.Chispa &&
+            !(ObjectiveDefinition && ObjectiveDefinition.kind==EncounterKind.Disconnect && pairs.IndexOf(pair)==ObjectiveDefinition.localPair);
         public void EnemyKilled(EnemyActor enemy) { totalKills++; }
         public void NodeImpact() { totalImpacts++; }
         public void ArcFired() { totalArcs++; }
@@ -625,7 +645,7 @@ namespace NoSpark.StageA
             }
         }
         void OnApplicationFocus(bool focus) { if (!focus && Input != null) { Paused = true; Input.Flush(); } }
-        void OnDestroy() { Input?.Dispose(); Visuals?.Dispose(); }
+        void OnDestroy() { Input?.Dispose(); Visuals?.Dispose(); if(journey)journey.ReleaseRuntime(); }
         void OnDrawGizmos()
         {
             if (Application.isPlaying) return;

@@ -70,7 +70,7 @@ namespace NoSpark.StageA
         {
             if (hit.Faction == Team.Player || !session.InCombat) return;
             float before = Integrity.Value;
-            if (!Integrity.TryDamage(hit.Damage, Invulnerable)) return;
+            if (!Integrity.TryDamage(hit.Damage * (session.IsJourney ? session.journey.PlayerDamageScale(hit) : 1), Invulnerable)) return;
             session.PlayerDamage(before - Integrity.Value, hit.Source);
             string source = hit.Source == HitSource.Arc ? "Arco de la red" : hit.Source == HitSource.EnemyMelee ? "Ataque enemigo" : "Proyectil enemigo";
             damageHistory.Enqueue($"{session.Elapsed:0.0}s · {source} · {before - Integrity.Value:0}");

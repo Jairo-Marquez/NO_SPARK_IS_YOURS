@@ -59,7 +59,7 @@ namespace NoSpark.StageA
             if (Charge.Tick(dt))
             {
                 flash = .13f; session.ArcFired();
-                var hit = new HitInfo(session.NextExecution(), Team.Environment, HitSource.Arc, 18);
+                var hit = new HitInfo(session.NextExecution(), Team.Environment, HitSource.Arc, 18, donatedDevice: session.IsDonatedPair(this));
                 // Terminal damage: it never enters ResolveHit, so it cannot mark or charge another pair.
                 foreach (var enemy in session.Enemies)
                     if (enemy.Alive && StageRules.SegmentDistance(enemy.Position, a, b) <= enemy.Radius + ArcHalfWidth) enemy.Damage(18);

@@ -195,6 +195,7 @@ namespace NoSpark.StageA
             foreach (var option in planOptions) option.interactable = edit;
             confirm.interactable = edit; swapTriggers.interactable = swapShapes.interactable = edit;
             swapEffects.interactable = edit && !session.Donation.Active;
+            if (session.IsJourney && session.journey.ExternalLoadout) swapTriggers.interactable=swapShapes.interactable=swapEffects.interactable=false;
             int first = session.IsJourney ? session.PreviewRoomIndex : session.Phase == TrialPhase.Workshop ? 1 : session.RoomIndex;
             if (session.IsJourney && edit && session.journey.GetEncounter(first) &&
                 session.journey.GetEncounter(first).kind == NoSpark.Core.EncounterKind.Disconnect)

@@ -18,6 +18,12 @@ namespace NoSpark.Core
         public virtual void DressRoom(StageASession session) { }
         public virtual void RoomResolved(StageASession session) { }
         public virtual void ConfigureEnemy(EnemyActor actor) { }
+        public virtual void BeginTrial() { }
+        public virtual JourneyDefinition CreateRuntime() => this;
+        public virtual void ReleaseRuntime() { }
+        public virtual bool BlocksSimulation(StageASession session) => false;
+        public virtual bool ExternalLoadout => false;
+        public virtual float PlayerDamageScale(HitInfo hit) => 1;
         public abstract bool Validate(out string error);
     }
 }
