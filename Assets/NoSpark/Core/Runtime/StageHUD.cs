@@ -24,7 +24,9 @@ namespace NoSpark.StageA
 
         public void Initialize(StageASession owner)
         {
-            session = owner; font = Resources.GetBuiltinResource<Font>("LegacyRuntime.ttf");
+            session = owner;
+            if(owner.IsJourney && owner.journey.ExternalLoadout) { gameObject.AddComponent<ReadableHUD>().Initialize(owner);return; }
+            font = Resources.GetBuiltinResource<Font>("LegacyRuntime.ttf");
             var go = new GameObject("HUD · NO SPARK IS YOURS", typeof(RectTransform), typeof(Canvas), typeof(CanvasScaler), typeof(GraphicRaycaster));
             go.transform.SetParent(transform, false); canvas = (RectTransform)go.transform;
             go.GetComponent<Canvas>().renderMode = RenderMode.ScreenSpaceOverlay;
@@ -128,7 +130,7 @@ namespace NoSpark.StageA
         }
         void Update()
         {
-            if (session == null || !session.Player) return;
+            if (session == null || !session.Player || !canvas) return;
             integrity.text = $"INTEGRIDAD {session.Player.Integrity.Value:0} / {session.Player.Integrity.Maximum:0}";
             healthBar.rectTransform.sizeDelta = new Vector2(170 * session.Player.Integrity.Value / session.Player.Integrity.Maximum, 7);
             channelA.text = Describe(session.Channels[0], "A"); channelB.text = Describe(session.Channels[1], "B");

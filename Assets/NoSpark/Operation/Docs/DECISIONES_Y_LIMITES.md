@@ -1,0 +1,9 @@
+# Decisiones de producción provisionales
+
+Fundición usa los valores de daño, velocidad de proyectiles e integridad de enemigos normales ya presentes en StageAConfig. Remachador reutiliza la velocidad de aproximación 58 px/s del Podador. Sus conos usan aviso 0,6 s, alcance 1,5 unidades, semiángulo 50° y recuperación 1,1 s. Escudero abre la defensa durante aviso y recuperación. Prensa anuncia 1 s y franja de 0,65 unidades. Campana usa los tres patrones aprobados y 3500 de integridad; cono de 3 unidades, recuperación 1,5 s y tres golpes secuenciales con pausa 0,5 s, cada uno con aviso completo. Son parámetros de implementación para probar, no cambios al GDD ni balance certificado.
+
+Los perfiles contienen como máximo un Escudero y una Prensa; Campana pelea sola. No se añadieron élites a falta de validación de lectura y presupuestos globales con el Nido heredado. Las ramas añaden un Remachador finito, cambian cubierta y alternan rescate/desconexión cuando procede. La alternativa no elegida queda cerrada en el estado económico. No hay relleno de vida, esperas de duración objetivo ni oleadas infinitas.
+
+Investigaciones: GDD 14.3 fija dos salas + cámara + herramienta de préstamo y premio único, pero no identifica acertijos, herramientas ni premios por investigación. Faltan esas decisiones concretas de diseño; no hay investigación funcional en este paquete. Tampoco se asignó una economía inventada a encuentros opcionales: los distritos de esta entrega incluyen cero opcionales (el GDD permite hasta dos).
+
+Guardado: puntos seguros al inicio, recompensas, talleres y restauración. No existe suspensión exacta del combate/avisos; salir durante un combate conserva el último punto seguro. Debe completarse el snapshot de ataques, proyectiles, estados, infraestructura y encuentros antes de certificar Etapa C. No se presenta un reinicio del combate como una reanudación exacta.

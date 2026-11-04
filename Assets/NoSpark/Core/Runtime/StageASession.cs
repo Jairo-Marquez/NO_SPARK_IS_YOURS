@@ -71,7 +71,7 @@ namespace NoSpark.StageA
         public int PreviewRoomIndex => IsJourney && Phase == TrialPhase.Workshop ? RoomIndex + 1 : RoomIndex;
         public string RoomLabel(int room) => UsesScenario ? Scenario(room).DisplayName : RoomLayout.Names[room];
         public IReadOnlyList<ResinValve> Valves => valves;
-        public string RoomName => IsJourney && Phase == TrialPhase.Workshop ? "Vivero · Taller seguro" : RoomLabel(RoomIndex);
+        public string RoomName => IsJourney && Phase == TrialPhase.Workshop ? journey.WorkshopName : RoomLabel(RoomIndex);
         public Rect[] Covers(int room) => UsesScenario ? Scenario(room).Cover : RoomLayout.Cover(room);
         public Vector2[] Conductors(int room, LayoutKind layout) => UsesScenario ? Scenario(room).Conductors(layout) : RoomLayout.Nodes(room, layout);
         public float PlayerSpeedMultiplier
@@ -151,7 +151,7 @@ namespace NoSpark.StageA
             GameCamera.orthographicSize = Mathf.Max(5.625f, 10f / Mathf.Max(.1f, GameCamera.aspect));
             noticeTime -= Time.unscaledDeltaTime; if (noticeTime <= 0) Notice = "";
             suppression = Mathf.Max(0, suppression - Time.unscaledDeltaTime);
-            if (Input.ResetPressed) { NewTrial(); return; }
+            if (Input.ResetPressed && !(IsJourney && journey.ControlsRestart)) { NewTrial(); return; }
             if (IsJourney && journey.BlocksSimulation(this)) { Input.Flush(); return; }
             if (Input.PausePressed)
             {
@@ -226,13 +226,36 @@ namespace NoSpark.StageA
                 Channels = CopyChannels(comparisonChannels);
                 donation.TryConfirm(comparisonLaw, comparisonLayout, Channels, false, out _);
             }
-            Progress = IsJourney ? new JourneyProgress(journey.RoomCount, journey.WorkshopAfterRoom) : null;
+            Progress = IsJourney ? new JourneyProgress(journey.RoomCount, journey.WorkshopAfterRoom, journey.ExtraWorkshops, journey.DistrictEntries) : null;
             legacyPhase = TrialPhase.Entry; legacyRoomIndex = 0; Elapsed = 0;
             totalArcs = totalJumps = totalImpacts = totalKills = 0;
             roomEnemyDamage = roomNetworkDamage = 0; Paused = false;
             Player = Instantiate(playerPrefab, transform); Player.name = "Protagonista felino (provisional)"; Player.Initialize(this, RoomLayout.Spawn);
             BuildRoom(false); OpenPlan(); suppression = .1f; Input.Flush();
             Notify(IsJourney ? journey.Introduction : IsComparison ? "B1: configura el catálogo, conserva o cede Chispa/Resina. F inicia; R repite la misma sala." : "Elige conservar Chispa o cederla. F inicia el mismo conjunto fijo de amenazas.");
+        }
+        public SessionCheckpoint CaptureSafeCheckpoint()
+        {
+            if(!IsJourney || !Player || Player.Dodging || InCombat || Phase==TrialPhase.Defeated || Phase==TrialPhase.Finished)return null;
+            return new SessionCheckpoint{room=RoomIndex,phase=(int)Phase,law=(int)Donation.Law,source=Donation.SourceChannel,layout=(int)Donation.Layout,revision=Donation.RevisionUsed,
+                integrity=Player.Integrity.Value,maximum=Player.Integrity.Maximum,elapsed=Elapsed,protection=Player.Integrity.Protection,dodge=Player.DodgeRemaining,
+                channels=System.Array.ConvertAll(Channels,c=>new ChannelCheckpoint{trigger=(int)c.Trigger,shape=(int)c.Shape,effect=(int)c.Effect,capacity=c.Capacity,regen=c.Regen,charge=c.Charge,remaining=c.Remaining})};
+        }
+        public bool RestoreSafeCheckpoint(SessionCheckpoint data)
+        {
+            if(!IsJourney || data==null || !data.Validate(journey.RoomCount))return false;
+            var progress=new JourneyProgress(journey.RoomCount,journey.WorkshopAfterRoom,journey.ExtraWorkshops,journey.DistrictEntries);
+            if(!progress.Restore(data.room,(TrialPhase)data.phase))return false;
+            var channels=System.Array.ConvertAll(data.channels,c=>new ChannelState((TriggerKind)c.trigger,(ShapeKind)c.shape,(EffectKind)c.effect,c.capacity,c.regen));
+            var restoredDonation=new DonationState();
+            if(!restoredDonation.Restore((EffectKind)data.law,(LayoutKind)data.layout,data.revision,channels,data.source))return false;
+            Progress=progress;Channels=channels;donation=restoredDonation;Elapsed=data.elapsed;
+            Player.ConfigureIntegrity(data.maximum,data.integrity,data.protection);Player.RestoreSafeDodge(data.dodge);BuildRoom(false);
+            for(int i=0;i<2;i++)Channels[i].RestoreCharge(data.channels[i].charge,data.channels[i].remaining);
+            if(Objective!=null && Phase==TrialPhase.Cleared && Objective.Kind!=EncounterKind.Combat)
+            {for(int i=0;i<3;i++)Objective.TryActivate(i);Objective.TryExtract(true);
+                if(Objective.Kind==EncounterKind.Disconnect){coverObjects[ObjectiveDefinition.removableCover].SetActive(false);pairs[ObjectiveDefinition.localPair].Stop();}}
+            PanelOpen=false;Paused=true;ResetPreview();Input.Flush();return true;
         }
         void BuildRoom(bool combat)
         {
@@ -325,11 +348,11 @@ namespace NoSpark.StageA
         void ResolveRoom()
         {
             if (IsJourney && !Progress.TryResolve()) return;
-            if (IsJourney) journey.RoomResolved(this);
             RecordRoom("resuelta"); legacyPhase = TrialPhase.Cleared; StopHazards();
             if (Objective != null && Objective.Kind != EncounterKind.Combat)
                 foreach (var enemy in enemies) enemy.gameObject.SetActive(false);
             foreach (var c in Channels) c.Restore(); Player.FinishRoom();
+            if (IsJourney) journey.RoomResolved(this);
             if (IsJourney)
             {
                 Notify(RoomIndex == journey.RoomCount - 1
@@ -349,7 +372,7 @@ namespace NoSpark.StageA
         }
         public bool TryAdvanceAtExit()
         {
-            if (IsJourney && journey.BlocksSimulation(this)) return false;
+            if (IsJourney && (journey.BlocksSimulation(this) || !journey.CanAdvance(this))) return false;
             if (Paused || PanelOpen || !Player || Vector2.Distance(Player.Position, RoomLayout.Exit) >= 1.5f) return false;
             if (InCombat && Objective != null && Objective.TryExtract(true)) ResolveRoom();
             if (IsJourney && journey.BlocksSimulation(this)) return false;
@@ -396,6 +419,8 @@ namespace NoSpark.StageA
                 {
                     BuildRoom(false); OpenPlan(); Notify("Taller seguro: conservar, recuperar Chispa o cambiar Cruce/Borde. Cancelar no gasta la revisión; F confirma y continúa.");
                 }
+                else if (Phase == TrialPhase.Entry)
+                { donation.Recover(Channels); donation=new DonationState(); journey.DistrictEntered(this); BuildRoom(false);OpenPlan(); }
                 else StartRoom(RoomIndex);
                 return;
             }
@@ -522,7 +547,10 @@ namespace NoSpark.StageA
             if (!target.Alive || !InCombat) return;
             bool marked = target.Marked && hit.DirectPlayer;
             Vector2 origin = target.Position;
-            target.Damage(hit.Damage); // Always first, even when it kills the preparer.
+            var behaviour=target.GetComponent<EnemyBehaviour>();
+            float scale=behaviour && hit.Faction==Team.Player?behaviour.IncomingDamageScale(hit.HasOrigin?hit.Origin:Player.Position):1;
+            if(scale<=0)return;
+            target.Damage(hit.Damage * scale); // Always first, even when it kills the preparer.
             if (!hit.DirectPlayer) return; // Terminal damage cannot apply states, react, or activate channels.
             bool reacted = history.Reacted(hit.Execution, target.SpawnIndex);
             if (target.Alive && !reacted && hit.Effect == EffectKind.Chispa && target.Status.ResinRemaining > 0)
@@ -543,7 +571,7 @@ namespace NoSpark.StageA
                 if (target.TryConsumeMark(nearest != null))
                 {
                     ResolveHit(nearest, new HitInfo(hit.Execution, Team.Player, HitSource.SparkDischarge, 8,
-                        EffectKind.Neutro, hit.ChannelIndex, hit.Shape));
+                        EffectKind.Neutro, hit.ChannelIndex, hit.Shape, origin:origin));
                     totalJumps++; discharged = true;
                     FlashLine(origin, nearest.Position, StageVisuals.Cyan);
                 }
@@ -551,6 +579,7 @@ namespace NoSpark.StageA
             if (reacted || !target.Alive) return;
             switch (hit.Effect)
             {
+                case EffectKind.Brasa: target.ApplyBurn(); break;
                 case EffectKind.Escarcha: target.ApplyFrost(); break;
                 case EffectKind.Resina: target.ApplyResin(); break;
                 case EffectKind.Chispa:
@@ -619,11 +648,13 @@ namespace NoSpark.StageA
         public void Notify(string text) { Notice = text; noticeTime = 6; }
         public void FlashRing(Vector2 center, float radius, Color color)
         {
+            if(IsJourney && journey.ExternalLoadout && ReadableUI.ReduceFlashes)color.a=.35f;
             var go = new GameObject("Pulso visual"); go.transform.SetParent(RoomRoot, false);
             Visuals.Ring("Pulso", go.transform, center, radius, .065f, color, 15); flashes.Add(go); flashTimes.Add(.2f);
         }
         public void FlashBeam(Vector2 from, Vector2 to, float width, Color color)
         {
+            if(IsJourney && journey.ExternalLoadout && ReadableUI.ReduceFlashes)color.a=.35f;
             var go = new GameObject("Lanza · colisión instantánea"); go.transform.SetParent(RoomRoot, false);
             Visuals.Line("Trazo", go.transform, from, to, width, color, 15);
             Visuals.MakeSprite("Extremo", go.transform, from, Vector2.one * width, color, 15, true);

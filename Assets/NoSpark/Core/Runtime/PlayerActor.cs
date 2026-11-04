@@ -35,6 +35,8 @@ namespace NoSpark.StageA
             eyeRight = visual.MakeSprite("Ojo ámbar", transform, new Vector2(.19f, .72f), new Vector2(.11f, .07f), StageVisuals.Amber, 11);
             aim = visual.MakeSprite("Aguja / apuntado", transform, Vector2.right * .6f, new Vector2(.48f, .07f), StageVisuals.Copper, 12);
         }
+        int rhythmA,rhythmB;
+        public float CustomDodgeCooldown=-1;
         public void Tick(float dt, bool combat)
         {
             Integrity.Tick(dt); DodgeRemaining = Mathf.Max(0, DodgeRemaining - dt); needleCooldown = Mathf.Max(0, needleCooldown - dt);
@@ -44,7 +46,7 @@ namespace NoSpark.StageA
             if (session.Input.TakeDodge() && DodgeRemaining <= .00001f && !Dodging)
             {
                 dashDirection = session.Input.Move.sqrMagnitude > .01f ? session.Input.Move.normalized : Aim;
-                dashTime = session.Config.dodgeDuration; DodgeRemaining = session.Config.dodgeCooldown;
+                dashTime = session.Config.dodgeDuration; DodgeRemaining = CustomDodgeCooldown>0?CustomDodgeCooldown:session.Config.dodgeCooldown;
             }
             if (Dodging)
             {
@@ -59,7 +61,12 @@ namespace NoSpark.StageA
             {
                 needleCooldown = session.Config.needleInterval;
                 session.SpawnShot(Position, Aim, StageRules.U(session.Config.needleSpeed), StageRules.U(session.Config.needleRange),
-                    new HitInfo(session.NextExecution(), Team.Player, HitSource.Needle, session.Config.needleDamage));
+                    new HitInfo(session.NextExecution(), Team.Player, HitSource.Needle, session.Config.needleDamage, origin:Position));
+                if(session.IsJourney && session.journey.ExternalLoadout) {rhythmA=Mathf.Min(4,rhythmA+1);rhythmB=Mathf.Min(4,rhythmB+1);}
+            }
+            if(combat) {
+                if(session.Channels[0].Trigger==TriggerKind.Ritmo && rhythmA==4 && session.Channels[0].Remaining<=0 && session.Channels[0].Charge>=session.Channels[0].Cost && AbilityCaster.Cast(session,0))rhythmA=0;
+                if(session.Channels[1].Trigger==TriggerKind.Ritmo && rhythmB==4 && session.Channels[1].Remaining<=0 && session.Channels[1].Charge>=session.Channels[1].Cost && AbilityCaster.Cast(session,1))rhythmB=0;
             }
             cat.color = Invulnerable ? new Color(.45f, 1, 1, .6f) : Integrity.Protection > 0 ? new Color(1, .65f, .6f, .7f) : Color.white;
             eyeLeft.enabled = eyeRight.enabled = Aim.y < -.1f;
@@ -75,10 +82,12 @@ namespace NoSpark.StageA
             string source = hit.Source == HitSource.Arc ? "Arco de la red" : hit.Source == HitSource.EnemyMelee ? "Ataque enemigo" : "Proyectil enemigo";
             damageHistory.Enqueue($"{session.Elapsed:0.0}s · {source} · {before - Integrity.Value:0}");
             while (damageHistory.Count > 3) damageHistory.Dequeue();
-            if (Integrity.Value <= 0) session.Defeat();
+            if (Integrity.Value <= 0 && !(session.IsJourney && session.journey.TryPreventDeath(this))) session.Defeat();
         }
+        public void ConfigureIntegrity(float maximum,float value,float protection=0) { Integrity=new IntegrityState(maximum);Integrity.RestoreValue(value,protection); }
+        public void RestoreSafeDodge(float remaining){dashTime=0;DodgeRemaining=Mathf.Max(0,remaining);needleCooldown=0;rhythmA=rhythmB=0;}
         public void FinishRoom()
-        { dashTime = DodgeRemaining = needleCooldown = 0; }
+        { dashTime = DodgeRemaining = needleCooldown = 0; rhythmA=rhythmB=0; }
         public void Teleport(Vector2 position) { body.position = position; }
     }
 }

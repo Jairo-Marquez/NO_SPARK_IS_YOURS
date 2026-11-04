@@ -14,7 +14,7 @@ namespace NoSpark.StageA
             if (!channel.TrySpend())
             { session.Notify(channel.Remaining > 0 ? $"Canal {(index == 0 ? "A" : "B")}: recargando." : $"Canal {(index == 0 ? "A" : "B")}: falta carga."); return false; }
             Vector2 position = session.Player.Position;
-            var hit = new HitInfo(session.NextExecution(), Team.Player, HitSource.Channel, shape.Damage, channel.EffectiveEffect, index, channel.Shape);
+            var hit = new HitInfo(session.NextExecution(), Team.Player, HitSource.Channel, shape.Damage, channel.EffectiveEffect, index, channel.Shape, origin:position);
             switch (channel.Shape)
             {
                 case ShapeKind.Dardo:

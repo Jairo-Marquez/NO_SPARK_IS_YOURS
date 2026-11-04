@@ -33,6 +33,7 @@ namespace NoSpark.StageA
                 case TriggerKind.Manual: return .8f;
                 case TriggerKind.Paso: return 1.5f;
                 case TriggerKind.Aguja: return 1.2f;
+                case TriggerKind.Ritmo: return 1.5f;
                 default: throw new ArgumentOutOfRangeException(nameof(trigger));
             }
         }
@@ -44,6 +45,7 @@ namespace NoSpark.StageA
                 case EffectKind.Chispa: return 6;
                 case EffectKind.Escarcha: return 4;
                 case EffectKind.Resina: return 3;
+                case EffectKind.Brasa: return 4;
                 default: throw new ArgumentOutOfRangeException(nameof(effect));
             }
         }
@@ -55,6 +57,7 @@ namespace NoSpark.StageA
                 case TriggerKind.Manual: return "trigger.manual";
                 case TriggerKind.Paso: return "trigger.paso";
                 case TriggerKind.Aguja: return "trigger.aguja";
+                case TriggerKind.Ritmo: return "trigger.ritmo";
                 default: throw new ArgumentOutOfRangeException(nameof(kind));
             }
         }
@@ -77,6 +80,7 @@ namespace NoSpark.StageA
                 case EffectKind.Chispa: return "effect.chispa";
                 case EffectKind.Escarcha: return "effect.escarcha";
                 case EffectKind.Resina: return "effect.resina";
+                case EffectKind.Brasa: return "effect.brasa";
                 default: throw new ArgumentOutOfRangeException(nameof(kind));
             }
         }
@@ -86,6 +90,7 @@ namespace NoSpark.StageA
             {
                 case EffectKind.Chispa: return StageVisuals.Cyan;
                 case EffectKind.Escarcha: return StageVisuals.Frost;
+                case EffectKind.Brasa: return new Color(1,.42f,.16f);
                 case EffectKind.Resina: return new Color(.64f, .86f, .32f);
                 default: return StageVisuals.Amber;
             }

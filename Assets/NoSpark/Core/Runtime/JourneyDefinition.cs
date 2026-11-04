@@ -23,6 +23,14 @@ namespace NoSpark.Core
         public virtual void ReleaseRuntime() { }
         public virtual bool BlocksSimulation(StageASession session) => false;
         public virtual bool ExternalLoadout => false;
+        public virtual string WorkshopName => "Vivero · Taller seguro";
+        public virtual bool CanAdvance(StageASession session) => true;
+        public virtual bool ControlsRestart => false;
+        public virtual int[] ExtraWorkshops => new int[0];
+        public virtual int[] DistrictEntries => new int[0];
+        public virtual bool TryPreventDeath(PlayerActor player) => false;
+        public virtual void DistrictEntered(StageASession session) { }
+        public virtual float EnemyTempo => 1;
         public virtual float PlayerDamageScale(HitInfo hit) => 1;
         public abstract bool Validate(out string error);
     }

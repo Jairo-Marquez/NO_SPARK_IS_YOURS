@@ -17,6 +17,8 @@ namespace NoSpark.StageA
         float timer, recovery, dashRemaining, clock;
         public StatusEffects Status { get; } = new StatusEffects();
         readonly SparkMarkState sparkMark = new SparkMarkState();
+        float burn, burnTick;
+        public void ApplyBurn() { if(Alive){burn=3;if(burnTick<=0)burnTick=1;} }
         float maximum;
         int state;
         public float Health { get; private set; }
@@ -65,12 +67,14 @@ namespace NoSpark.StageA
         public void Tick(float dt)
         {
             if (!Alive || !session.InCombat) return;
-            clock += dt; Status.Tick(dt); sparkMark.Tick(dt);
+            clock += dt;
+            if(burn>0){float active=Mathf.Min(dt,burn);burn-=active;burnTick-=active;while(burnTick<=.0001f && Alive){burnTick+=1;Damage(3);}if(!Alive)return;}
+            Status.Tick(dt); sparkMark.Tick(dt);
             core.color = Marked ? StageVisuals.Cyan : Frosted ? StageVisuals.Frost : StageVisuals.Amber;
             sparkMarker.SetActive(Marked); frostMarker.SetActive(Frosted);
             resinMarker.SetActive(Status.ResinRemaining > 0);
             float speedFactor = behaviour && behaviour.IsGuardian ? Mathf.Max(.9f,1-Status.Slow) : 1 - Status.Slow;
-            if (behaviour) { behaviour.Tick(dt,speedFactor); return; }
+            if (behaviour) { behaviour.Tick(dt * (session.IsJourney ? session.journey.EnemyTempo : 1),speedFactor); return; }
             Vector2 toPlayer = session.Player.Position - Position;
             if (state == 1)
             {

@@ -47,28 +47,31 @@ namespace NoSpark.ViveroBeta
         void OnGUI()
         {
             if(!session || State==null)return;
-            int oldDepth=GUI.depth;Matrix4x4 old=GUI.matrix;GUI.matrix=Matrix4x4.Scale(new Vector3(Screen.width/1280f,Screen.height/720f,1));
-            GUI.depth=-1000;
-            if(!Overlay)
+            int oldDepth=GUI.depth;GUI.depth=-1000;
+            using(var ui=new ReadableUI())
             {
-                GUI.Box(new Rect(24,112,520,32),$"REMACHES {State.Money} · reserva {State.Reserve.Count}/6 · carga {State.Capacity:0} · regeneración {State.Regen:0}/s");
-                if(!session.InCombat && !State.Ended && GUI.Button(new Rect(900,112,330,32),"Build / decisiones de expedición"))Overlay=true;
-                foreach(var enemy in session.Enemies)if(enemy.kind==EnemyKind.Jardinero && enemy.Alive)GUI.Box(new Rect(550,112,330,32),$"JARDINERO · {enemy.Health:0}/3500");
-                if(session.Phase==TrialPhase.Finished){GUI.Box(new Rect(24,150,760,76),$"Premios base: {State.Earned}. Saldo descartado. R reinicia.\nRutas: "+string.Join(" / ",System.Array.ConvertAll(new[]{0,1,2,3,4,5,6},i=>State.Route(i)==1?"Flanqueo":"Directa")));}
-                GUI.depth=oldDepth;GUI.matrix=old;return;
+                if(!Overlay)
+                {
+                    GUI.Label(new Rect(12,104,ui.Width-24,48),$"Remaches {State.Money} · reserva {State.Reserve.Count}/6");
+                    if(!session.InCombat && !State.Ended && GUI.Button(new Rect(ui.Width-290,112,278,48),"Build y rutas"))Overlay=true;
+                }
+                else
+                {
+                    ReadableUI.Backdrop(new Rect(8,8,ui.Width-16,ui.Height-16));
+                    GUILayout.BeginArea(new Rect(20,16,ui.Width-40,ui.Height-32));
+                    scroll=GUILayout.BeginScrollView(scroll);
+                    ReadableUI.Title("EXPEDICIÓN · decisiones en pausa");
+                    GUILayout.Label($"{State.Money} remaches · reserva {State.Reserve.Count}/6 · {message}");
+                    if(State.OfferPending)DrawReward();
+                    DrawBuild();
+                    if(session.Phase==TrialPhase.Workshop)DrawShop();
+                    DrawRoutes();
+                    if(ReadableUI.Button("Confirmar decisiones y continuar"))
+                        if(!CloseDecisions())message="Falta resolver la oferta, elegir ruta o validar la build.";
+                    GUILayout.EndScrollView();GUILayout.EndArea();
+                }
             }
-            GUI.Box(new Rect(12,112,1256,492),"");
-            GUILayout.BeginArea(new Rect(28,124,1224,466));
-            scroll=GUILayout.BeginScrollView(scroll);
-            GUILayout.Label($"EXPEDICIÓN · {State.Money} remaches · reserva {State.Reserve.Count}/6 · {message}");
-            if(State.OfferPending)DrawReward();
-            DrawBuild();
-            if(session.Phase==TrialPhase.Workshop)DrawShop();
-            DrawRoutes();
-            GUILayout.Space(10);
-            if(GUILayout.Button(State.OfferPending?"Resuelve primero la oferta para continuar":"Confirmar decisiones y continuar",GUILayout.Height(34)))
-                if(!CloseDecisions())message="Falta resolver la oferta, elegir ruta o validar la build.";
-            GUILayout.EndScrollView();GUILayout.EndArea();GUI.depth=oldDepth;GUI.matrix=old;
+            GUI.depth=oldDepth;
         }
         void DrawReward()
         {
@@ -81,10 +84,10 @@ namespace NoSpark.ViveroBeta
             {
                 var choices=State.PieceOffer();for(int i=0;i<choices.Length;i++)if(GUILayout.Button($"Obtener {BetaState.Describe(choices[i])} → reserva"))Result(State.TakePiece(i,replaceReserve));
             }
-            GUILayout.BeginHorizontal();
+            GUILayout.BeginVertical();
             if(GUILayout.Button(State.EntryOffer?"Omitir efecto adicional":"Rechazar oferta completa · +8"))Result(State.ResolveOffer(false));
             if(!State.EntryOffer && GUILayout.Button(State.RelicOffer?"Reciclar una reliquia de la oferta · +10":"Reciclar una pieza de la oferta · +6"))Result(State.ResolveOffer(true));
-            GUILayout.EndHorizontal();
+            GUILayout.EndVertical();
         }
         void DrawBuild()
         {
@@ -93,30 +96,30 @@ namespace NoSpark.ViveroBeta
             {
                 var c=session.Channels[channel];
                 GUILayout.Label($"Canal {(channel==0?"A":"B")}: {c.Trigger} + {c.Shape} + {(c.Sealed?"SELLADO ("+c.Effect+")":c.Effect.ToString())} · coste {c.Cost:0} · recarga {c.Cooldown:0.0} · carga {c.Capacity:0}/{c.Regen:0}/s");
-                GUILayout.BeginHorizontal();for(int role=0;role<3;role++)
+                GUILayout.BeginVertical();for(int role=0;role<3;role++)
                 {
                     int index=channel*3+role;GUI.enabled=State.Equipped[index].Real && !(role==2 && Locked(channel));
                     if(GUILayout.Button("Reciclar "+State.Equipped[index].Name+" (+6)"))Result(State.RecycleEquipped(index,Locked(channel)));
-                }GUI.enabled=true;GUILayout.EndHorizontal();
+                }GUI.enabled=true;GUILayout.EndVertical();
             }
             for(int i=0;i<State.Reserve.Count;i++)
             {
-                var piece=State.Reserve[i];GUILayout.BeginHorizontal();GUILayout.Label($"Reserva {i+1}: {piece.RoleName} / {piece.Name}",GUILayout.Width(300));
+                var piece=State.Reserve[i];GUILayout.BeginVertical();GUILayout.Label($"Reserva {i+1}: {piece.RoleName} / {piece.Name}",GUILayout.ExpandWidth(true));
                 for(int channel=0;channel<2;channel++)
                 {
                     var before=State.Equipped[channel*3+(int)piece.Role];GUI.enabled=!(piece.Role==PieceRole.Effect && Locked(channel));
-                    if(GUILayout.Button($"{(channel==0?"A":"B")}: {before.Name} → {piece.Name}")) {Result(State.Equip(i,channel,Locked(channel)));GUI.enabled=true;GUILayout.EndHorizontal();return;}
+                    if(GUILayout.Button($"{(channel==0?"A":"B")}: {before.Name} → {piece.Name}")) {Result(State.Equip(i,channel,Locked(channel)));GUI.enabled=true;GUILayout.EndVertical();return;}
                 }
                 GUI.enabled=true;
-                if(GUILayout.Button("Reciclar +6")){Result(State.RecycleReserve(i));replaceReserve=-1;GUILayout.EndHorizontal();return;}
+                if(GUILayout.Button("Reciclar +6")){Result(State.RecycleReserve(i));replaceReserve=-1;GUILayout.EndVertical();return;}
                 if(GUILayout.Button(replaceReserve==i?"Sustituir ESTA reserva al obtener oferta":"Marcar reemplazo (+6 por la anterior)"))replaceReserve=i;
-                GUILayout.EndHorizontal();
+                GUILayout.EndVertical();
             }
             for(int i=0;i<3;i++)
             {
-                GUILayout.BeginHorizontal();GUILayout.Label($"Reliquia {i+1}: "+(State.Relics[i].HasValue?BetaState.RelicText(State.Relics[i].Value):"vacía"));
-                if(GUILayout.Button(relicSlot==i?"Destino seleccionado":"Seleccionar destino",GUILayout.Width(160)))relicSlot=i;
-                GUI.enabled=State.Relics[i].HasValue;if(GUILayout.Button("Reciclar +10",GUILayout.Width(140)))Result(State.RecycleRelic(i));GUI.enabled=true;GUILayout.EndHorizontal();
+                GUILayout.BeginVertical();GUILayout.Label($"Reliquia {i+1}: "+(State.Relics[i].HasValue?BetaState.RelicText(State.Relics[i].Value):"vacía"));
+                if(GUILayout.Button(relicSlot==i?"Destino seleccionado":"Seleccionar destino",GUILayout.ExpandWidth(true)))relicSlot=i;
+                GUI.enabled=State.Relics[i].HasValue;if(GUILayout.Button("Reciclar +10",GUILayout.ExpandWidth(true)))Result(State.RecycleRelic(i));GUI.enabled=true;GUILayout.EndVertical();
             }
         }
         void DrawShop()

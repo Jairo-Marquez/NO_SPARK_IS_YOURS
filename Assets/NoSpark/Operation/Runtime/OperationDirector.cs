@@ -1,0 +1,303 @@
+using System;
+using System.IO;
+using NoSpark.Core;
+using NoSpark.StageA;
+using NoSpark.ViveroBeta;
+using UnityEngine;
+namespace NoSpark.Operation
+{
+    public sealed class OperationDirector : MonoBehaviour
+    {
+        StageASession s;OperationJourney journey;OperationSaveStore store;
+        public OperationSave Save {get;private set;}=new OperationSave();
+        public BetaState State {get;private set;}=new BetaState{ExtendedCatalog=true};
+        public bool Overlay {get;private set;}=true;
+        public int District=>s!=null && s.RoomIndex>=8?1:0;
+        public string Message="";
+        string runId;int runShell;bool hub=true,loaded,loadError,restoring,resultCommitted;
+        static readonly Vector2[] ValvePoints={new Vector2(-4,2.8f),new Vector2(0,-2.8f),new Vector2(6,2.8f)};
+        readonly RaycastHit2D[] valveHits=new RaycastHit2D[64];
+        bool[] restoration=new bool[3];Vector2 scroll;int targetRelic,replacement=-1;
+        public void Built(StageASession session,OperationJourney definition)
+        {
+            s=session;journey=definition;
+            if(!loaded)
+            {
+                loaded=true;store=new OperationSaveStore(Path.Combine(Application.persistentDataPath,"NoSpark","operation-v1.json"));
+                try{Save=store.Read(out bool recovered);Message=recovered?"Guardado recuperado desde la copia anterior.":"Refugio · prepara la operación.";}
+                catch(Exception ex) when(ex is InvalidDataException || ex is IOException || ex is ArgumentException || ex is NotSupportedException){loadError=true;Message="No se sobrescribe el guardado: "+ex.Message;}
+                ReadableUI.TextScale=Save.textScale;ReadableUI.ReduceFlashes=Save.reduceFlashes;
+            }
+            if(s.RoomIndex==15)for(int i=0;i<3;i++)s.Visuals.Ring("Válvula segura "+(i+1),s.RoomRoot,ValvePoints[i],.45f,.12f,restoration[i]?StageVisuals.Cyan:StageVisuals.Copper,4,6);
+            if(restoring)return;
+            if(s.Phase==TrialPhase.Workshop){State.EnterWorkshop();Overlay=true;Message="Taller seguro · compras y una revisión de cesión.";SaveSafe();}
+            else State.LeaveWorkshop();
+            if(s.Phase==TrialPhase.Entry){Overlay=true;if(!hub)SaveSafe();}
+        }
+        public void ResetRun()
+        {
+            State=new BetaState{ExtendedCatalog=true,FoundryUnlocked=Save.profile.foundryRestored};
+            runId=Guid.NewGuid().ToString("N");runShell=Save.profile.shell;restoration=new bool[3];
+            hub=false;Overlay=true;resultCommitted=false;replacement=-1;scroll=Vector2.zero;
+        }
+        public bool UseStore(OperationSaveStore replacementStore)
+        {if(!hub || replacementStore==null)return false;store=replacementStore;Save=store.Read(out _);loadError=false;return true;}
+        public void StartOperation()
+        {
+            if(loadError)return;
+            s.NewTrial();s.Player.ConfigureIntegrity(Save.profile.Maximum,Save.profile.Maximum);
+            s.Player.CustomDodgeCooldown=runShell==1?.85f:-1;Apply();SaveSafe();
+            Message="Primera entrada: elige efecto adicional y ruta. Después confirma conservar o ceder en el bastidor.";
+        }
+        public void EnterFoundry()
+        {
+            State.BeginNextDistrict();Overlay=true;Message="Jardinero vencido. Efecto recuperado; build, integridad y remaches conservados. Decide de nuevo la cesión para Fundición.";
+        }
+        public void Resolved()
+        {
+            if(!State.PayAndOffer(s.RoomIndex%8))return;
+            if(s.Objective!=null && s.Objective.Kind==EncounterKind.Rescue)Save.profile.firstRescue=true;
+            if(s.RoomIndex%8==7 && State.Has(SupportRelic.Stitch))s.Player.Integrity.Heal(10);
+            Overlay=true;scroll=Vector2.zero;replacement=-1;
+            Message="Encuentro resuelto: compara y elige una opción. No hay pago por enemigos individuales.";SaveSafe();
+        }
+        public bool Apply()
+        {
+            if(s==null || s.Channels==null)return false;
+            float regen=runShell==2?State.Regen-2:State.Regen;
+            var channels=new ChannelState[2];
+            for(int i=0;i<2;i++)channels[i]=new ChannelState((TriggerKind)State.Equipped[i*3].Value,(ShapeKind)State.Equipped[i*3+1].Value,(EffectKind)State.Equipped[i*3+2].Value,State.Capacity,regen);
+            return s.TryApplyLoadout(channels);
+        }
+        int NextLocal=>s.Phase==TrialPhase.Entry?s.RoomIndex%8:s.Phase==TrialPhase.Workshop?4:Mathf.Min(7,s.RoomIndex%8+1);
+        bool Locked(int channel)=>s.Donation.Active && s.Donation.SourceChannel==channel;
+        public bool Continue()
+        {
+            if(State.OfferPending || State.Route(NextLocal)<0 || !Apply())return false;
+            Overlay=false;SaveSafe();if(s.Paused)s.TogglePause();s.Input.Flush();if(s.CanEdit)s.OpenPlan();return true;
+        }
+        void Update()
+        {
+            if(!s || !s.Player || Overlay || s.Paused || s.PanelOpen || s.RoomIndex!=15 || s.Phase!=TrialPhase.Cleared || State.OfferPending)return;
+            s.Notify("Campana vencida · abre las tres válvulas de cobre con E: "+Array.FindAll(restoration,v=>v).Length+"/3. Busca los hexágonos al norte y al sur.");
+            if(s.Input.InteractPressed)for(int i=0;i<3;i++)
+                if(!restoration[i] && Vector2.Distance(s.Player.Position,ValvePoints[i])<1.15f && StagePhysics.Visible(s.Player.Position,ValvePoints[i],valveHits))
+                {OpenRestoration(i);s.Visuals.Ring("ABIERTA",s.RoomRoot,ValvePoints[i],.55f,.1f,StageVisuals.Cyan,5,8);if(!Array.Exists(restoration,v=>!v))Overlay=true;break;}
+        }
+        void LateUpdate()
+        {
+            if(!s || !s.Player)return;
+            if(Overlay && s.PanelOpen)s.ClosePanel();
+            if(s.Phase==TrialPhase.Finished){Overlay=true;hub=false;}
+            if(s.Phase==TrialPhase.Defeated && !resultCommitted)
+            {
+                State.End();Save.run=null;resultCommitted=true;Write();Overlay=true;Message="Derrota: se pierden los remaches del intento. Se conservan los hitos permanentes.";
+            }
+        }
+        public bool SaveSafe()
+        {
+            if(loadError || restoring || hub || string.IsNullOrEmpty(runId))return false;
+            var checkpoint=s.CaptureSafeCheckpoint();if(checkpoint==null)return false;
+            Save.textScale=ReadableUI.TextScale;Save.reduceFlashes=ReadableUI.ReduceFlashes;
+            Save.run=new RunSave{id=runId,shell=runShell,session=checkpoint,economy=State.Capture(),restoration=(bool[])restoration.Clone(),refundBefore=State.RefundBefore,refundAfter=State.RefundAfter};
+            return Write();
+        }
+        bool Write()
+        {
+            if(loadError)return false;
+            try{store.Write(Save);return true;}
+            catch(Exception ex) when(ex is InvalidDataException || ex is IOException || ex is ArgumentException || ex is InvalidOperationException || ex is NotSupportedException || ex is UnauthorizedAccessException){Message="No se pudo guardar; conserva la sesión abierta. "+ex.Message;return false;}
+        }
+        public bool Resume()
+        {
+            var run=Save.run;if(loadError || run==null || !Save.Validate() || !BetaState.TryRestore(run.economy,out var economy))return false;
+            restoring=true;
+            try
+            {
+                State=economy;runId=run.id;runShell=run.shell;restoration=(bool[])run.restoration.Clone();
+                State.RefundBefore=run.refundBefore;State.RefundAfter=run.refundAfter;
+                if(!s.RestoreSafeCheckpoint(run.session))return false;
+                s.Player.CustomDodgeCooldown=runShell==1?.85f:-1;
+                hub=false;Overlay=true;Message="Expedición restaurada en pausa segura. Ofertas, rutas, tienda y cesión conservadas.";return true;
+            }
+            finally{restoring=false;}
+        }
+        public bool OpenRestoration(int index)
+        {
+            if(s.RoomIndex!=15 || s.Phase!=TrialPhase.Cleared || State.OfferPending || index<0 || index>=3 || restoration[index])return false;
+            restoration[index]=true;SaveSafe();return true;
+        }
+        public bool CompleteOperation()
+        {
+            if(s.RoomIndex!=15 || s.Phase!=TrialPhase.Cleared || State.OfferPending || Array.Exists(restoration,v=>!v))return false;
+            bool previousMilestone=Save.profile.foundryRestored;var previousRun=Save.run;
+            Save.profile.foundryRestored=true;Save.run=null;
+            if(!Write()){Save.profile.foundryRestored=previousMilestone;Save.run=previousRun;return false;}
+            s.Donation.Recover(s.Channels);s.ResetPreview();State.End();resultCommitted=true;
+            hub=true;Overlay=true;Message="Fundición restaurada. Custodia, Ritmo, Lanza y Brasa disponibles para próximos intentos.";return true;
+        }
+        void Result(bool ok){Message=ok?"Decisión aplicada.":"Sin cambios: revisa saldo, destino, casilla cedida o exclusión de reliquias.";if(ok){Apply();SaveSafe();}}
+        void OnApplicationQuit(){SaveSafe();}
+        void OnGUI()
+        {
+            if(!s || !s.Player)return;
+            int depth=GUI.depth;GUI.depth=-2000;
+            using(var ui=new ReadableUI())
+            {
+                if(!Overlay)
+                {
+                    GUI.Label(new Rect(12,104,ui.Width-24,48),$"{(District==0?"VIVERO":"FUNDICIÓN")} · remaches {State.Money} · {s.Donation.Law}/{s.Donation.Layout} · revisión {(s.Donation.RevisionUsed?"gastada":"disponible")}");
+                    if(!s.InCombat && GUI.Button(new Rect(ui.Width-270,112,258,48),"Decisiones / guardar"))Overlay=true;
+                    foreach(var enemy in s.Enemies)if(enemy.Alive && (enemy.kind==EnemyKind.Jardinero || enemy.kind==EnemyKind.Campana))GUI.Label(new Rect(12,112,ui.Width-24,48),$"{enemy.kind} · {enemy.Health:0}/3500 · busca la recuperación");
+                }
+                else
+                {
+                    ReadableUI.Backdrop(new Rect(8,8,ui.Width-16,ui.Height-16));
+                    GUILayout.BeginArea(new Rect(20,16,ui.Width-40,ui.Height-32));scroll=GUILayout.BeginScrollView(scroll);
+                    ReadableUI.Title(hub?"REFUGIO · NO SPARK IS YOURS":"ENCENDER LA FUNDICIÓN · pausa segura");
+                    GUILayout.Label(Message);
+                    if(hub)DrawHub();
+                    else if(s.Phase==TrialPhase.Defeated)
+                    {GUILayout.Label(s.Player.DamageHistory);if(ReadableUI.Button("Volver al refugio")){hub=true;Message="El perfil permanente se conserva.";}}
+                    else
+                    {
+                        GUILayout.Label($"{(District==0?"Vivero de cobre":"Fundición de barro")} · principal {Mathf.Min(7,s.RoomIndex%8+1)}/7 + guardián · {State.Money} remaches");
+                        if(State.OfferPending)DrawReward();
+                        DrawBuild();if(s.Phase==TrialPhase.Workshop)DrawShop();
+                        if(s.RoomIndex==15 && s.Phase==TrialPhase.Cleared)DrawRestoration();
+                        else DrawRoutes(ui.Width-60);
+                        if(s.RoomIndex!=15 || s.Phase!=TrialPhase.Cleared)
+                            if(ReadableUI.Button("Confirmar decisiones y continuar"))if(!Continue())Message="Resuelve la oferta y elige una ruta antes de continuar.";
+                        if(ReadableUI.Button("Guardar en este punto seguro"))Message=SaveSafe()?"Punto seguro guardado. Puedes cerrar y reanudar desde el refugio.":"Guardado no disponible aquí.";
+                        if(ReadableUI.Button("Guardar y volver al refugio"))if(SaveSafe()){hub=true;Message="Expedición suspendida. Reanudar conserva el mismo intento.";}
+                    }
+                    GUILayout.EndScrollView();GUILayout.EndArea();
+                }
+            }
+            GUI.depth=depth;
+        }
+        void DrawHub()
+        {
+            GUILayout.Label("Operación disponible: ENCENDER LA FUNDICIÓN\nVivero → Jardinero → Fundición → Campana → tres válvulas → refugio. La integridad y la build se conservan entre distritos. El taller aparece después del cuarto encuentro de cada distrito.");
+            GUILayout.Label($"Hitos permanentes: primer rescate {(Save.profile.firstRescue?"SÍ":"pendiente")} · Fundición restaurada {(Save.profile.foundryRestored?"SÍ":"pendiente")}");
+            string[] shells={"Remendadora · 100 integridad / 8 carga/s","Corredora · 80 integridad / esquiva cada 0,85s","Custodia · 120 integridad / 6 carga/s"};
+            for(int i=0;i<3;i++)
+            {
+                GUI.enabled=Save.profile.CanUse(i) && !loadError;
+                if(ReadableUI.Button((Save.profile.shell==i?"[SELECCIONADA] ":"")+shells[i])){Save.profile.Select(i);Write();}
+            }
+            GUI.enabled=!loadError;
+            if(Save.run!=null)
+            {
+                GUILayout.Label($"Intento suspendido: {(Save.run.session.room<8?"Vivero":"Fundición")} · encuentro {Save.run.session.room%8+1} · {Save.run.session.integrity:0} integridad · {Save.run.economy.money} remaches. Iniciar otra operación sustituye este intento; los hitos permanecen.");
+                if(ReadableUI.Button("REANUDAR expedición suspendida"))if(!Resume())Message="No se pudo restaurar el punto seguro; se conserva el archivo.";
+            }
+            if(ReadableUI.Button("INICIAR nueva operación (descarta el intento suspendido)"))StartOperation();
+            GUI.enabled=true;
+            GUILayout.Label("Futuras operaciones: Devolver el agua / Recuperar el Archivo / Abrir el Vivero / Interrumpir Quietud. Contenido no implementado. Acumuladora: bloqueada hasta restaurar Embalse.\nInvestigaciones: pendientes de aprobar acertijos y premios concretos; no se conceden recompensas simuladas.");
+            DrawOptions();
+        }
+        void DrawOptions()
+        {
+            if(ReadableUI.Button("Texto normal / grande / máximo")){ReadableUI.TextScale=ReadableUI.TextScale>=1.5f?1:ReadableUI.TextScale+.25f;Save.textScale=ReadableUI.TextScale;Write();}
+            if(ReadableUI.Button($"Ayuda daño recibido: {Save.damageHelp*100:0}% · cambiar")){Save.damageHelp=Save.damageHelp==1?.75f:Save.damageHelp==.75f?.5f:Save.damageHelp==.5f?.25f:1;Write();}
+            if(ReadableUI.Button($"Velocidad de ataques nuevos: {Save.enemyTempo*100:0}% · cambiar")){Save.enemyTempo=Save.enemyTempo==1?.9f:Save.enemyTempo==.9f?.8f:1;Write();}
+            if(ReadableUI.Button(ReadableUI.ReduceFlashes?"Destellos reducidos · cambiar":"Destellos normales · cambiar")){ReadableUI.ReduceFlashes=!ReadableUI.ReduceFlashes;Save.reduceFlashes=ReadableUI.ReduceFlashes;Write();}
+            GUILayout.Label("Controles: WASD mover · ratón apuntar · clic izquierdo aguja · espacio esquivar · clic derecho canal A · Q canal B · E interactuar/salir · F confirmar cesión · Tab bastidor · Esc pausa. Las decisiones detienen el tiempo; se hacen con botones, sin arrastrar. No hay sacudida de cámara. Reasignación completa y navegación con mando pendientes.");
+        }
+        void DrawReward()
+        {
+            ReadableUI.Title(State.EntryOffer?"EFECTO ADICIONAL INICIAL":State.RelicOffer?"ELIGE UNA RELIQUIA":"ELIGE UNA PIEZA");
+            if(State.RelicOffer){var choices=State.RelicChoices();for(int i=0;i<choices.Length;i++)if(ReadableUI.Button("Obtener → ranura "+(targetRelic+1)+" · "+BetaState.RelicText(choices[i])))Result(State.TakeRelic(i,targetRelic));}
+            else{var choices=State.PieceOffer();for(int i=0;i<choices.Length;i++)if(ReadableUI.Button("Obtener → reserva · "+BetaState.Describe(choices[i])))Result(State.TakePiece(i,replacement));}
+            if(ReadableUI.Button(State.EntryOffer?"Omitir efecto adicional (sin remaches)":"Rechazar la oferta completa · +8 remaches"))Result(State.ResolveOffer(false));
+            if(!State.EntryOffer && ReadableUI.Button("Reciclar una opción de la oferta · +"+(State.RelicOffer?10:6)))Result(State.ResolveOffer(true));
+        }
+        void DrawBuild()
+        {
+            ReadableUI.Title("BASTIDOR · reserva "+State.Reserve.Count+"/6");
+            for(int c=0;c<2;c++)
+            {
+                GUILayout.Label($"Canal {(c==0?"A":"B")} · {State.Equipped[c*3].Name} + {State.Equipped[c*3+1].Name} + {State.Equipped[c*3+2].Name}"+(Locked(c)?" · EFECTO CEDIDO PROTEGIDO":""));
+                for(int role=0;role<3;role++)
+                {int index=c*3+role;GUI.enabled=State.Equipped[index].Real && !(role==2 && Locked(c));if(ReadableUI.Button("Reciclar "+State.Equipped[index].Name+" · +6"))Result(State.RecycleEquipped(index,Locked(c)));GUI.enabled=true;}
+            }
+            for(int i=0;i<State.Reserve.Count;i++)
+            {
+                var p=State.Reserve[i];GUILayout.Label("RESERVA "+(i+1)+" · "+BetaState.Describe(p));
+                for(int c=0;c<2;c++)
+                {
+                    GUI.enabled=!(p.Role==PieceRole.Effect && Locked(c));
+                    if(ReadableUI.Button($"Equipar {(c==0?"A":"B")}: {State.Equipped[c*3+(int)p.Role].Name} → {p.Name}")){Result(State.Equip(i,c,Locked(c)));GUI.enabled=true;return;}
+                    GUI.enabled=true;
+                }
+                if(ReadableUI.Button("Reciclar reserva · +6")){Result(State.RecycleReserve(i));replacement=-1;return;}
+                if(ReadableUI.Button((replacement==i?"[DESTINO] ":"")+"Reemplazar esta reserva si está llena (recicla anterior +6)"))replacement=i;
+            }
+            for(int i=0;i<3;i++)
+            {
+                GUILayout.Label("RELIQUIA "+(i+1)+": "+(State.Relics[i].HasValue?BetaState.RelicText(State.Relics[i].Value):"vacía"));
+                if(ReadableUI.Button(targetRelic==i?"[DESTINO seleccionado]":"Elegir esta ranura como destino"))targetRelic=i;
+                GUI.enabled=State.Relics[i].HasValue;if(ReadableUI.Button("Reciclar reliquia · +10"))Result(State.RecycleRelic(i));GUI.enabled=true;
+            }
+        }
+        void DrawShop()
+        {
+            ReadableUI.Title("TALLER · saldo "+State.Money);
+            for(int i=0;i<4;i++)
+            {
+                GUI.enabled=!State.Sold[i] && State.Money>=30;
+                if(ReadableUI.Button("Comprar · 30 · "+BetaState.Describe(State.ShopPiece(i)))){State.BeginPurchase();bool ok=State.BuyPiece(i,replacement);State.EndPurchase(ok);Result(ok);}
+            }
+            GUI.enabled=!State.Sold[4] && State.Money>=55;
+            if(ReadableUI.Button("Comprar · 55 · "+BetaState.RelicText(State.ShopRelic))){State.BeginPurchase();bool ok=State.BuyRelic(targetRelic);State.EndPurchase(ok);Result(ok);}
+            GUI.enabled=!State.HealUsed && s.Player.Integrity.Value<s.Player.Integrity.Maximum && State.Money>=25;
+            if(ReadableUI.Button("Curar 30 integridad · 25 · una vez por distrito")){bool ok=State.BuyHeal();if(ok)s.Player.Integrity.Heal(30);Result(ok);}
+            GUI.enabled=State.Money>=15;if(ReadableUI.Button("Renovar cuatro piezas y reliquia · 15 (no repone cura)"))Result(State.Renew());GUI.enabled=true;
+            if(State.Has(SupportRelic.TrialChamber) && ReadableUI.Button("Cámara de ensayo · devolver última compra intacta")){if(State.TryRefund(out var previous)){State=previous;Result(true);}else Message="La compra ya fue modificada o no hay una compra retornable. No se devuelven cura ni renovación.";}
+            GUILayout.Label("Al continuar se abre el bastidor para conservar, recuperar o ceder Chispa / cambiar trazado. La revisión solo se consume al confirmar un cambio.");
+        }
+        void DrawRoutes(float width)
+        {
+            int local=NextLocal,global=District*8+local;
+            if(s.RoomIndex%8==7 && s.Phase==TrialPhase.Cleared){GUILayout.Label("Guardián resuelto. Confirma la oferta y pulsa E en la salida para entrar en Fundición conservando la build.");return;}
+            ReadableUI.Title("RUTA · elegir cierra la alternativa");
+            for(int r=0;r<(local==7?1:2);r++)
+            {
+                DrawPreview(global,r,width);
+                GUI.enabled=State.Route(local)<0;
+                if(ReadableUI.Button(State.Route(local)==r?"[RUTA CONFIRMADA]":"Elegir esta ruta y cerrar la otra")){Result(State.ChooseRoute(local,r));}
+                GUI.enabled=true;
+            }
+            if(local<7)
+            {
+                GUILayout.Label("POSICIÓN SIGUIENTE TRAS CONVERGER");
+                for(int r=0;r<(local+1==7?1:2);r++)DrawPreview(global+1,r,width);
+            }
+        }
+        void DrawPreview(int index,int route,float width)
+        {
+            var room=journey.Preview(index,route);var objective=journey.PreviewObjective(index,route);
+            GUILayout.Label($"{room.DisplayName} · {objective.kind}\nAmenazas: "+string.Join(", ",Array.ConvertAll(room.EnemyKinds,k=>k.ToString()))+$"\nPremio: {(index%8==2 || index%8==7?"reliquias":"piezas")} · trazado {s.PreviewLayout} · ley {s.PreviewLaw}");
+            Rect box=GUILayoutUtility.GetRect(Mathf.Min(600,width),180);ReadableUI.Backdrop(box);Color old=GUI.color;
+            Func<Vector2,Vector2> p=v=>new Vector2(box.x+(v.x+10)/20*box.width,box.y+(3.8f-v.y)/7.6f*box.height);
+            GUI.color=new Color(.45f,.5f,.5f);foreach(var c in room.Cover){Vector2 a=p(new Vector2(c.xMin,c.yMax));GUI.DrawTexture(new Rect(a.x,a.y,c.width/20*box.width,c.height/7.6f*box.height),Texture2D.whiteTexture);}
+            var nodes=room.Conductors(s.PreviewLayout);
+            for(int i=0;i<4;i+=2)
+            {
+                Vector2 a=p(nodes[i]),b=p(nodes[i+1]);Matrix4x4 m=GUI.matrix;GUI.color=objective.localPair==i/2?StageVisuals.Amber:StageVisuals.Cyan;
+                GUIUtility.RotateAroundPivot(Mathf.Atan2(b.y-a.y,b.x-a.x)*Mathf.Rad2Deg,a);GUI.DrawTexture(new Rect(a.x,a.y,Vector2.Distance(a,b),3),Texture2D.whiteTexture);GUI.matrix=m;
+            }
+            GUI.color=StageVisuals.Amber;foreach(var v in objective.interactions){var at=p(v);GUI.DrawTexture(new Rect(at.x-5,at.y-5,10,10),Texture2D.whiteTexture);}
+            GUI.color=old;
+        }
+        void DrawRestoration()
+        {
+            ReadableUI.Title("CAMPANA VENCIDA · RESTAURACIÓN");
+            GUILayout.Label("Las tres válvulas seguras abren la restauración. No se concede el hito antes de confirmar las tres. El distrito permanece sin amenazas.");
+            for(int i=0;i<3;i++)GUILayout.Label("Válvula segura "+(i+1)+(restoration[i]?" · ABIERTA":" · pendiente: E junto al hexágono de cobre"));
+            if(ReadableUI.Button("Volver al recinto seguro y abrir válvulas"))if(!Continue())Message="Resuelve primero la recompensa del guardián.";
+            if(ReadableUI.Button("Confirmar restauración y regresar al refugio"))if(!CompleteOperation())Message="Resuelve la oferta y abre las tres válvulas antes de restaurar.";
+        }
+    }
+}

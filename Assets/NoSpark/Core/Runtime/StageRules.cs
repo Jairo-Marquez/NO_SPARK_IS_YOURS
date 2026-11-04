@@ -4,13 +4,13 @@ using UnityEngine;
 
 namespace NoSpark.StageA
 {
-    public enum TriggerKind { Manual = 0, Paso = 1, Aguja = 2 }
+    public enum TriggerKind { Manual = 0, Paso = 1, Aguja = 2, Ritmo = 3 }
     public enum ShapeKind { Dardo = 0, Halo = 1, Abanico = 2, Lanza = 3 }
-    public enum EffectKind { Neutro = 0, Chispa = 1, Escarcha = 2, Resina = 3 }
+    public enum EffectKind { Neutro = 0, Chispa = 1, Escarcha = 2, Resina = 3, Brasa = 4 }
     public enum LayoutKind { Cruce, Borde }
     public enum Team { Player, Enemy, Environment }
     public enum HitSource { Needle, Channel, EnemyProjectile, EnemyMelee, SparkDischarge, Arc }
-    public enum EnemyKind { Podador, Artillero, Corredor, Sembrador, Nido, Jardinero, Brote }
+    public enum EnemyKind { Podador, Artillero, Corredor, Sembrador, Nido, Jardinero, Brote, Remachador, Escudero, Prensa, Campana }
     public enum TrialPhase { Entry, Combat, Workshop, Cleared, Defeated, Finished }
 
     public static class StageRules
@@ -35,9 +35,10 @@ namespace NoSpark.StageA
         public readonly int ChannelIndex; // -1 for basic attacks/environment; 0/1 for channel A/B.
         public readonly ShapeKind Shape;
         public readonly bool DonatedDevice;
+        public readonly Vector2 Origin;public readonly bool HasOrigin;
         public HitInfo(long execution, Team team, HitSource source, float damage, EffectKind effect = EffectKind.Neutro,
-            int channelIndex = -1, ShapeKind shape = ShapeKind.Dardo, bool donatedDevice = false)
-        { DonatedDevice=donatedDevice; Execution = execution; Faction = team; Source = source; Damage = damage; Effect = effect; ChannelIndex = channelIndex; Shape = shape; }
+            int channelIndex = -1, ShapeKind shape = ShapeKind.Dardo, bool donatedDevice = false, Vector2? origin = null)
+        { Origin=origin??Vector2.zero;HasOrigin=origin.HasValue; DonatedDevice=donatedDevice; Execution = execution; Faction = team; Source = source; Damage = damage; Effect = effect; ChannelIndex = channelIndex; Shape = shape; }
         public bool DirectPlayer => Faction == Team.Player && (Source == HitSource.Needle || Source == HitSource.Channel);
         public bool CanCharge => (Faction == Team.Player && (Source == HitSource.Needle || Source == HitSource.Channel)) ||
             (Faction == Team.Enemy && Source == HitSource.EnemyProjectile);
@@ -67,6 +68,7 @@ namespace NoSpark.StageA
             Charge -= Cost; Remaining = Cooldown; return true;
         }
         public void Restore() { Charge = Capacity; Remaining = 0; }
+        public void RestoreCharge(float charge,float remaining) { Charge=Math.Max(0,Math.Min(Capacity,charge));Remaining=Math.Max(0,remaining); }
     }
 
     public sealed class IntegrityState
@@ -77,6 +79,7 @@ namespace NoSpark.StageA
         public IntegrityState(float maximum) { Maximum = maximum; Value = maximum; }
         public void Tick(float dt) { Protection = Math.Max(0, Protection - dt); }
         public void Heal(float amount) { if(Value>0 && amount>0 && !float.IsNaN(amount)) Value=Math.Min(Maximum,Value+amount); }
+        public void RestoreValue(float value,float protection=0) { Value=Math.Max(0,Math.Min(Maximum,value));Protection=Math.Max(0,protection); }
         public bool TryDamage(float amount, bool dodgeInvulnerable = false)
         {
             if (dodgeInvulnerable || Protection > .00001f || Value <= 0 || amount <= 0 || float.IsNaN(amount)) return false;
@@ -135,6 +138,11 @@ namespace NoSpark.StageA
             if (target >= 0) channels[target].Sealed = true;
             if (changed) { Layout = layout; if (workshop) RevisionUsed = true; }
             return true;
+        }
+        public bool Restore(EffectKind law, LayoutKind layout, bool revision, ChannelState[] channels,int source=-1)
+        {
+            if(source>=0){if(channels==null || source>=channels.Length || channels[source].Effect!=law)return false;SourceChannel=source;}
+            if(!TryConfirm(law,layout,channels,false,out _))return false;RevisionUsed=revision;return true;
         }
         public void Recover(ChannelState[] channels)
         { foreach (var channel in channels) channel.Sealed = false; SourceChannel = -1; Law = EffectKind.Neutro; }

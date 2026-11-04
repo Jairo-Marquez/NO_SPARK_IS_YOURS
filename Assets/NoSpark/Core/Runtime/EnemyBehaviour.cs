@@ -6,5 +6,6 @@ namespace NoSpark.StageA {
   public virtual bool IsGuardian => false;
   public abstract void Initialize(StageASession session, EnemyActor actor);
   public abstract void Tick(float dt,float speed);
+  public virtual float IncomingDamageScale(Vector2 origin) => 1;
  }
 }
