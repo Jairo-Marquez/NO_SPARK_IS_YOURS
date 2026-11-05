@@ -1,0 +1,1489 @@
+{
+  "version": 1,
+  "base_commit": "225fd24193668b9d3a22681a7f5ea0f9d091c8ed",
+  "required_ids": [
+    "room_entry_gallery",
+    "room_label_hall",
+    "room_moving_stacks",
+    "room_index_crossing",
+    "room_copy_loom",
+    "room_seal_vault",
+    "room_echo_records",
+    "room_archivist_chamber",
+    "cover_stack_closed",
+    "cover_stack_open",
+    "cover_panel_moving",
+    "cover_panel_warning",
+    "interact_index_off",
+    "interact_index_on",
+    "interact_record_fragment",
+    "interact_record_complete",
+    "interact_switch_off",
+    "interact_switch_on",
+    "interact_archive_terminal",
+    "interact_exit_gate_closed",
+    "interact_exit_gate_open",
+    "enemy_archive_sentinel",
+    "enemy_echo_proxy",
+    "boss_archivist_idle",
+    "boss_archivist_attack",
+    "boss_archivist_exposed",
+    "effect_echo_wave",
+    "effect_projectile_trace",
+    "effect_record_restored",
+    "effect_archive_light",
+    "hud_record_progress",
+    "hud_cover_warning",
+    "hud_archive_query",
+    "refuge_projector_off",
+    "refuge_projector_on",
+    "refuge_record_display"
+  ],
+  "assets": [
+    {
+      "id": "room_entry_gallery",
+      "contractual": true,
+      "classification": "sprite_final_del_kit_piloto",
+      "category": "room",
+      "function": "Nave de tejido oscuro, nichos pareados y atril al fondo. Profundidad por zócalos y columnas.",
+      "visual_state": "arquitectura estática, sin peligros ni estados persistentes incorporados",
+      "dimensions": [
+        1280,
+        896
+      ],
+      "logical_grid": [
+        320,
+        224
+      ],
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "ppu": 128,
+      "border": null,
+      "resource_key": "NoSpark/H13Presentation/room_entry_gallery",
+      "path": "Assets/NoSpark/H13Presentation/Resources/NoSpark/H13Presentation/room_entry_gallery.png",
+      "alpha_bounds": [
+        36,
+        36,
+        1244,
+        804
+      ]
+    },
+    {
+      "id": "room_label_hall",
+      "contractual": true,
+      "classification": "sprite_final_del_kit_piloto",
+      "category": "room",
+      "function": "Bahías desplazadas, etiquetas colgantes, corredor quebrado y lámpara lateral.",
+      "visual_state": "arquitectura estática, sin peligros ni estados persistentes incorporados",
+      "dimensions": [
+        1280,
+        896
+      ],
+      "logical_grid": [
+        320,
+        224
+      ],
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "ppu": 128,
+      "border": null,
+      "resource_key": "NoSpark/H13Presentation/room_label_hall",
+      "path": "Assets/NoSpark/H13Presentation/Resources/NoSpark/H13Presentation/room_label_hall.png",
+      "alpha_bounds": [
+        36,
+        76,
+        1244,
+        836
+      ]
+    },
+    {
+      "id": "room_moving_stacks",
+      "contractual": true,
+      "classification": "sprite_final_del_kit_piloto",
+      "category": "room",
+      "function": "Cuatro bancos de estantes sobre raíles, crucero central vacío y soportes alternos.",
+      "visual_state": "arquitectura estática, sin peligros ni estados persistentes incorporados",
+      "dimensions": [
+        1280,
+        896
+      ],
+      "logical_grid": [
+        320,
+        224
+      ],
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "ppu": 128,
+      "border": null,
+      "resource_key": "NoSpark/H13Presentation/room_moving_stacks",
+      "path": "Assets/NoSpark/H13Presentation/Resources/NoSpark/H13Presentation/room_moving_stacks.png",
+      "alpha_bounds": [
+        44,
+        44,
+        1236,
+        820
+      ]
+    },
+    {
+      "id": "room_index_crossing",
+      "contractual": true,
+      "classification": "sprite_final_del_kit_piloto",
+      "category": "room",
+      "function": "Planta cruciforme, pedestal cuadrado de fichas y cuatro esquinas de columna.",
+      "visual_state": "arquitectura estática, sin peligros ni estados persistentes incorporados",
+      "dimensions": [
+        1280,
+        896
+      ],
+      "logical_grid": [
+        320,
+        224
+      ],
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "ppu": 128,
+      "border": null,
+      "resource_key": "NoSpark/H13Presentation/room_index_crossing",
+      "path": "Assets/NoSpark/H13Presentation/Resources/NoSpark/H13Presentation/room_index_crossing.png",
+      "alpha_bounds": [
+        52,
+        28,
+        1228,
+        836
+      ]
+    },
+    {
+      "id": "room_copy_loom",
+      "contractual": true,
+      "classification": "sprite_final_del_kit_piloto",
+      "category": "room",
+      "function": "Pórtico de hilos y placas en terraza, banco lateral y gran área frontal libre.",
+      "visual_state": "arquitectura estática, sin peligros ni estados persistentes incorporados",
+      "dimensions": [
+        1280,
+        896
+      ],
+      "logical_grid": [
+        320,
+        224
+      ],
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "ppu": 128,
+      "border": null,
+      "resource_key": "NoSpark/H13Presentation/room_copy_loom",
+      "path": "Assets/NoSpark/H13Presentation/Resources/NoSpark/H13Presentation/room_copy_loom.png",
+      "alpha_bounds": [
+        36,
+        36,
+        1240,
+        824
+      ]
+    },
+    {
+      "id": "room_seal_vault",
+      "contractual": true,
+      "classification": "sprite_final_del_kit_piloto",
+      "category": "room",
+      "function": "Recinto achaflanado con doble umbral, depósitos grabados y pilares defensivos.",
+      "visual_state": "arquitectura estática, sin peligros ni estados persistentes incorporados",
+      "dimensions": [
+        1280,
+        896
+      ],
+      "logical_grid": [
+        320,
+        224
+      ],
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "ppu": 128,
+      "border": null,
+      "resource_key": "NoSpark/H13Presentation/room_seal_vault",
+      "path": "Assets/NoSpark/H13Presentation/Resources/NoSpark/H13Presentation/room_seal_vault.png",
+      "alpha_bounds": [
+        48,
+        20,
+        1232,
+        844
+      ]
+    },
+    {
+      "id": "room_echo_records",
+      "contractual": true,
+      "classification": "sprite_final_del_kit_piloto",
+      "category": "room",
+      "function": "Anaqueles en media corona, nicho de proyección y mesas bajas en diagonal.",
+      "visual_state": "arquitectura estática, sin peligros ni estados persistentes incorporados",
+      "dimensions": [
+        1280,
+        896
+      ],
+      "logical_grid": [
+        320,
+        224
+      ],
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "ppu": 128,
+      "border": null,
+      "resource_key": "NoSpark/H13Presentation/room_echo_records",
+      "path": "Assets/NoSpark/H13Presentation/Resources/NoSpark/H13Presentation/room_echo_records.png",
+      "alpha_bounds": [
+        28,
+        28,
+        1252,
+        788
+      ]
+    },
+    {
+      "id": "room_archivist_chamber",
+      "contractual": true,
+      "classification": "sprite_final_del_kit_piloto",
+      "category": "room",
+      "function": "Boca escénica de archivo, tejidos altos, estrado de placas y coberturas alternas.",
+      "visual_state": "arquitectura estática, sin peligros ni estados persistentes incorporados",
+      "dimensions": [
+        1280,
+        896
+      ],
+      "logical_grid": [
+        320,
+        224
+      ],
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "ppu": 128,
+      "border": null,
+      "resource_key": "NoSpark/H13Presentation/room_archivist_chamber",
+      "path": "Assets/NoSpark/H13Presentation/Resources/NoSpark/H13Presentation/room_archivist_chamber.png",
+      "alpha_bounds": [
+        44,
+        16,
+        1236,
+        820
+      ]
+    },
+    {
+      "id": "cover_stack_closed",
+      "contractual": true,
+      "classification": "sprite_final_del_kit_piloto",
+      "category": "cover",
+      "function": "Cobertura de anaquel: hojas reunidas, paso visual cerrado.",
+      "visual_state": "cerrado",
+      "dimensions": [
+        512,
+        512
+      ],
+      "logical_grid": [
+        128,
+        128
+      ],
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "ppu": 128,
+      "border": null,
+      "resource_key": "NoSpark/H13Presentation/cover_stack_closed",
+      "path": "Assets/NoSpark/H13Presentation/Resources/NoSpark/H13Presentation/cover_stack_closed.png",
+      "alpha_bounds": [
+        48,
+        92,
+        464,
+        460
+      ]
+    },
+    {
+      "id": "cover_stack_open",
+      "contractual": true,
+      "classification": "sprite_final_del_kit_piloto",
+      "category": "cover",
+      "function": "Mismo bastidor: hojas separadas y centro transparente.",
+      "visual_state": "abierto",
+      "dimensions": [
+        512,
+        512
+      ],
+      "logical_grid": [
+        128,
+        128
+      ],
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "ppu": 128,
+      "border": null,
+      "resource_key": "NoSpark/H13Presentation/cover_stack_open",
+      "path": "Assets/NoSpark/H13Presentation/Resources/NoSpark/H13Presentation/cover_stack_open.png",
+      "alpha_bounds": [
+        48,
+        92,
+        464,
+        460
+      ]
+    },
+    {
+      "id": "cover_panel_moving",
+      "contractual": true,
+      "classification": "sprite_final_del_kit_piloto",
+      "category": "cover",
+      "function": "Panel móvil, marcas continuas de desplazamiento; no animado por el asset.",
+      "visual_state": "actividad",
+      "dimensions": [
+        512,
+        512
+      ],
+      "logical_grid": [
+        128,
+        128
+      ],
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "ppu": 128,
+      "border": null,
+      "resource_key": "NoSpark/H13Presentation/cover_panel_moving",
+      "path": "Assets/NoSpark/H13Presentation/Resources/NoSpark/H13Presentation/cover_panel_moving.png",
+      "alpha_bounds": [
+        44,
+        100,
+        468,
+        464
+      ]
+    },
+    {
+      "id": "cover_panel_warning",
+      "contractual": true,
+      "classification": "sprite_final_del_kit_piloto",
+      "category": "cover",
+      "function": "Aviso discontinuo sobre el mismo panel.",
+      "visual_state": "aviso previo",
+      "dimensions": [
+        512,
+        512
+      ],
+      "logical_grid": [
+        128,
+        128
+      ],
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "ppu": 128,
+      "border": null,
+      "resource_key": "NoSpark/H13Presentation/cover_panel_warning",
+      "path": "Assets/NoSpark/H13Presentation/Resources/NoSpark/H13Presentation/cover_panel_warning.png",
+      "alpha_bounds": [
+        44,
+        60,
+        468,
+        464
+      ]
+    },
+    {
+      "id": "cover_panel_recovery",
+      "contractual": false,
+      "classification": "sprite_final_del_kit_piloto",
+      "category": "cover",
+      "function": "Panel tras terminar movimiento; borde tenue, sin aviso activo.",
+      "visual_state": "recuperación",
+      "dimensions": [
+        512,
+        512
+      ],
+      "logical_grid": [
+        128,
+        128
+      ],
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "ppu": 128,
+      "border": null,
+      "resource_key": "NoSpark/H13Presentation/cover_panel_recovery",
+      "path": "Assets/NoSpark/H13Presentation/Resources/NoSpark/H13Presentation/cover_panel_recovery.png",
+      "alpha_bounds": [
+        44,
+        100,
+        468,
+        464
+      ]
+    },
+    {
+      "id": "interact_index_off",
+      "contractual": true,
+      "classification": "sprite_final_del_kit_piloto",
+      "category": "interaction",
+      "function": "Índice sin confirmar, visor con guion.",
+      "visual_state": "inactivo",
+      "dimensions": [
+        512,
+        512
+      ],
+      "logical_grid": [
+        128,
+        128
+      ],
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "ppu": 128,
+      "border": null,
+      "resource_key": "NoSpark/H13Presentation/interact_index_off",
+      "path": "Assets/NoSpark/H13Presentation/Resources/NoSpark/H13Presentation/interact_index_off.png",
+      "alpha_bounds": [
+        84,
+        108,
+        428,
+        444
+      ]
+    },
+    {
+      "id": "interact_index_on",
+      "contractual": true,
+      "classification": "sprite_final_del_kit_piloto",
+      "category": "interaction",
+      "function": "Índice confirmado, señal y testigo localizado.",
+      "visual_state": "activado por lógica real",
+      "dimensions": [
+        512,
+        512
+      ],
+      "logical_grid": [
+        128,
+        128
+      ],
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "ppu": 128,
+      "border": null,
+      "resource_key": "NoSpark/H13Presentation/interact_index_on",
+      "path": "Assets/NoSpark/H13Presentation/Resources/NoSpark/H13Presentation/interact_index_on.png",
+      "alpha_bounds": [
+        84,
+        108,
+        428,
+        444
+      ]
+    },
+    {
+      "id": "interact_record_fragment",
+      "contractual": true,
+      "classification": "sprite_final_del_kit_piloto",
+      "category": "interaction",
+      "function": "Fragmento con perfil incompleto y borde roto; no fija cantidad de fragmentos.",
+      "visual_state": "registro incompleto",
+      "dimensions": [
+        512,
+        512
+      ],
+      "logical_grid": [
+        128,
+        128
+      ],
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "ppu": 128,
+      "border": null,
+      "resource_key": "NoSpark/H13Presentation/interact_record_fragment",
+      "path": "Assets/NoSpark/H13Presentation/Resources/NoSpark/H13Presentation/interact_record_fragment.png",
+      "alpha_bounds": [
+        120,
+        80,
+        392,
+        444
+      ]
+    },
+    {
+      "id": "interact_record_complete",
+      "contractual": true,
+      "classification": "sprite_final_del_kit_piloto",
+      "category": "interaction",
+      "function": "Misma placa, documento completo y marca visible.",
+      "visual_state": "registro confirmado por gameplay",
+      "dimensions": [
+        512,
+        512
+      ],
+      "logical_grid": [
+        128,
+        128
+      ],
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "ppu": 128,
+      "border": null,
+      "resource_key": "NoSpark/H13Presentation/interact_record_complete",
+      "path": "Assets/NoSpark/H13Presentation/Resources/NoSpark/H13Presentation/interact_record_complete.png",
+      "alpha_bounds": [
+        120,
+        80,
+        392,
+        444
+      ]
+    },
+    {
+      "id": "interact_switch_off",
+      "contractual": true,
+      "classification": "sprite_final_del_kit_piloto",
+      "category": "interaction",
+      "function": "Palanca elevada a la izquierda; estado previo.",
+      "visual_state": "inactivo",
+      "dimensions": [
+        512,
+        512
+      ],
+      "logical_grid": [
+        128,
+        128
+      ],
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "ppu": 128,
+      "border": null,
+      "resource_key": "NoSpark/H13Presentation/interact_switch_off",
+      "path": "Assets/NoSpark/H13Presentation/Resources/NoSpark/H13Presentation/interact_switch_off.png",
+      "alpha_bounds": [
+        88,
+        112,
+        424,
+        424
+      ]
+    },
+    {
+      "id": "interact_switch_on",
+      "contractual": true,
+      "classification": "sprite_final_del_kit_piloto",
+      "category": "interaction",
+      "function": "Palanca a la derecha, testigo; mismo cuerpo.",
+      "visual_state": "activado por lógica real",
+      "dimensions": [
+        512,
+        512
+      ],
+      "logical_grid": [
+        128,
+        128
+      ],
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "ppu": 128,
+      "border": null,
+      "resource_key": "NoSpark/H13Presentation/interact_switch_on",
+      "path": "Assets/NoSpark/H13Presentation/Resources/NoSpark/H13Presentation/interact_switch_on.png",
+      "alpha_bounds": [
+        88,
+        112,
+        424,
+        424
+      ]
+    },
+    {
+      "id": "interact_archive_terminal",
+      "contractual": true,
+      "classification": "sprite_final_del_kit_piloto",
+      "category": "interaction",
+      "function": "Terminal de consulta con atril; sin pantalla de texto simulada.",
+      "visual_state": "disponible, no implica restauración",
+      "dimensions": [
+        512,
+        512
+      ],
+      "logical_grid": [
+        128,
+        128
+      ],
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "ppu": 128,
+      "border": null,
+      "resource_key": "NoSpark/H13Presentation/interact_archive_terminal",
+      "path": "Assets/NoSpark/H13Presentation/Resources/NoSpark/H13Presentation/interact_archive_terminal.png",
+      "alpha_bounds": [
+        76,
+        92,
+        436,
+        440
+      ]
+    },
+    {
+      "id": "interact_exit_gate_closed",
+      "contractual": true,
+      "classification": "sprite_final_del_kit_piloto",
+      "category": "interaction",
+      "function": "Puerta de salida cerrada, dos hojas reunidas.",
+      "visual_state": "cerrada",
+      "dimensions": [
+        512,
+        512
+      ],
+      "logical_grid": [
+        128,
+        128
+      ],
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "ppu": 128,
+      "border": null,
+      "resource_key": "NoSpark/H13Presentation/interact_exit_gate_closed",
+      "path": "Assets/NoSpark/H13Presentation/Resources/NoSpark/H13Presentation/interact_exit_gate_closed.png",
+      "alpha_bounds": [
+        44,
+        60,
+        468,
+        452
+      ]
+    },
+    {
+      "id": "interact_exit_gate_open",
+      "contractual": true,
+      "classification": "sprite_final_del_kit_piloto",
+      "category": "interaction",
+      "function": "Mismo dintel y jambas; abertura central clara.",
+      "visual_state": "abierta por lógica real",
+      "dimensions": [
+        512,
+        512
+      ],
+      "logical_grid": [
+        128,
+        128
+      ],
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "ppu": 128,
+      "border": null,
+      "resource_key": "NoSpark/H13Presentation/interact_exit_gate_open",
+      "path": "Assets/NoSpark/H13Presentation/Resources/NoSpark/H13Presentation/interact_exit_gate_open.png",
+      "alpha_bounds": [
+        44,
+        60,
+        468,
+        452
+      ]
+    },
+    {
+      "id": "enemy_archive_sentinel",
+      "contractual": true,
+      "classification": "sprite_final_del_kit_piloto",
+      "category": "enemy",
+      "function": "Propuesta visual de Centinela: visor de barrido y cuerpo protegido. No asigna ataques nuevos.",
+      "visual_state": "pose base",
+      "dimensions": [
+        512,
+        512
+      ],
+      "logical_grid": [
+        128,
+        128
+      ],
+      "pivot": [
+        0.5,
+        0.14
+      ],
+      "ppu": 128,
+      "border": null,
+      "resource_key": "NoSpark/H13Presentation/enemy_archive_sentinel",
+      "path": "Assets/NoSpark/H13Presentation/Resources/NoSpark/H13Presentation/enemy_archive_sentinel.png",
+      "alpha_bounds": [
+        60,
+        84,
+        416,
+        472
+      ]
+    },
+    {
+      "id": "enemy_echo_proxy",
+      "contractual": true,
+      "classification": "sprite_final_del_kit_piloto",
+      "category": "enemy",
+      "function": "Propuesta de réplica mecánica: doble contorno, máscara de placas, sin identidad nueva fijada.",
+      "visual_state": "pose base",
+      "dimensions": [
+        512,
+        512
+      ],
+      "logical_grid": [
+        128,
+        128
+      ],
+      "pivot": [
+        0.5,
+        0.14
+      ],
+      "ppu": 128,
+      "border": null,
+      "resource_key": "NoSpark/H13Presentation/enemy_echo_proxy",
+      "path": "Assets/NoSpark/H13Presentation/Resources/NoSpark/H13Presentation/enemy_echo_proxy.png",
+      "alpha_bounds": [
+        116,
+        72,
+        396,
+        464
+      ]
+    },
+    {
+      "id": "boss_archivist_idle",
+      "contractual": true,
+      "classification": "sprite_final_del_kit_piloto",
+      "category": "boss",
+      "function": "Guardián de silueta alta: corona de placas y brazos registradores. Diferente del habitante del refugio.",
+      "visual_state": "reposo / placas cerradas",
+      "dimensions": [
+        768,
+        768
+      ],
+      "logical_grid": [
+        192,
+        192
+      ],
+      "pivot": [
+        0.5,
+        0.1
+      ],
+      "ppu": 128,
+      "border": null,
+      "resource_key": "NoSpark/H13Presentation/boss_archivist_idle",
+      "path": "Assets/NoSpark/H13Presentation/Resources/NoSpark/H13Presentation/boss_archivist_idle.png",
+      "alpha_bounds": [
+        120,
+        56,
+        648,
+        740
+      ]
+    },
+    {
+      "id": "boss_archivist_attack",
+      "contractual": true,
+      "classification": "sprite_final_del_kit_piloto",
+      "category": "boss",
+      "function": "Brazos extendidos y lectores orientados; pose para actividad confirmada, sin patrón extra.",
+      "visual_state": "actividad de ataque",
+      "dimensions": [
+        768,
+        768
+      ],
+      "logical_grid": [
+        192,
+        192
+      ],
+      "pivot": [
+        0.5,
+        0.1
+      ],
+      "ppu": 128,
+      "border": null,
+      "resource_key": "NoSpark/H13Presentation/boss_archivist_attack",
+      "path": "Assets/NoSpark/H13Presentation/Resources/NoSpark/H13Presentation/boss_archivist_attack.png",
+      "alpha_bounds": [
+        44,
+        56,
+        724,
+        740
+      ]
+    },
+    {
+      "id": "boss_archivist_exposed",
+      "contractual": true,
+      "classification": "sprite_final_del_kit_piloto",
+      "category": "boss",
+      "function": "Placas separadas revelan el centro. Solo para vulnerabilidad confirmada; no establece ventana nueva.",
+      "visual_state": "expuesto",
+      "dimensions": [
+        768,
+        768
+      ],
+      "logical_grid": [
+        192,
+        192
+      ],
+      "pivot": [
+        0.5,
+        0.1
+      ],
+      "ppu": 128,
+      "border": null,
+      "resource_key": "NoSpark/H13Presentation/boss_archivist_exposed",
+      "path": "Assets/NoSpark/H13Presentation/Resources/NoSpark/H13Presentation/boss_archivist_exposed.png",
+      "alpha_bounds": [
+        120,
+        56,
+        648,
+        740
+      ]
+    },
+    {
+      "id": "effect_echo_wave",
+      "contractual": true,
+      "classification": "sprite_final_del_kit_piloto",
+      "category": "effect",
+      "function": "Eco de doble contorno, capa localizada.",
+      "visual_state": "pulso",
+      "dimensions": [
+        512,
+        512
+      ],
+      "logical_grid": [
+        128,
+        128
+      ],
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "ppu": 128,
+      "border": null,
+      "resource_key": "NoSpark/H13Presentation/effect_echo_wave",
+      "path": "Assets/NoSpark/H13Presentation/Resources/NoSpark/H13Presentation/effect_echo_wave.png",
+      "alpha_bounds": [
+        88,
+        76,
+        340,
+        436
+      ]
+    },
+    {
+      "id": "effect_projectile_trace",
+      "contractual": true,
+      "classification": "sprite_final_del_kit_piloto",
+      "category": "effect",
+      "function": "Rastro direccional de tiro; sin definir daño, alcance ni trayectoria nueva.",
+      "visual_state": "rastro",
+      "dimensions": [
+        512,
+        512
+      ],
+      "logical_grid": [
+        128,
+        128
+      ],
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "ppu": 128,
+      "border": null,
+      "resource_key": "NoSpark/H13Presentation/effect_projectile_trace",
+      "path": "Assets/NoSpark/H13Presentation/Resources/NoSpark/H13Presentation/effect_projectile_trace.png",
+      "alpha_bounds": [
+        52,
+        220,
+        456,
+        312
+      ]
+    },
+    {
+      "id": "effect_record_restored",
+      "contractual": true,
+      "classification": "sprite_final_del_kit_piloto",
+      "category": "effect",
+      "function": "Confirmación de registro recuperado; después del evento real.",
+      "visual_state": "confirmación",
+      "dimensions": [
+        512,
+        512
+      ],
+      "logical_grid": [
+        128,
+        128
+      ],
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "ppu": 128,
+      "border": null,
+      "resource_key": "NoSpark/H13Presentation/effect_record_restored",
+      "path": "Assets/NoSpark/H13Presentation/Resources/NoSpark/H13Presentation/effect_record_restored.png",
+      "alpha_bounds": [
+        68,
+        72,
+        440,
+        444
+      ]
+    },
+    {
+      "id": "effect_archive_light",
+      "contractual": true,
+      "classification": "sprite_final_del_kit_piloto",
+      "category": "effect",
+      "function": "Máscara de luz de lectura localizada. Aplicar alpha bajo; decoración sin peligro.",
+      "visual_state": "luz, usar alpha 0.10–0.22",
+      "dimensions": [
+        512,
+        512
+      ],
+      "logical_grid": [
+        128,
+        128
+      ],
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "ppu": 128,
+      "border": null,
+      "resource_key": "NoSpark/H13Presentation/effect_archive_light",
+      "path": "Assets/NoSpark/H13Presentation/Resources/NoSpark/H13Presentation/effect_archive_light.png",
+      "alpha_bounds": [
+        64,
+        76,
+        448,
+        456
+      ]
+    },
+    {
+      "id": "hud_record_progress",
+      "contractual": true,
+      "classification": "sprite_final_del_kit_piloto",
+      "category": "hud",
+      "function": "Marco vacío para progreso real de registros; sin cifra ni total inventado.",
+      "visual_state": "sin datos horneados",
+      "dimensions": [
+        1024,
+        512
+      ],
+      "logical_grid": [
+        256,
+        128
+      ],
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "ppu": 128,
+      "border": [
+        56,
+        56,
+        56,
+        56
+      ],
+      "resource_key": "NoSpark/H13Presentation/hud_record_progress",
+      "path": "Assets/NoSpark/H13Presentation/Resources/NoSpark/H13Presentation/hud_record_progress.png",
+      "alpha_bounds": [
+        12,
+        16,
+        1012,
+        496
+      ]
+    },
+    {
+      "id": "hud_cover_warning",
+      "contractual": true,
+      "classification": "sprite_final_del_kit_piloto",
+      "category": "hud",
+      "function": "Aviso con forma triangular y signo de atención; no solo color.",
+      "visual_state": "advertencia",
+      "dimensions": [
+        512,
+        512
+      ],
+      "logical_grid": [
+        128,
+        128
+      ],
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "ppu": 128,
+      "border": null,
+      "resource_key": "NoSpark/H13Presentation/hud_cover_warning",
+      "path": "Assets/NoSpark/H13Presentation/Resources/NoSpark/H13Presentation/hud_cover_warning.png",
+      "alpha_bounds": [
+        56,
+        52,
+        456,
+        460
+      ]
+    },
+    {
+      "id": "hud_archive_query",
+      "contractual": true,
+      "classification": "sprite_final_del_kit_piloto",
+      "category": "hud",
+      "function": "Consulta visual: placa abierta y lupa. El texto lo aporta CELULAR.",
+      "visual_state": "consulta",
+      "dimensions": [
+        512,
+        512
+      ],
+      "logical_grid": [
+        128,
+        128
+      ],
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "ppu": 128,
+      "border": null,
+      "resource_key": "NoSpark/H13Presentation/hud_archive_query",
+      "path": "Assets/NoSpark/H13Presentation/Resources/NoSpark/H13Presentation/hud_archive_query.png",
+      "alpha_bounds": [
+        56,
+        52,
+        456,
+        460
+      ]
+    },
+    {
+      "id": "refuge_projector_off",
+      "contractual": true,
+      "classification": "sprite_final_del_kit_piloto",
+      "category": "refuge",
+      "function": "Proyector físico, lente oscura y estado previo.",
+      "visual_state": "sin restauración confirmada",
+      "dimensions": [
+        512,
+        512
+      ],
+      "logical_grid": [
+        128,
+        128
+      ],
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "ppu": 128,
+      "border": null,
+      "resource_key": "NoSpark/H13Presentation/refuge_projector_off",
+      "path": "Assets/NoSpark/H13Presentation/Resources/NoSpark/H13Presentation/refuge_projector_off.png",
+      "alpha_bounds": [
+        72,
+        104,
+        456,
+        448
+      ]
+    },
+    {
+      "id": "refuge_projector_on",
+      "contractual": true,
+      "classification": "sprite_final_del_kit_piloto",
+      "category": "refuge",
+      "function": "Mismo proyector, lente y testigo activos. Usar únicamente tras hito confirmado.",
+      "visual_state": "servicio restaurado confirmado",
+      "dimensions": [
+        512,
+        512
+      ],
+      "logical_grid": [
+        128,
+        128
+      ],
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "ppu": 128,
+      "border": null,
+      "resource_key": "NoSpark/H13Presentation/refuge_projector_on",
+      "path": "Assets/NoSpark/H13Presentation/Resources/NoSpark/H13Presentation/refuge_projector_on.png",
+      "alpha_bounds": [
+        72,
+        104,
+        496,
+        448
+      ]
+    },
+    {
+      "id": "refuge_record_display",
+      "contractual": true,
+      "classification": "sprite_final_del_kit_piloto",
+      "category": "refuge",
+      "function": "Balda de registros y atril; mostrar según registros persistentes reales.",
+      "visual_state": "exposición de registros confirmados",
+      "dimensions": [
+        512,
+        512
+      ],
+      "logical_grid": [
+        128,
+        128
+      ],
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "ppu": 128,
+      "border": null,
+      "resource_key": "NoSpark/H13Presentation/refuge_record_display",
+      "path": "Assets/NoSpark/H13Presentation/Resources/NoSpark/H13Presentation/refuge_record_display.png",
+      "alpha_bounds": [
+        60,
+        96,
+        456,
+        448
+      ]
+    },
+    {
+      "id": "module_floor_stone",
+      "contractual": false,
+      "classification": "sprite_final_del_kit_piloto",
+      "category": "module",
+      "function": "Suelo repetible de bajo contraste; sin significado de peligro.",
+      "visual_state": "estático",
+      "dimensions": [
+        512,
+        512
+      ],
+      "logical_grid": [
+        128,
+        128
+      ],
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "ppu": 128,
+      "border": null,
+      "resource_key": "NoSpark/H13Presentation/module_floor_stone",
+      "path": "Assets/NoSpark/H13Presentation/Resources/NoSpark/H13Presentation/module_floor_stone.png",
+      "alpha_bounds": [
+        0,
+        0,
+        512,
+        512
+      ]
+    },
+    {
+      "id": "module_floor_runner",
+      "contractual": false,
+      "classification": "sprite_final_del_kit_piloto",
+      "category": "module",
+      "function": "Corredor de tejido, repetible verticalmente, sin colisión.",
+      "visual_state": "estático",
+      "dimensions": [
+        512,
+        512
+      ],
+      "logical_grid": [
+        128,
+        128
+      ],
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "ppu": 128,
+      "border": null,
+      "resource_key": "NoSpark/H13Presentation/module_floor_runner",
+      "path": "Assets/NoSpark/H13Presentation/Resources/NoSpark/H13Presentation/module_floor_runner.png",
+      "alpha_bounds": [
+        0,
+        0,
+        512,
+        512
+      ]
+    },
+    {
+      "id": "module_wall_shelf",
+      "contractual": false,
+      "classification": "sprite_final_del_kit_piloto",
+      "category": "module",
+      "function": "Pared con anaquel; profundidad al perímetro.",
+      "visual_state": "estático",
+      "dimensions": [
+        512,
+        512
+      ],
+      "logical_grid": [
+        128,
+        128
+      ],
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "ppu": 128,
+      "border": null,
+      "resource_key": "NoSpark/H13Presentation/module_wall_shelf",
+      "path": "Assets/NoSpark/H13Presentation/Resources/NoSpark/H13Presentation/module_wall_shelf.png",
+      "alpha_bounds": [
+        28,
+        108,
+        484,
+        396
+      ]
+    },
+    {
+      "id": "module_column",
+      "contractual": false,
+      "classification": "sprite_final_del_kit_piloto",
+      "category": "module",
+      "function": "Columna compacta con cara iluminada y zócalo; emparejar con colisión real.",
+      "visual_state": "estático",
+      "dimensions": [
+        512,
+        512
+      ],
+      "logical_grid": [
+        128,
+        128
+      ],
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "ppu": 128,
+      "border": null,
+      "resource_key": "NoSpark/H13Presentation/module_column",
+      "path": "Assets/NoSpark/H13Presentation/Resources/NoSpark/H13Presentation/module_column.png",
+      "alpha_bounds": [
+        128,
+        40,
+        424,
+        456
+      ]
+    },
+    {
+      "id": "module_low_shelf",
+      "contractual": false,
+      "classification": "sprite_final_del_kit_piloto",
+      "category": "module",
+      "function": "Estantería baja reutilizable para cobertura confirmada o decoración.",
+      "visual_state": "estático",
+      "dimensions": [
+        512,
+        512
+      ],
+      "logical_grid": [
+        128,
+        128
+      ],
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "ppu": 128,
+      "border": null,
+      "resource_key": "NoSpark/H13Presentation/module_low_shelf",
+      "path": "Assets/NoSpark/H13Presentation/Resources/NoSpark/H13Presentation/module_low_shelf.png",
+      "alpha_bounds": [
+        48,
+        164,
+        468,
+        380
+      ]
+    },
+    {
+      "id": "detail_engraved_plate",
+      "contractual": false,
+      "classification": "sprite_final_del_kit_piloto",
+      "category": "detail",
+      "function": "Placa grabada abstracta, sin alfabeto ni historia canónica.",
+      "visual_state": "estático",
+      "dimensions": [
+        512,
+        512
+      ],
+      "logical_grid": [
+        128,
+        128
+      ],
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "ppu": 128,
+      "border": null,
+      "resource_key": "NoSpark/H13Presentation/detail_engraved_plate",
+      "path": "Assets/NoSpark/H13Presentation/Resources/NoSpark/H13Presentation/detail_engraved_plate.png",
+      "alpha_bounds": [
+        52,
+        104,
+        460,
+        408
+      ]
+    },
+    {
+      "id": "detail_fabric_label",
+      "contractual": false,
+      "classification": "sprite_final_del_kit_piloto",
+      "category": "detail",
+      "function": "Etiqueta de tela; detalle periférico de lectura, sin texto minúsculo.",
+      "visual_state": "estático",
+      "dimensions": [
+        512,
+        512
+      ],
+      "logical_grid": [
+        128,
+        128
+      ],
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "ppu": 128,
+      "border": null,
+      "resource_key": "NoSpark/H13Presentation/detail_fabric_label",
+      "path": "Assets/NoSpark/H13Presentation/Resources/NoSpark/H13Presentation/detail_fabric_label.png",
+      "alpha_bounds": [
+        120,
+        76,
+        392,
+        436
+      ]
+    },
+    {
+      "id": "detail_route_inlay",
+      "contractual": false,
+      "classification": "sprite_final_del_kit_piloto",
+      "category": "detail",
+      "function": "Incrustación de orientación; sin abrir ni escoger rutas.",
+      "visual_state": "estático",
+      "dimensions": [
+        512,
+        512
+      ],
+      "logical_grid": [
+        128,
+        128
+      ],
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "ppu": 128,
+      "border": null,
+      "resource_key": "NoSpark/H13Presentation/detail_route_inlay",
+      "path": "Assets/NoSpark/H13Presentation/Resources/NoSpark/H13Presentation/detail_route_inlay.png",
+      "alpha_bounds": [
+        232,
+        60,
+        280,
+        444
+      ]
+    },
+    {
+      "id": "effect_record_recovery",
+      "contractual": false,
+      "classification": "sprite_final_del_kit_piloto",
+      "category": "effect",
+      "function": "Fase de aproximación visual de placas; no duplica registros.",
+      "visual_state": "recuperación previa a confirmación",
+      "dimensions": [
+        512,
+        512
+      ],
+      "logical_grid": [
+        128,
+        128
+      ],
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "ppu": 128,
+      "border": null,
+      "resource_key": "NoSpark/H13Presentation/effect_record_recovery",
+      "path": "Assets/NoSpark/H13Presentation/Resources/NoSpark/H13Presentation/effect_record_recovery.png",
+      "alpha_bounds": [
+        108,
+        136,
+        404,
+        376
+      ]
+    },
+    {
+      "id": "effect_archivist_victory",
+      "contractual": false,
+      "classification": "sprite_final_del_kit_piloto",
+      "category": "effect",
+      "function": "Placas liberadas y doble contorno al vencer, sin cinemática ni recompensa nueva.",
+      "visual_state": "victoria confirmada",
+      "dimensions": [
+        512,
+        512
+      ],
+      "logical_grid": [
+        128,
+        128
+      ],
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "ppu": 128,
+      "border": null,
+      "resource_key": "NoSpark/H13Presentation/effect_archivist_victory",
+      "path": "Assets/NoSpark/H13Presentation/Resources/NoSpark/H13Presentation/effect_archivist_victory.png",
+      "alpha_bounds": [
+        68,
+        124,
+        444,
+        420
+      ]
+    },
+    {
+      "id": "cover_warning_zone",
+      "contractual": false,
+      "classification": "sprite_final_del_kit_piloto",
+      "category": "warning",
+      "function": "Plantilla de área de aviso. El negro es placa legible; calibrar su huella y alpha al peligro real.",
+      "visual_state": "aviso previo",
+      "dimensions": [
+        512,
+        512
+      ],
+      "logical_grid": [
+        128,
+        128
+      ],
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "ppu": 128,
+      "border": null,
+      "resource_key": "NoSpark/H13Presentation/cover_warning_zone",
+      "path": "Assets/NoSpark/H13Presentation/Resources/NoSpark/H13Presentation/cover_warning_zone.png",
+      "alpha_bounds": [
+        48,
+        136,
+        464,
+        380
+      ]
+    }
+  ]
+}

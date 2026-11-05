@@ -22,6 +22,19 @@ namespace NoSpark.Operation
         int CompletedMask {get;}
     }
 
+    // Scene-owned Archive implementation. Operation does not depend on the H13 assembly.
+    public interface IArchiveGameplay
+    {
+        ComparisonScenario Scenario(ArchiveProgress progress,int slot);
+        void Dress(StageASession session,ArchiveProgress progress,int slot);
+        void ConfigureEnemy(EnemyActor actor);
+        void Tick(StageASession session,float dt);
+        bool Interact(StageASession session);
+        bool Ready(StageASession session);
+        int CompletedMask {get;}
+        bool AtRecordStation(StageASession session,bool returning);
+    }
+
     [CreateAssetMenu(menuName="NO SPARK IS YOURS/Operación/Encender la Fundición")]
     public sealed class OperationJourney : JourneyDefinition
     {
@@ -30,10 +43,13 @@ namespace NoSpark.Operation
         public CampaignOperation Operation {get;internal set;}
         internal ILivingReservoir Living => Director?Director.GetComponent(typeof(ILivingReservoir)) as ILivingReservoir:null;
         internal LivingRoute RoutePlan {get;set;}
+        internal IArchiveGameplay Archive => Director?Director.GetComponent(typeof(IArchiveGameplay)) as IArchiveGameplay:null;
+        bool IsArchive=>Operation==CampaignOperation.Archive;
+        bool InArchive(int room)=>IsArchive && room>=ArchiveProgress.FirstRoom;
         bool Standard(int room)=>Reservoir && RoutePlan.Active && room>=8 && room<LivingRoute.BossRoom;
-        public override bool CanResolveCombat(StageASession s)=>!Standard(s.RoomIndex) || Living.Ready(s);
-        public override void TickRoom(StageASession s,float dt){if(Standard(s.RoomIndex))Living.Tick(s,dt);}
-        public override bool TryRoomInteraction(StageASession s)=>Standard(s.RoomIndex) && Living.Interact(s);
+        public override bool CanResolveCombat(StageASession s)=>InArchive(s.RoomIndex)?Archive.Ready(s):!Standard(s.RoomIndex) || Living.Ready(s);
+        public override void TickRoom(StageASession s,float dt){if(InArchive(s.RoomIndex))Archive.Tick(s,dt);else if(Standard(s.RoomIndex))Living.Tick(s,dt);}
+        public override bool TryRoomInteraction(StageASession s)=>InArchive(s.RoomIndex)?Archive.Interact(s):Standard(s.RoomIndex) && Living.Interact(s);
         bool Reservoir => Operation==CampaignOperation.Reservoir;
         public ComparisonScenario[] foundryDirect,foundryFlank;
         public EncounterDefinition[] foundryObjectives,foundryFlankObjectives;
@@ -48,21 +64,22 @@ namespace NoSpark.Operation
         public override bool ExternalLoadout=>true;
         public override bool ExtendedLaws=>true;
         public override string CombatNotice(StageASession session) =>
+            InArchive(session.RoomIndex)?session.RoomName+" · busca los controles señalados.":
             Reservoir && session.RoomIndex==RoomCount-1
                 ?"Bomba madre · usa los contrafuertes. Busca la abertura del anillo."
                 :Standard(session.RoomIndex)?session.RoomName+" · acércate a los controles marcados.":base.CombatNotice(session);
         public override bool AllowsResinLaw=>Director && Director.Save.profile.reservoirRestored;
-        public override string WorkshopName=>Director!=null && Director.District==1?"Fundición · Taller seguro":"Vivero · Taller seguro";
+        public override string WorkshopName=>Director!=null && Director.District==1?(IsArchive?"Archivo · Taller seguro":"Fundición · Taller seguro"):"Vivero · Taller seguro";
         public override bool ControlsRestart=>true;
         public override bool CanAdvance(StageASession session)=>Reservoir?session.RoomIndex!=RoomCount-1:session.RoomIndex!=15;
-        public override string Introduction=>Reservoir?"Devolver el agua · Vivero → Embalse suspendido.":"Encender la Fundición · Vivero de cobre → Fundición de barro. Siete encuentros y guardián en cada distrito. Taller después de cada cuarto principal.";
-        public override string Completion=>Reservoir?"Bomba madre vencida. Selecciona el primer canal de servicio.":"Campana vencida. Abre las tres válvulas seguras para restaurar Fundición y regresar al refugio.";
+        public override string Introduction=>IsArchive?"Recuperar el Archivo · Vivero → Archivo de Ecos.":Reservoir?"Devolver el agua · Vivero → Embalse suspendido.":"Encender la Fundición · Vivero de cobre → Fundición de barro. Siete encuentros y guardián en cada distrito. Taller después de cada cuarto principal.";
+        public override string Completion=>IsArchive?"Archivista vencido. Abre el registro y confirma el retorno.":Reservoir?"Bomba madre vencida. Selecciona el primer canal de servicio.":"Campana vencida. Abre las tres válvulas seguras para restaurar Fundición y regresar al refugio.";
         int Route(int room)=>Director!=null && Director.State!=null?Mathf.Max(0,Director.State.Route(room%8)):0;
-        public ComparisonScenario Preview(int room,int choice)=>room<8?vivero.Preview(room,choice):Reservoir?(Standard(room)?Living.Scenario(RoutePlan,room-8):reservoirArena):(choice==1?foundryFlank:foundryDirect)[room-8];
-        public EncounterDefinition PreviewObjective(int room,int choice)=>room<8?vivero.PreviewObjective(room,choice):Reservoir?null:(choice==1?foundryFlankObjectives:foundryObjectives)[room-8];
+        public ComparisonScenario Preview(int room,int choice)=>room<8?vivero.Preview(room,choice):IsArchive?Archive.Scenario(Director.ArchiveState,room-8):Reservoir?(Standard(room)?Living.Scenario(RoutePlan,room-8):reservoirArena):(choice==1?foundryFlank:foundryDirect)[room-8];
+        public EncounterDefinition PreviewObjective(int room,int choice)=>room<8?vivero.PreviewObjective(room,choice):Reservoir || IsArchive?null:(choice==1?foundryFlankObjectives:foundryObjectives)[room-8];
         public override ComparisonScenario GetRoom(int index)=>Preview(index,Route(index));
         public override EncounterDefinition GetEncounter(int index)=>PreviewObjective(index,Route(index));
-        public override Color FloorTint=>Director!=null && Director.District==1?(Reservoir?new Color(.075f,.145f,.19f):new Color(.19f,.115f,.08f)):base.FloorTint;
+        public override Color FloorTint=>Director!=null && Director.District==1?(IsArchive?new Color(.09f,.08f,.14f):Reservoir?new Color(.075f,.145f,.19f):new Color(.19f,.115f,.08f)):base.FloorTint;
         public override bool BlocksSimulation(StageASession s)=>Director!=null && Director.Overlay;
         public override float EnemyTempo=>Director!=null?Director.Save.enemyTempo:1;
         public override float PlayerDamageScale(HitInfo hit)=>(Director!=null?Director.Save.damageHelp:1)*(Director!=null && Director.State.Has(SupportRelic.Insulator) && hit.DonatedDevice?.6f:1);
@@ -75,7 +92,9 @@ namespace NoSpark.Operation
         public override void DistrictEntered(StageASession s){Director.EnterSecondDistrict();}
         public override void ConfigureEnemy(EnemyActor actor)
         {
-            if(actor.kind==EnemyKind.BombaMadre && Reservoir)
+            if(IsArchive && (actor.kind==EnemyKind.Centinela || actor.kind==EnemyKind.Registrador || actor.kind==EnemyKind.Archivista))
+                Archive.ConfigureEnemy(actor);
+            else if(actor.kind==EnemyKind.BombaMadre && Reservoir)
                 (Director.GetComponent(typeof(IReservoirGameplay)) as IReservoirGameplay).ConfigureGuardian(actor);
             else if(actor.kind==EnemyKind.Brote)actor.kind=EnemyKind.Podador;
             else if(actor.kind==EnemyKind.Remachador || actor.kind==EnemyKind.Escudero || actor.kind==EnemyKind.Prensa || actor.kind==EnemyKind.Campana || actor.kind==EnemyKind.Artillero && Director!=null && Director.District==1)actor.gameObject.AddComponent<FoundryEnemy>();
@@ -88,6 +107,10 @@ namespace NoSpark.Operation
             if(s.RoomIndex<8)
             {
                 vivero.kit.Dress(s);var brood=s.GetComponent<AlphaDirector>();if(!brood)brood=s.gameObject.AddComponent<AlphaDirector>();brood.Built(s);brood.enabled=false;
+            }
+            else if(InArchive(s.RoomIndex))
+            {
+                if(s.Phase!=TrialPhase.Workshop)Archive.Dress(s,Director.ArchiveState,s.RoomIndex-8);
             }
             else if(Standard(s.RoomIndex))Living.Dress(s,RoutePlan,s.RoomIndex-8);
             else if(Reservoir)

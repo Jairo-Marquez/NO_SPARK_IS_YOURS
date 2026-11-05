@@ -11,7 +11,7 @@ namespace NoSpark.Operation
     {
         public string id=Guid.NewGuid().ToString("N");
         public bool firstRescue,foundryRestored,tutorialSeen;
-        public bool reservoirRestored;
+        public bool reservoirRestored,archiveRestored;
         public bool viveroClue,foundryClue,viveroResearch,foundryResearch;
         // 0: legacy profile; 1: additive World narrative fields.
         public int worldVersion;public string[] worldSeen;
@@ -24,7 +24,7 @@ namespace NoSpark.Operation
     // Additive attempt data. Zero also represents saves written before H10.
     public enum FoundryApproach { Unset = 0, Personal = 1, Ceded = 2 }
 
-    public enum CampaignOperation { Foundry = 0, Reservoir = 1 }
+    public enum CampaignOperation { Foundry = 0, Reservoir = 1, Archive = 2 }
     public enum WaterRoute { None = 0, North = 1, South = 2 }
     public enum ReservoirAction { IntakeNorth, IntakeSouth, BridgeNorth, BridgeSouth, EnterArena, ChannelNorth, ChannelSouth }
 
@@ -134,12 +134,93 @@ namespace NoSpark.Operation
         }
     }
 
+    public enum ArchiveWing { Undecided, Reading, Custody }
+
+    public enum ArchiveRoom
+    {
+        Gallery, Labels, Stacks, Crossing, Loom, Collation, Counterweights, Vault, Echoes, Guardian
+    }
+
+    [Serializable] public struct ArchiveProgress
+    {
+        public const int FirstRoom=8, CrossingRoom=11, BossRoom=15, AllFragments=7;
+        public ArchiveWing wing;
+        public int fragments,roomMask;
+        public bool recordOpened;
+        public bool Empty=>wing==ArchiveWing.Undecided && fragments==0 && roomMask==0 && !recordOpened;
+
+        public static string WingName(ArchiveWing wing)=>wing==ArchiveWing.Reading?"Lectura":
+            wing==ArchiveWing.Custody?"Custodia":"Sin elegir";
+
+        public ArchiveRoom TemplateAt(int slot)
+        {
+            switch(slot)
+            {
+                case 0:return ArchiveRoom.Gallery;
+                case 1:return ArchiveRoom.Labels;
+                case 2:return ArchiveRoom.Stacks;
+                case 3:return ArchiveRoom.Crossing;
+                case 4:return wing==ArchiveWing.Custody?ArchiveRoom.Counterweights:ArchiveRoom.Loom;
+                case 5:return wing==ArchiveWing.Custody?ArchiveRoom.Vault:ArchiveRoom.Collation;
+                case 6:return ArchiveRoom.Echoes;
+                case 7:return ArchiveRoom.Guardian;
+                default:throw new ArgumentOutOfRangeException(nameof(slot));
+            }
+        }
+
+        public bool CanCommit(int room,int mask)
+        {
+            if(room<FirstRoom || room>BossRoom)return false;
+            switch(TemplateAt(room-FirstRoom))
+            {
+                case ArchiveRoom.Gallery:case ArchiveRoom.Stacks:return mask==3;
+                case ArchiveRoom.Labels:return mask==31;
+                case ArchiveRoom.Crossing:return mask==5 || mask==6;
+                case ArchiveRoom.Loom:return mask==15;
+                case ArchiveRoom.Collation:return mask==27;
+                case ArchiveRoom.Counterweights:case ArchiveRoom.Vault:case ArchiveRoom.Echoes:return mask==7;
+                default:return mask==0 && fragments==AllFragments;
+            }
+        }
+
+        public ArchiveProgress Commit(int room,int mask)
+        {
+            if(!CanCommit(room,mask))throw new ArgumentException("Controles incompletos del Archivo.",nameof(mask));
+            var next=this;
+            next.roomMask=mask;
+            switch(room)
+            {
+                case FirstRoom:next.fragments|=1;break;
+                case CrossingRoom:next.wing=mask==5?ArchiveWing.Reading:ArchiveWing.Custody;break;
+                case 13:next.fragments|=2;break;
+                case 14:next.fragments|=4;break;
+            }
+            return next;
+        }
+
+        public bool Validate(int room,TrialPhase phase,BetaSnapshot economy)
+        {
+            if(room<0 || room>BossRoom)return false;
+            if(room<FirstRoom || phase==TrialPhase.Entry)
+                return Empty && (room<FirstRoom || room==FirstRoom && economy.paid.Length==0 && !economy.offerPending);
+            if(phase!=TrialPhase.Cleared && (room!=CrossingRoom || phase!=TrialPhase.Workshop))return false;
+            int slot=room-FirstRoom;
+            if(economy.paid.Length!=slot+1 || economy.offerRoom!=slot || phase==TrialPhase.Workshop && economy.offerPending)return false;
+            for(int i=0;i<=slot;i++)if(Array.IndexOf(economy.paid,i)<0)return false;
+            if(wing!=ArchiveWing.Undecided && wing!=ArchiveWing.Reading && wing!=ArchiveWing.Custody)return false;
+            if((room<CrossingRoom)!=(wing==ArchiveWing.Undecided))return false;
+            if(room==CrossingRoom && roomMask!=(wing==ArchiveWing.Reading?5:6))return false;
+            if(fragments!=(room<13?1:room==13?3:AllFragments) || !CanCommit(room,roomMask))return false;
+            return !recordOpened || room==BossRoom && !economy.offerPending;
+        }
+    }
+
     [Serializable] public class RunSave
     {
         public string id;public int shell;public SessionCheckpoint session;public BetaSnapshot economy;
         public bool h08Exploration;public int h08Version;
         public FoundryApproach foundryApproach;
-        public CampaignOperation operation;public ReservoirProgress reservoir;public LivingRoute livingRoute;
+        public CampaignOperation operation;public ReservoirProgress reservoir;public LivingRoute livingRoute;public ArchiveProgress archive;
         public BetaSnapshot refundBefore;public string refundAfter;public bool[] restoration=new bool[3];
     }
     [Serializable] public class OperationSave
@@ -149,13 +230,15 @@ namespace NoSpark.Operation
         public bool Validate()
         {
             if(schema!=1 || profile==null || string.IsNullOrEmpty(profile.id) || !profile.CanUse(profile.shell) || !Allowed(damageHelp,new[]{1f,.75f,.5f,.25f}) || !Allowed(enemyTempo,new[]{1f,.9f,.8f}) || textScale<1 || textScale>1.5f)return false;
-            if(profile.reservoirRestored && !profile.foundryRestored)return false;
+            if((profile.reservoirRestored || profile.archiveRestored) && !profile.foundryRestored)return false;
             if(run==null)return true;
             bool reservoir=run.operation==CampaignOperation.Reservoir;
-            if(!reservoir && run.operation!=CampaignOperation.Foundry || reservoir && !profile.foundryRestored)return false;
+            bool archive=run.operation==CampaignOperation.Archive;
+            if(!reservoir && !archive && run.operation!=CampaignOperation.Foundry || (reservoir || archive) && !profile.foundryRestored)return false;
+            if(!archive && !run.archive.Empty)return false;
             if(!run.livingRoute.Valid || run.livingRoute.Active && !reservoir)return false;
             bool living=run.livingRoute.Active;
-            bool newShapes=living && profile.reservoirRestored && run.session!=null && run.session.room>=8;
+            bool newShapes=(living || archive) && profile.reservoirRestored && run.session!=null && run.session.room>=8;
             int rooms=living?13:reservoir?9:16;
             if(string.IsNullOrEmpty(run.id) || run.shell<0 || run.shell>3 || !profile.CanUse(run.shell) || run.session==null || !run.session.Validate(rooms) || run.restoration==null || run.restoration.Length!=3 || !CampaignInventory.TryRestore(run.economy,newShapes,out var state) || state.Ended)return false;
             var progress=new NoSpark.Core.JourneyProgress(rooms,3,reservoir?Array.Empty<int>():new[]{11},new[]{8});
@@ -183,6 +266,8 @@ namespace NoSpark.Operation
             if(reservoir && (run.h08Exploration || run.foundryApproach!=FoundryApproach.Unset ||
                 Array.Exists(run.restoration,v=>v) || !run.reservoir.Validate(hydraulicRoom,phase)))return false;
             if(!reservoir && !run.reservoir.Empty)return false;
+            if(archive && (run.h08Exploration || run.foundryApproach!=FoundryApproach.Unset ||
+                Array.Exists(run.restoration,v=>v) || !run.archive.Validate(run.session.room,phase,run.economy)))return false;
             if(!living && reservoir && run.session.room==ReservoirProgress.ArenaRoom && run.session.phase==(int)TrialPhase.Cleared &&
                 (run.economy.paid.Length!=1 || run.reservoir.channel!=WaterRoute.None && state.OfferPending))return false;
             int room=living && run.session.room>=8?(run.session.room==LivingRoute.BossRoom?7:run.session.room-8):
@@ -205,7 +290,7 @@ namespace NoSpark.Operation
         public string id;public int shell;public SessionCheckpoint session;public BetaSnapshot economy;
         public bool h08Exploration;public int h08Version;
         public FoundryApproach foundryApproach;
-        public CampaignOperation operation;public ReservoirProgress reservoir;public LivingRoute livingRoute;
+        public CampaignOperation operation;public ReservoirProgress reservoir;public LivingRoute livingRoute;public ArchiveProgress archive;
         public string refundBeforeJson,refundAfter;public bool[] restoration;
     }
     public sealed class OperationSaveStore
@@ -229,17 +314,21 @@ namespace NoSpark.Operation
             {
                 var r=save.run;
                 runJson=JsonUtility.ToJson(new RunDocument{id=r.id,shell=r.shell,session=r.session,economy=r.economy,
-                    restoration=r.restoration,h08Exploration=r.h08Exploration,h08Version=r.h08Version,foundryApproach=r.foundryApproach,operation=r.operation,reservoir=r.reservoir,livingRoute=r.livingRoute,refundBeforeJson=r.refundBefore==null?"":JsonUtility.ToJson(r.refundBefore),refundAfter=r.refundAfter??""});
+                    restoration=r.restoration,h08Exploration=r.h08Exploration,h08Version=r.h08Version,foundryApproach=r.foundryApproach,operation=r.operation,reservoir=r.reservoir,livingRoute=r.livingRoute,archive=r.archive,refundBeforeJson=r.refundBefore==null?"":JsonUtility.ToJson(r.refundBefore),refundAfter=r.refundAfter??""});
             }
             var disk=new SaveDocument{modelSchema=save.schema,profileJson=JsonUtility.ToJson(save.profile),runJson=runJson,
                 textScale=save.textScale,damageHelp=save.damageHelp,enemyTempo=save.enemyTempo,reduceFlashes=save.reduceFlashes};
             string payload=JsonUtility.ToJson(disk);
-            string result=JsonUtility.ToJson(new SaveEnvelope{schema=save.run?.livingRoute.Active==true?4:RequiresReservoirVersion(save)?3:2,payload=payload,sha256=Hash(payload)});
+            string result=JsonUtility.ToJson(new SaveEnvelope{schema=DiskVersion(save),payload=payload,sha256=Hash(payload)});
             Decode(result); // Verify the actual representation, not only the object before serialization.
             return result;
         }
-        static bool RequiresReservoirVersion(OperationSave save) =>
-            save.profile.reservoirRestored || save.run?.operation==CampaignOperation.Reservoir;
+        static int DiskVersion(OperationSave save)
+        {
+            if(save.profile.archiveRestored || save.run?.operation==CampaignOperation.Archive)return 5;
+            if(save.run?.livingRoute.Active==true)return 4;
+            return save.profile.reservoirRestored || save.run?.operation==CampaignOperation.Reservoir?3:2;
+        }
 
         public void Write(OperationSave save)
         {
@@ -288,8 +377,8 @@ namespace NoSpark.Operation
         {
             var e=Parse<SaveEnvelope>(json);
             if(e==null)throw new InvalidDataException("Sin documento.");
-            if(e.schema>4)throw new NotSupportedException("Versión futura de guardado; no se sobrescribe ni se sustituye por un respaldo antiguo.");
-            if(e.schema!=1 && e.schema!=2 && e.schema!=3 && e.schema!=4)throw new InvalidDataException("Versión de guardado inválida.");
+            if(e.schema>5)throw new NotSupportedException("Versión futura de guardado; no se sobrescribe ni se sustituye por un respaldo antiguo.");
+            if(e.schema!=1 && e.schema!=2 && e.schema!=3 && e.schema!=4 && e.schema!=5)throw new InvalidDataException("Versión de guardado inválida.");
             if(e.payload==null || e.sha256!=Hash(e.payload))throw new InvalidDataException("Checksum de guardado incorrecto.");
             OperationSave save;
             if(e.schema==1)
@@ -319,7 +408,7 @@ namespace NoSpark.Operation
                 {
                     var r=Parse<RunDocument>(disk.runJson);
                     if(r==null || r.refundBeforeJson==null || r.refundAfter==null)throw new InvalidDataException("Expedición o recibo incompletos.");
-                    save.run=new RunSave{id=r.id,shell=r.shell,session=r.session,economy=r.economy,restoration=r.restoration,h08Exploration=r.h08Exploration,h08Version=r.h08Version,foundryApproach=r.foundryApproach,operation=r.operation,reservoir=r.reservoir,livingRoute=r.livingRoute,
+                    save.run=new RunSave{id=r.id,shell=r.shell,session=r.session,economy=r.economy,restoration=r.restoration,h08Exploration=r.h08Exploration,h08Version=r.h08Version,foundryApproach=r.foundryApproach,operation=r.operation,reservoir=r.reservoir,livingRoute=r.livingRoute,archive=r.archive,
                         refundBefore=r.refundBeforeJson.Length==0?null:Parse<BetaSnapshot>(r.refundBeforeJson),refundAfter=r.refundAfter.Length==0?null:r.refundAfter};
                 }
             }
@@ -328,8 +417,8 @@ namespace NoSpark.Operation
             if(save!=null && save.run!=null && (int)save.run.foundryApproach>2)
                 throw new NotSupportedException("Decisión de Fundición de una versión futura; se conserva el intento.");
             if(save!=null && save.profile!=null && save.profile.worldVersion>1)throw new NotSupportedException("Versión narrativa futura; se conserva el perfil.");
-            if(save!=null && save.run!=null && (int)save.run.operation>1)throw new NotSupportedException("Operación de una versión futura.");
-            if(save==null || !save.Validate() || RequiresReservoirVersion(save) && e.schema<3 || save.run?.livingRoute.Active==true && e.schema<4)
+            if(save!=null && save.run!=null && (int)save.run.operation>2)throw new NotSupportedException("Operación de una versión futura.");
+            if(save==null || !save.Validate() || e.schema!=1 && e.schema<DiskVersion(save) || e.schema==1 && DiskVersion(save)>=3)
                 throw new InvalidDataException("Estado o versión interior incompatible.");
             if(save.run!=null && ((save.run.refundBefore==null)!=string.IsNullOrEmpty(save.run.refundAfter) ||
                 save.run.refundBefore!=null && !BetaState.TryRestore(save.run.refundBefore,out _)))throw new InvalidDataException("Recibo de taller inválido; no se descarta la expedición.");

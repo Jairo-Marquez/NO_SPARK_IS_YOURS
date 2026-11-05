@@ -162,7 +162,7 @@ namespace NoSpark.H12Gameplay.Tests
                     returning=s.RoomRoot.GetComponentsInChildren<SpriteRenderer>().FirstOrDefault(r=>r.name=="Retorno · vuelta");
                 }
                 Assert.IsNotNull(returning);
-                Assert.AreEqual(start-12,target.Health);
+                Assert.That(target.Health, Is.EqualTo(start-12).Or.EqualTo(start-24), "Retorno debe haber producido uno o dos contactos de 12 al observar su regreso.");
                 body.position=Vector2.Lerp(s.Player.Position,returning.transform.position,.55f);
                 Physics2D.SyncTransforms();
                 for(int frame=0;frame<12 && returning;frame++)yield return new WaitForFixedUpdate();

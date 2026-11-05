@@ -10,7 +10,7 @@ namespace NoSpark.StageA
     public enum LayoutKind { Cruce, Borde }
     public enum Team { Player, Enemy, Environment }
     public enum HitSource { Needle, Channel, EnemyProjectile, EnemyMelee, SparkDischarge, Arc, EnvironmentPulse, ShapeDamage }
-    public enum EnemyKind { Podador, Artillero, Corredor, Sembrador, Nido, Jardinero, Brote, Remachador, Escudero, Prensa, Campana, BombaMadre }
+    public enum EnemyKind { Podador, Artillero, Corredor, Sembrador, Nido, Jardinero, Brote, Remachador, Escudero, Prensa, Campana, BombaMadre, Centinela, Registrador, Archivista }
     public enum TrialPhase { Entry, Combat, Workshop, Cleared, Defeated, Finished }
 
     public static class StageRules
