@@ -91,6 +91,11 @@ namespace NoSpark.World
         void Close(){panel="";s.Input.Flush();interactLatch=.2f;}
         public bool RequestNewAttempt()
         {if(!active || !owner.CanUseCampaign)return false;if(NewAttemptOverride!=null)return NewAttemptOverride();owner.StartOperation();if(owner.InRefuge)return false;LeaveWorld();return true;}
+        public bool RequestReservoir()
+        {
+            if(!active || !owner.TryStartReservoir())return false;
+            LeaveWorld();return true;
+        }
         public bool RequestResume()
         {if(!active || !owner.CanUseCampaign)return false;if(ResumeOverride!=null)return ResumeOverride();if(!owner.Resume())return false;LeaveWorld();return true;}
         void OnGUI()
@@ -136,19 +141,24 @@ namespace NoSpark.World
             var run=owner.Save.run;
             if(run!=null)
             {
-                GUILayout.Label($"Intento suspendido: {(run.session.room<8?"Vivero":"Fundición")} · encuentro {run.session.room%8+1} · {run.economy.money} remaches · Su equipo no cambia al seleccionar otra carcasa.");
+                GUILayout.Label($"Intento suspendido: {(run.session.room<8?"Vivero":run.operation==CampaignOperation.Reservoir?"Embalse":"Fundición")} · encuentro {run.session.room%8+1} · {run.economy.money} remaches · Su equipo no cambia al seleccionar otra carcasa.");
+                if(run.operation==CampaignOperation.Reservoir)
+                    GUILayout.Label("Devolver el agua · Reanudación desde el último punto seguro.");
                 if(run.h08Exploration)GUILayout.Label("Checkpoint de exploración H08: se reanuda en su entrada segura. La posición exacta no se guarda.");
                 GUI.enabled=owner.CanUseCampaign;if(ReadableUI.Button("Reanudar el mismo intento"))RequestResume();
             }
             GUI.enabled=owner.CanUseCampaign;
-            if(ReadableUI.Button(run==null?"Preparar un intento nuevo":"Iniciar otro intento · sustituye el suspendido"))RequestNewAttempt();GUI.enabled=true;
+            if(ReadableUI.Button(run==null?"Preparar Encender la Fundición":"Encender la Fundición · sustituye el intento suspendido"))RequestNewAttempt();
+            if(owner.ReservoirAvailable && ReadableUI.Button(run==null?"Preparar Devolver el agua":"Devolver el agua · sustituye el intento suspendido"))
+                RequestReservoir();
+            GUI.enabled=true;
         }
         void DrawShells()
         {
             ReadableUI.Title("Preparación del próximo intento");GUILayout.Label("La carcasa elegida aquí solo se usa al iniciar otro intento. Reanudar conserva la carcasa registrada en la expedición.");
-            string[] shells={"Remendadora · 100 integridad / 8 regeneración","Corredora · 80 integridad / esquiva 0,85 s","Custodia · 120 integridad / 6 regeneración"};
-            for(int i=0;i<3;i++){GUI.enabled=owner.Save.profile.CanUse(i) && owner.CanUseCampaign;if(ReadableUI.Button((owner.Save.profile.shell==i?"[Elegida] ":"")+shells[i]))owner.SelectWorldShell(i);}
-            GUI.enabled=true;GUILayout.Label("Acumuladora: requiere Embalse, todavía no implementado. Aquí no se editan piezas ni reliquias de una expedición suspendida.");
+            string[] shells={"Remendadora · 100 integridad / 8 regeneración","Corredora · 80 integridad / esquiva 0,85 s","Custodia · 120 integridad / 6 regeneración","Acumuladora · 90 integridad / 65 carga / paso 135"};
+            for(int i=0;i<shells.Length;i++){GUI.enabled=owner.Save.profile.CanUse(i) && owner.CanUseCampaign;if(ReadableUI.Button((owner.Save.profile.shell==i?"[Elegida] ":"")+shells[i]))owner.SelectWorldShell(i);}
+            GUI.enabled=true;GUILayout.Label("Acumuladora requiere restaurar el Embalse. Aquí no se editan piezas ni reliquias de una expedición suspendida.");
         }
         void DrawRecords()
         {
@@ -175,10 +185,14 @@ namespace NoSpark.World
             foreach(var edge in new[]{new[]{5,0},new[]{0,1},new[]{5,2},new[]{5,3},new[]{3,4},new[]{2,4}})
             {Vector2 a=p(edge[0]),b=p(edge[1]);Matrix4x4 matrix=GUI.matrix;GUI.color=edge[0]==0?StageVisuals.Copper:Color.gray;GUIUtility.RotateAroundPivot(Mathf.Atan2(b.y-a.y,b.x-a.x)*Mathf.Rad2Deg,a);for(float x=0;x<Vector2.Distance(a,b);x+=15)GUI.DrawTexture(new Rect(a.x+x,a.y,9,3),Texture2D.whiteTexture);GUI.matrix=matrix;}
             for(int i=0;i<6;i++)
-            {var pos=p(i);var state=WorldFacts.Sector(owner.Save.profile,i);GUI.color=state==SectorState.Restored?StageVisuals.Amber:state==SectorState.Blocked?Color.gray:StageVisuals.Cyan;GUI.DrawTexture(new Rect(pos.x-13,pos.y-13,26,26),Texture2D.whiteTexture);GUI.color=old;GUI.Label(new Rect(pos.x-86,pos.y+14,172,64),names[i]);}
+            {var pos=p(i);var state=WorldFacts.Sector(owner.Save.profile,i,owner.ReservoirAvailable);GUI.color=state==SectorState.Restored?StageVisuals.Amber:state==SectorState.Blocked?Color.gray:StageVisuals.Cyan;GUI.DrawTexture(new Rect(pos.x-13,pos.y-13,26,26),Texture2D.whiteTexture);GUI.color=old;GUI.Label(new Rect(pos.x-86,pos.y+14,172,64),names[i]);}
             GUI.color=old;
-            for(int i=0;i<6;i++)GUILayout.Label(names[i]+" — "+WorldFacts.Status(WorldFacts.Sector(owner.Save.profile,i)));
-            GUILayout.Label("Vivero: estación reguladora pendiente; atravesarlo no equivale a restaurarlo. Embalse, Archivo y Corazón siguen bloqueados.");
+            for(int i=0;i<6;i++)GUILayout.Label(names[i]+" — "+WorldFacts.Status(WorldFacts.Sector(owner.Save.profile,i,owner.ReservoirAvailable)));
+            GUILayout.Label("Vivero: estación reguladora pendiente. Archivo y Corazón siguen bloqueados.");
+            if(owner.Save.profile.reservoirRestored)
+                GUILayout.Label("Plan urbano · la canaleta del refugio y los pasos de servicio del Embalse reciben agua.");
+            else if(owner.HasReservoirContent && !owner.Save.profile.foundryRestored)
+                GUILayout.Label("La ruta al Embalse requiere confirmar la restauración de Fundición.");
             DrawPreparation();
         }
         void BuildWorld()
@@ -204,8 +218,26 @@ namespace NoSpark.World
                 if(!restored)v.Line("Grieta",worldRoot,p+Vector2.left*.22f,p+Vector2.right*.17f+Vector2.up*.1f,.04f,Color.black,7);
             }
             for(int i=0;i<5;i++)v.Line("Conducto recuperado",worldRoot,new Vector2(-8+i*3.2f,3.25f),new Vector2(-6.8f+i*3.2f,3.25f),.07f,restored?StageVisuals.Amber:StageVisuals.Copper,2);
+            if(owner.HasReservoirContent || owner.Save.profile.reservoirRestored)
+                BuildGutter(owner.Save.profile.reservoirRestored);
             // Vegetation stays modest: no Vivero restoration flag exists in the base.
             for(int i=0;i<3;i++){Furniture("Jardinera contenida",new Vector2(-8.5f+i*.65f,.2f),new Vector2(.4f,.6f),new Color(.26f,.33f,.21f),false);}
+        }
+        void BuildGutter(bool wet)
+        {
+            var v=s.Visuals;
+            var p=new Vector2(0,3.53f);var size=new Vector2(13,.22f);
+            var gutter=v.MakeSprite(wet?"Canaleta del Embalse · agua":"Canaleta del Embalse · seca",
+                worldRoot,p,size,wet?StageVisuals.Cyan:new Color(.15f,.19f,.22f),3);
+            var sprite=Resources.Load<Sprite>("NoSpark/H11Presentation/"+(wet?"refuge_gutter_flowing":"refuge_gutter_dry"));
+            if(sprite)
+            {
+                gutter.sprite=sprite;gutter.color=Color.white;
+                gutter.transform.localScale=new Vector3(size.x/sprite.bounds.size.x,size.y/sprite.bounds.size.y,1);
+            }
+            for(int x=-6;x<=6;x+=3)
+                v.MakeSprite("Baliza de paso hidráulico",worldRoot,new Vector2(x,3.33f),new Vector2(.24f,.15f),
+                    wet?StageVisuals.Amber:new Color(.26f,.24f,.2f),4);
         }
         void Furniture(string name,Vector2 p,Vector2 size,Color color,bool solid)
         {var sr=s.Visuals.MakeSprite(name,worldRoot,p,size,color,1);if(solid){sr.gameObject.AddComponent<SolidWall>();sr.gameObject.AddComponent<BoxCollider2D>().size=Vector2.one;}}

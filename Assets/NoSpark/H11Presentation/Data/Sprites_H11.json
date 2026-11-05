@@ -1,0 +1,448 @@
+{
+  "version": 1,
+  "base_commit": "22dc92ff85a54ecb00499e047d0ba7fe32b6d169",
+  "pairs": [
+    [
+      "reservoir_dark_water",
+      "reservoir_flowing_water"
+    ],
+    [
+      "service_bridge_broken",
+      "service_bridge_active"
+    ],
+    [
+      "mother_pump_idle",
+      "mother_pump_active"
+    ],
+    [
+      "channel_dry",
+      "channel_flowing"
+    ],
+    [
+      "gate_closed",
+      "gate_open"
+    ],
+    [
+      "refuge_gutter_dry",
+      "refuge_gutter_flowing"
+    ]
+  ],
+  "sprites": [
+    {
+      "name": "reservoir_dark_water",
+      "resources_key": "NoSpark/H11Presentation/reservoir_dark_water",
+      "canvas": [
+        512,
+        512
+      ],
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "ppu": 128,
+      "role": "Agua detenida; círculos cerrados y reflejos quietos.",
+      "opaque": true,
+      "base_sha256": "3eec11be0493d5ffde9401c106f0f586f7227c57dc0c1b93b7ee64e34787e0e4"
+    },
+    {
+      "name": "reservoir_flowing_water",
+      "resources_key": "NoSpark/H11Presentation/reservoir_flowing_water",
+      "canvas": [
+        512,
+        512
+      ],
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "ppu": 128,
+      "role": "Agua circulando; bandas abiertas y dirección.",
+      "opaque": true,
+      "base_sha256": "3eec11be0493d5ffde9401c106f0f586f7227c57dc0c1b93b7ee64e34787e0e4"
+    },
+    {
+      "name": "service_bridge_broken",
+      "resources_key": "NoSpark/H11Presentation/service_bridge_broken",
+      "canvas": [
+        512,
+        512
+      ],
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "ppu": 128,
+      "role": "Pasarela interrumpida; hueco central visible.",
+      "opaque": false,
+      "base_sha256": "416a750be21e59729603e7d182bb4ec5488311ee69a10850adc0afcf10700ec5"
+    },
+    {
+      "name": "service_bridge_active",
+      "resources_key": "NoSpark/H11Presentation/service_bridge_active",
+      "canvas": [
+        512,
+        512
+      ],
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "ppu": 128,
+      "role": "Paso habilitado; tablero continuo y guías luminosas.",
+      "opaque": false,
+      "base_sha256": "416a750be21e59729603e7d182bb4ec5488311ee69a10850adc0afcf10700ec5"
+    },
+    {
+      "name": "mother_pump_idle",
+      "resources_key": "NoSpark/H11Presentation/mother_pump_idle",
+      "canvas": [
+        512,
+        512
+      ],
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "ppu": 128,
+      "role": "Máquina principal detenida; rotor fijo y testigo horizontal.",
+      "opaque": false,
+      "base_sha256": "5e58967ad98feda1afc6531b5a68486184ec556b235425d3aae88b838e751579"
+    },
+    {
+      "name": "mother_pump_active",
+      "resources_key": "NoSpark/H11Presentation/mother_pump_active",
+      "canvas": [
+        512,
+        512
+      ],
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "ppu": 128,
+      "role": "Máquina en marcha; no confirma la restauración.",
+      "opaque": false,
+      "base_sha256": "5e58967ad98feda1afc6531b5a68486184ec556b235425d3aae88b838e751579"
+    },
+    {
+      "name": "channel_dry",
+      "resources_key": "NoSpark/H11Presentation/channel_dry",
+      "canvas": [
+        512,
+        512
+      ],
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "ppu": 128,
+      "role": "Canal sin caudal; sedimento y grietas.",
+      "opaque": false,
+      "base_sha256": "c2cdf407475da0907b1641758249b09385a91f4d621e80230d95c7aaeb0ee462"
+    },
+    {
+      "name": "channel_flowing",
+      "resources_key": "NoSpark/H11Presentation/channel_flowing",
+      "canvas": [
+        512,
+        512
+      ],
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "ppu": 128,
+      "role": "Canal con flujo; trazos abiertos y flechas de corriente.",
+      "opaque": false,
+      "base_sha256": "c2cdf407475da0907b1641758249b09385a91f4d621e80230d95c7aaeb0ee462"
+    },
+    {
+      "name": "gate_closed",
+      "resources_key": "NoSpark/H11Presentation/gate_closed",
+      "canvas": [
+        512,
+        512
+      ],
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "ppu": 128,
+      "role": "Compuerta cerrada; panel atraviesa el paso.",
+      "opaque": false,
+      "base_sha256": "2db972eff335f9e345d255f0086db542574708b15a6f4b0d8f0af5d20d04206a"
+    },
+    {
+      "name": "gate_open",
+      "resources_key": "NoSpark/H11Presentation/gate_open",
+      "canvas": [
+        512,
+        512
+      ],
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "ppu": 128,
+      "role": "Compuerta abierta; panel recogido y paso visible.",
+      "opaque": false,
+      "base_sha256": "2db972eff335f9e345d255f0086db542574708b15a6f4b0d8f0af5d20d04206a"
+    },
+    {
+      "name": "return_marker",
+      "resources_key": "NoSpark/H11Presentation/return_marker",
+      "canvas": [
+        512,
+        512
+      ],
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "ppu": 128,
+      "role": "Señal importante de regreso; no es recompensa ni extracción automática.",
+      "opaque": false,
+      "base_sha256": "fe0899ad0979d36340006c9bc397c91fd0bdf842c4b7dda1bd9769d2e616e392"
+    },
+    {
+      "name": "refuge_gutter_dry",
+      "resources_key": "NoSpark/H11Presentation/refuge_gutter_dry",
+      "canvas": [
+        512,
+        512
+      ],
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "ppu": 128,
+      "role": "Canaleta del refugio sin agua; usar con el hito real pendiente.",
+      "opaque": false,
+      "base_sha256": "93ad7732c84ef4a4d48731599b0651cc26207e5c0058414e87e534ef101f0002"
+    },
+    {
+      "name": "refuge_gutter_flowing",
+      "resources_key": "NoSpark/H11Presentation/refuge_gutter_flowing",
+      "canvas": [
+        512,
+        512
+      ],
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "ppu": 128,
+      "role": "Agua recibida por el refugio; solo tras confirmación permanente.",
+      "opaque": false,
+      "base_sha256": "93ad7732c84ef4a4d48731599b0651cc26207e5c0058414e87e534ef101f0002"
+    },
+    {
+      "name": "reservoir_edge",
+      "resources_key": "NoSpark/H11Presentation/reservoir_edge",
+      "canvas": [
+        512,
+        512
+      ],
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "ppu": 128,
+      "role": "Borde norte; orientar y repetir por celular.",
+      "opaque": false,
+      "base_sha256": "9f1866d99e39e920fea8e059ad5d7c994b6889f4ffc67ccf2a36d80787067ec2"
+    },
+    {
+      "name": "ceramic_buttress",
+      "resources_key": "NoSpark/H11Presentation/ceramic_buttress",
+      "canvas": [
+        512,
+        512
+      ],
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "ppu": 128,
+      "role": "Contrafuerte; decorativo hasta que celular asigne colisión.",
+      "opaque": false,
+      "base_sha256": "de14f48b10d793f07a1978e23fba690b0e8f51bac8814ac979617737c027a22d"
+    },
+    {
+      "name": "island_floor",
+      "resources_key": "NoSpark/H11Presentation/island_floor",
+      "canvas": [
+        512,
+        512
+      ],
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "ppu": 128,
+      "role": "Isla de servicio; suelo limpio sin mecanismos dibujados.",
+      "opaque": false,
+      "base_sha256": "721cd4708aab7ffad939fd669a034156502dd7264d52e476fadaf9761175a198"
+    },
+    {
+      "name": "ceramic_tile",
+      "resources_key": "NoSpark/H11Presentation/ceramic_tile",
+      "canvas": [
+        512,
+        512
+      ],
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "ppu": 128,
+      "role": "Baldosa repetible de suelo.",
+      "opaque": true,
+      "base_sha256": "7324afe7a887b4e81e0599f5918fba2de8efdae0a11c6549184142a612342784"
+    },
+    {
+      "name": "pressure_pipe",
+      "resources_key": "NoSpark/H11Presentation/pressure_pipe",
+      "canvas": [
+        512,
+        512
+      ],
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "ppu": 128,
+      "role": "Tubería de presión horizontal, independiente del estado.",
+      "opaque": false,
+      "base_sha256": "d6f45b09fc3bab4cd9a32591d345cf46fe0064c002e1167e7e2b92812df28ec2"
+    },
+    {
+      "name": "pipe_elbow",
+      "resources_key": "NoSpark/H11Presentation/pipe_elbow",
+      "canvas": [
+        512,
+        512
+      ],
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "ppu": 128,
+      "role": "Codo de cobre; mismo ancho visual que la tubería.",
+      "opaque": false,
+      "base_sha256": "2dbd8f21ae5df1671c7025046c3048ba4fcf8d8ed5bf184a9ccf60e757dd9e9b"
+    },
+    {
+      "name": "route_sign",
+      "resources_key": "NoSpark/H11Presentation/route_sign",
+      "canvas": [
+        512,
+        512
+      ],
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "ppu": 128,
+      "role": "Señal neutra de dirección; no decide canal ni ruta.",
+      "opaque": false,
+      "base_sha256": "0766e5598c2d12ae588e921b11db3cc90822e3db54af7e91e7e6e6844833f799"
+    },
+    {
+      "name": "edge_warning",
+      "resources_key": "NoSpark/H11Presentation/edge_warning",
+      "canvas": [
+        512,
+        512
+      ],
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "ppu": 128,
+      "role": "Franja de borde peligroso; no genera daño ni colisiones.",
+      "opaque": false,
+      "base_sha256": "88f4b6489b0389605dfab5f13b6bab6992641e321450f21c247e0abbdda8cce3"
+    },
+    {
+      "name": "mother_pump_danger_overlay",
+      "resources_key": "NoSpark/H11Presentation/mother_pump_danger_overlay",
+      "canvas": [
+        512,
+        512
+      ],
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "ppu": 128,
+      "role": "Capa de peligro para superponer sobre la Bomba madre; misma posición y escala.",
+      "opaque": false,
+      "base_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "flow_arrow_overlay",
+      "resources_key": "NoSpark/H11Presentation/flow_arrow_overlay",
+      "canvas": [
+        512,
+        512
+      ],
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "ppu": 128,
+      "role": "Dirección de corriente; señal de flujo, no energía cian.",
+      "opaque": false,
+      "base_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "water_current_01",
+      "resources_key": "NoSpark/H11Presentation/water_current_01",
+      "canvas": [
+        512,
+        512
+      ],
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "ppu": 128,
+      "role": "Fase opcional de corriente; superponer en secuencia visual.",
+      "opaque": false,
+      "base_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "water_current_02",
+      "resources_key": "NoSpark/H11Presentation/water_current_02",
+      "canvas": [
+        512,
+        512
+      ],
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "ppu": 128,
+      "role": "Fase opcional de corriente; superponer en secuencia visual.",
+      "opaque": false,
+      "base_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "water_current_03",
+      "resources_key": "NoSpark/H11Presentation/water_current_03",
+      "canvas": [
+        512,
+        512
+      ],
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "ppu": 128,
+      "role": "Fase opcional de corriente; superponer en secuencia visual.",
+      "opaque": false,
+      "base_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  ]
+}

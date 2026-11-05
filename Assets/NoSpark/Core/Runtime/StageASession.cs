@@ -451,7 +451,7 @@ namespace NoSpark.StageA
             foreach (var c in Channels) c.Restore(); Player.FinishRoom();
             roomStarted = Elapsed; roomEnemyDamage = roomNetworkDamage = 0;
             BuildRoom(true); suppression = .15f; Input.Flush();
-            Notify(IsJourney ? "VIVERO · " + RoomName + ". Despeja el encuentro; E en la salida continúa."
+            Notify(IsJourney ? journey.CombatNotice(this)
                 : IsComparison ? "Sala fija B1. Válvulas: un impacto crea charco; conductores: tres impactos crean arco. R repite." : RoomLayout.Lessons[index]);
             if (Objective != null) Notify(RoomName + " · " + ObjectiveStatus + ". " + InteractionHint);
         }
@@ -479,7 +479,7 @@ namespace NoSpark.StageA
         public void SelectPlan(bool donate, LayoutKind layout) => SelectLaw(donate ? EffectKind.Chispa : EffectKind.Neutro, layout);
         public void SelectLaw(EffectKind law, LayoutKind layout)
         {
-            if (!CanEdit || !CanSelectLaw(law) || (law == EffectKind.Resina && !IsComparison) || ((law==EffectKind.Brasa || law==EffectKind.Escarcha) && !(IsJourney && journey.ExtendedLaws))) return;
+            if (!CanEdit || !CanSelectLaw(law) || (law == EffectKind.Resina && !IsComparison && !(IsJourney && journey.AllowsResinLaw)) || ((law==EffectKind.Brasa || law==EffectKind.Escarcha) && !(IsJourney && journey.ExtendedLaws))) return;
             PreviewLaw = law; PreviewLayout = layout;
         }
         public void CycleDraft(int index, int category)

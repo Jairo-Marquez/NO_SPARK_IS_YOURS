@@ -1,0 +1,16 @@
+{
+  "version": 1,
+  "purpose": "Propuesta visual opcional; celular decide cuándo animar. No confirma hitos ni implementa hidráulica.",
+  "frames": [
+    "water_current_01",
+    "water_current_02",
+    "water_current_03"
+  ],
+  "suggested_fps": 6,
+  "loop": true,
+  "base": "reservoir_flowing_water",
+  "pivot": [
+    0.5,
+    0.5
+  ]
+}

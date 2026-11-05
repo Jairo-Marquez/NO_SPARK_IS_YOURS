@@ -36,7 +36,14 @@ namespace NoSpark.World
             return new WorldVariant{when=key,lines=lines.ToArray()};
         }
         public static bool Seen(CampaignProfile p,string id)=>Array.IndexOf(p.worldSeen??new string[0],id)>=0;
-        public static SectorState Sector(CampaignProfile p,int index)=>index==0?SectorState.PendingRestoration:index==1?(p.foundryRestored?SectorState.Restored:SectorState.Available):index==5?SectorState.Available:SectorState.Blocked;
+        public static SectorState Sector(CampaignProfile p,int index,bool reservoirAvailable=false)
+        {
+            if(index==0)return SectorState.PendingRestoration;
+            if(index==1)return p.foundryRestored?SectorState.Restored:SectorState.Available;
+            if(index==2 && p.foundryRestored)
+                return p.reservoirRestored?SectorState.Restored:reservoirAvailable?SectorState.Available:SectorState.Blocked;
+            return index==5?SectorState.Available:SectorState.Blocked;
+        }
         public static string Status(SectorState s)=>s==SectorState.Restored?"RESTAURADO":s==SectorState.Available?"DISPONIBLE":s==SectorState.PendingRestoration?"ESTACIÓN PENDIENTE · ruta accesible":"BLOQUEADO · contenido futuro";
         public static bool Near(Vector2 player,Vector2 point)=>Vector2.Distance(player,point)<=1.15f;
     }

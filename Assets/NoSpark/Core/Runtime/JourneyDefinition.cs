@@ -24,6 +24,9 @@ namespace NoSpark.Core
         public virtual bool BlocksSimulation(StageASession session) => false;
         public virtual bool ExternalLoadout => false;
         public virtual bool CanResolveCombat(StageASession session)=>true;
+        public virtual string CombatNotice(StageASession session) =>
+            "VIVERO · " + session.RoomName + ". Despeja el encuentro; E en la salida continúa.";
+        public virtual bool AllowsResinLaw => false;
         public virtual bool ExtendedLaws => false;
         public virtual string WorkshopName => "Vivero · Taller seguro";
         public virtual bool CanAdvance(StageASession session) => true;

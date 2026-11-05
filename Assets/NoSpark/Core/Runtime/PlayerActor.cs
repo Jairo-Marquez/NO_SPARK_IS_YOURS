@@ -37,6 +37,11 @@ namespace NoSpark.StageA
         }
         int rhythmA,rhythmB;
         public float CustomDodgeCooldown=-1;
+        public float MovementScale {get;set;}=1;
+        public void ApplyCurrent(Vector2 displacement)
+        {
+            body.position=StagePhysics.Move(Position,Radius,displacement,hits);
+        }
         public void Tick(float dt, bool combat)
         {
             Integrity.Tick(dt); DodgeRemaining = Mathf.Max(0, DodgeRemaining - dt); needleCooldown = Mathf.Max(0, needleCooldown - dt);
@@ -55,7 +60,7 @@ namespace NoSpark.StageA
                 dashTime = Mathf.Max(0, dashTime - step);
                 if (dashTime <= .00001f && combat) session.TriggerPaso();
             }
-            else body.position = StagePhysics.Move(Position, Radius, session.Input.Move * StageRules.U(session.Config.moveSpeed) * session.PlayerSpeedMultiplier * dt, hits);
+            else body.position = StagePhysics.Move(Position, Radius, session.Input.Move * StageRules.U(session.Config.moveSpeed) * session.PlayerSpeedMultiplier * MovementScale * dt, hits);
             // A blocked muzzle is checked by the projectile sweep from the body, rather than spawning across a wall.
             if (combat && session.Input.Fire && needleCooldown <= .00001f)
             {
