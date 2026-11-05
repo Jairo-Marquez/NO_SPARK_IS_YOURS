@@ -50,15 +50,20 @@ namespace NoSpark.StageA
                     if(s.PanelOpen && s.CanEdit)
                     {
                         GUILayout.Label(PlayerLanguage.Get("donate").Short);
+                        GUI.enabled=s.CanSelectLaw(EffectKind.Neutro);
                         if(ReadableUI.Button(PlayerLanguage.Get("keep").Name))s.SelectLaw(EffectKind.Neutro,s.PreviewLayout);
                         var laws=s.IsJourney && s.journey.ExtendedLaws?new[]{EffectKind.Chispa,EffectKind.Escarcha,EffectKind.Brasa}:new[]{EffectKind.Chispa};
                         foreach(var law in laws)
                         {
                             bool equipped=System.Array.Exists(s.Drafts,c=>c.Effect==law);
-                            GUI.enabled=equipped;
+                            GUI.enabled=equipped && s.CanSelectLaw(law);
                             if(ReadableUI.Button("Entregar "+law+" a las máquinas"))s.SelectLaw(law,s.PreviewLayout);
                         }
                         GUI.enabled=true;
+                        if(!s.CanSelectLaw(EffectKind.Escarcha) && s.IsJourney && s.journey.ExtendedLaws)
+                            GUILayout.Label(s.PreviewDonation
+                                ?"Tu cesión ya está confirmada. Elige su trazado. Puedes revisar la decisión en el taller."
+                                :"Elegiste conservar. Puedes revisar la decisión en el taller.");
                         if(ReadableUI.Button(PlayerLanguage.Get("cross").Name))s.SelectLaw(s.PreviewLaw,LayoutKind.Cruce);
                         if(ReadableUI.Button(PlayerLanguage.Get("edge").Name))s.SelectLaw(s.PreviewLaw,LayoutKind.Borde);
                         GUILayout.Label(s.PreviewDonation?PlayerLanguage.Get("donate").Detail:PlayerLanguage.Get("keep").Detail);

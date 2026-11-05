@@ -20,10 +20,14 @@ namespace NoSpark.Operation
         public float Maximum=>shell==1?80:shell==2?120:100;
         public float Regen=>shell==2?6:8;
     }
+    // Additive attempt data. Zero also represents saves written before H10.
+    public enum FoundryApproach { Unset = 0, Personal = 1, Ceded = 2 }
+
     [Serializable] public class RunSave
     {
         public string id;public int shell;public SessionCheckpoint session;public BetaSnapshot economy;
         public bool h08Exploration;public int h08Version;
+        public FoundryApproach foundryApproach;
         public BetaSnapshot refundBefore;public string refundAfter;public bool[] restoration=new bool[3];
     }
     [Serializable] public class OperationSave
@@ -39,6 +43,17 @@ namespace NoSpark.Operation
             if(!progress.Restore(run.session.room,(TrialPhase)run.session.phase))return false;
             if(run.h08Version<0 || run.h08Version>1 || run.h08Exploration!=(run.h08Version==1))return false;
             if(run.h08Exploration && (run.session.phase!=(int)TrialPhase.Entry || (run.session.room!=0 && run.session.room!=8)))return false;
+            switch(run.foundryApproach)
+            {
+                case FoundryApproach.Unset: break;
+                case FoundryApproach.Personal:
+                case FoundryApproach.Ceded:
+                    if(run.session.room<8)return false;
+                    if(run.session.room==8 && run.session.phase==(int)TrialPhase.Entry &&
+                        run.session.law!=(int)(run.foundryApproach==FoundryApproach.Ceded?EffectKind.Chispa:EffectKind.Neutro))return false;
+                    break;
+                default: return false;
+            }
             int room=run.session.room%8;
             if((run.session.phase==(int)TrialPhase.Cleared || run.session.phase==(int)TrialPhase.Workshop) && Array.IndexOf(run.economy.paid,room)<0)return false;
             if(run.session.phase==(int)TrialPhase.Entry && run.economy.paid.Length!=0)return false;
@@ -57,6 +72,7 @@ namespace NoSpark.Operation
     {
         public string id;public int shell;public SessionCheckpoint session;public BetaSnapshot economy;
         public bool h08Exploration;public int h08Version;
+        public FoundryApproach foundryApproach;
         public string refundBeforeJson,refundAfter;public bool[] restoration;
     }
     public sealed class OperationSaveStore
@@ -80,7 +96,7 @@ namespace NoSpark.Operation
             {
                 var r=save.run;
                 runJson=JsonUtility.ToJson(new RunDocument{id=r.id,shell=r.shell,session=r.session,economy=r.economy,
-                    restoration=r.restoration,h08Exploration=r.h08Exploration,h08Version=r.h08Version,refundBeforeJson=r.refundBefore==null?"":JsonUtility.ToJson(r.refundBefore),refundAfter=r.refundAfter??""});
+                    restoration=r.restoration,h08Exploration=r.h08Exploration,h08Version=r.h08Version,foundryApproach=r.foundryApproach,refundBeforeJson=r.refundBefore==null?"":JsonUtility.ToJson(r.refundBefore),refundAfter=r.refundAfter??""});
             }
             var disk=new SaveDocument{modelSchema=save.schema,profileJson=JsonUtility.ToJson(save.profile),runJson=runJson,
                 textScale=save.textScale,damageHelp=save.damageHelp,enemyTempo=save.enemyTempo,reduceFlashes=save.reduceFlashes};
@@ -167,12 +183,14 @@ namespace NoSpark.Operation
                 {
                     var r=Parse<RunDocument>(disk.runJson);
                     if(r==null || r.refundBeforeJson==null || r.refundAfter==null)throw new InvalidDataException("Expedición o recibo incompletos.");
-                    save.run=new RunSave{id=r.id,shell=r.shell,session=r.session,economy=r.economy,restoration=r.restoration,h08Exploration=r.h08Exploration,h08Version=r.h08Version,
+                    save.run=new RunSave{id=r.id,shell=r.shell,session=r.session,economy=r.economy,restoration=r.restoration,h08Exploration=r.h08Exploration,h08Version=r.h08Version,foundryApproach=r.foundryApproach,
                         refundBefore=r.refundBeforeJson.Length==0?null:Parse<BetaSnapshot>(r.refundBeforeJson),refundAfter=r.refundAfter.Length==0?null:r.refundAfter};
                 }
             }
             if(save!=null && save.schema>1)throw new NotSupportedException("Versión interior futura; se conserva la información.");
             if(save!=null && save.run!=null && save.run.h08Version>1)throw new NotSupportedException("Versión de exploración futura; se conserva el intento.");
+            if(save!=null && save.run!=null && (int)save.run.foundryApproach>2)
+                throw new NotSupportedException("Decisión de Fundición de una versión futura; se conserva el intento.");
             if(save!=null && save.profile!=null && save.profile.worldVersion>1)throw new NotSupportedException("Versión narrativa futura; se conserva el perfil.");
             if(save==null || !save.Validate())throw new InvalidDataException("Estado o versión interior incompatible.");
             if(save.run!=null && ((save.run.refundBefore==null)!=string.IsNullOrEmpty(save.run.refundAfter) ||

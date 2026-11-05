@@ -473,10 +473,13 @@ namespace NoSpark.StageA
                 copy[i] = new ChannelState(source[i].Trigger, source[i].Shape, source[i].Effect, source[i].Capacity, source[i].Regen) { Sealed = source[i].Sealed };
             return copy;
         }
+        public System.Func<EffectKind,bool> LawSelectionRule {private get;set;}
+        public bool CanSelectLaw(EffectKind law) => LawSelectionRule?.Invoke(law) ?? true;
+
         public void SelectPlan(bool donate, LayoutKind layout) => SelectLaw(donate ? EffectKind.Chispa : EffectKind.Neutro, layout);
         public void SelectLaw(EffectKind law, LayoutKind layout)
         {
-            if (!CanEdit || (law == EffectKind.Resina && !IsComparison) || ((law==EffectKind.Brasa || law==EffectKind.Escarcha) && !(IsJourney && journey.ExtendedLaws))) return;
+            if (!CanEdit || !CanSelectLaw(law) || (law == EffectKind.Resina && !IsComparison) || ((law==EffectKind.Brasa || law==EffectKind.Escarcha) && !(IsJourney && journey.ExtendedLaws))) return;
             PreviewLaw = law; PreviewLayout = layout;
         }
         public void CycleDraft(int index, int category)
@@ -508,6 +511,7 @@ namespace NoSpark.StageA
         {
             if (IsJourney && journey.BlocksSimulation(this)) return;
             if (!CanEdit || Input == null || drafts == null) return;
+            if (!CanSelectLaw(PreviewLaw)) { ResetPreview(); return; }
             bool workshop = Phase == TrialPhase.Workshop;
             if (!donation.TryConfirm(PreviewLaw, PreviewLayout, drafts, workshop, out string error)) { Notify(error); return; }
             Channels = drafts;

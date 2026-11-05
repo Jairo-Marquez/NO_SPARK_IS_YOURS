@@ -21,6 +21,7 @@ namespace NoSpark.H08Expedition
     public sealed class H08ExpeditionController:MonoBehaviour
     {
         public TextAsset hotspotsAsset;
+        [SerializeField] MonoBehaviour approachLink; // Only the H10 scene binds this adapter.
         public IH08ContentSource ContentOverride {get;set;} // Test seam, never creates a production substitute.
         IH08DistrictLink foundryLink, currentLink;
         readonly HashSet<string> visitReads=new HashSet<string>(StringComparer.Ordinal);
@@ -40,7 +41,9 @@ namespace NoSpark.H08Expedition
             {
                 session=GetComponent<StageASession>();owner=GetComponent<OperationDirector>();refuge=GetComponent<TramaRefuge>();
                 if(!session || session.Input==null || !owner || !refuge)return;
-                foundryLink=GetComponent(typeof(IH08DistrictLink)) as IH08DistrictLink;
+                foundryLink=approachLink ? approachLink as IH08DistrictLink :
+                    GetComponent(typeof(IH08DistrictLink)) as IH08DistrictLink;
+                owner.FoundryApproachEnabled=approachLink && foundryLink!=null;
                 registered=true;owner.H08Enabled=true;owner.PrepareFoundryExploration=foundryLink!=null;owner.SafeDistrictEntry+=DistrictEntered;
                 refuge.NewAttemptOverride=RequestNew;refuge.ResumeOverride=RequestResume;
             }
@@ -125,7 +128,9 @@ namespace NoSpark.H08Expedition
         {
             if(active)throw new InvalidOperationException("Doble entrada a exploración rechazada.");
             active=true;panel="";latch=.25f;message="";
-            if(FoundryVisit)message="Entrada segura: los mecanismos se reinician al salir y reanudar.";
+            if(FoundryVisit)message=owner.FoundryApproachEnabled
+                ?"Entrada segura: se conserva tu elección. La válvula, el relé y la compuerta se reinician."
+                :"Entrada segura: los mecanismos se reinician al salir y reanudar.";
             refuge.SuspendPresentation();
             if(session.RoomRoot)session.RoomRoot.gameObject.SetActive(false);
             var hud=session.GetComponent<ReadableHUD>();if(hud)hud.enabled=false;
@@ -257,7 +262,9 @@ namespace NoSpark.H08Expedition
                     string heading=FoundryVisit?"FUNDICIÓN DE BARRO · "+currentLink.Objective:session.RoomIndex==0?"VIVERO · Explora antes de los encuentros. Atravesarlo no restaura su estación.":"VIVERO · Enlace hacia Fundición. Equipo e integridad conservados; la estación de Vivero sigue pendiente.";
                     float headerHeight=Mathf.Max(66,GUI.skin.label.CalcHeight(new GUIContent(heading),ui.Width-20)+12);
                     ReadableUI.Backdrop(new Rect(0,0,ui.Width,headerHeight));GUI.Label(new Rect(10,4,ui.Width-20,headerHeight-8),heading);
-                    var p=session.Player.Position;string hint="WASD mover · E examinar · Esc: guardar y volver / ayuda";
+                    var p=session.Player.Position;string hint=FoundryVisit && owner.FoundryApproachEnabled
+                        ?"WASD mover · Espacio esquivar · E interactuar · Esc guardar y volver"
+                        :"WASD mover · E examinar · Esc: guardar y volver / ayuda";
                     if(Vector2.Distance(p,zone.transform.TransformPoint(H08Navigation.Entry))<1.15f)hint="E — Regresar al refugio conservando el intento";
                     else if(FoundryVisit)
                     {
@@ -301,7 +308,7 @@ namespace NoSpark.H08Expedition
         }
         void OnDestroy()
         {
-            if(owner){owner.SafeDistrictEntry-=DistrictEntered;owner.H08Enabled=false;if(foundryLink!=null)owner.PrepareFoundryExploration=false;}
+            if(owner){owner.SafeDistrictEntry-=DistrictEntered;owner.H08Enabled=false;if(approachLink)owner.FoundryApproachEnabled=false;if(foundryLink!=null)owner.PrepareFoundryExploration=false;}
             if(refuge){refuge.NewAttemptOverride=null;refuge.ResumeOverride=null;refuge.RestorePresentation();}
             DisposeContent();
         }

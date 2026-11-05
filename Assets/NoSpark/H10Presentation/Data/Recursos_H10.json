@@ -1,0 +1,86 @@
+{
+  "version": 1,
+  "base_commit": "40a22454d2f13893d29cf39d80eaedb45105d3de",
+  "size": [
+    512,
+    512
+  ],
+  "pivot": [
+    0.5,
+    0.5
+  ],
+  "pairs": [
+    [
+      "decision_personal",
+      "decision_cesion"
+    ],
+    [
+      "conduit_off",
+      "conduit_on"
+    ],
+    [
+      "path_personal",
+      "path_cesion"
+    ],
+    [
+      "furnace_cold",
+      "furnace_warm"
+    ],
+    [
+      "cup_cracked",
+      "cup_steam"
+    ]
+  ],
+  "resources": [
+    {
+      "name": "decision_personal",
+      "path": "NoSpark/H10Presentation/decision_personal",
+      "common_object_sha256": "00a047456b5c242c4be48c25cf24f5cfbbb177656967fe7f34dbf601d98055e2"
+    },
+    {
+      "name": "decision_cesion",
+      "path": "NoSpark/H10Presentation/decision_cesion",
+      "common_object_sha256": "00a047456b5c242c4be48c25cf24f5cfbbb177656967fe7f34dbf601d98055e2"
+    },
+    {
+      "name": "conduit_off",
+      "path": "NoSpark/H10Presentation/conduit_off",
+      "common_object_sha256": "db6db306eda78313a043e1d818c30db0d1bd0804152f55f7d0f64cc9492f1440"
+    },
+    {
+      "name": "conduit_on",
+      "path": "NoSpark/H10Presentation/conduit_on",
+      "common_object_sha256": "db6db306eda78313a043e1d818c30db0d1bd0804152f55f7d0f64cc9492f1440"
+    },
+    {
+      "name": "path_personal",
+      "path": "NoSpark/H10Presentation/path_personal",
+      "common_object_sha256": "40c6a7544db19220c2d62dd0703d1a4afd8fa9e1fbfd8b25a22a583f1599da54"
+    },
+    {
+      "name": "path_cesion",
+      "path": "NoSpark/H10Presentation/path_cesion",
+      "common_object_sha256": "40c6a7544db19220c2d62dd0703d1a4afd8fa9e1fbfd8b25a22a583f1599da54"
+    },
+    {
+      "name": "furnace_cold",
+      "path": "NoSpark/H10Presentation/furnace_cold",
+      "common_object_sha256": "5b5d8a39cae60bbcf17558749bd0ee45546ce24e107e97888bf8d3a926c65aea"
+    },
+    {
+      "name": "furnace_warm",
+      "path": "NoSpark/H10Presentation/furnace_warm",
+      "common_object_sha256": "5b5d8a39cae60bbcf17558749bd0ee45546ce24e107e97888bf8d3a926c65aea"
+    },
+    {
+      "name": "cup_cracked",
+      "path": "NoSpark/H10Presentation/cup_cracked",
+      "common_object_sha256": "f7baa369c2094bac5728ded83cd38ecb53ff965a13dd099096fd1cecba146163"
+    },
+    {
+      "name": "cup_steam",
+      "path": "NoSpark/H10Presentation/cup_steam",
+      "common_object_sha256": "f7baa369c2094bac5728ded83cd38ecb53ff965a13dd099096fd1cecba146163"
+    }
+  ]
+}

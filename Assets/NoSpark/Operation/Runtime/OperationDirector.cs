@@ -18,6 +18,8 @@ namespace NoSpark.Operation
         bool starting,defeatWriteAttempted;
         public bool H08Enabled {get;set;}
         public bool PrepareFoundryExploration {get;set;}
+        public bool FoundryApproachEnabled {get;set;}
+        public FoundryApproach Approach {get;private set;}
         public bool H08Exploring {get;private set;}
         public event Action<int> SafeDistrictEntry;
         static readonly Vector2[] ValvePoints={new Vector2(-4,2.8f),new Vector2(0,-2.8f),new Vector2(6,2.8f)};
@@ -26,7 +28,7 @@ namespace NoSpark.Operation
         bool[] restoration=new bool[3];Vector2 scroll;int targetRelic,replacement=-1;
         public void Built(StageASession session,OperationJourney definition)
         {
-            s=session;journey=definition;
+            s=session;journey=definition;s.LawSelectionRule=CanSelectLaw;
             if(!loaded)
             {
                 loaded=true;store=new OperationSaveStore(Path.Combine(Application.persistentDataPath,"NoSpark","operation-v1.json"));
@@ -55,7 +57,7 @@ namespace NoSpark.Operation
         {
             State=new BetaState{ExtendedCatalog=true,FoundryUnlocked=Save.profile.foundryRestored};
             runId=Guid.NewGuid().ToString("N");runShell=Save.profile.shell;restoration=new bool[3];
-            hub=false;Overlay=true;resultCommitted=false;defeatWriteAttempted=false;H08Exploring=false;replacement=-1;scroll=Vector2.zero;
+            hub=false;Overlay=true;resultCommitted=false;defeatWriteAttempted=false;H08Exploring=false;Approach=FoundryApproach.Unset;replacement=-1;scroll=Vector2.zero;
         }
         public bool RecordResearch(int index)
         {
@@ -114,9 +116,46 @@ namespace NoSpark.Operation
             if(!SaveSafe()){H08Exploring=false;hub=true;Overlay=true;return false;}
             Message="Primera entrada: elige efecto adicional, ruta y cesión cuando continúes al encuentro.";return true;
         }
+        public bool CanCedeFoundrySpark => s && s.Channels!=null &&
+            (s.Donation.Law==EffectKind.Chispa || Array.Exists(s.Channels,c=>c.Effect==EffectKind.Chispa && !c.Sealed));
+
+        bool CanSelectLaw(EffectKind law)
+        {
+            if(s.RoomIndex!=8 || s.Phase!=TrialPhase.Entry || Approach==FoundryApproach.Unset)return true;
+            return law==(Approach==FoundryApproach.Ceded?EffectKind.Chispa:EffectKind.Neutro);
+        }
+
+        public bool TryChooseFoundryApproach(FoundryApproach choice, out string error)
+        {
+            error="La decisión se confirma en el cruce de la entrada segura de Fundición.";
+            if(!FoundryApproachEnabled || hub || loadError || !H08Exploring ||
+                s.RoomIndex!=8 || s.Phase!=TrialPhase.Entry || choice==FoundryApproach.Unset ||
+                !Enum.IsDefined(typeof(FoundryApproach),choice))return false;
+            if(Approach!=FoundryApproach.Unset)
+            {
+                error="La decisión ya está guardada para este intento.";
+                return Approach==choice;
+            }
+            if(s.Player.Dodging){error="Termina la esquiva y vuelve a pulsar E.";return false;}
+            // A legacy safe entry can have a law but no H10 decision.
+            var previousLaw=s.Donation.Law;
+            int previousSource=s.Donation.SourceChannel;
+            var law=choice==FoundryApproach.Ceded?EffectKind.Chispa:EffectKind.Neutro;
+            var layout=s.Donation.Layout;
+            bool revision=s.Donation.RevisionUsed;
+            if(!s.Donation.TryConfirm(law,layout,s.Channels,false,out error))return false;
+            Approach=choice;s.ResetPreview();
+            if(SaveSafe())return true;
+            Approach=FoundryApproach.Unset;
+            s.Donation.Recover(s.Channels);
+            s.Donation.Restore(previousLaw,layout,revision,s.Channels,previousSource);
+            s.ResetPreview();error=Message;return false;
+        }
+
         public bool SetExplorationCheckpoint(bool value)
         {
             if(!H08Enabled || hub || loadError || s.Phase!=TrialPhase.Entry || (s.RoomIndex!=0 && s.RoomIndex!=8))return false;
+            if(!value && FoundryApproachEnabled && s.RoomIndex==8 && Approach==FoundryApproach.Unset)return false;
             bool previous=H08Exploring;H08Exploring=value;
             if(SaveSafe())return true;H08Exploring=previous;return false;
         }
@@ -171,7 +210,7 @@ namespace NoSpark.Operation
         bool CommitDefeat()
         {
             if(resultCommitted)return true;
-            if(!defeatWriteAttempted){State.End();Save.run=null;H08Exploring=false;defeatWriteAttempted=true;}
+            if(!defeatWriteAttempted){State.End();Save.run=null;H08Exploring=false;Approach=FoundryApproach.Unset;defeatWriteAttempted=true;}
             resultCommitted=Write();
             if(resultCommitted)Message="Derrota: se pierden los remaches del intento. Se conservan los hitos permanentes.";
             return resultCommitted;
@@ -182,7 +221,7 @@ namespace NoSpark.Operation
             var checkpoint=s.CaptureSafeCheckpoint();if(checkpoint==null)return false;
             Save.textScale=ReadableUI.TextScale;Save.reduceFlashes=ReadableUI.ReduceFlashes;
             var previousRun=Save.run;
-            Save.run=new RunSave{id=runId,shell=runShell,session=checkpoint,economy=State.Capture(),restoration=(bool[])restoration.Clone(),refundBefore=State.RefundBefore,refundAfter=State.RefundAfter,h08Exploration=H08Exploring,h08Version=H08Exploring?1:0};
+            Save.run=new RunSave{id=runId,shell=runShell,session=checkpoint,economy=State.Capture(),restoration=(bool[])restoration.Clone(),refundBefore=State.RefundBefore,refundAfter=State.RefundAfter,h08Exploration=H08Exploring,h08Version=H08Exploring?1:0,foundryApproach=Approach};
             if(Write())return true;Save.run=previousRun;return false;
         }
         bool Write()
@@ -195,6 +234,8 @@ namespace NoSpark.Operation
         {
             var run=Save.run;
             if(run!=null && run.h08Exploration && !H08Enabled){Message="Este intento requiere la escena H08 y su paquete de contenido para reanudar la exploración.";return false;}
+            if(run!=null && run.h08Exploration && run.foundryApproach!=FoundryApproach.Unset && !FoundryApproachEnabled)
+            {Message="Abre la escena H10 para reanudar el cruce guardado de Fundición.";return false;}
             if(loadError || run==null || !Save.Validate() || !BetaState.TryRestore(run.economy,out var economy))return false;
             restoring=true;
             try
@@ -203,7 +244,7 @@ namespace NoSpark.Operation
                 State.RefundBefore=run.refundBefore;State.RefundAfter=run.refundAfter;
                 if(!s.RestoreSafeCheckpoint(run.session))return false;
                 s.Player.CustomDodgeCooldown=runShell==1?.85f:-1;
-                H08Exploring=run.h08Exploration;hub=false;Overlay=true;Message="Expedición restaurada en pausa segura. Ofertas, rutas, tienda y cesión conservadas.";return true;
+                Approach=run.foundryApproach;H08Exploring=run.h08Exploration;hub=false;Overlay=true;Message="Expedición restaurada en pausa segura. Ofertas, rutas, tienda y cesión conservadas.";return true;
             }
             finally{restoring=false;}
         }
@@ -219,7 +260,7 @@ namespace NoSpark.Operation
             bool previousMilestone=Save.profile.foundryRestored;var previousRun=Save.run;
             Save.profile.foundryRestored=true;Save.run=null;
             if(!Write()){Save.profile.foundryRestored=previousMilestone;Save.run=previousRun;return false;}
-            s.Donation.Recover(s.Channels);s.ResetPreview();State.End();resultCommitted=true;
+            s.Donation.Recover(s.Channels);s.ResetPreview();State.End();Approach=FoundryApproach.Unset;resultCommitted=true;
             hub=true;Overlay=true;Message="Fundición restaurada. Custodia, Ritmo, Lanza y Brasa disponibles para próximos intentos.";return true;
         }
         void Result(bool ok){Message=ok?"Decisión aplicada.":"Sin cambios: revisa saldo, destino, casilla cedida o exclusión de reliquias.";if(ok){Apply();SaveSafe();}}
@@ -307,6 +348,8 @@ namespace NoSpark.Operation
         void DrawBuild()
         {
             ReadableUI.Title("BASTIDOR · reserva "+State.Reserve.Count+"/6");
+            if(FoundryApproachEnabled && District==0)
+                GUILayout.Label("En Fundición podrás conservar tu efecto o ceder Chispa. Deja una Chispa equipada para tener las dos opciones.");
             for(int c=0;c<2;c++)
             {
                 GUILayout.Label($"Canal {(c==0?"A":"B")} · {State.Equipped[c*3].Name} + {State.Equipped[c*3+1].Name} + {State.Equipped[c*3+2].Name}"+(Locked(c)?" · EFECTO CEDIDO PROTEGIDO":""));
