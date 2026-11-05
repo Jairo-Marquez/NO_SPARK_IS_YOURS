@@ -1,0 +1,135 @@
+{
+  "version": 1,
+  "hotspots": [
+    {
+      "id": "h08.vivero.poste",
+      "x": -8.8,
+      "y": -2.35,
+      "title": "Poste de reparto",
+      "requires": "always",
+      "lines": [
+        "La flecha a Fundición conserva las marcas de botas. La que señala los semilleros está limpia."
+      ]
+    },
+    {
+      "id": "h08.vivero.bancal",
+      "x": -5.5,
+      "y": 1.0,
+      "title": "Bancal de injertos",
+      "requires": "always",
+      "lines": [
+        "Una hoja se ha plegado alrededor de su bisagra de cobre. Del otro lado, la tierra sigue blanda."
+      ]
+    },
+    {
+      "id": "h08.vivero.deposito",
+      "x": -7,
+      "y": 2.78,
+      "title": "Depósito sellado",
+      "requires": "always",
+      "lines": [
+        "«Semillas para la próxima apertura». Hay sitio para una fecha. Nadie llegó a escribirla."
+      ]
+    },
+    {
+      "id": "h08.vivero.valvula",
+      "x": -0.23,
+      "y": 0.66,
+      "title": "Bomba de riego",
+      "requires": "always",
+      "lines": [
+        "Los dos indicadores están a cero. Al acercarte se oye el cobre ceder un poco, como si respirara."
+      ]
+    },
+    {
+      "id": "h08.vivero.mesa",
+      "x": -1.5,
+      "y": -0.65,
+      "title": "Mesa de mantenimiento",
+      "requires": "always",
+      "lines": [
+        "Un tornillo pequeño espera en el borde. Tiene un círculo limpio bajo el polvo."
+      ]
+    },
+    {
+      "id": "h08.vivero.nicho",
+      "x": 1.8,
+      "y": 2.15,
+      "title": "Injerto de cobre",
+      "requires": "always",
+      "lines": [
+        "El alambre atraviesa el tallo sin cortarlo. Alguien dejó holgura para que pudiera crecer."
+      ]
+    },
+    {
+      "id": "h08.vivero.turno",
+      "x": 5.08,
+      "y": 2.05,
+      "title": "Placas de turno",
+      "requires": "always",
+      "lines": [
+        "Una placa dice «Cierre preventivo». La de abajo lleva meses esperando el aviso de reapertura."
+      ]
+    },
+    {
+      "id": "h08.vivero.cajon",
+      "x": 5.55,
+      "y": -1.7,
+      "title": "Caja de transporte",
+      "requires": "always",
+      "lines": [
+        "El sello de entrega dice «Fundición». Dentro quedan fibras verdes pegadas al fieltro."
+      ]
+    },
+    {
+      "id": "h08.vivero.salida",
+      "x": 8.82,
+      "y": -2.27,
+      "title": "Relé del paso oriental",
+      "requires": "always",
+      "lines": [
+        "La señal de paso responde. La orden de Quietud sigue cerrando el circuito de riego."
+      ]
+    },
+    {
+      "id": "h08.vivero.testigo",
+      "x": 8.3,
+      "y": -3.4,
+      "title": "Testigo de Fundición",
+      "requires": "foundryRestored",
+      "lines": [
+        "El ramal hacia Fundición está tibio. El testigo se ilumina, pero la aguja de riego sigue en cero."
+      ]
+    },
+    {
+      "id": "h08.vivero.nudos",
+      "x": -7,
+      "y": -0.57,
+      "title": "Cinta de evacuación",
+      "requires": "firstRescue",
+      "lines": [
+        "Tres nudos, uno por cierre. Ahora sabes por qué dejaron el extremo libre hacia el camino."
+      ]
+    },
+    {
+      "id": "h08.vivero.marca",
+      "x": 0.05,
+      "y": 2.84,
+      "title": "Muesca de inspección",
+      "requires": "clue",
+      "lines": [
+        "La muesca se parece a las de las pistas de servicio. Indica dónde mirar cuando el indicador se apaga."
+      ]
+    },
+    {
+      "id": "h08.vivero.aislante",
+      "x": 4.65,
+      "y": 0.4,
+      "title": "Aislante de ensayo",
+      "requires": "research",
+      "lines": [
+        "Tiene la misma separación que las piezas del banco de ensayo. Aquí protegía una línea de riego, lejos de cualquier arma."
+      ]
+    }
+  ]
+}

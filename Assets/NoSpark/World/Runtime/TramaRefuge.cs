@@ -14,6 +14,10 @@ namespace NoSpark.World
         Vector2 scroll;int nearest=-1;float interactLatch;AudioSource audioSource;
         AudioClip click,mapTone,returnTone;bool lastRestored;
         public bool Active=>active;
+        public Func<bool> NewAttemptOverride,ResumeOverride;
+        public bool ExternalPresentation {get;private set;}
+        public void SuspendPresentation(){ExternalPresentation=true;if(active)LeaveWorld();}
+        public void RestorePresentation(){ExternalPresentation=false;}
         public static readonly Vector2 Arrival=new Vector2(-7.8f,-2.7f);
         public static readonly Vector2[] Points={new Vector2(-3.6f,1.8f),new Vector2(0,2.3f),new Vector2(4,1.8f),new Vector2(0,-.1f),new Vector2(7,-1.8f),new Vector2(4,-1.2f),new Vector2(-6,1.7f),new Vector2(-5.8f,-1.8f)};
         static readonly string[] Actions={"Hablar · mantenimiento","Hablar · compuertas","Hablar · registros","Consultar mapa","Preparar expedición","Examinar registros e investigaciones","Elegir carcasa del próximo intento","Examinar descanso"};
@@ -28,6 +32,7 @@ namespace NoSpark.World
                 catch(Exception ex){Debug.LogError("Trama: "+ex.Message,this);enabled=false;return;}
                 owner.WorldAttached=true;MakeAudio();
             }
+            if(ExternalPresentation)return;
             if(owner.InRefuge && !active)EnterWorld();
             else if(!owner.InRefuge && active)LeaveWorld();
             if(!active)return;
@@ -85,9 +90,9 @@ namespace NoSpark.World
         }
         void Close(){panel="";s.Input.Flush();interactLatch=.2f;}
         public bool RequestNewAttempt()
-        {if(!active || !owner.CanUseCampaign)return false;owner.StartOperation();if(owner.InRefuge)return false;LeaveWorld();return true;}
+        {if(!active || !owner.CanUseCampaign)return false;if(NewAttemptOverride!=null)return NewAttemptOverride();owner.StartOperation();if(owner.InRefuge)return false;LeaveWorld();return true;}
         public bool RequestResume()
-        {if(!active || !owner.CanUseCampaign || !owner.Resume())return false;LeaveWorld();return true;}
+        {if(!active || !owner.CanUseCampaign)return false;if(ResumeOverride!=null)return ResumeOverride();if(!owner.Resume())return false;LeaveWorld();return true;}
         void OnGUI()
         {
             if(!active || !owner)return;
@@ -125,12 +130,14 @@ namespace NoSpark.World
         void DrawPreparation()
         {
             ReadableUI.Title("Encender la Fundición");GUILayout.Label("Recorrido: Vivero → Jardinero → Fundición → Campana → tres válvulas seguras. Siete encuentros principales y un taller después del cuarto en cada distrito.");
+            if(NewAttemptOverride!=null)GUILayout.Label("H08: primero explora Vivero con WASD y E. Su salida da paso a los encuentros; tras el Jardinero hay otro enlace seguro hacia Fundición. Recorrer Vivero no restaura su estación.");
             GUILayout.Label("Objetivo permanente: restaurar Fundición, habilitar Custodia y piezas del grupo. Completar la operación no impide repetirla.");
             GUILayout.Label(owner.Save.profile.foundryRestored?"Campaña: Fundición restaurada.":"Campaña: Fundición pendiente de restauración.");
             var run=owner.Save.run;
             if(run!=null)
             {
                 GUILayout.Label($"Intento suspendido: {(run.session.room<8?"Vivero":"Fundición")} · encuentro {run.session.room%8+1} · {run.economy.money} remaches · Su equipo no cambia al seleccionar otra carcasa.");
+                if(run.h08Exploration)GUILayout.Label("Checkpoint de exploración H08: se reanuda en su entrada segura. La posición exacta no se guarda.");
                 GUI.enabled=owner.CanUseCampaign;if(ReadableUI.Button("Reanudar el mismo intento"))RequestResume();
             }
             GUI.enabled=owner.CanUseCampaign;

@@ -15,6 +15,10 @@ namespace NoSpark.Operation
         public int District=>s!=null && s.RoomIndex>=8?1:0;
         public string Message="";
         string runId;int runShell;bool hub=true,loaded,loadError,restoring,resultCommitted;
+        bool starting,defeatWriteAttempted;
+        public bool H08Enabled {get;set;}
+        public bool H08Exploring {get;private set;}
+        public event Action<int> SafeDistrictEntry;
         static readonly Vector2[] ValvePoints={new Vector2(-4,2.8f),new Vector2(0,-2.8f),new Vector2(6,2.8f)};
         readonly RaycastHit2D[] valveHits=new RaycastHit2D[64];
         bool showHelp,helpDetails;
@@ -35,13 +39,13 @@ namespace NoSpark.Operation
             if(restoring)return;
             if(s.Phase==TrialPhase.Workshop){State.EnterWorkshop();Overlay=true;Message="Taller seguro · compras y una revisión de cesión.";SaveSafe();}
             else State.LeaveWorkshop();
-            if(s.Phase==TrialPhase.Entry){Overlay=true;if(!hub)SaveSafe();}
+            if(s.Phase==TrialPhase.Entry){Overlay=true;if(!hub && !starting){SaveSafe();SafeDistrictEntry?.Invoke(s.RoomIndex);}}
         }
         public void ResetRun()
         {
             State=new BetaState{ExtendedCatalog=true,FoundryUnlocked=Save.profile.foundryRestored};
             runId=Guid.NewGuid().ToString("N");runShell=Save.profile.shell;restoration=new bool[3];
-            hub=false;Overlay=true;resultCommitted=false;replacement=-1;scroll=Vector2.zero;
+            hub=false;Overlay=true;resultCommitted=false;defeatWriteAttempted=false;H08Exploring=false;replacement=-1;scroll=Vector2.zero;
         }
         public bool RecordResearch(int index)
         {
@@ -58,7 +62,7 @@ namespace NoSpark.Operation
         public bool ReturnToRefuge()
         {
             if(hub)return true;
-            if(s.Phase==TrialPhase.Defeated){if(!resultCommitted)return false;hub=true;Overlay=true;return true;}
+            if(s.Phase==TrialPhase.Defeated){if(!CommitDefeat())return false;hub=true;Overlay=true;return true;}
             if(!SaveSafe())return false;
             hub=true;Overlay=true;Message="Expedición suspendida. Reanudar conserva el mismo intento.";return true;
         }
@@ -77,7 +81,7 @@ namespace NoSpark.Operation
         }
         public bool MarkWorldSeen(string id)
         {
-            if(!hub || loadError || Save.profile.worldVersion>1 || string.IsNullOrEmpty(id) || !id.StartsWith("world.",StringComparison.Ordinal) || id.Length>96)return false;
+            if((!hub && !H08Exploring) || loadError || Save.profile.worldVersion>1 || string.IsNullOrEmpty(id) || !id.StartsWith("world.",StringComparison.Ordinal) || id.Length>96)return false;
             var old=Save.profile.worldSeen;int version=Save.profile.worldVersion;
             var list=new System.Collections.Generic.List<string>(old??new string[0]);
             if(list.Contains(id))return true;if(list.Count>=128)return false;
@@ -86,12 +90,25 @@ namespace NoSpark.Operation
         }
         public bool UseStore(OperationSaveStore replacementStore)
         {if(!hub || replacementStore==null)return false;store=replacementStore;Save=store.Read(out _);loadError=false;return true;}
-        public void StartOperation()
+        public void StartOperation(){TryStartOperation();}
+        public bool TryStartOperation(bool beginExploration=false)
         {
-            if(loadError)return;
-            s.NewTrial();s.Player.ConfigureIntegrity(Save.profile.Maximum,Save.profile.Maximum);
-            s.Player.CustomDodgeCooldown=runShell==1?.85f:-1;Apply();SaveSafe();
-            Message="Primera entrada: elige efecto adicional y ruta. Después confirma conservar o ceder en el bastidor.";
+            if(loadError || !hub || beginExploration && !H08Enabled)return false;
+            starting=true;
+            try
+            {
+                s.NewTrial();s.Player.ConfigureIntegrity(Save.profile.Maximum,Save.profile.Maximum);
+                s.Player.CustomDodgeCooldown=runShell==1?.85f:-1;Apply();H08Exploring=beginExploration;
+            }
+            finally{starting=false;}
+            if(!SaveSafe()){H08Exploring=false;hub=true;Overlay=true;return false;}
+            Message="Primera entrada: elige efecto adicional, ruta y cesión cuando continúes al encuentro.";return true;
+        }
+        public bool SetExplorationCheckpoint(bool value)
+        {
+            if(!H08Enabled || hub || loadError || s.Phase!=TrialPhase.Entry || (s.RoomIndex!=0 && s.RoomIndex!=8))return false;
+            bool previous=H08Exploring;H08Exploring=value;
+            if(SaveSafe())return true;H08Exploring=previous;return false;
         }
         public void EnterFoundry()
         {
@@ -117,6 +134,7 @@ namespace NoSpark.Operation
         bool Locked(int channel)=>s.Donation.Active && s.Donation.SourceChannel==channel;
         public bool Continue()
         {
+            if(H08Exploring)return false;
             if(State.OfferPending || State.Route(NextLocal)<0 || !Apply())return false;
             Overlay=false;SaveSafe();if(s.Paused)s.TogglePause();s.Input.Flush();if(s.CanEdit)s.OpenPlan();return true;
         }
@@ -135,18 +153,27 @@ namespace NoSpark.Operation
             if(!s || !s.Player)return;
             if(Overlay && s.PanelOpen)s.ClosePanel();
             if(s.Phase==TrialPhase.Finished){Overlay=true;hub=false;}
-            if(s.Phase==TrialPhase.Defeated && !resultCommitted)
+            if(s.Phase==TrialPhase.Defeated && !resultCommitted && !defeatWriteAttempted)
             {
-                State.End();Save.run=null;resultCommitted=true;Write();Overlay=true;Message="Derrota: se pierden los remaches del intento. Se conservan los hitos permanentes.";
+                CommitDefeat();Overlay=true;
             }
+        }
+        bool CommitDefeat()
+        {
+            if(resultCommitted)return true;
+            if(!defeatWriteAttempted){State.End();Save.run=null;H08Exploring=false;defeatWriteAttempted=true;}
+            resultCommitted=Write();
+            if(resultCommitted)Message="Derrota: se pierden los remaches del intento. Se conservan los hitos permanentes.";
+            return resultCommitted;
         }
         public bool SaveSafe()
         {
-            if(loadError || restoring || hub || string.IsNullOrEmpty(runId))return false;
+            if(loadError || restoring || starting || hub || string.IsNullOrEmpty(runId))return false;
             var checkpoint=s.CaptureSafeCheckpoint();if(checkpoint==null)return false;
             Save.textScale=ReadableUI.TextScale;Save.reduceFlashes=ReadableUI.ReduceFlashes;
-            Save.run=new RunSave{id=runId,shell=runShell,session=checkpoint,economy=State.Capture(),restoration=(bool[])restoration.Clone(),refundBefore=State.RefundBefore,refundAfter=State.RefundAfter};
-            return Write();
+            var previousRun=Save.run;
+            Save.run=new RunSave{id=runId,shell=runShell,session=checkpoint,economy=State.Capture(),restoration=(bool[])restoration.Clone(),refundBefore=State.RefundBefore,refundAfter=State.RefundAfter,h08Exploration=H08Exploring,h08Version=H08Exploring?1:0};
+            if(Write())return true;Save.run=previousRun;return false;
         }
         bool Write()
         {
@@ -156,7 +183,9 @@ namespace NoSpark.Operation
         }
         public bool Resume()
         {
-            var run=Save.run;if(loadError || run==null || !Save.Validate() || !BetaState.TryRestore(run.economy,out var economy))return false;
+            var run=Save.run;
+            if(run!=null && run.h08Exploration && !H08Enabled){Message="Este intento requiere la escena H08 y su paquete de contenido para reanudar la exploración.";return false;}
+            if(loadError || run==null || !Save.Validate() || !BetaState.TryRestore(run.economy,out var economy))return false;
             restoring=true;
             try
             {
@@ -164,7 +193,7 @@ namespace NoSpark.Operation
                 State.RefundBefore=run.refundBefore;State.RefundAfter=run.refundAfter;
                 if(!s.RestoreSafeCheckpoint(run.session))return false;
                 s.Player.CustomDodgeCooldown=runShell==1?.85f:-1;
-                hub=false;Overlay=true;Message="Expedición restaurada en pausa segura. Ofertas, rutas, tienda y cesión conservadas.";return true;
+                H08Exploring=run.h08Exploration;hub=false;Overlay=true;Message="Expedición restaurada en pausa segura. Ofertas, rutas, tienda y cesión conservadas.";return true;
             }
             finally{restoring=false;}
         }
@@ -186,7 +215,7 @@ namespace NoSpark.Operation
         void OnApplicationQuit(){SaveSafe();}
         void OnGUI()
         {
-            if(!s || !s.Player || WorldAttached && hub)return;
+            if(!s || !s.Player || (WorldAttached && hub) || H08Exploring)return;
             int depth=GUI.depth;GUI.depth=-2000;
             using(var ui=new ReadableUI())
             {
@@ -204,7 +233,7 @@ namespace NoSpark.Operation
                     GUILayout.Label(Message);
                     if(hub)DrawHub();
                     else if(s.Phase==TrialPhase.Defeated)
-                    {GUILayout.Label(s.Player.DamageHistory);if(ReadableUI.Button("Volver al refugio")){ReturnToRefuge();Message="El perfil permanente se conserva.";}}
+                    {GUILayout.Label(s.Player.DamageHistory);if(ReadableUI.Button("Volver al refugio")){if(ReturnToRefuge())Message="El perfil permanente se conserva.";}}
                     else
                     {
                         GUILayout.Label($"{(District==0?"Vivero de cobre":"Fundición de barro")} · principal {Mathf.Min(7,s.RoomIndex%8+1)}/7 + guardián · {State.Money} remaches");
