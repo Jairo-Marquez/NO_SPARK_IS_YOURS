@@ -52,6 +52,7 @@ namespace NoSpark.StageA
         ChannelState[] comparisonChannels;
         EffectKind comparisonLaw;
         LayoutKind comparisonLayout;
+        readonly List<TravelForm> travelForms = new List<TravelForm>();
         readonly List<ProjectileActor> shots = new List<ProjectileActor>();
         readonly List<GameObject> flashes = new List<GameObject>();
         readonly List<float> flashTimes = new List<float>();
@@ -167,7 +168,8 @@ namespace NoSpark.StageA
             }
             if (Input.InteractPressed && !Paused)
             {
-                if (InCombat && Objective != null && Objective.Kind != EncounterKind.Combat)
+                if (InCombat && !PanelOpen && IsJourney && journey.TryRoomInteraction(this)) { }
+                else if (InCombat && Objective != null && Objective.Kind != EncounterKind.Combat)
                 {
                     if (!TryInteractObjective()) TryAdvanceAtExit();
                 }
@@ -204,9 +206,12 @@ namespace NoSpark.StageA
                 for (int e=0;e<tickCount;e++){enemies[e].Status.EnvironmentalFrost=false;foreach(var device in devices)if(device.Cycle.Law==EffectKind.Escarcha && device.Contains(enemies[e].Position,enemies[e].Radius))enemies[e].Status.EnvironmentalFrost=true;enemies[e].Tick(dt);}
                 Physics2D.SyncTransforms();
                 TickShots(dt);
+                for(int i=travelForms.Count-1;i>=0 && InCombat;i--)
+                    if(!travelForms[i].Tick(dt)){travelForms[i].Stop();travelForms.RemoveAt(i);}
                 foreach (var pair in pairs) { if (!InCombat) break; pair.Tick(dt); }
                 foreach (var valve in valves) { if (!InCombat) break; valve.Tick(dt); }
                 foreach(var device in devices){if(!InCombat)break;device.Tick(dt);}
+                if(InCombat && IsJourney)journey.TickRoom(this,dt);
                 if (InCombat && (Objective == null || Objective.Kind == EncounterKind.Combat) && enemies.TrueForAll(e => !e.Alive) && (!IsJourney || journey.CanResolveCombat(this))) ResolveRoom();
             }
             TickFlashes(dt);
@@ -345,6 +350,7 @@ namespace NoSpark.StageA
         }
         void ClearRoom()
         {
+            StopTravelForms();
             foreach (var shot in shots) if (shot) shot.Despawn();
             foreach (var flash in flashes) if (flash) Destroy(flash);
             flashes.Clear(); flashTimes.Clear();
@@ -354,6 +360,7 @@ namespace NoSpark.StageA
         }
         void StopHazards()
         {
+            StopTravelForms();
             foreach (var shot in shots) shot.Despawn();
             foreach(var device in devices)device.Stop();
             foreach (var pair in pairs) pair.Stop();
@@ -538,6 +545,13 @@ namespace NoSpark.StageA
                 if (Channels[i].Trigger == TriggerKind.Aguja) AbilityCaster.Cast(this, i);
         }
         public long NextExecution() { return ++execution; }
+        internal void StartTravelForm(Vector2 origin,Vector2 aim,ShapeSpec shape,HitInfo hit) =>
+            travelForms.Add(new TravelForm(this,origin,aim,shape,hit));
+        void StopTravelForms()
+        {
+            foreach(var form in travelForms)form.Stop();
+            travelForms.Clear();
+        }
         public void SpawnShot(Vector2 from, Vector2 direction, float speed, float range, HitInfo hit)
         {
             ProjectileActor shot = shots.Find(p => !p.Active);

@@ -143,7 +143,7 @@ namespace NoSpark.H11Gameplay
         }
 
         private bool CanWorkChannels => owner.IsReservoir && !owner.InRefuge && !owner.Overlay &&
-            !session.Paused && !session.PanelOpen && session.RoomIndex == ReservoirProgress.ArenaRoom &&
+            !session.Paused && !session.PanelOpen && session.RoomIndex == owner.ReservoirBossRoom &&
             session.Phase == TrialPhase.Cleared && !owner.State.OfferPending;
 
         public bool TryInteract()
@@ -203,7 +203,7 @@ namespace NoSpark.H11Gameplay
         private void RefreshChannels()
         {
             if (!service) return;
-            bool ready = owner.IsReservoir && !owner.InRefuge && session.RoomIndex == ReservoirProgress.ArenaRoom &&
+            bool ready = owner.IsReservoir && !owner.InRefuge && session.RoomIndex == owner.ReservoirBossRoom &&
                 session.Phase == TrialPhase.Cleared && !owner.State.OfferPending;
             service.SetActive(ready);
             if (!ready) return;

@@ -12,12 +12,28 @@ namespace NoSpark.Operation
         void DressArena(StageASession session);
     }
 
+    public interface ILivingReservoir
+    {
+        ComparisonScenario Scenario(LivingRoute route,int slot);
+        void Dress(StageASession session,LivingRoute route,int slot);
+        void Tick(StageASession session,float dt);
+        bool Interact(StageASession session);
+        bool Ready(StageASession session);
+        int CompletedMask {get;}
+    }
+
     [CreateAssetMenu(menuName="NO SPARK IS YOURS/Operación/Encender la Fundición")]
     public sealed class OperationJourney : JourneyDefinition
     {
         public BetaJourney vivero;
         public ComparisonScenario reservoirArena;
         public CampaignOperation Operation {get;internal set;}
+        internal ILivingReservoir Living => Director?Director.GetComponent(typeof(ILivingReservoir)) as ILivingReservoir:null;
+        internal LivingRoute RoutePlan {get;set;}
+        bool Standard(int room)=>Reservoir && RoutePlan.Active && room>=8 && room<LivingRoute.BossRoom;
+        public override bool CanResolveCombat(StageASession s)=>!Standard(s.RoomIndex) || Living.Ready(s);
+        public override void TickRoom(StageASession s,float dt){if(Standard(s.RoomIndex))Living.Tick(s,dt);}
+        public override bool TryRoomInteraction(StageASession s)=>Standard(s.RoomIndex) && Living.Interact(s);
         bool Reservoir => Operation==CampaignOperation.Reservoir;
         public ComparisonScenario[] foundryDirect,foundryFlank;
         public EncounterDefinition[] foundryObjectives,foundryFlankObjectives;
@@ -25,24 +41,24 @@ namespace NoSpark.Operation
         bool runtime;
         public override JourneyDefinition CreateRuntime(){var clone=Instantiate(this);clone.runtime=true;return clone;}
         public override void ReleaseRuntime(){if(runtime)Destroy(this);}
-        public override int RoomCount=>Reservoir?9:16;
+        public override int RoomCount=>Reservoir?(RoutePlan.Active?13:9):16;
         public override int WorkshopAfterRoom=>3;
         public override int[] ExtraWorkshops=>Reservoir?System.Array.Empty<int>():new[]{11};
         public override int[] DistrictEntries=>new[]{8};
         public override bool ExternalLoadout=>true;
         public override bool ExtendedLaws=>true;
         public override string CombatNotice(StageASession session) =>
-            Reservoir && session.RoomIndex==ReservoirProgress.ArenaRoom
+            Reservoir && session.RoomIndex==RoomCount-1
                 ?"Bomba madre · usa los contrafuertes. Busca la abertura del anillo."
-                :base.CombatNotice(session);
+                :Standard(session.RoomIndex)?session.RoomName+" · acércate a los controles marcados.":base.CombatNotice(session);
         public override bool AllowsResinLaw=>Director && Director.Save.profile.reservoirRestored;
         public override string WorkshopName=>Director!=null && Director.District==1?"Fundición · Taller seguro":"Vivero · Taller seguro";
         public override bool ControlsRestart=>true;
-        public override bool CanAdvance(StageASession session)=>Reservoir?session.RoomIndex!=ReservoirProgress.ArenaRoom:session.RoomIndex!=15;
+        public override bool CanAdvance(StageASession session)=>Reservoir?session.RoomIndex!=RoomCount-1:session.RoomIndex!=15;
         public override string Introduction=>Reservoir?"Devolver el agua · Vivero → Embalse suspendido.":"Encender la Fundición · Vivero de cobre → Fundición de barro. Siete encuentros y guardián en cada distrito. Taller después de cada cuarto principal.";
         public override string Completion=>Reservoir?"Bomba madre vencida. Selecciona el primer canal de servicio.":"Campana vencida. Abre las tres válvulas seguras para restaurar Fundición y regresar al refugio.";
         int Route(int room)=>Director!=null && Director.State!=null?Mathf.Max(0,Director.State.Route(room%8)):0;
-        public ComparisonScenario Preview(int room,int choice)=>room<8?vivero.Preview(room,choice):Reservoir?reservoirArena:(choice==1?foundryFlank:foundryDirect)[room-8];
+        public ComparisonScenario Preview(int room,int choice)=>room<8?vivero.Preview(room,choice):Reservoir?(Standard(room)?Living.Scenario(RoutePlan,room-8):reservoirArena):(choice==1?foundryFlank:foundryDirect)[room-8];
         public EncounterDefinition PreviewObjective(int room,int choice)=>room<8?vivero.PreviewObjective(room,choice):Reservoir?null:(choice==1?foundryFlankObjectives:foundryObjectives)[room-8];
         public override ComparisonScenario GetRoom(int index)=>Preview(index,Route(index));
         public override EncounterDefinition GetEncounter(int index)=>PreviewObjective(index,Route(index));
@@ -73,6 +89,7 @@ namespace NoSpark.Operation
             {
                 vivero.kit.Dress(s);var brood=s.GetComponent<AlphaDirector>();if(!brood)brood=s.gameObject.AddComponent<AlphaDirector>();brood.Built(s);brood.enabled=false;
             }
+            else if(Standard(s.RoomIndex))Living.Dress(s,RoutePlan,s.RoomIndex-8);
             else if(Reservoir)
                 (Director.GetComponent(typeof(IReservoirGameplay)) as IReservoirGameplay).DressArena(s);
             else

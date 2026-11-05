@@ -31,6 +31,10 @@ namespace NoSpark.StageA
                 case ShapeKind.Lanza:
                     Lance(session, position, session.Player.Aim, StageRules.U(shape.Range), hit);
                     break;
+                case ShapeKind.Semilla:
+                case ShapeKind.Retorno:
+                    session.StartTravelForm(position,session.Player.Aim,shape,hit);
+                    break;
                 default: throw new ArgumentOutOfRangeException(nameof(channel.Shape));
             }
             return true;
@@ -77,6 +81,133 @@ namespace NoSpark.StageA
                 var valve = collider.GetComponent<ResinValve>(); if (valve) valve.Receive(hit);
             }
             session.FlashBeam(origin, origin + direction * wall, LanceHalfWidth * 2, AbilityCatalog.ColorFor(hit.Effect));
+        }
+    }
+    // Transient shape state; simulated with combat, cleared with the room.
+    internal sealed class TravelForm
+    {
+        readonly StageASession session;
+        readonly HitInfo hit;
+        readonly bool seed;
+        readonly float speed;
+        readonly SpriteRenderer visual;
+        readonly HashSet<EnemyActor> affected=new HashSet<EnemyActor>();
+        readonly RaycastHit2D[] hits=new RaycastHit2D[64];
+        Vector2 position,direction;
+        float remaining,returnTime,pulseTime;
+        int pulses;
+        bool returning,contactOnReturn,planted;
+
+        internal TravelForm(StageASession session,Vector2 origin,Vector2 aim,ShapeSpec spec,HitInfo hit)
+        {
+            this.session=session;this.hit=hit;
+            seed=hit.Shape==ShapeKind.Semilla;
+            speed=StageRules.U(spec.Speed);remaining=StageRules.U(spec.Range);
+            position=origin;direction=aim.sqrMagnitude>.001f?aim.normalized:Vector2.right;
+            visual=session.Visuals.MakeSprite(seed?"Semilla en vuelo":"Retorno · ida",session.RoomRoot,position,
+                Vector2.one*.28f,AbilityCatalog.ColorFor(hit.Effect),20,true);
+        }
+
+        internal bool Tick(float dt)
+        {
+            if(planted)return TickArea(dt);
+            if(returning)
+            {
+                returnTime+=dt;
+                Vector2 delta=session.Player.Position-position;
+                if(returnTime>=2 || delta.magnitude<=.22f)return false;
+                direction=delta.normalized;
+            }
+            float distance=Mathf.Min(speed*dt,returning?Vector2.Distance(session.Player.Position,position):remaining);
+            Collider2D contact=Contact(distance,out float travel);
+            position+=direction*travel;
+            visual.transform.position=position;
+            if(!returning)remaining-=travel;
+            if(!contact)
+            {
+                if(returning || remaining>.00001f)return true;
+                if(seed)return false;
+                Turn();
+                return true;
+            }
+            if(!returning || !contactOnReturn)Receive(contact);
+            if(seed)
+            {
+                planted=true;visual.name="Semilla · área";
+                visual.transform.localScale=Vector3.one*StageRules.U(70);
+                var color=AbilityCatalog.ColorFor(hit.Effect);color.a=.25f;visual.color=color;
+                return true;
+            }
+            if(!returning){position-=direction*.012f;Turn();return true;}
+            if(contact.GetComponent<SolidWall>())return false;
+            contactOnReturn=true;
+            return true;
+        }
+
+        Collider2D Contact(float distance,out float nearest)
+        {
+            nearest=distance;
+            Collider2D first=null;
+            int count=StagePhysics.Cast(position,.055f,direction,distance,hits,true);
+            for(int i=0;i<count;i++)
+            {
+                var other=hits[i].collider;
+                bool wall=other.GetComponent<SolidWall>();
+                if(hits[i].distance>nearest || first && hits[i].distance==nearest && !wall)continue;
+                if(!wall)
+                {
+                    if(returning && contactOnReturn)continue;
+                    var enemy=other.GetComponent<EnemyActor>();
+                    var node=other.GetComponent<ConductorNode>();
+                    var valve=other.GetComponent<ResinValve>();
+                    var device=other.GetComponent<EnvironmentalDevice>();
+                    if(!(enemy && enemy.Alive) && !(node && node.Pair.Enabled) &&
+                       !(valve && valve.Enabled) && !(device && device.Enabled))continue;
+                }
+                first=other;nearest=hits[i].distance;
+            }
+            return first;
+        }
+
+        void Receive(Collider2D contact)
+        {
+            var node=contact.GetComponent<ConductorNode>();if(node)node.Pair.Receive(hit);
+            var valve=contact.GetComponent<ResinValve>();if(valve)valve.Receive(hit);
+            var device=contact.GetComponent<EnvironmentalDevice>();if(device)device.Receive(hit);
+            var enemy=contact.GetComponent<EnemyActor>();
+            if(!seed && enemy && enemy.Alive)Damage(enemy);
+        }
+
+        bool TickArea(float dt)
+        {
+            pulseTime+=dt;
+            while(pulses<3 && pulseTime+.00001f>=pulses+1)
+            {
+                pulses++;
+                session.FlashRing(position,StageRules.U(35),AbilityCatalog.ColorFor(hit.Effect));
+                foreach(var enemy in session.Enemies)
+                    if(enemy.Alive && Vector2.Distance(enemy.Position,position)<=StageRules.U(35)+enemy.Radius)Damage(enemy);
+            }
+            return pulses<3;
+        }
+
+        void Damage(EnemyActor enemy)
+        {
+            bool first=affected.Add(enemy);
+            session.ResolveHit(enemy,new HitInfo(hit.Execution,Team.Player,first?HitSource.Channel:HitSource.ShapeDamage,
+                hit.Damage,first?hit.Effect:EffectKind.Neutro,hit.ChannelIndex,hit.Shape,origin:position));
+        }
+
+        void Turn()
+        {
+            returning=true;
+            visual.name="Retorno · vuelta";
+            visual.transform.localScale=Vector3.one*.36f;
+        }
+
+        internal void Stop()
+        {
+            if(visual){visual.gameObject.SetActive(false);UnityEngine.Object.Destroy(visual.gameObject);}
         }
     }
 }

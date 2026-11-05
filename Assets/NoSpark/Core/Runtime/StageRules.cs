@@ -5,11 +5,11 @@ using UnityEngine;
 namespace NoSpark.StageA
 {
     public enum TriggerKind { Manual = 0, Paso = 1, Aguja = 2, Ritmo = 3 }
-    public enum ShapeKind { Dardo = 0, Halo = 1, Abanico = 2, Lanza = 3 }
+    public enum ShapeKind { Dardo = 0, Halo = 1, Abanico = 2, Lanza = 3, Semilla = 4, Retorno = 5 }
     public enum EffectKind { Neutro = 0, Chispa = 1, Escarcha = 2, Resina = 3, Brasa = 4 }
     public enum LayoutKind { Cruce, Borde }
     public enum Team { Player, Enemy, Environment }
-    public enum HitSource { Needle, Channel, EnemyProjectile, EnemyMelee, SparkDischarge, Arc, EnvironmentPulse }
+    public enum HitSource { Needle, Channel, EnemyProjectile, EnemyMelee, SparkDischarge, Arc, EnvironmentPulse, ShapeDamage }
     public enum EnemyKind { Podador, Artillero, Corredor, Sembrador, Nido, Jardinero, Brote, Remachador, Escudero, Prensa, Campana, BombaMadre }
     public enum TrialPhase { Entry, Combat, Workshop, Cleared, Defeated, Finished }
 

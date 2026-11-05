@@ -91,9 +91,10 @@ namespace NoSpark.World
         void Close(){panel="";s.Input.Flush();interactLatch=.2f;}
         public bool RequestNewAttempt()
         {if(!active || !owner.CanUseCampaign)return false;if(NewAttemptOverride!=null)return NewAttemptOverride();owner.StartOperation();if(owner.InRefuge)return false;LeaveWorld();return true;}
-        public bool RequestReservoir()
+        public bool RequestReservoir()=>RequestReservoir(0);
+        bool RequestReservoir(int plan)
         {
-            if(!active || !owner.TryStartReservoir())return false;
+            if(!active || !owner.TryStartReservoir(plan))return false;
             LeaveWorld();return true;
         }
         public bool RequestResume()
@@ -139,18 +140,35 @@ namespace NoSpark.World
             GUILayout.Label("Objetivo permanente: restaurar Fundición, habilitar Custodia y piezas del grupo. Completar la operación no impide repetirla.");
             GUILayout.Label(owner.Save.profile.foundryRestored?"Campaña: Fundición restaurada.":"Campaña: Fundición pendiente de restauración.");
             var run=owner.Save.run;
+            if(owner.HasLivingContent)
+                GUILayout.Label(owner.Save.profile.reservoirRestored
+                    ?"Embalse restaurado. La canaleta sigue activa. Las piezas y remaches pertenecen a cada salida."
+                    :"Embalse pendiente. Las decisiones de ruta y los remaches pertenecen al intento.");
             if(run!=null)
             {
                 GUILayout.Label($"Intento suspendido: {(run.session.room<8?"Vivero":run.operation==CampaignOperation.Reservoir?"Embalse":"Fundición")} · encuentro {run.session.room%8+1} · {run.economy.money} remaches · Su equipo no cambia al seleccionar otra carcasa.");
                 if(run.operation==CampaignOperation.Reservoir)
-                    GUILayout.Label("Devolver el agua · Reanudación desde el último punto seguro.");
+                    GUILayout.Label(run.livingRoute.Active
+                        ?LivingRoute.Label(run.livingRoute.plan)+" · semilla "+run.livingRoute.seed+" · último punto seguro."
+                        :"Devolver el agua · Reanudación desde el último punto seguro.");
                 if(run.h08Exploration)GUILayout.Label("Checkpoint de exploración H08: se reanuda en su entrada segura. La posición exacta no se guarda.");
                 GUI.enabled=owner.CanUseCampaign;if(ReadableUI.Button("Reanudar el mismo intento"))RequestResume();
             }
             GUI.enabled=owner.CanUseCampaign;
             if(ReadableUI.Button(run==null?"Preparar Encender la Fundición":"Encender la Fundición · sustituye el intento suspendido"))RequestNewAttempt();
-            if(owner.ReservoirAvailable && ReadableUI.Button(run==null?"Preparar Devolver el agua":"Devolver el agua · sustituye el intento suspendido"))
+            if(owner.ReservoirAvailable && !owner.HasLivingContent && ReadableUI.Button(run==null?"Preparar Devolver el agua":"Devolver el agua · sustituye el intento suspendido"))
                 RequestReservoir();
+            if(owner.ReservoirAvailable && owner.HasLivingContent)
+            {
+                GUILayout.Label("Devolver el agua · elige cuatro salas antes de salir. Bomba madre cierra los tres recorridos.");
+                if(run!=null)GUILayout.Label("Una salida nueva sustituye el intento suspendido.");
+                for(int i=0;i<3;i++)
+                {
+                    string itinerary=i==0?"Cierre · Conmutador · Depósito · Retorno":
+                        i==1?"Turbinas · Tramo fracturado · Depósito · Desborde":"Cierre · Turbinas · Retorno · Desborde";
+                    if(ReadableUI.Button(LivingRoute.Label(i)+"\n"+itinerary))RequestReservoir(i);
+                }
+            }
             GUI.enabled=true;
         }
         void DrawShells()
@@ -234,6 +252,16 @@ namespace NoSpark.World
             {
                 gutter.sprite=sprite;gutter.color=Color.white;
                 gutter.transform.localScale=new Vector3(size.x/sprite.bounds.size.x,size.y/sprite.bounds.size.y,1);
+            }
+            if(wet && owner.HasLivingContent)
+            {
+                var detail=Resources.Load<Sprite>("NoSpark/H12Presentation/refuge_water_detail");
+                if(detail)
+                {
+                    var marker=v.MakeSprite("Detalle de agua",worldRoot,new Vector2(6.55f,3.37f),Vector2.one,Color.white,5);
+                    marker.sprite=detail;
+                    marker.transform.localScale=new Vector3(.6f/detail.bounds.size.x,.27f/detail.bounds.size.y,1);
+                }
             }
             for(int x=-6;x<=6;x+=3)
                 v.MakeSprite("Baliza de paso hidráulico",worldRoot,new Vector2(x,3.33f),new Vector2(.24f,.15f),

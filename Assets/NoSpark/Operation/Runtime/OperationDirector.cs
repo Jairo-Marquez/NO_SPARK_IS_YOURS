@@ -17,6 +17,9 @@ namespace NoSpark.Operation
         public bool IsReservoir => ActiveOperation==CampaignOperation.Reservoir;
         public bool HasReservoirContent => journey && journey.reservoirArena && GetComponent(typeof(IReservoirGameplay))!=null;
         public bool ReservoirAvailable => CanUseCampaign && HasReservoirContent && Save.profile.foundryRestored;
+        public bool HasLivingContent=>HasReservoirContent && journey.Living!=null;
+        public LivingRoute RoutePlan=>journey?journey.RoutePlan:default;
+        public int ReservoirBossRoom=>RoutePlan.Active?LivingRoute.BossRoom:ReservoirProgress.ArenaRoom;
         public ReservoirProgress Water {get;private set;}
         public bool ReservoirExploring => IsReservoir && !hub && s.RoomIndex==ReservoirProgress.ArenaRoom &&
             s.Phase==TrialPhase.Entry && !Water.access;
@@ -43,9 +46,9 @@ namespace NoSpark.Operation
                 catch(Exception ex) when(ex is InvalidDataException || ex is IOException || ex is ArgumentException || ex is NotSupportedException){loadError=true;Message="No se sobrescribe el guardado: "+ex.Message;}
                 ReadableUI.TextScale=Save.textScale;ReadableUI.ReduceFlashes=Save.reduceFlashes;
             }
-            if(s.RoomIndex==15)for(int i=0;i<3;i++)s.Visuals.Ring("Válvula segura "+(i+1),s.RoomRoot,ValvePoints[i],.45f,.12f,restoration[i]?StageVisuals.Cyan:StageVisuals.Copper,4,6);
+            if(!IsReservoir && s.RoomIndex==15)for(int i=0;i<3;i++)s.Visuals.Ring("Válvula segura "+(i+1),s.RoomRoot,ValvePoints[i],.45f,.12f,restoration[i]?StageVisuals.Cyan:StageVisuals.Copper,4,6);
             var coach=s.GetComponent<FirstJourneyCoach>();if(!coach)coach=s.gameObject.AddComponent<FirstJourneyCoach>();coach.Bind(s,this);
-            if(s.RoomIndex==1 || s.RoomIndex==9)s.Visuals.Ring("Pista investigable · E junto al relé",s.RoomRoot,RoomLayout.Relay,.85f,.08f,StageVisuals.Amber,5,3);
+            if(s.RoomIndex==1 || !IsReservoir && s.RoomIndex==9)s.Visuals.Ring("Pista investigable · E junto al relé",s.RoomRoot,RoomLayout.Relay,.85f,.08f,StageVisuals.Amber,5,3);
             if(restoring)return;
             if(s.Phase==TrialPhase.Workshop){State.EnterWorkshop();Overlay=true;Message="Taller seguro · compras y una revisión de cesión.";SaveSafe();}
             else State.LeaveWorkshop();
@@ -110,12 +113,18 @@ namespace NoSpark.Operation
         public bool UseStore(OperationSaveStore replacementStore)
         {if(!hub || replacementStore==null)return false;store=replacementStore;Save=store.Read(out _);loadError=false;return true;}
         public void StartOperation(){TryStartOperation();}
-        public bool TryStartOperation(bool beginExploration=false)=>Start(CampaignOperation.Foundry,beginExploration);
-        public bool TryStartReservoir()=>ReservoirAvailable && Start(CampaignOperation.Reservoir,false);
-        bool Start(CampaignOperation operation,bool beginExploration)
+        public bool TryStartOperation(bool beginExploration=false)=>Start(CampaignOperation.Foundry,beginExploration,default);
+        public bool TryStartReservoir()=>TryStartReservoir(0);
+        public bool TryStartReservoir(int plan)
+        {
+            if(!ReservoirAvailable)return false;
+            var route=HasLivingContent?new LivingRoute{plan=plan,seed=UnityEngine.Random.Range(1,int.MaxValue)}:default;
+            return route.Valid && Start(CampaignOperation.Reservoir,false,route);
+        }
+        bool Start(CampaignOperation operation,bool beginExploration,LivingRoute route)
         {
             if(loadError || !hub || beginExploration && !H08Enabled)return false;
-            starting=true;journey.Operation=operation;
+            starting=true;journey.Operation=operation;journey.RoutePlan=route;
             try
             {
                 s.NewTrial();s.Player.ConfigureIntegrity(Save.profile.Maximum,Save.profile.Maximum);
@@ -133,7 +142,8 @@ namespace NoSpark.Operation
 
         public bool TryReservoirAction(ReservoirAction action)
         {
-            if(!IsReservoir || hub || loadError || s.RoomIndex!=ReservoirProgress.ArenaRoom || s.Player.Dodging ||
+            if(!IsReservoir || hub || loadError || (s.RoomIndex!=8 || s.Phase!=TrialPhase.Entry) &&
+                (s.RoomIndex!=ReservoirBossRoom || s.Phase!=TrialPhase.Cleared) || s.Player.Dodging ||
                 !Water.TryApply(action,s.Phase,State.OfferPending,out var next))return false;
             var previous=Water;Water=next;
             if(SaveSafe())return true;
@@ -192,8 +202,14 @@ namespace NoSpark.Operation
         }
         public void Resolved()
         {
-            int local=IsReservoir && s.RoomIndex==ReservoirProgress.ArenaRoom?7:s.RoomIndex%8;
+            int local=IsReservoir && s.RoomIndex==ReservoirBossRoom?7:s.RoomIndex%8;
             if(!State.PayAndOffer(local))return;
+            if(IsReservoir && RoutePlan.Active && s.RoomIndex>=8)
+            {
+                var route=RoutePlan;
+                route.roomMask=s.RoomIndex==ReservoirBossRoom?0:journey.Living.CompletedMask;
+                journey.RoutePlan=route;
+            }
             if(s.Objective!=null && s.Objective.Kind==EncounterKind.Rescue)Save.profile.firstRescue=true;
             if(local==7 && State.Has(SupportRelic.Stitch))s.Player.Integrity.Heal(10);
             Overlay=true;scroll=Vector2.zero;replacement=-1;
@@ -213,7 +229,7 @@ namespace NoSpark.Operation
         public bool Continue()
         {
             if(H08Exploring || ReservoirExploring)return false;
-            if(IsReservoir && s.RoomIndex==ReservoirProgress.ArenaRoom)
+            if(IsReservoir && s.RoomIndex>=8)
             {
                 if(hub || !Water.access || State.OfferPending || !Apply() || !SaveSafe())return false;
                 Overlay=false;
@@ -227,7 +243,7 @@ namespace NoSpark.Operation
         }
         void Update()
         {
-            if(s && s.Player && !Overlay && s.InCombat && (s.RoomIndex==1 || s.RoomIndex==9) && s.Input.InteractPressed && Vector2.Distance(s.Player.Position,RoomLayout.Relay)<1.2f)
+            if(s && s.Player && !Overlay && s.InCombat && (s.RoomIndex==1 || !IsReservoir && s.RoomIndex==9) && s.Input.InteractPressed && Vector2.Distance(s.Player.Position,RoomLayout.Relay)<1.2f)
             {if(s.RoomIndex==1)Save.profile.viveroClue=true;else Save.profile.foundryClue=true;Message="Pista descubierta. Investigación disponible en el refugio al guardar el siguiente punto seguro.";s.Notify(Message);}
             if(IsReservoir || !s || !s.Player || Overlay || s.Paused || s.PanelOpen || s.RoomIndex!=15 || s.Phase!=TrialPhase.Cleared || State.OfferPending)return;
             s.Notify("Campana vencida · abre las tres válvulas de cobre con E: "+Array.FindAll(restoration,v=>v).Length+"/3. Busca los hexágonos al norte y al sur.");
@@ -259,7 +275,7 @@ namespace NoSpark.Operation
             var checkpoint=s.CaptureSafeCheckpoint();if(checkpoint==null)return false;
             Save.textScale=ReadableUI.TextScale;Save.reduceFlashes=ReadableUI.ReduceFlashes;
             var previousRun=Save.run;
-            Save.run=new RunSave{id=runId,shell=runShell,session=checkpoint,economy=State.Capture(),restoration=(bool[])restoration.Clone(),refundBefore=State.RefundBefore,refundAfter=State.RefundAfter,h08Exploration=H08Exploring,h08Version=H08Exploring?1:0,foundryApproach=Approach,operation=ActiveOperation,reservoir=Water};
+            Save.run=new RunSave{id=runId,shell=runShell,session=checkpoint,economy=State.Capture(),restoration=(bool[])restoration.Clone(),refundBefore=State.RefundBefore,refundAfter=State.RefundAfter,h08Exploration=H08Exploring,h08Version=H08Exploring?1:0,foundryApproach=Approach,operation=ActiveOperation,reservoir=Water,livingRoute=RoutePlan};
             if(Write())return true;Save.run=previousRun;return false;
         }
         bool Write()
@@ -271,16 +287,18 @@ namespace NoSpark.Operation
         public bool Resume()
         {
             var run=Save.run;
+            if(run?.livingRoute.Active==true && !HasLivingContent)
+            {Message="Abre la escena H12 para reanudar La expedición viva.";return false;}
             if(run?.operation==CampaignOperation.Reservoir && !HasReservoirContent)
             {Message="Abre la escena H11 para reanudar Devolver el agua.";return false;}
             if(run!=null && run.h08Exploration && !H08Enabled){Message="Este intento requiere la escena H08 y su paquete de contenido para reanudar la exploración.";return false;}
             if(run!=null && run.h08Exploration && run.foundryApproach!=FoundryApproach.Unset && !FoundryApproachEnabled)
             {Message="Abre la escena H10 para reanudar el cruce guardado de Fundición.";return false;}
-            if(loadError || run==null || !Save.Validate() || !BetaState.TryRestore(run.economy,out var economy))return false;
+            if(loadError || run==null || !Save.Validate() || !CampaignInventory.TryRestore(run.economy,run.livingRoute.Active && Save.profile.reservoirRestored,out var economy))return false;
             restoring=true;
             try
             {
-                journey.Operation=run.operation;Water=run.reservoir;
+                journey.Operation=run.operation;journey.RoutePlan=run.livingRoute;Water=run.reservoir;
                 State=economy;runId=run.id;runShell=run.shell;restoration=(bool[])run.restoration.Clone();
                 State.RefundBefore=run.refundBefore;State.RefundAfter=run.refundAfter;
                 if(!s.RestoreSafeCheckpoint(run.session))return false;
@@ -308,30 +326,38 @@ namespace NoSpark.Operation
         }
         public bool CompleteReservoir()
         {
-            if(!IsReservoir || hub || resultCommitted || s.RoomIndex!=ReservoirProgress.ArenaRoom ||
+            if(!IsReservoir || hub || resultCommitted || s.RoomIndex!=ReservoirBossRoom ||
                 !Water.CanComplete(s.Phase,State.OfferPending) || Array.IndexOf(State.Capture().paid,7)<0)return false;
             bool previousMilestone=Save.profile.reservoirRestored;var previousRun=Save.run;
             Save.profile.reservoirRestored=true;Save.run=null;
             if(!Write()){Save.profile.reservoirRestored=previousMilestone;Save.run=previousRun;return false;}
             s.Donation.Recover(s.Channels);s.ResetPreview();State.End();Water=default;
             resultCommitted=true;hub=true;Overlay=true;
-            Message="Embalse restaurado. Agua en la canaleta · Acumuladora y Resina disponibles.";
+            Message="Embalse restaurado. Agua en la canaleta. Acumuladora y Resina disponibles.";
+            if(RoutePlan.Active)Message+=" Semilla y Retorno se ofrecen en próximas salidas del Embalse.";
             return true;
         }
 
         public BuildPiece[] CurrentPieceOffer()
         {
             var options=State.PieceOffer();
+            if(LivingShapeOffer)
+                options[0]=new BuildPiece(PieceRole.Shape,(int)(State.OfferRoom%2==0?ShapeKind.Semilla:ShapeKind.Retorno));
             if(!State.EntryOffer || !Save.profile.reservoirRestored)return options;
             return new[]{options[0],options[1],new BuildPiece(PieceRole.Effect,(int)EffectKind.Resina)};
         }
+        bool LivingShapeOffer=>IsReservoir && RoutePlan.Active && s.RoomIndex>=8 && s.RoomIndex<ReservoirBossRoom &&
+            Save.profile.reservoirRestored && State.OfferPending && !State.RelicOffer && !State.EntryOffer;
         public bool TakeCurrentPiece(int index,int replace=-1)
         {
-            if(!State.EntryOffer || !Save.profile.reservoirRestored || index!=2)return State.TakePiece(index,replace);
+            bool living=LivingShapeOffer && index==0;
+            bool resin=State.EntryOffer && Save.profile.reservoirRestored && index==2;
+            if(!living && !resin)return State.TakePiece(index,replace);
+            BuildPiece granted=CurrentPieceOffer()[index];
             // Reuse the normal entry-offer transaction and its slot/replacement validation.
             int destination=State.Reserve.Count<6?State.Reserve.Count:replace;
             if(!State.TakePiece(0,replace))return false;
-            State.Reserve[destination]=new BuildPiece(PieceRole.Effect,(int)EffectKind.Resina);
+            State.Reserve[destination]=granted;
             return true;
         }
 
@@ -347,7 +373,7 @@ namespace NoSpark.Operation
                 {
                     GUI.Label(new Rect(12,104,ui.Width-24,48),$"{(District==0?"VIVERO":IsReservoir?"EMBALSE":"FUNDICIÓN")} · remaches {State.Money} · {s.Donation.Law}/{s.Donation.Layout} · revisión {(s.Donation.RevisionUsed?"gastada":"disponible")}");
                     if(!s.InCombat && GUI.Button(new Rect(ui.Width-270,112,258,48),"Decisiones / guardar"))Overlay=true;
-                    if(IsReservoir && s.RoomIndex==ReservoirProgress.ArenaRoom && s.InCombat)
+                    if(IsReservoir && s.RoomIndex==ReservoirBossRoom && s.InCombat)
                         foreach(var enemy in s.Enemies)
                             if(enemy.Alive && enemy.kind==EnemyKind.BombaMadre)
                                 GUI.Label(new Rect(12,154,ui.Width-24,48),$"Bomba madre · {enemy.Health:0}/4000");
@@ -364,11 +390,13 @@ namespace NoSpark.Operation
                     {GUILayout.Label(s.Player.DamageHistory);if(ReadableUI.Button("Volver al refugio")){if(ReturnToRefuge())Message="El perfil permanente se conserva.";}}
                     else
                     {
-                        bool reservoirArena=IsReservoir && s.RoomIndex==ReservoirProgress.ArenaRoom;
+                        bool reservoirArena=IsReservoir && s.RoomIndex>=8;
+                        bool standard=reservoirArena && s.RoomIndex<ReservoirBossRoom;
                         GUILayout.Label(reservoirArena?$"Embalse suspendido · {State.Money} remaches":$"{(District==0?"Vivero de cobre":"Fundición de barro")} · principal {Mathf.Min(7,s.RoomIndex%8+1)}/7 + guardián · {State.Money} remaches");
                         if(State.OfferPending)DrawReward();
                         DrawBuild();if(s.Phase==TrialPhase.Workshop)DrawShop();
-                        if(reservoirArena)GUILayout.Label(s.Phase==TrialPhase.Cleared
+                        if(standard)GUILayout.Label(s.RoomName+" · "+LivingRoute.Label(RoutePlan.plan)+" · semilla "+RoutePlan.seed+"\nResuelve la oferta y vuelve al rombo de salida con E.");
+                        else if(reservoirArena)GUILayout.Label(s.Phase==TrialPhase.Cleared
                             ?"Resuelve la oferta. Después, camina hasta un canal de servicio y confirma el regreso."
                             :"Llegaste a la Bomba madre. Prepara el bastidor y entra al combate.");
                         else if(s.RoomIndex==15 && s.Phase==TrialPhase.Cleared)DrawRestoration();
@@ -405,8 +433,11 @@ namespace NoSpark.Operation
                 if(ReadableUI.Button("REANUDAR expedición suspendida"))if(!Resume())Message="No se pudo restaurar el punto seguro; se conserva el archivo.";
             }
             if(ReadableUI.Button("INICIAR Encender la Fundición (sustituye el intento suspendido)"))StartOperation();
-            if(ReservoirAvailable && ReadableUI.Button("INICIAR Devolver el agua (sustituye el intento suspendido)"))
+            if(ReservoirAvailable && !HasLivingContent && ReadableUI.Button("INICIAR Devolver el agua (sustituye el intento suspendido)"))
                 TryStartReservoir();
+            if(ReservoirAvailable && HasLivingContent)
+                for(int i=0;i<3;i++)
+                    if(ReadableUI.Button("Devolver el agua · "+LivingRoute.Label(i)))TryStartReservoir(i);
             GUI.enabled=true;
             GUILayout.Label("Futuras operaciones: Recuperar el Archivo / Abrir el Vivero / Interrumpir Quietud. Acumuladora requiere restaurar el Embalse.\nInvestigaciones piloto disponibles al descubrir sus pistas junto al relé. Propuestas revisables; solo conceden emblemas cosméticos únicos.");
             DrawOptions();

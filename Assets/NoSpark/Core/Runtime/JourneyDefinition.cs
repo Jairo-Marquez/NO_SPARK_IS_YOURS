@@ -23,6 +23,8 @@ namespace NoSpark.Core
         public virtual void ReleaseRuntime() { }
         public virtual bool BlocksSimulation(StageASession session) => false;
         public virtual bool ExternalLoadout => false;
+        public virtual void TickRoom(StageASession session,float dt) { }
+        public virtual bool TryRoomInteraction(StageASession session)=>false;
         public virtual bool CanResolveCombat(StageASession session)=>true;
         public virtual string CombatNotice(StageASession session) =>
             "VIVERO · " + session.RoomName + ". Despeja el encuentro; E en la salida continúa.";

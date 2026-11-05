@@ -15,6 +15,7 @@ namespace NoSpark.StageA
         public static readonly TriggerKind[] Triggers = { TriggerKind.Manual, TriggerKind.Paso, TriggerKind.Aguja };
         public static readonly ShapeKind[] Shapes = { ShapeKind.Dardo, ShapeKind.Halo, ShapeKind.Abanico, ShapeKind.Lanza };
         public static readonly EffectKind[] Effects = { EffectKind.Chispa, EffectKind.Escarcha, EffectKind.Resina, EffectKind.Neutro };
+        public static bool IsLivingShape(int value) => value==(int)ShapeKind.Semilla || value==(int)ShapeKind.Retorno;
         public static ShapeSpec Shape(ShapeKind shape)
         {
             switch (shape)
@@ -23,6 +24,8 @@ namespace NoSpark.StageA
                 case ShapeKind.Halo: return new ShapeSpec(16, 20, 2, 60);
                 case ShapeKind.Abanico: return new ShapeSpec(10, 18, 1, 220, 320);
                 case ShapeKind.Lanza: return new ShapeSpec(18, 20, 1.5f, 260);
+                case ShapeKind.Semilla: return new ShapeSpec(6, 22, 3, 240, 320);
+                case ShapeKind.Retorno: return new ShapeSpec(12, 18, 1.5f, 180, 260);
                 default: throw new ArgumentOutOfRangeException(nameof(shape));
             }
         }
@@ -69,6 +72,8 @@ namespace NoSpark.StageA
                 case ShapeKind.Halo: return "shape.halo";
                 case ShapeKind.Abanico: return "shape.abanico";
                 case ShapeKind.Lanza: return "shape.lanza";
+                case ShapeKind.Semilla: return "shape.semilla";
+                case ShapeKind.Retorno: return "shape.retorno";
                 default: throw new ArgumentOutOfRangeException(nameof(kind));
             }
         }

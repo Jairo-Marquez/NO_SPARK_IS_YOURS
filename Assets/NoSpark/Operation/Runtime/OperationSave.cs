@@ -68,12 +68,78 @@ namespace NoSpark.Operation
             phase==TrialPhase.Cleared && access && !offerPending && (channel==WaterRoute.North || channel==WaterRoute.South);
     }
 
+    // The itinerary is fixed before departure; positions 8..11 are standard rooms, 12 is the guardian.
+    [Serializable] public struct LivingRoute
+    {
+        static readonly int[][] Plans={new[]{0,2,4,5},new[]{1,3,4,6},new[]{0,1,5,6}};
+        public const int BossRoom=12;
+        public int seed, plan, roomMask;
+        public bool Active => seed>0;
+        public bool Valid => seed==0?plan==0 && roomMask==0:seed>0 && plan>=0 && plan<Plans.Length && roomMask>=0 && roomMask<=7;
+        public int TemplateAt(int slot) => Plans[plan][slot];
+        public bool Mirrored(int template)
+        {
+            uint n=unchecked((uint)seed*0x9e3779b9u+(uint)(template+1)*0x85ebca6bu);
+            return ((n^(n>>16))&1u)!=0;
+        }
+        public static string Label(int index) => index==0?"Mantenimiento · menos combate":
+            index==1?"Contrafuertes · puentes y desborde":"Aliviadero · presión, turbinas y desborde";
+        public bool CompletedMaskValid(int room) 
+        {
+            int id=TemplateAt(room-8);
+            switch(id)
+            {
+                case 0:case 6:return roomMask==3;
+                case 1:return roomMask==1;
+                case 3:return roomMask==7;
+                default:return roomMask==5 || roomMask==6;
+            }
+        }
+        public bool PaidIsValid(int room,TrialPhase phase,int[] paid)
+        {
+            if(room<8)return true;
+            int count=phase==TrialPhase.Entry?0:Math.Min(room-7,4)+(room==BossRoom?1:0);
+            if(paid.Length!=count)return false;
+            for(int i=0;i<count;i++)
+                if(Array.IndexOf(paid,i==4?7:i)<0)return false;
+            return true;
+        }
+    }
+
+    // Preserve the legacy inventory validator and transaction rules. Only the two new shapes
+    // are mapped for validation, then restored in their original slots from the same snapshot.
+    internal static class CampaignInventory
+    {
+        internal static bool IsLivingShape(PieceSnapshot p) =>
+            p!=null && p.role==(int)PieceRole.Shape && AbilityCatalog.IsLivingShape(p.value);
+
+        internal static bool TryRestore(BetaSnapshot snapshot,bool allowed,out BetaState state)
+        {
+            state=null;
+            if(snapshot?.equipped==null || snapshot.reserve==null)return false;
+            bool extended=Array.Exists(snapshot.equipped,IsLivingShape) || Array.Exists(snapshot.reserve,IsLivingShape);
+            if(!extended)return BetaState.TryRestore(snapshot,out state);
+            if(!allowed)return false;
+            var copy=JsonUtility.FromJson<BetaSnapshot>(JsonUtility.ToJson(snapshot));
+            foreach(var p in copy.equipped)if(IsLivingShape(p)){if(!p.real)return false;p.value=0;}
+            foreach(var p in copy.reserve)if(IsLivingShape(p)){if(!p.real)return false;p.value=0;}
+            if(!BetaState.TryRestore(copy,out state))return false;
+            for(int i=0;i<snapshot.equipped.Length;i++)
+                if(IsLivingShape(snapshot.equipped[i]))
+                    state.Equipped[i]=new BuildPiece(PieceRole.Shape,snapshot.equipped[i].value);
+            for(int i=0;i<snapshot.reserve.Length;i++)
+                if(IsLivingShape(snapshot.reserve[i]))
+                    state.Reserve[i]=new BuildPiece(PieceRole.Shape,snapshot.reserve[i].value);
+            return true;
+        }
+    }
+
     [Serializable] public class RunSave
     {
         public string id;public int shell;public SessionCheckpoint session;public BetaSnapshot economy;
         public bool h08Exploration;public int h08Version;
         public FoundryApproach foundryApproach;
-        public CampaignOperation operation;public ReservoirProgress reservoir;
+        public CampaignOperation operation;public ReservoirProgress reservoir;public LivingRoute livingRoute;
         public BetaSnapshot refundBefore;public string refundAfter;public bool[] restoration=new bool[3];
     }
     [Serializable] public class OperationSave
@@ -87,8 +153,12 @@ namespace NoSpark.Operation
             if(run==null)return true;
             bool reservoir=run.operation==CampaignOperation.Reservoir;
             if(!reservoir && run.operation!=CampaignOperation.Foundry || reservoir && !profile.foundryRestored)return false;
-            if(string.IsNullOrEmpty(run.id) || run.shell<0 || run.shell>3 || !profile.CanUse(run.shell) || run.session==null || !run.session.Validate(reservoir?9:16) || run.restoration==null || run.restoration.Length!=3 || !BetaState.TryRestore(run.economy,out var state) || state.Ended)return false;
-            var progress=new NoSpark.Core.JourneyProgress(reservoir?9:16,3,reservoir?Array.Empty<int>():new[]{11},new[]{8});
+            if(!run.livingRoute.Valid || run.livingRoute.Active && !reservoir)return false;
+            bool living=run.livingRoute.Active;
+            bool newShapes=living && profile.reservoirRestored && run.session!=null && run.session.room>=8;
+            int rooms=living?13:reservoir?9:16;
+            if(string.IsNullOrEmpty(run.id) || run.shell<0 || run.shell>3 || !profile.CanUse(run.shell) || run.session==null || !run.session.Validate(rooms) || run.restoration==null || run.restoration.Length!=3 || !CampaignInventory.TryRestore(run.economy,newShapes,out var state) || state.Ended)return false;
+            var progress=new NoSpark.Core.JourneyProgress(rooms,3,reservoir?Array.Empty<int>():new[]{11},new[]{8});
             if(!progress.Restore(run.session.room,(TrialPhase)run.session.phase))return false;
             if(run.h08Version<0 || run.h08Version>1 || run.h08Exploration!=(run.h08Version==1))return false;
             if(run.h08Exploration && (run.session.phase!=(int)TrialPhase.Entry || (run.session.room!=0 && run.session.room!=8)))return false;
@@ -103,12 +173,20 @@ namespace NoSpark.Operation
                     break;
                 default: return false;
             }
+            if(!newShapes && Array.Exists(run.session.channels,c=>AbilityCatalog.IsLivingShape(c.shape)))return false;
+            var phase=(TrialPhase)run.session.phase;
+            bool standardClear=living && run.session.room>=8 && run.session.room<LivingRoute.BossRoom && phase==TrialPhase.Cleared;
+            if(living && (standardClear!=(run.livingRoute.roomMask!=0) || standardClear && !run.livingRoute.CompletedMaskValid(run.session.room) || !run.livingRoute.PaidIsValid(run.session.room,phase,run.economy.paid) ||
+                run.session.room>8 && !run.reservoir.access || run.session.room!=LivingRoute.BossRoom && run.reservoir.channel!=WaterRoute.None ||
+                run.reservoir.channel!=WaterRoute.None && state.OfferPending))return false;
+            int hydraulicRoom=living && run.session.room>=8?8:run.session.room;
             if(reservoir && (run.h08Exploration || run.foundryApproach!=FoundryApproach.Unset ||
-                Array.Exists(run.restoration,v=>v) || !run.reservoir.Validate(run.session.room,(TrialPhase)run.session.phase)))return false;
+                Array.Exists(run.restoration,v=>v) || !run.reservoir.Validate(hydraulicRoom,phase)))return false;
             if(!reservoir && !run.reservoir.Empty)return false;
-            if(reservoir && run.session.room==ReservoirProgress.ArenaRoom && run.session.phase==(int)TrialPhase.Cleared &&
+            if(!living && reservoir && run.session.room==ReservoirProgress.ArenaRoom && run.session.phase==(int)TrialPhase.Cleared &&
                 (run.economy.paid.Length!=1 || run.reservoir.channel!=WaterRoute.None && state.OfferPending))return false;
-            int room=reservoir && run.session.room==ReservoirProgress.ArenaRoom?7:run.session.room%8;
+            int room=living && run.session.room>=8?(run.session.room==LivingRoute.BossRoom?7:run.session.room-8):
+                reservoir && run.session.room==ReservoirProgress.ArenaRoom?7:run.session.room%8;
             if((run.session.phase==(int)TrialPhase.Cleared || run.session.phase==(int)TrialPhase.Workshop) && Array.IndexOf(run.economy.paid,room)<0)return false;
             if(run.session.phase==(int)TrialPhase.Entry && run.economy.paid.Length!=0)return false;
             return true;
@@ -127,7 +205,7 @@ namespace NoSpark.Operation
         public string id;public int shell;public SessionCheckpoint session;public BetaSnapshot economy;
         public bool h08Exploration;public int h08Version;
         public FoundryApproach foundryApproach;
-        public CampaignOperation operation;public ReservoirProgress reservoir;
+        public CampaignOperation operation;public ReservoirProgress reservoir;public LivingRoute livingRoute;
         public string refundBeforeJson,refundAfter;public bool[] restoration;
     }
     public sealed class OperationSaveStore
@@ -151,12 +229,12 @@ namespace NoSpark.Operation
             {
                 var r=save.run;
                 runJson=JsonUtility.ToJson(new RunDocument{id=r.id,shell=r.shell,session=r.session,economy=r.economy,
-                    restoration=r.restoration,h08Exploration=r.h08Exploration,h08Version=r.h08Version,foundryApproach=r.foundryApproach,operation=r.operation,reservoir=r.reservoir,refundBeforeJson=r.refundBefore==null?"":JsonUtility.ToJson(r.refundBefore),refundAfter=r.refundAfter??""});
+                    restoration=r.restoration,h08Exploration=r.h08Exploration,h08Version=r.h08Version,foundryApproach=r.foundryApproach,operation=r.operation,reservoir=r.reservoir,livingRoute=r.livingRoute,refundBeforeJson=r.refundBefore==null?"":JsonUtility.ToJson(r.refundBefore),refundAfter=r.refundAfter??""});
             }
             var disk=new SaveDocument{modelSchema=save.schema,profileJson=JsonUtility.ToJson(save.profile),runJson=runJson,
                 textScale=save.textScale,damageHelp=save.damageHelp,enemyTempo=save.enemyTempo,reduceFlashes=save.reduceFlashes};
             string payload=JsonUtility.ToJson(disk);
-            string result=JsonUtility.ToJson(new SaveEnvelope{schema=RequiresReservoirVersion(save)?3:2,payload=payload,sha256=Hash(payload)});
+            string result=JsonUtility.ToJson(new SaveEnvelope{schema=save.run?.livingRoute.Active==true?4:RequiresReservoirVersion(save)?3:2,payload=payload,sha256=Hash(payload)});
             Decode(result); // Verify the actual representation, not only the object before serialization.
             return result;
         }
@@ -210,8 +288,8 @@ namespace NoSpark.Operation
         {
             var e=Parse<SaveEnvelope>(json);
             if(e==null)throw new InvalidDataException("Sin documento.");
-            if(e.schema>3)throw new NotSupportedException("Versión futura de guardado; no se sobrescribe ni se sustituye por un respaldo antiguo.");
-            if(e.schema!=1 && e.schema!=2 && e.schema!=3)throw new InvalidDataException("Versión de guardado inválida.");
+            if(e.schema>4)throw new NotSupportedException("Versión futura de guardado; no se sobrescribe ni se sustituye por un respaldo antiguo.");
+            if(e.schema!=1 && e.schema!=2 && e.schema!=3 && e.schema!=4)throw new InvalidDataException("Versión de guardado inválida.");
             if(e.payload==null || e.sha256!=Hash(e.payload))throw new InvalidDataException("Checksum de guardado incorrecto.");
             OperationSave save;
             if(e.schema==1)
@@ -241,7 +319,7 @@ namespace NoSpark.Operation
                 {
                     var r=Parse<RunDocument>(disk.runJson);
                     if(r==null || r.refundBeforeJson==null || r.refundAfter==null)throw new InvalidDataException("Expedición o recibo incompletos.");
-                    save.run=new RunSave{id=r.id,shell=r.shell,session=r.session,economy=r.economy,restoration=r.restoration,h08Exploration=r.h08Exploration,h08Version=r.h08Version,foundryApproach=r.foundryApproach,operation=r.operation,reservoir=r.reservoir,
+                    save.run=new RunSave{id=r.id,shell=r.shell,session=r.session,economy=r.economy,restoration=r.restoration,h08Exploration=r.h08Exploration,h08Version=r.h08Version,foundryApproach=r.foundryApproach,operation=r.operation,reservoir=r.reservoir,livingRoute=r.livingRoute,
                         refundBefore=r.refundBeforeJson.Length==0?null:Parse<BetaSnapshot>(r.refundBeforeJson),refundAfter=r.refundAfter.Length==0?null:r.refundAfter};
                 }
             }
@@ -251,7 +329,7 @@ namespace NoSpark.Operation
                 throw new NotSupportedException("Decisión de Fundición de una versión futura; se conserva el intento.");
             if(save!=null && save.profile!=null && save.profile.worldVersion>1)throw new NotSupportedException("Versión narrativa futura; se conserva el perfil.");
             if(save!=null && save.run!=null && (int)save.run.operation>1)throw new NotSupportedException("Operación de una versión futura.");
-            if(save==null || !save.Validate() || RequiresReservoirVersion(save) && e.schema<3)
+            if(save==null || !save.Validate() || RequiresReservoirVersion(save) && e.schema<3 || save.run?.livingRoute.Active==true && e.schema<4)
                 throw new InvalidDataException("Estado o versión interior incompatible.");
             if(save.run!=null && ((save.run.refundBefore==null)!=string.IsNullOrEmpty(save.run.refundAfter) ||
                 save.run.refundBefore!=null && !BetaState.TryRestore(save.run.refundBefore,out _)))throw new InvalidDataException("Recibo de taller inválido; no se descarta la expedición.");
