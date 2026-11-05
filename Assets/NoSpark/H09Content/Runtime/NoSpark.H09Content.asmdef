@@ -1,0 +1,6 @@
+{
+  "name": "NoSpark.H09Content",
+  "rootNamespace": "NoSpark.H09Content",
+  "references": ["NoSpark.Core"],
+  "autoReferenced": true
+}

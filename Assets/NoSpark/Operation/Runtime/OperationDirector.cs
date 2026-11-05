@@ -17,6 +17,7 @@ namespace NoSpark.Operation
         string runId;int runShell;bool hub=true,loaded,loadError,restoring,resultCommitted;
         bool starting,defeatWriteAttempted;
         public bool H08Enabled {get;set;}
+        public bool PrepareFoundryExploration {get;set;}
         public bool H08Exploring {get;private set;}
         public event Action<int> SafeDistrictEntry;
         static readonly Vector2[] ValvePoints={new Vector2(-4,2.8f),new Vector2(0,-2.8f),new Vector2(6,2.8f)};
@@ -39,7 +40,16 @@ namespace NoSpark.Operation
             if(restoring)return;
             if(s.Phase==TrialPhase.Workshop){State.EnterWorkshop();Overlay=true;Message="Taller seguro · compras y una revisión de cesión.";SaveSafe();}
             else State.LeaveWorkshop();
-            if(s.Phase==TrialPhase.Entry){Overlay=true;if(!hub && !starting){SaveSafe();SafeDistrictEntry?.Invoke(s.RoomIndex);}}
+            if(s.Phase==TrialPhase.Entry)
+            {
+                Overlay=true;
+                if(!hub && !starting)
+                {
+                    if(PrepareFoundryExploration && H08Enabled && s.RoomIndex==8) H08Exploring=true;
+                    SaveSafe();
+                    SafeDistrictEntry?.Invoke(s.RoomIndex);
+                }
+            }
         }
         public void ResetRun()
         {
@@ -204,6 +214,7 @@ namespace NoSpark.Operation
         }
         public bool CompleteOperation()
         {
+            if(PrepareFoundryExploration && (hub || resultCommitted))return false;
             if(s.RoomIndex!=15 || s.Phase!=TrialPhase.Cleared || State.OfferPending || Array.Exists(restoration,v=>!v))return false;
             bool previousMilestone=Save.profile.foundryRestored;var previousRun=Save.run;
             Save.profile.foundryRestored=true;Save.run=null;

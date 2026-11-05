@@ -20,7 +20,7 @@ namespace NoSpark.H08Expedition
         }
         // Validate with the real physics shapes, not an invented map. Outside colliders are ignored
         // during preparation; they are deactivated before walking the supplied geometry.
-        public static void ValidatePath(Transform root,H08Catalog data,float radius,CampaignProfile profile=null)
+        public static void ValidatePath(Transform root,H08Catalog data,float radius,CampaignProfile profile=null, bool requireVisibility=false, Action<Vector2> visit=null)
         {
             const int width=81,height=41;const float grid=.25f;
             var overlaps=new Collider2D[64];var hits=new RaycastHit2D[64];var filter=new ContactFilter2D{useTriggers=false,useLayerMask=false,useDepth=false};
@@ -54,9 +54,22 @@ namespace NoSpark.H08Expedition
             {
                 if(profile!=null && !h.Available(profile))continue;
                 Vector2 p=root.TransformPoint(h.Position);bool accessible=false;
-                for(int i=0;i<reached.Length && !accessible;i++)if(reached[i] && Vector2.Distance(point(i),p)<1.1f)accessible=true;
+                for(int i=0;i<reached.Length && !accessible;i++)if(reached[i] && Vector2.Distance(point(i),p)<1.1f &&
+                    (!requireVisibility || Visible(root,point(i),p,hits,filter)))accessible=true;
                 if(!accessible)throw new InvalidOperationException("Hotspot sin acceso por proximidad: "+h.id);
             }
+            if(visit!=null)
+                for(int i=0;i<reached.Length;i++)if(reached[i])visit(root.InverseTransformPoint(point(i)));
+        }
+
+        static bool Visible(Transform root,Vector2 from,Vector2 to,RaycastHit2D[] hits,ContactFilter2D filter)
+        {
+            if((to-from).sqrMagnitude<.000001f)return true;
+            int count=Physics2D.Linecast(from,to,filter,hits);
+            if(count==hits.Length)return false;
+            for(int i=0;i<count;i++)
+                if(hits[i].collider.transform.IsChildOf(root) && hits[i].collider.GetComponent<SolidWall>())return false;
+            return true;
         }
     }
 }

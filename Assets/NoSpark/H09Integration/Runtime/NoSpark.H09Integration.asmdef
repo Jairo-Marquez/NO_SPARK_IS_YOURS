@@ -1,0 +1,5 @@
+{
+  "name": "NoSpark.H09Integration",
+  "references": ["NoSpark.H08Expedition", "NoSpark.Core", "NoSpark.Operation"],
+  "autoReferenced": true
+}

@@ -1,0 +1,6 @@
+{
+  "name": "NoSpark.H09Content.Editor",
+  "references": ["NoSpark.H09Content"],
+  "includePlatforms": ["Editor"],
+  "autoReferenced": true
+}

@@ -1,0 +1,5 @@
+<linker>
+  <assembly fullname="NoSpark.H09Content" ignoreIfMissing="1">
+    <type fullname="NoSpark.H09Content.H09FoundryBuilder" preserve="all" />
+  </assembly>
+</linker>

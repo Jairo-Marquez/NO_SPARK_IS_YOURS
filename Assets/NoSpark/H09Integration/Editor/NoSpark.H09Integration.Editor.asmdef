@@ -1,0 +1,6 @@
+{
+  "name": "NoSpark.H09Integration.Editor",
+  "references": ["NoSpark.H09Integration", "NoSpark.H08Expedition", "NoSpark.Core"],
+  "includePlatforms": ["Editor"],
+  "autoReferenced": true
+}
