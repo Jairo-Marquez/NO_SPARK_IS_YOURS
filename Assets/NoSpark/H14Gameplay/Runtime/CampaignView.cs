@@ -41,6 +41,7 @@ namespace NoSpark.H14Gameplay
         readonly OperationDirector owner;
         readonly Dictionary<string,Sprite> sprites=new Dictionary<string,Sprite>();
         readonly RefugeConsequences consequences=new RefugeConsequences();
+        readonly CampaignReturnPanel returnSummary=new CampaignReturnPanel();
         CampaignOperation? selected,returned;
         readonly ReplacementReview review=new ReplacementReview();
         int plan;
@@ -135,6 +136,11 @@ namespace NoSpark.H14Gameplay
 
         public bool DrawPanel(string panel,float width)
         {
+            if((panel=="prepare" || panel=="records") && !owner.CanUseCampaign)
+            {
+                DrawReturnSummary();
+                return true; // Do not offer actions or show a fresh profile after a load error.
+            }
             switch(panel)
             {
                 case "map":DrawMap(width);return true;
@@ -156,6 +162,9 @@ namespace NoSpark.H14Gameplay
         string Next()=>owner.CanUseCampaign?
             CampaignGuide.Next(owner.Save.profile,owner.ReservoirAvailable,owner.ArchiveAvailable):
             "La partida requiere recuperación antes de iniciar o reanudar una expedición.";
+
+        void DrawReturnSummary()=>returnSummary.Draw(
+            CampaignReturnSnapshot.From(owner,Available(CampaignOperation.Foundry)));
 
         bool Available(CampaignOperation operation)
         {
@@ -188,10 +197,9 @@ namespace NoSpark.H14Gameplay
                 return;
             }
 
-            Header("ui_resume_checkpoint",run==null?"Sin intento suspendido":"Intento suspendido · punto seguro");
+            DrawReturnSummary();
             if(run!=null)
             {
-                GUILayout.Label(CampaignGuide.Checkpoint(run));
                 GUI.enabled=owner.CanUseCampaign;
                 if(ReadableUI.Button("Reanudar este intento")){if(refuge.RequestResume())Close();GUI.enabled=true;return;}
                 GUI.enabled=true;
@@ -248,6 +256,7 @@ namespace NoSpark.H14Gameplay
 
         void DrawJournal()
         {
+            DrawReturnSummary();
             Header("ui_record_status","Diario · hechos confirmados");
             var profile=owner.Save.profile;
             bool any=false;
@@ -264,7 +273,6 @@ namespace NoSpark.H14Gameplay
             }
             foreach(string fact in CampaignGuide.Journal(profile,false)){GUILayout.Label(fact);any=true;}
             if(!any)GUILayout.Label("Todavía no hay avances ni pistas confirmadas.");
-            GUILayout.Label(Next());
 
             var recordStatus=RefugeConsequences.ArchiveRecordStatus(profile);
             BeginJournalRow("Registro recuperado",recordStatus);

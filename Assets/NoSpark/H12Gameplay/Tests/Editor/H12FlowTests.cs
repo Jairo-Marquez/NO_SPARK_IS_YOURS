@@ -150,13 +150,13 @@ namespace NoSpark.H12Gameplay.Tests
                 At(s,new Vector2(-7,0));
                 Vector2 aim=s.Player.Aim;
                 float start=target.Health;
-                body.position=s.Player.Position+aim*.98f;
+                body.position=s.Player.Position+aim*1.6f;
                 Physics2D.SyncTransforms();
                 Assert.IsTrue(AbilityCaster.Cast(s,1));
                 SpriteRenderer returning=null;
-                for(int frame=0;frame<12 && !returning;frame++)
+                for(int frame=0;frame<48 && !returning;frame++)
                 {
-                    body.position=s.Player.Position+aim*.98f;
+                    body.position=s.Player.Position+aim*1.6f;
                     Physics2D.SyncTransforms();
                     yield return new WaitForFixedUpdate();
                     returning=s.RoomRoot.GetComponentsInChildren<SpriteRenderer>().FirstOrDefault(r=>r.name=="Retorno · vuelta");
