@@ -40,6 +40,7 @@ namespace NoSpark.H14Gameplay
         readonly StageASession session;
         readonly OperationDirector owner;
         readonly Dictionary<string,Sprite> sprites=new Dictionary<string,Sprite>();
+        readonly RefugeConsequences consequences=new RefugeConsequences();
         CampaignOperation? selected,returned;
         readonly ReplacementReview review=new ReplacementReview();
         int plan;
@@ -92,6 +93,7 @@ namespace NoSpark.H14Gameplay
                 Place(root,"hub_service_plaque","Placa "+StationNames[index],p+new Vector2(0,-.46f),
                     new Vector2(.72f,.24f),StageVisuals.Amber,8);
             }
+            consequences.Build(root,session.Visuals,owner.Save.profile);
         }
 
         void Place(Transform root,string id,string label,Vector2 p,Vector2 size,Color fallback,int order)
@@ -204,7 +206,7 @@ namespace NoSpark.H14Gameplay
                     Header(restored?"ui_mission_restored":available?"ui_mission_available":"ui_mission_locked",
                         restored?"Servicio restaurado":available?"Disponible":"Bloqueada");
                     GUILayout.Label(CampaignGuide.Objective(operation));
-                    GUILayout.Label("Consecuencia permanente · "+CampaignGuide.Result(operation));
+                    GUILayout.Label((restored?"Consecuencia confirmada · ":"Al restaurar · ")+CampaignGuide.Result(operation));
                     if(!available && !owner.Save.profile.foundryRestored && operation!=CampaignOperation.Foundry)
                         GUILayout.Label("Requisito · confirmar la restauración de Fundición.");
                     if(!available)continue;
@@ -247,15 +249,48 @@ namespace NoSpark.H14Gameplay
         void DrawJournal()
         {
             Header("ui_record_status","Diario · hechos confirmados");
+            var profile=owner.Save.profile;
             bool any=false;
-            foreach(string fact in CampaignGuide.Journal(owner.Save.profile)){GUILayout.Label(fact);any=true;}
+            foreach(var service in RefugeConsequences.Services)
+            {
+                var status=service.Status(profile);
+                if(status==JournalStatus.Locked)continue;
+                any=true;
+                BeginJournalRow(service.Title,status);
+                GUILayout.Label(CampaignGuide.Result(service.Operation));
+                if(status==JournalStatus.New && ReadableUI.Button("Marcar confirmación como leída"))
+                    service.MarkRead(owner);
+                EndJournalRow();
+            }
+            foreach(string fact in CampaignGuide.Journal(profile,false)){GUILayout.Label(fact);any=true;}
             if(!any)GUILayout.Label("Todavía no hay avances ni pistas confirmadas.");
             GUILayout.Label(Next());
-            Header("return_services_current","Estado de los servicios");
-            foreach(var operation in Operations)
-                if(CampaignGuide.Restored(owner.Save.profile,operation))
-                    Header(ReturnIcons[(int)operation],CampaignGuide.Result(operation));
+
+            var recordStatus=RefugeConsequences.ArchiveRecordStatus(profile);
+            BeginJournalRow("Registro recuperado",recordStatus);
+            if(recordStatus==JournalStatus.Locked)
+                GUILayout.Label("Disponible después de restaurar Archivo.");
+            else if(ReadableUI.Button(recordStatus==JournalStatus.New?"Abrir registro":"Releer registro"))
+                refuge.OpenArchiveRecord();
+            EndJournalRow();
             GUILayout.Space(12);
+        }
+
+        void BeginJournalRow(string title,JournalStatus status)
+        {
+            GUILayout.BeginHorizontal();
+            var sprite=consequences.SpriteFor(RefugeConsequences.JournalSpriteId(status));
+            if(sprite)
+                DrawSprite(GUILayoutUtility.GetRect(32,32,GUILayout.Width(32),GUILayout.Height(32)),sprite,ScaleMode.ScaleToFit);
+            GUILayout.BeginVertical();
+            string label=status==JournalStatus.New?"Nuevo":status==JournalStatus.Read?"Leído":"Bloqueado";
+            ReadableUI.Title(title+" · "+label);
+        }
+
+        static void EndJournalRow()
+        {
+            GUILayout.EndVertical();
+            GUILayout.EndHorizontal();
         }
 
         void DrawMap(float width)

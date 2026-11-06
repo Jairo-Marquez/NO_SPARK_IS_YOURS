@@ -22,8 +22,8 @@ namespace NoSpark.H14Gameplay
             switch(operation)
             {
                 case CampaignOperation.Foundry:return profile.foundryRestored;
-                case CampaignOperation.Reservoir:return profile.reservoirRestored;
-                default:return profile.archiveRestored;
+                case CampaignOperation.Reservoir:return WorldFacts.Matches(profile,"reservoirRestored");
+                default:return WorldFacts.Matches(profile,"archiveRestored");
             }
         }
 
@@ -41,9 +41,9 @@ namespace NoSpark.H14Gameplay
         {
             switch(operation)
             {
-                case CampaignOperation.Foundry:return "Horno al noreste. Custodia, Ritmo, Lanza y Brasa disponibles. Se habilitan Embalse y Archivo.";
-                case CampaignOperation.Reservoir:return "Canaleta de agua al norte. Acumuladora, Resina y las ofertas de Semilla y Retorno quedan disponibles donde corresponda.";
-                default:return "Proyector junto al diario. Se puede consultar el registro recuperado sobre el aislamiento de sectores.";
+                case CampaignOperation.Foundry:return "El horno al noreste vuelve a dar calor y cambia la cerámica del refugio. Custodia, Ritmo, Lanza y Brasa disponibles. Se habilitan Embalse y Archivo.";
+                case CampaignOperation.Reservoir:return "El agua vuelve a la canaleta junto al muro norte. Acumuladora, Resina y las ofertas de Semilla y Retorno quedan disponibles donde corresponda.";
+                default:return "El proyector junto al diario vuelve a funcionar. El registro recuperado queda disponible para su consulta.";
             }
         }
 
@@ -57,16 +57,19 @@ namespace NoSpark.H14Gameplay
             return "Consulta registros, investiga pistas confirmadas o repite una expedición disponible.";
         }
 
-        public static IEnumerable<string> Journal(CampaignProfile profile)
+        public static IEnumerable<string> Journal(CampaignProfile profile)=>Journal(profile,true);
+
+        internal static IEnumerable<string> Journal(CampaignProfile profile,bool includeServices)
         {
             if(profile.firstRescue)yield return "Primer rescate confirmado.";
-            foreach(var operation in new[]{CampaignOperation.Foundry,CampaignOperation.Reservoir,CampaignOperation.Archive})
-                if(Restored(profile,operation))yield return Mission(operation)+" · servicio restaurado.";
+            if(includeServices)
+                foreach(var service in RefugeConsequences.Services)
+                    if(Restored(profile,service.Operation))yield return service.Title+" · "+Result(service.Operation);
             if(profile.viveroClue)yield return "Pista del Vivero localizada.";
             if(profile.foundryClue)yield return "Pista de Fundición localizada.";
             if(profile.viveroResearch)yield return "Investigación del Vivero completada.";
             if(profile.foundryResearch)yield return "Investigación de Fundición completada.";
-            if(profile.archiveRestored && WorldFacts.Seen(profile,"world.record.archive.quietud"))
+            if(RefugeConsequences.ArchiveRecordStatus(profile)==JournalStatus.Read)
                 yield return "Registro leído · la orden Quietud aisló sectores. Su motivo concreto sigue abierto.";
         }
 

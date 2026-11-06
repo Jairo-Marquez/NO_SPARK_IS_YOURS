@@ -1,7 +1,7 @@
 {
   "version": 1,
   "intro": [
-    "Trama está detenida. Quietud, una orden de protección, cerró compuertas y aisló barrios para impedir cambios.",
+    "Trama está detenida. Quietud es una orden de protección. Su motivo concreto sigue sin conocerse.",
     "Tu bastidor de cobre es compatible con las máquinas de la ciudad. Puedes usar un efecto o entregárselo al escenario, aceptando su riesgo.",
     "Primero hay que encender Fundición: atravesar Vivero, vencer a Campana y abrir tres válvulas. El refugio mostrará lo que cambie. Camina con WASD y pulsa E cerca de alguien."
   ],
@@ -21,8 +21,8 @@
         {
           "when": "foundryRestored",
           "lines": [
-            "El horno vuelve a dar calor. Las piezas de Fundición ya están habilitadas por tu restauración.",
-            "Custodia está disponible. No es una mejora sin coste: cambia integridad por regeneración."
+            "El horno del refugio vuelve a dar calor. La Fundición está restaurada.",
+            "Mira la cerámica junto al suelo. El calor volvió a ese rincón del refugio."
           ]
         },
         {
@@ -54,6 +54,13 @@
       "role": "Mapa de Trama",
       "variants": [
         {
+          "when": "reservoirRestored",
+          "lines": [
+            "El Embalse vuelve a dar agua a la canaleta del refugio.",
+            "Puedes comprobarlo junto al muro norte."
+          ]
+        },
+        {
           "when": "research",
           "lines": [
             "Has ensayado una investigación. Su emblema queda registrado; repetir no vuelve a pagarlo.",
@@ -84,7 +91,7 @@
         {
           "when": "always",
           "lines": [
-            "Quietud quiso proteger cada barrio de todo cambio. Cerró también las salidas.",
+            "La orden Quietud cerró las compuertas. Todavía queda por saber por qué.",
             "Vivero da paso a Fundición. El resto del mapa sigue fuera de nuestro alcance."
           ]
         }
@@ -95,6 +102,13 @@
       "name": "Conservadora de registros",
       "role": "Memoria y pistas",
       "variants": [
+        {
+          "when": "archiveRestored",
+          "lines": [
+            "El Archivo está restaurado. El proyector junto al diario vuelve a funcionar.",
+            "Puedes abrir el registro recuperado desde el diario."
+          ]
+        },
         {
           "when": "research",
           "lines": [
@@ -139,7 +153,7 @@
       "title": "01 · La orden protectora",
       "when": "always",
       "lines": [
-        "Quietud evita el cambio. Las máquinas de mantenimiento se han convertido en guardianes; las estaciones reguladoras permanecen aisladas.",
+        "Las máquinas de mantenimiento se han convertido en guardianes. El motivo concreto de la orden Quietud sigue abierto.",
         "Las estaciones y el Corazón siguen en el mapa. La mesa de expediciones indica los destinos accesibles. Pasar por Vivero no restaura su estación."
       ]
     },
@@ -172,7 +186,7 @@
     }
   ],
   "introRestored": [
-    "Trama está detenida. Quietud, una orden de protección, cerró compuertas y aisló barrios para impedir cambios.",
+    "Trama está detenida. Quietud es una orden de protección. Su motivo concreto sigue sin conocerse.",
     "Tu bastidor de cobre es compatible con las máquinas de la ciudad. Puedes usar un efecto o entregárselo al escenario, aceptando su riesgo.",
     "Fundición ya está restaurada en tu perfil. El horno, la cerámica y las conversaciones del refugio reflejan ese logro. Puedes repetir la operación o reanudar el intento suspendido sin conceder de nuevo los hitos."
   ]

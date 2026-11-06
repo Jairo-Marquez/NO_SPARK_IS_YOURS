@@ -24,18 +24,34 @@ namespace NoSpark.World
     public enum SectorState{Blocked,Available,PendingRestoration,Restored}
     public static class WorldFacts
     {
-        public static bool Known(string tag)=>tag=="always" || tag=="firstRescue" || tag=="foundryRestored" || tag=="clue" || tag=="research";
-        public static bool Matches(CampaignProfile p,string tag)=>tag=="always" || tag=="firstRescue" && p.firstRescue || tag=="foundryRestored" && p.foundryRestored || tag=="clue" && (p.viveroClue || p.foundryClue) || tag=="research" && (p.viveroResearch || p.foundryResearch);
+        public const string ArchiveRecordId="world.record.archive.quietud";
+
+        public static bool Known(string tag)=>tag=="always" || tag=="firstRescue" || tag=="foundryRestored" ||
+            tag=="reservoirRestored" || tag=="archiveRestored" || tag=="clue" || tag=="research";
+
+        public static bool Matches(CampaignProfile p,string tag)=>tag=="always" || tag=="firstRescue" && p.firstRescue ||
+            tag=="foundryRestored" && p.foundryRestored || tag=="reservoirRestored" && p.foundryRestored && p.reservoirRestored ||
+            tag=="archiveRestored" && p.foundryRestored && p.archiveRestored || tag=="clue" && (p.viveroClue || p.foundryClue) ||
+            tag=="research" && (p.viveroResearch || p.foundryResearch);
+
         public static WorldVariant Dialogue(CampaignProfile p,WorldResident r)
         {
-            WorldVariant primary=null;var lines=new List<string>();
-            foreach(var v in r.variants)if(Matches(p,v.when))
-            {if(primary==null){primary=v;lines.AddRange(v.lines);}else if(v.when!="always")lines.Add(v.lines[0]);}
+            WorldVariant primary=null;
+            var lines=new List<string>();
+            string newFacts="";
+            foreach(var v in r.variants)
+            {
+                if(!Matches(p,v.when))continue;
+                if(primary==null){primary=v;lines.AddRange(v.lines);}
+                else if(v.when!="always")lines.Add(v.lines[0]);
+                if(v.when=="reservoirRestored")newFacts+="-E";
+                if(v.when=="archiveRestored")newFacts+="-A";
+            }
             if(primary==null)return null;
             string key=primary.when+"-"+(p.firstRescue?"R":"r")+(p.foundryRestored?"F":"f")+(p.viveroClue?"V":"v")+(p.foundryClue?"C":"c")+(p.viveroResearch?"I":"i")+(p.foundryResearch?"J":"j");
-            return new WorldVariant{when=key,lines=lines.ToArray()};
+            return new WorldVariant{when=key+newFacts,lines=lines.ToArray()};
         }
-        public static bool Seen(CampaignProfile p,string id)=>Array.IndexOf(p.worldSeen??new string[0],id)>=0;
+        public static bool Seen(CampaignProfile p,string id)=>p.worldSeen!=null && Array.IndexOf(p.worldSeen,id)>=0;
         public static SectorState Sector(CampaignProfile p,int index,bool reservoirAvailable=false,bool archiveAvailable=false)
         {
             if(index==0)return SectorState.PendingRestoration;

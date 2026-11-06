@@ -139,18 +139,19 @@ namespace NoSpark.World
                     return;
                 }
                 ReadableUI.Backdrop(new Rect(8,8,ui.Width-16,ui.Height-16));GUILayout.BeginArea(new Rect(22,16,ui.Width-44,ui.Height-32));scroll=GUILayout.BeginScrollView(scroll);
-                if(campaignView?.DrawPanel(panel,ui.Width-64)==true) { }
-                else if(panel=="dialogue")
+                string drawnPanel=panel;
+                if(campaignView?.DrawPanel(drawnPanel,ui.Width-64)==true) { }
+                else if(drawnPanel=="dialogue")
                 {
                     ReadableUI.Title(speaker);GUILayout.Space(12);GUILayout.Label(lines[line]);
                     GUILayout.Label((line+1)+" / "+lines.Length);
                     if(ReadableUI.Button(line+1<lines.Length?"Continuar · E":"Terminar y registrar lectura · E"))AdvanceDialogue();
                     if(seenId=="world.intro" && ReadableUI.Button("Omitir introducción")){if(owner.MarkWorldSeen("world.intro.skip"))Close();}
                 }
-                else if(panel=="map")DrawMap(ui.Width-70);
-                else if(panel=="prepare")DrawPreparation();
-                else if(panel=="shell")DrawShells();
-                else if(panel=="records")DrawRecords();
+                else if(drawnPanel=="map")DrawMap(ui.Width-70);
+                else if(drawnPanel=="prepare")DrawPreparation();
+                else if(drawnPanel=="shell")DrawShells();
+                else if(drawnPanel=="records")DrawRecords();
                 else
                 {
                     ReadableUI.Title("Pausa en el refugio");GUILayout.Label("El refugio no modifica el equipo de una expedición suspendida. Sus decisiones se mantienen en el guardado de operación.");
@@ -221,14 +222,22 @@ namespace NoSpark.World
             for(int i=0;i<shells.Length;i++){GUI.enabled=owner.Save.profile.CanUse(i) && owner.CanUseCampaign;if(ReadableUI.Button((owner.Save.profile.shell==i?"[Elegida] ":"")+shells[i]))owner.SelectWorldShell(i);}
             GUI.enabled=true;GUILayout.Label("Acumuladora requiere restaurar el Embalse. Aquí no se editan piezas ni reliquias de una expedición suspendida.");
         }
+        public void OpenArchiveRecord()
+        {
+            if(!active || !WorldFacts.Matches(owner.Save.profile,"archiveRestored"))return;
+            Dialogue("Proyector · índice de servicios",new[]{
+                "El registro recompuesto muestra la orden «Quietud» y un diagrama con los sectores aislados.",
+                "El índice distingue qué servicios siguen aislados. La ficha consultada no indica el motivo del cierre."
+            },WorldFacts.ArchiveRecordId);
+        }
+
         void DrawRecords()
         {
             ReadableUI.Title("Registros y ensayos");GUILayout.Label("Registros de la ciudad. Leer no paga remaches ni concede restauraciones.");
-            if(owner.Save.profile.archiveRestored && ReadableUI.Button("Consultar registro recuperado · orden Quietud"))
-                Dialogue("Proyector · índice de servicios",new[]{
-                    "El registro recompuesto muestra la orden «Quietud» y un diagrama con los sectores aislados.",
-                    "El índice distingue qué servicios siguen aislados. La ficha consultada no indica el motivo del cierre."
-                },"world.record.archive.quietud");
+            if(campaignView==null && WorldFacts.Matches(owner.Save.profile,"archiveRestored") &&
+                ReadableUI.Button(WorldFacts.Seen(owner.Save.profile,WorldFacts.ArchiveRecordId)
+                    ?"Releer registro recuperado · Leído":"Abrir registro recuperado · Nuevo"))
+                OpenArchiveRecord();
             foreach(var record in content.records)
             {
                 GUI.enabled=WorldFacts.Matches(owner.Save.profile,record.when);
