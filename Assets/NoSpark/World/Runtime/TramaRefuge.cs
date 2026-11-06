@@ -4,6 +4,16 @@ using NoSpark.StageA;
 using UnityEngine;
 namespace NoSpark.World
 {
+    public interface IRefugeCampaignView
+    {
+        string Arrive();
+        void Build(Transform root);
+        void Close();
+        Sprite Service(string id);
+        void DrawWalk(ReadableUI ui,int nearest);
+        bool DrawPanel(string panel,float width);
+    }
+
     // The scene contains the original operation session. World borrows its movement and visuals
     // while OperationDirector keeps simulation blocked and remains the sole save authority.
     public sealed class TramaRefuge:MonoBehaviour
@@ -14,6 +24,13 @@ namespace NoSpark.World
         Vector2 scroll;int nearest=-1;float interactLatch;AudioSource audioSource;
         AudioClip click,mapTone,returnTone;bool lastRestored;
         public bool Active=>active;
+        public static Func<TramaRefuge,StageASession,OperationDirector,IRefugeCampaignView> CampaignViewFactory;
+        IRefugeCampaignView campaignView;
+        public void OpenCampaignPanel(string target)
+        {
+            if(!active || (target!="map" && target!="prepare" && target!="records"))return;
+            panel=target;scroll=Vector2.zero;s.Input.Flush();interactLatch=.2f;
+        }
         public Func<bool> NewAttemptOverride,ResumeOverride;
         public bool ExternalPresentation {get;private set;}
         public void SuspendPresentation(){ExternalPresentation=true;if(active)LeaveWorld();}
@@ -30,7 +47,9 @@ namespace NoSpark.World
                 owner=s.GetComponent<OperationDirector>();if(!owner)return;
                 try{content=JsonUtility.FromJson<WorldContent>(narrative.text);if(content==null || !content.Validate())throw new InvalidOperationException("Contenido narrativo inválido.");}
                 catch(Exception ex){Debug.LogError("Trama: "+ex.Message,this);enabled=false;return;}
-                owner.WorldAttached=true;MakeAudio();
+                owner.WorldAttached=true;
+                campaignView=CampaignViewFactory?.Invoke(this,s,owner);
+                MakeAudio();
             }
             if(ExternalPresentation)return;
             if(owner.InRefuge && !active)EnterWorld();
@@ -62,7 +81,9 @@ namespace NoSpark.World
             active=true;panel="";if(worldRoot){worldRoot.gameObject.SetActive(false);Destroy(worldRoot.gameObject);}
             BuildWorld();s.Player.FinishRoom();s.Player.Teleport(Arrival);s.Input.Flush();
             lastRestored=owner.Save.profile.foundryRestored;
-            if(lastRestored)Play(returnTone);
+            string arrivalPanel=campaignView?.Arrive();
+            if(arrivalPanel!=null){panel=arrivalPanel;scroll=Vector2.zero;Play(returnTone);return;}
+            if(campaignView==null && lastRestored)Play(returnTone);
             if(!WorldFacts.Seen(owner.Save.profile,"world.intro") && !WorldFacts.Seen(owner.Save.profile,"world.intro.skip"))Dialogue("Trama",lastRestored?content.introRestored:content.intro,"world.intro");
         }
         void LeaveWorld()
@@ -88,11 +109,11 @@ namespace NoSpark.World
             if(line+1<lines.Length){line++;scroll=Vector2.zero;return;}
             if(owner.MarkWorldSeen(seenId))Close();
         }
-        void Close(){panel="";s.Input.Flush();interactLatch=.2f;}
+        void Close(){campaignView?.Close();panel="";s.Input.Flush();interactLatch=.2f;}
         public bool RequestNewAttempt()
         {if(!active || !owner.CanUseCampaign)return false;if(NewAttemptOverride!=null)return NewAttemptOverride();owner.StartOperation();if(owner.InRefuge)return false;LeaveWorld();return true;}
         public bool RequestReservoir()=>RequestReservoir(0);
-        bool RequestReservoir(int plan)
+        public bool RequestReservoir(int plan)
         {
             if(!active || !owner.TryStartReservoir(plan))return false;
             LeaveWorld();return true;
@@ -112,12 +133,14 @@ namespace NoSpark.World
             {
                 if(panel=="")
                 {
+                    if(campaignView!=null){campaignView.DrawWalk(ui,nearest);GUI.depth=depth;return;}
                     ReadableUI.Backdrop(new Rect(0,0,ui.Width,55));GUI.Label(new Rect(10,4,ui.Width-20,48),"TRAMA · Refugio seguro · WASD mover · E interactuar · Esc pausa");
                     if(nearest>=0){ReadableUI.Backdrop(new Rect(0,ui.Height-64,ui.Width,64));GUI.Label(new Rect(10,ui.Height-60,ui.Width-20,56),"E — "+Actions[nearest]);}
                     return;
                 }
                 ReadableUI.Backdrop(new Rect(8,8,ui.Width-16,ui.Height-16));GUILayout.BeginArea(new Rect(22,16,ui.Width-44,ui.Height-32));scroll=GUILayout.BeginScrollView(scroll);
-                if(panel=="dialogue")
+                if(campaignView?.DrawPanel(panel,ui.Width-64)==true) { }
+                else if(panel=="dialogue")
                 {
                     ReadableUI.Title(speaker);GUILayout.Space(12);GUILayout.Label(lines[line]);
                     GUILayout.Label((line+1)+" / "+lines.Length);
@@ -132,6 +155,9 @@ namespace NoSpark.World
                 {
                     ReadableUI.Title("Pausa en el refugio");GUILayout.Label("El refugio no modifica el equipo de una expedición suspendida. Sus decisiones se mantienen en el guardado de operación.");
                     if(ReadableUI.Button("Texto 100 / 125 / 150 %")){ReadableUI.TextScale=ReadableUI.TextScale>=1.5f?1:ReadableUI.TextScale+.25f;if(!owner.SaveWorldPreferences(ReadableUI.TextScale,ReadableUI.ReduceFlashes))ReadableUI.TextScale=owner.Save.textScale;}
+                    if(campaignView!=null && ReadableUI.Button("Reducir destellos · "+(ReadableUI.ReduceFlashes?"sí":"no")) &&
+                        owner.SaveWorldPreferences(ReadableUI.TextScale,!ReadableUI.ReduceFlashes))
+                        ReadableUI.ReduceFlashes=owner.Save.reduceFlashes;
                 }
                 GUILayout.Label(owner.Message);
                 if(ReadableUI.Button("Cerrar · Esc"))Close();GUILayout.EndScrollView();GUILayout.EndArea();
@@ -206,6 +232,7 @@ namespace NoSpark.World
             foreach(var record in content.records)
             {
                 GUI.enabled=WorldFacts.Matches(owner.Save.profile,record.when);
+                if(campaignView!=null && !GUI.enabled)continue;
                 if(ReadableUI.Button(record.title+(WorldFacts.Seen(owner.Save.profile,"world.record."+record.id)?" · leído":"")))Dialogue("Registro · "+record.title,record.lines,"world.record."+record.id);
             }
             GUI.enabled=owner.Save.profile.viveroClue && owner.CanUseCampaign;
@@ -251,7 +278,8 @@ namespace NoSpark.World
             for(int i=0;i<3;i++)Resident(Points[i],i);
             // Consequences are derived solely from the permanent flag, including old profiles.
             Furniture("Horno del refugio",new Vector2(7.4f,2.2f),new Vector2(1.5f,1.6f),new Color(.37f,.24f,.19f),true);
-            v.MakeSprite("Horno: encendido / apagado",worldRoot,new Vector2(7.4f,2.2f),new Vector2(.75f,.85f),restored?new Color(1,.56f,.16f):new Color(.06f,.075f,.08f),5,true);
+            var furnace=v.MakeSprite("Horno: encendido / apagado",worldRoot,new Vector2(7.4f,2.2f),new Vector2(.75f,.85f),restored?new Color(1,.56f,.16f):new Color(.06f,.075f,.08f),5,true);
+            ApplySprite(furnace,campaignView?.Service(restored?"service_furnace_on":"service_furnace_off"),new Vector2(.75f,.85f));
             for(int i=0;i<4;i++)
             {
                 Vector2 p=new Vector2(1.6f+i*.9f,-3.15f);Furniture("Cerámica",p,new Vector2(.65f,.35f),restored?new Color(.75f,.49f,.28f):new Color(.22f,.21f,.19f),false);
@@ -262,6 +290,7 @@ namespace NoSpark.World
                 BuildGutter(owner.Save.profile.reservoirRestored);
             if(owner.HasArchiveContent || owner.Save.profile.archiveRestored)
                 BuildProjector(owner.Save.profile.archiveRestored);
+            campaignView?.Build(worldRoot);
             // Vegetation stays modest: no Vivero restoration flag exists in the base.
             for(int i=0;i<3;i++){Furniture("Jardinera contenida",new Vector2(-8.5f+i*.65f,.2f),new Vector2(.4f,.6f),new Color(.26f,.33f,.21f),false);}
         }
@@ -271,12 +300,9 @@ namespace NoSpark.World
             var p=new Vector2(0,3.53f);var size=new Vector2(13,.22f);
             var gutter=v.MakeSprite(wet?"Canaleta del Embalse · agua":"Canaleta del Embalse · seca",
                 worldRoot,p,size,wet?StageVisuals.Cyan:new Color(.15f,.19f,.22f),3);
-            var sprite=Resources.Load<Sprite>("NoSpark/H11Presentation/"+(wet?"refuge_gutter_flowing":"refuge_gutter_dry"));
-            if(sprite)
-            {
-                gutter.sprite=sprite;gutter.color=Color.white;
-                gutter.transform.localScale=new Vector3(size.x/sprite.bounds.size.x,size.y/sprite.bounds.size.y,1);
-            }
+            var sprite=campaignView?.Service(wet?"service_gutter_flowing":"service_gutter_dry");
+            if(!sprite)sprite=Resources.Load<Sprite>("NoSpark/H11Presentation/"+(wet?"refuge_gutter_flowing":"refuge_gutter_dry"));
+            ApplySprite(gutter,sprite,size);
             if(wet && owner.HasLivingContent)
             {
                 var detail=Resources.Load<Sprite>("NoSpark/H12Presentation/refuge_water_detail");
@@ -310,7 +336,12 @@ namespace NoSpark.World
         void ProjectorSprite(string id,string label,Vector2 position,Vector2 size,Color fallback,int order)
         {
             var renderer=s.Visuals.MakeSprite(label,worldRoot,position,size,fallback,order);
-            var sprite=Resources.Load<Sprite>("NoSpark/H13Presentation/"+id);
+            var sprite=id=="refuge_record_display"?null:campaignView?.Service(id=="refuge_projector_on"?"service_projector_on":"service_projector_off");
+            if(!sprite)sprite=Resources.Load<Sprite>("NoSpark/H13Presentation/"+id);
+            ApplySprite(renderer,sprite,size);
+        }
+        static void ApplySprite(SpriteRenderer renderer,Sprite sprite,Vector2 size)
+        {
             if(!sprite)return;
             renderer.sprite=sprite;renderer.color=Color.white;
             renderer.transform.localScale=new Vector3(size.x/sprite.bounds.size.x,size.y/sprite.bounds.size.y,1);

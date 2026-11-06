@@ -1,0 +1,5 @@
+{
+  "name": "NoSpark.H14Gameplay",
+  "references": ["NoSpark.Core", "NoSpark.Operation", "NoSpark.World", "NoSpark.ViveroBeta"],
+  "autoReferenced": true
+}

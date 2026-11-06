@@ -84,6 +84,28 @@ namespace NoSpark.Operation
         }
         // World requests campaign actions; this class remains the only writer.
         public bool InRefuge=>hub;
+        // Installed only by the unified refuge. Older scenes keep their published flow.
+        public bool RequireReplacementConfirmation {get;set;}
+        RunSave authorizedReplacement;
+        CampaignOperation? restorationNotice;
+
+        public bool ConfirmReplacement(RunSave expected,Func<bool> start)
+        {
+            if(!hub || expected==null || !ReferenceEquals(expected,Save.run) ||
+                authorizedReplacement!=null || start==null)return false;
+            authorizedReplacement=expected;
+            try{return start();}
+            finally{authorizedReplacement=null;}
+        }
+
+        public CampaignOperation? TakeRestorationNotice()
+        {
+            if(!hub)return null;
+            var notice=restorationNotice;
+            restorationNotice=null;
+            if(notice.HasValue)Message="Refugio · prepara la operación.";
+            return notice;
+        }
         public bool WorldAttached {get;set;}
         public bool CanUseCampaign=>!loadError;
         public bool ReturnToRefuge()
@@ -116,7 +138,7 @@ namespace NoSpark.Operation
             if(Write())return true;Save.profile.worldSeen=old;Save.profile.worldVersion=version;return false;
         }
         public bool UseStore(OperationSaveStore replacementStore)
-        {if(!hub || replacementStore==null)return false;store=replacementStore;Save=store.Read(out _);loadError=false;return true;}
+        {if(!hub || replacementStore==null)return false;store=replacementStore;Save=store.Read(out _);loadError=false;restorationNotice=null;return true;}
         public void StartOperation(){TryStartOperation();}
         public bool TryStartOperation(bool beginExploration=false)=>Start(CampaignOperation.Foundry,beginExploration,default);
         public bool TryStartArchive()=>ArchiveAvailable && Start(CampaignOperation.Archive,false,default);
@@ -130,6 +152,15 @@ namespace NoSpark.Operation
         bool Start(CampaignOperation operation,bool beginExploration,LivingRoute route)
         {
             if(loadError || !hub || beginExploration && !H08Enabled)return false;
+            if(RequireReplacementConfirmation && Save.run!=null && !ReferenceEquals(Save.run,authorizedReplacement))
+            {Message="Confirma el reemplazo del intento suspendido antes de iniciar otro.";return false;}
+            var previousOperation=journey.Operation;
+            var previousRoute=journey.RoutePlan;
+            var previousState=State;
+            var previousWater=Water;
+            var previousArchive=ArchiveState;
+            var previousApproach=Approach;
+            var previousPosition=s.Player.Position;
             starting=true;journey.Operation=operation;journey.RoutePlan=route;
             try
             {
@@ -137,7 +168,16 @@ namespace NoSpark.Operation
                 ConfigureShell();Apply();H08Exploring=beginExploration;
             }
             finally{starting=false;}
-            if(!SaveSafe()){H08Exploring=false;hub=true;Overlay=true;return false;}
+            if(!SaveSafe())
+            {
+                journey.Operation=previousOperation;journey.RoutePlan=previousRoute;
+                State=previousState;Water=previousWater;ArchiveState=previousArchive;Approach=previousApproach;
+                H08Exploring=false;hub=true;Overlay=true;
+                s.Player.Teleport(previousPosition);
+                if(WorldAttached)s.RoomRoot.gameObject.SetActive(false);
+                Physics2D.SyncTransforms();
+                return false;
+            }
             Message=IsArchive?"Recuperar el Archivo · prepara el tramo inicial de Vivero.":IsReservoir?"Devolver el agua · prepara el tramo inicial de Vivero.":"Primera entrada: elige efecto adicional, ruta y cesión cuando continúes al encuentro.";return true;
         }
         void ConfigureShell()
@@ -270,7 +310,7 @@ namespace NoSpark.Operation
             s.Notify("Campana vencida · abre las tres válvulas de cobre con E: "+Array.FindAll(restoration,v=>v).Length+"/3. Busca los hexágonos al norte y al sur.");
             if(s.Input.InteractPressed)for(int i=0;i<3;i++)
                 if(!restoration[i] && Vector2.Distance(s.Player.Position,ValvePoints[i])<1.15f && StagePhysics.Visible(s.Player.Position,ValvePoints[i],valveHits))
-                {OpenRestoration(i);s.Visuals.Ring("ABIERTA",s.RoomRoot,ValvePoints[i],.55f,.1f,StageVisuals.Cyan,5,8);if(!Array.Exists(restoration,v=>!v))Overlay=true;break;}
+                {if(!OpenRestoration(i))break;s.Visuals.Ring("ABIERTA",s.RoomRoot,ValvePoints[i],.55f,.1f,StageVisuals.Cyan,5,8);if(!Array.Exists(restoration,v=>!v))Overlay=true;break;}
         }
         void LateUpdate()
         {
@@ -294,10 +334,13 @@ namespace NoSpark.Operation
         {
             if(loadError || restoring || starting || hub || string.IsNullOrEmpty(runId))return false;
             var checkpoint=s.CaptureSafeCheckpoint();if(checkpoint==null)return false;
+            float previousScale=Save.textScale;bool previousFlashes=Save.reduceFlashes;
             Save.textScale=ReadableUI.TextScale;Save.reduceFlashes=ReadableUI.ReduceFlashes;
             var previousRun=Save.run;
             Save.run=new RunSave{id=runId,shell=runShell,session=checkpoint,economy=State.Capture(),restoration=(bool[])restoration.Clone(),refundBefore=State.RefundBefore,refundAfter=State.RefundAfter,h08Exploration=H08Exploring,h08Version=H08Exploring?1:0,foundryApproach=Approach,operation=ActiveOperation,reservoir=Water,livingRoute=RoutePlan,archive=ArchiveState};
-            if(Write())return true;Save.run=previousRun;return false;
+            if(Write())return true;
+            Save.run=previousRun;Save.textScale=previousScale;Save.reduceFlashes=previousFlashes;
+            return false;
         }
         bool Write()
         {
@@ -334,7 +377,9 @@ namespace NoSpark.Operation
         public bool OpenRestoration(int index)
         {
             if(!IsFoundry || s.RoomIndex!=15 || s.Phase!=TrialPhase.Cleared || State.OfferPending || index<0 || index>=3 || restoration[index])return false;
-            restoration[index]=true;SaveSafe();return true;
+            restoration[index]=true;
+            if(SaveSafe())return true;
+            restoration[index]=false;return false;
         }
         public bool CompleteOperation()
         {
@@ -344,6 +389,7 @@ namespace NoSpark.Operation
             bool previousMilestone=Save.profile.foundryRestored;var previousRun=Save.run;
             Save.profile.foundryRestored=true;Save.run=null;
             if(!Write()){Save.profile.foundryRestored=previousMilestone;Save.run=previousRun;return false;}
+            if(!previousMilestone)restorationNotice=CampaignOperation.Foundry;
             s.Donation.Recover(s.Channels);s.ResetPreview();State.End();Approach=FoundryApproach.Unset;resultCommitted=true;
             hub=true;Overlay=true;Message="Fundición restaurada. Custodia, Ritmo, Lanza y Brasa disponibles para próximos intentos.";return true;
         }
@@ -354,6 +400,7 @@ namespace NoSpark.Operation
             bool previousMilestone=Save.profile.reservoirRestored;var previousRun=Save.run;
             Save.profile.reservoirRestored=true;Save.run=null;
             if(!Write()){Save.profile.reservoirRestored=previousMilestone;Save.run=previousRun;return false;}
+            if(!previousMilestone)restorationNotice=CampaignOperation.Reservoir;
             s.Donation.Recover(s.Channels);s.ResetPreview();State.End();Water=default;
             resultCommitted=true;hub=true;Overlay=true;
             Message="Embalse restaurado. Agua en la canaleta. Acumuladora y Resina disponibles.";
@@ -384,6 +431,7 @@ namespace NoSpark.Operation
             var pending=Save.run;
             Save.profile.archiveRestored=true;Save.run=null;
             if(!Write()){Save.profile.archiveRestored=previous;Save.run=pending;return false;}
+            if(!previous)restorationNotice=CampaignOperation.Archive;
             s.Donation.Recover(s.Channels);s.ResetPreview();State.End();
             ArchiveState=default;hub=true;Overlay=true;resultCommitted=true;
             Message="Archivo recuperado. El registro y el proyector están disponibles en el refugio.";

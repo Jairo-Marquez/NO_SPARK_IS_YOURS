@@ -1,0 +1,5 @@
+{
+  "name": "NoSpark.H14Gameplay.Editor",
+  "includePlatforms": ["Editor"],
+  "autoReferenced": true
+}

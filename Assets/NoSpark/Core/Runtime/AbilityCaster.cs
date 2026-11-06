@@ -1,6 +1,10 @@
 using System;
 using System.Collections.Generic;
+using System.Runtime.CompilerServices;
 using UnityEngine;
+
+// Tests drive the real travel form synchronously, without a rendered frame boundary.
+[assembly: InternalsVisibleTo("NoSpark.H14Gameplay.Tests")]
 
 namespace NoSpark.StageA
 {
