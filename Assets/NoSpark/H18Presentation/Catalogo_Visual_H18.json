@@ -1,0 +1,1923 @@
+{
+  "base_commit_declared": "0ab8b92e37c0ce8b236222fc52016f970f8a014b",
+  "contractual_count": 48,
+  "assets": [
+    {
+      "id": "vivero_mission_card",
+      "path": "Assets/NoSpark/H18Presentation/Resources/NoSpark/H18Presentation/vivero_mission_card.png",
+      "source": "Assets/NoSpark/H18Presentation/ArtSource/vivero_mission_card.svg",
+      "resource_key": "NoSpark/H18Presentation/vivero_mission_card",
+      "dimensions": [
+        640,
+        360
+      ],
+      "logical_dimensions": [
+        160,
+        90
+      ],
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "ppu": 128,
+      "filter": "Point",
+      "role": "tarjeta operación",
+      "proposal": false,
+      "tileable": false,
+      "guid": "d96cc26cdf9059f3b692626256fcbb06",
+      "fallback": "Texto/forma neutra existente; no impide progreso",
+      "state_authority": "Perfil validado y evento semántico real. Arte no concede progreso.",
+      "unity": "NOT_RUN"
+    },
+    {
+      "id": "vivero_arrival_panel",
+      "path": "Assets/NoSpark/H18Presentation/Resources/NoSpark/H18Presentation/vivero_arrival_panel.png",
+      "source": "Assets/NoSpark/H18Presentation/ArtSource/vivero_arrival_panel.svg",
+      "resource_key": "NoSpark/H18Presentation/vivero_arrival_panel",
+      "dimensions": [
+        1280,
+        480
+      ],
+      "logical_dimensions": [
+        320,
+        120
+      ],
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "ppu": 128,
+      "filter": "Point",
+      "role": "llegada",
+      "proposal": false,
+      "tileable": false,
+      "guid": "5377b39467ef5e9bb248f7b9919aeab8",
+      "fallback": "Texto/forma neutra existente; no impide progreso",
+      "state_authority": "Perfil validado y evento semántico real. Arte no concede progreso.",
+      "unity": "NOT_RUN"
+    },
+    {
+      "id": "vivero_floor_tiles",
+      "path": "Assets/NoSpark/H18Presentation/Resources/NoSpark/H18Presentation/vivero_floor_tiles.png",
+      "source": "Assets/NoSpark/H18Presentation/ArtSource/vivero_floor_tiles.svg",
+      "resource_key": "NoSpark/H18Presentation/vivero_floor_tiles",
+      "dimensions": [
+        256,
+        256
+      ],
+      "logical_dimensions": [
+        64,
+        64
+      ],
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "ppu": 128,
+      "filter": "Point",
+      "role": "suelo modular",
+      "proposal": false,
+      "tileable": true,
+      "guid": "0129821607895f438ffb1ced5449c079",
+      "fallback": "Texto/forma neutra existente; no impide progreso",
+      "state_authority": "Perfil validado y evento semántico real. Arte no concede progreso.",
+      "unity": "NOT_RUN"
+    },
+    {
+      "id": "vivero_planters",
+      "path": "Assets/NoSpark/H18Presentation/Resources/NoSpark/H18Presentation/vivero_planters.png",
+      "source": "Assets/NoSpark/H18Presentation/ArtSource/vivero_planters.svg",
+      "resource_key": "NoSpark/H18Presentation/vivero_planters",
+      "dimensions": [
+        256,
+        256
+      ],
+      "logical_dimensions": [
+        64,
+        64
+      ],
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "ppu": 128,
+      "filter": "Point",
+      "role": "jardineras modular",
+      "proposal": false,
+      "tileable": false,
+      "guid": "478166b15c4a52a1b34beafd4d6a18f9",
+      "fallback": "Texto/forma neutra existente; no impide progreso",
+      "state_authority": "Perfil validado y evento semántico real. Arte no concede progreso.",
+      "unity": "NOT_RUN"
+    },
+    {
+      "id": "vivero_cover_low",
+      "path": "Assets/NoSpark/H18Presentation/Resources/NoSpark/H18Presentation/vivero_cover_low.png",
+      "source": "Assets/NoSpark/H18Presentation/ArtSource/vivero_cover_low.svg",
+      "resource_key": "NoSpark/H18Presentation/vivero_cover_low",
+      "dimensions": [
+        256,
+        128
+      ],
+      "logical_dimensions": [
+        64,
+        32
+      ],
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "ppu": 128,
+      "filter": "Point",
+      "role": "cobertura",
+      "proposal": false,
+      "tileable": false,
+      "guid": "fff23d8ffbd25c1a9de1f4dc03a9c069",
+      "fallback": "Texto/forma neutra existente; no impide progreso",
+      "state_authority": "Perfil validado y evento semántico real. Arte no concede progreso.",
+      "unity": "NOT_RUN"
+    },
+    {
+      "id": "vivero_exit_gate",
+      "path": "Assets/NoSpark/H18Presentation/Resources/NoSpark/H18Presentation/vivero_exit_gate.png",
+      "source": "Assets/NoSpark/H18Presentation/ArtSource/vivero_exit_gate.svg",
+      "resource_key": "NoSpark/H18Presentation/vivero_exit_gate",
+      "dimensions": [
+        128,
+        128
+      ],
+      "logical_dimensions": [
+        32,
+        32
+      ],
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "ppu": 128,
+      "filter": "Point",
+      "role": "portón",
+      "proposal": false,
+      "tileable": false,
+      "guid": "a03f70141ada590581b6a71a0c6c80a3",
+      "fallback": "Texto/forma neutra existente; no impide progreso",
+      "state_authority": "Perfil validado y evento semántico real. Arte no concede progreso.",
+      "unity": "NOT_RUN"
+    },
+    {
+      "id": "vivero_depot_locked",
+      "path": "Assets/NoSpark/H18Presentation/Resources/NoSpark/H18Presentation/vivero_depot_locked.png",
+      "source": "Assets/NoSpark/H18Presentation/ArtSource/vivero_depot_locked.svg",
+      "resource_key": "NoSpark/H18Presentation/vivero_depot_locked",
+      "dimensions": [
+        256,
+        256
+      ],
+      "logical_dimensions": [
+        64,
+        64
+      ],
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "ppu": 128,
+      "filter": "Point",
+      "role": "depósito cerrado",
+      "proposal": false,
+      "tileable": false,
+      "guid": "e531eddcba1b5b08bb5486d7458a0d85",
+      "fallback": "Texto/forma neutra existente; no impide progreso",
+      "state_authority": "Perfil validado y evento semántico real. Arte no concede progreso.",
+      "unity": "NOT_RUN"
+    },
+    {
+      "id": "vivero_depot_open",
+      "path": "Assets/NoSpark/H18Presentation/Resources/NoSpark/H18Presentation/vivero_depot_open.png",
+      "source": "Assets/NoSpark/H18Presentation/ArtSource/vivero_depot_open.svg",
+      "resource_key": "NoSpark/H18Presentation/vivero_depot_open",
+      "dimensions": [
+        256,
+        256
+      ],
+      "logical_dimensions": [
+        64,
+        64
+      ],
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "ppu": 128,
+      "filter": "Point",
+      "role": "depósito abierto",
+      "proposal": false,
+      "tileable": false,
+      "guid": "5a0f67ac619f5dcc92b9320b2496a84d",
+      "fallback": "Texto/forma neutra existente; no impide progreso",
+      "state_authority": "Perfil validado y evento semántico real. Arte no concede progreso.",
+      "unity": "NOT_RUN"
+    },
+    {
+      "id": "vivero_service_off",
+      "path": "Assets/NoSpark/H18Presentation/Resources/NoSpark/H18Presentation/vivero_service_off.png",
+      "source": "Assets/NoSpark/H18Presentation/ArtSource/vivero_service_off.svg",
+      "resource_key": "NoSpark/H18Presentation/vivero_service_off",
+      "dimensions": [
+        128,
+        128
+      ],
+      "logical_dimensions": [
+        32,
+        32
+      ],
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "ppu": 128,
+      "filter": "Point",
+      "role": "estación inactiva",
+      "proposal": false,
+      "tileable": false,
+      "guid": "949111163b33560a98e03625cc22a227",
+      "fallback": "Texto/forma neutra existente; no impide progreso",
+      "state_authority": "Perfil validado y evento semántico real. Arte no concede progreso.",
+      "unity": "NOT_RUN"
+    },
+    {
+      "id": "vivero_service_on",
+      "path": "Assets/NoSpark/H18Presentation/Resources/NoSpark/H18Presentation/vivero_service_on.png",
+      "source": "Assets/NoSpark/H18Presentation/ArtSource/vivero_service_on.svg",
+      "resource_key": "NoSpark/H18Presentation/vivero_service_on",
+      "dimensions": [
+        128,
+        128
+      ],
+      "logical_dimensions": [
+        32,
+        32
+      ],
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "ppu": 128,
+      "filter": "Point",
+      "role": "estación activa",
+      "proposal": false,
+      "tileable": false,
+      "guid": "82841599b8765a2fae4bfdb653848723",
+      "fallback": "Texto/forma neutra existente; no impide progreso",
+      "state_authority": "Perfil validado y evento semántico real. Arte no concede progreso.",
+      "unity": "NOT_RUN"
+    },
+    {
+      "id": "vivero_route_cross",
+      "path": "Assets/NoSpark/H18Presentation/Resources/NoSpark/H18Presentation/vivero_route_cross.png",
+      "source": "Assets/NoSpark/H18Presentation/ArtSource/vivero_route_cross.svg",
+      "resource_key": "NoSpark/H18Presentation/vivero_route_cross",
+      "dimensions": [
+        128,
+        128
+      ],
+      "logical_dimensions": [
+        32,
+        32
+      ],
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "ppu": 128,
+      "filter": "Point",
+      "role": "Cruce",
+      "proposal": false,
+      "tileable": false,
+      "guid": "eb5ca4bd34d15078a50fedc211762cae",
+      "fallback": "Texto/forma neutra existente; no impide progreso",
+      "state_authority": "Perfil validado y evento semántico real. Arte no concede progreso.",
+      "unity": "NOT_RUN"
+    },
+    {
+      "id": "vivero_route_edge",
+      "path": "Assets/NoSpark/H18Presentation/Resources/NoSpark/H18Presentation/vivero_route_edge.png",
+      "source": "Assets/NoSpark/H18Presentation/ArtSource/vivero_route_edge.svg",
+      "resource_key": "NoSpark/H18Presentation/vivero_route_edge",
+      "dimensions": [
+        128,
+        128
+      ],
+      "logical_dimensions": [
+        32,
+        32
+      ],
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "ppu": 128,
+      "filter": "Point",
+      "role": "Borde",
+      "proposal": false,
+      "tileable": false,
+      "guid": "cb7c77f64bf357b5aa636ca5a575f22f",
+      "fallback": "Texto/forma neutra existente; no impide progreso",
+      "state_authority": "Perfil validado y evento semántico real. Arte no concede progreso.",
+      "unity": "NOT_RUN"
+    },
+    {
+      "id": "vivero_support_idle",
+      "path": "Assets/NoSpark/H18Presentation/Resources/NoSpark/H18Presentation/vivero_support_idle.png",
+      "source": "Assets/NoSpark/H18Presentation/ArtSource/vivero_support_idle.svg",
+      "resource_key": "NoSpark/H18Presentation/vivero_support_idle",
+      "dimensions": [
+        128,
+        128
+      ],
+      "logical_dimensions": [
+        32,
+        32
+      ],
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "ppu": 128,
+      "filter": "Point",
+      "role": "soporte inactivo",
+      "proposal": false,
+      "tileable": false,
+      "guid": "612157e29ef6502c937069b11f71a039",
+      "fallback": "Texto/forma neutra existente; no impide progreso",
+      "state_authority": "Perfil validado y evento semántico real. Arte no concede progreso.",
+      "unity": "NOT_RUN"
+    },
+    {
+      "id": "vivero_support_warning",
+      "path": "Assets/NoSpark/H18Presentation/Resources/NoSpark/H18Presentation/vivero_support_warning.png",
+      "source": "Assets/NoSpark/H18Presentation/ArtSource/vivero_support_warning.svg",
+      "resource_key": "NoSpark/H18Presentation/vivero_support_warning",
+      "dimensions": [
+        128,
+        128
+      ],
+      "logical_dimensions": [
+        32,
+        32
+      ],
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "ppu": 128,
+      "filter": "Point",
+      "role": "soporte aviso",
+      "proposal": false,
+      "tileable": false,
+      "guid": "5aae078676c952449590388b82951b7a",
+      "fallback": "Texto/forma neutra existente; no impide progreso",
+      "state_authority": "Perfil validado y evento semántico real. Arte no concede progreso.",
+      "unity": "NOT_RUN"
+    },
+    {
+      "id": "vivero_support_active",
+      "path": "Assets/NoSpark/H18Presentation/Resources/NoSpark/H18Presentation/vivero_support_active.png",
+      "source": "Assets/NoSpark/H18Presentation/ArtSource/vivero_support_active.svg",
+      "resource_key": "NoSpark/H18Presentation/vivero_support_active",
+      "dimensions": [
+        128,
+        128
+      ],
+      "logical_dimensions": [
+        32,
+        32
+      ],
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "ppu": 128,
+      "filter": "Point",
+      "role": "soporte activo",
+      "proposal": false,
+      "tileable": false,
+      "guid": "0f3c11eb7d8555e49787a5a34abc90b5",
+      "fallback": "Texto/forma neutra existente; no impide progreso",
+      "state_authority": "Perfil validado y evento semántico real. Arte no concede progreso.",
+      "unity": "NOT_RUN"
+    },
+    {
+      "id": "vivero_boss_arena",
+      "path": "Assets/NoSpark/H18Presentation/Resources/NoSpark/H18Presentation/vivero_boss_arena.png",
+      "source": "Assets/NoSpark/H18Presentation/ArtSource/vivero_boss_arena.svg",
+      "resource_key": "NoSpark/H18Presentation/vivero_boss_arena",
+      "dimensions": [
+        640,
+        360
+      ],
+      "logical_dimensions": [
+        160,
+        90
+      ],
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "ppu": 128,
+      "filter": "Point",
+      "role": "arena Jardinero",
+      "proposal": false,
+      "tileable": false,
+      "guid": "1e2332a899735be882b0f44dc66c909a",
+      "fallback": "Texto/forma neutra existente; no impide progreso",
+      "state_authority": "Perfil validado y evento semántico real. Arte no concede progreso.",
+      "unity": "NOT_RUN"
+    },
+    {
+      "id": "jardinero_portrait",
+      "path": "Assets/NoSpark/H18Presentation/Resources/NoSpark/H18Presentation/jardinero_portrait.png",
+      "source": "Assets/NoSpark/H18Presentation/ArtSource/jardinero_portrait.svg",
+      "resource_key": "NoSpark/H18Presentation/jardinero_portrait",
+      "dimensions": [
+        320,
+        320
+      ],
+      "logical_dimensions": [
+        80,
+        80
+      ],
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "ppu": 128,
+      "filter": "Point",
+      "role": "Jardinero",
+      "proposal": false,
+      "tileable": false,
+      "guid": "c11cc57ab85b55668bf7dc6ef61dfec7",
+      "fallback": "Texto/forma neutra existente; no impide progreso",
+      "state_authority": "Perfil validado y evento semántico real. Arte no concede progreso.",
+      "unity": "NOT_RUN"
+    },
+    {
+      "id": "jardinero_charge_warning",
+      "path": "Assets/NoSpark/H18Presentation/Resources/NoSpark/H18Presentation/jardinero_charge_warning.png",
+      "source": "Assets/NoSpark/H18Presentation/ArtSource/jardinero_charge_warning.svg",
+      "resource_key": "NoSpark/H18Presentation/jardinero_charge_warning",
+      "dimensions": [
+        256,
+        128
+      ],
+      "logical_dimensions": [
+        64,
+        32
+      ],
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "ppu": 128,
+      "filter": "Point",
+      "role": "carga",
+      "proposal": false,
+      "tileable": false,
+      "guid": "7a5ff5cebb4a59b4a968f3e2a0e6bbd3",
+      "fallback": "Texto/forma neutra existente; no impide progreso",
+      "state_authority": "Perfil validado y evento semántico real. Arte no concede progreso.",
+      "unity": "NOT_RUN"
+    },
+    {
+      "id": "jardinero_seed_marker",
+      "path": "Assets/NoSpark/H18Presentation/Resources/NoSpark/H18Presentation/jardinero_seed_marker.png",
+      "source": "Assets/NoSpark/H18Presentation/ArtSource/jardinero_seed_marker.svg",
+      "resource_key": "NoSpark/H18Presentation/jardinero_seed_marker",
+      "dimensions": [
+        96,
+        96
+      ],
+      "logical_dimensions": [
+        24,
+        24
+      ],
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "ppu": 128,
+      "filter": "Point",
+      "role": "semilla",
+      "proposal": false,
+      "tileable": false,
+      "guid": "6e7b2bfc0d2c535c91a573018343334f",
+      "fallback": "Texto/forma neutra existente; no impide progreso",
+      "state_authority": "Perfil validado y evento semántico real. Arte no concede progreso.",
+      "unity": "NOT_RUN"
+    },
+    {
+      "id": "jardinero_radial_warning",
+      "path": "Assets/NoSpark/H18Presentation/Resources/NoSpark/H18Presentation/jardinero_radial_warning.png",
+      "source": "Assets/NoSpark/H18Presentation/ArtSource/jardinero_radial_warning.svg",
+      "resource_key": "NoSpark/H18Presentation/jardinero_radial_warning",
+      "dimensions": [
+        256,
+        256
+      ],
+      "logical_dimensions": [
+        64,
+        64
+      ],
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "ppu": 128,
+      "filter": "Point",
+      "role": "radial",
+      "proposal": false,
+      "tileable": false,
+      "guid": "565cebe8e05350f9a0684c68d8d220ac",
+      "fallback": "Texto/forma neutra existente; no impide progreso",
+      "state_authority": "Perfil validado y evento semántico real. Arte no concede progreso.",
+      "unity": "NOT_RUN"
+    },
+    {
+      "id": "enemy_podador",
+      "path": "Assets/NoSpark/H18Presentation/Resources/NoSpark/H18Presentation/enemy_podador.png",
+      "source": "Assets/NoSpark/H18Presentation/ArtSource/enemy_podador.svg",
+      "resource_key": "NoSpark/H18Presentation/enemy_podador",
+      "dimensions": [
+        96,
+        96
+      ],
+      "logical_dimensions": [
+        32,
+        32
+      ],
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "ppu": 128,
+      "filter": "Point",
+      "role": "Podador",
+      "proposal": false,
+      "tileable": false,
+      "guid": "ac2b0fa281b7595bb3549850e1bf720e",
+      "fallback": "Texto/forma neutra existente; no impide progreso",
+      "state_authority": "Perfil validado y evento semántico real. Arte no concede progreso.",
+      "unity": "NOT_RUN"
+    },
+    {
+      "id": "enemy_sembrador",
+      "path": "Assets/NoSpark/H18Presentation/Resources/NoSpark/H18Presentation/enemy_sembrador.png",
+      "source": "Assets/NoSpark/H18Presentation/ArtSource/enemy_sembrador.svg",
+      "resource_key": "NoSpark/H18Presentation/enemy_sembrador",
+      "dimensions": [
+        96,
+        96
+      ],
+      "logical_dimensions": [
+        32,
+        32
+      ],
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "ppu": 128,
+      "filter": "Point",
+      "role": "Sembrador",
+      "proposal": false,
+      "tileable": false,
+      "guid": "f878eaa9a9015ba9b6c6eede9c90b553",
+      "fallback": "Texto/forma neutra existente; no impide progreso",
+      "state_authority": "Perfil validado y evento semántico real. Arte no concede progreso.",
+      "unity": "NOT_RUN"
+    },
+    {
+      "id": "enemy_corredor",
+      "path": "Assets/NoSpark/H18Presentation/Resources/NoSpark/H18Presentation/enemy_corredor.png",
+      "source": "Assets/NoSpark/H18Presentation/ArtSource/enemy_corredor.svg",
+      "resource_key": "NoSpark/H18Presentation/enemy_corredor",
+      "dimensions": [
+        96,
+        96
+      ],
+      "logical_dimensions": [
+        32,
+        32
+      ],
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "ppu": 128,
+      "filter": "Point",
+      "role": "Corredor",
+      "proposal": false,
+      "tileable": false,
+      "guid": "893d1bec12485053b7ff7b23413a6b5f",
+      "fallback": "Texto/forma neutra existente; no impide progreso",
+      "state_authority": "Perfil validado y evento semántico real. Arte no concede progreso.",
+      "unity": "NOT_RUN"
+    },
+    {
+      "id": "enemy_nido",
+      "path": "Assets/NoSpark/H18Presentation/Resources/NoSpark/H18Presentation/enemy_nido.png",
+      "source": "Assets/NoSpark/H18Presentation/ArtSource/enemy_nido.svg",
+      "resource_key": "NoSpark/H18Presentation/enemy_nido",
+      "dimensions": [
+        128,
+        128
+      ],
+      "logical_dimensions": [
+        32,
+        32
+      ],
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "ppu": 128,
+      "filter": "Point",
+      "role": "Nido",
+      "proposal": false,
+      "tileable": false,
+      "guid": "8921be8bb0b4506ebf5051cac5bac75b",
+      "fallback": "Texto/forma neutra existente; no impide progreso",
+      "state_authority": "Perfil validado y evento semántico real. Arte no concede progreso.",
+      "unity": "NOT_RUN"
+    },
+    {
+      "id": "enemy_nido_sprout",
+      "path": "Assets/NoSpark/H18Presentation/Resources/NoSpark/H18Presentation/enemy_nido_sprout.png",
+      "source": "Assets/NoSpark/H18Presentation/ArtSource/enemy_nido_sprout.svg",
+      "resource_key": "NoSpark/H18Presentation/enemy_nido_sprout",
+      "dimensions": [
+        64,
+        64
+      ],
+      "logical_dimensions": [
+        32,
+        32
+      ],
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "ppu": 128,
+      "filter": "Point",
+      "role": "brote",
+      "proposal": false,
+      "tileable": false,
+      "guid": "b5c04a232381539483f70f28249bd940",
+      "fallback": "Texto/forma neutra existente; no impide progreso",
+      "state_authority": "Perfil validado y evento semántico real. Arte no concede progreso.",
+      "unity": "NOT_RUN"
+    },
+    {
+      "id": "pickup_cercania",
+      "path": "Assets/NoSpark/H18Presentation/Resources/NoSpark/H18Presentation/pickup_cercania.png",
+      "source": "Assets/NoSpark/H18Presentation/ArtSource/pickup_cercania.svg",
+      "resource_key": "NoSpark/H18Presentation/pickup_cercania",
+      "dimensions": [
+        64,
+        64
+      ],
+      "logical_dimensions": [
+        16,
+        16
+      ],
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "ppu": 128,
+      "filter": "Point",
+      "role": "Cercanía",
+      "proposal": false,
+      "tileable": false,
+      "guid": "3bfe88e5fb60502b926ff5881617511f",
+      "fallback": "Texto/forma neutra existente; no impide progreso",
+      "state_authority": "Perfil validado y evento semántico real. Arte no concede progreso.",
+      "unity": "NOT_RUN"
+    },
+    {
+      "id": "pickup_satelites",
+      "path": "Assets/NoSpark/H18Presentation/Resources/NoSpark/H18Presentation/pickup_satelites.png",
+      "source": "Assets/NoSpark/H18Presentation/ArtSource/pickup_satelites.svg",
+      "resource_key": "NoSpark/H18Presentation/pickup_satelites",
+      "dimensions": [
+        64,
+        64
+      ],
+      "logical_dimensions": [
+        16,
+        16
+      ],
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "ppu": 128,
+      "filter": "Point",
+      "role": "Satélites",
+      "proposal": false,
+      "tileable": false,
+      "guid": "fecd0d4281755883a97408880059d6fe",
+      "fallback": "Texto/forma neutra existente; no impide progreso",
+      "state_authority": "Perfil validado y evento semántico real. Arte no concede progreso.",
+      "unity": "NOT_RUN"
+    },
+    {
+      "id": "pickup_impulso",
+      "path": "Assets/NoSpark/H18Presentation/Resources/NoSpark/H18Presentation/pickup_impulso.png",
+      "source": "Assets/NoSpark/H18Presentation/ArtSource/pickup_impulso.svg",
+      "resource_key": "NoSpark/H18Presentation/pickup_impulso",
+      "dimensions": [
+        64,
+        64
+      ],
+      "logical_dimensions": [
+        16,
+        16
+      ],
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "ppu": 128,
+      "filter": "Point",
+      "role": "Impulso",
+      "proposal": false,
+      "tileable": false,
+      "guid": "e857bfc82c305cc8a7a1a485c20bb7d3",
+      "fallback": "Texto/forma neutra existente; no impide progreso",
+      "state_authority": "Perfil validado y evento semántico real. Arte no concede progreso.",
+      "unity": "NOT_RUN"
+    },
+    {
+      "id": "refuge_garden_dormant",
+      "path": "Assets/NoSpark/H18Presentation/Resources/NoSpark/H18Presentation/refuge_garden_dormant.png",
+      "source": "Assets/NoSpark/H18Presentation/ArtSource/refuge_garden_dormant.svg",
+      "resource_key": "NoSpark/H18Presentation/refuge_garden_dormant",
+      "dimensions": [
+        512,
+        256
+      ],
+      "logical_dimensions": [
+        128,
+        64
+      ],
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "ppu": 128,
+      "filter": "Point",
+      "role": "jardín apagado",
+      "proposal": false,
+      "tileable": false,
+      "guid": "64ec481b3174542198639a6cad6d2bdf",
+      "fallback": "Texto/forma neutra existente; no impide progreso",
+      "state_authority": "Perfil validado y evento semántico real. Arte no concede progreso.",
+      "unity": "NOT_RUN"
+    },
+    {
+      "id": "refuge_garden_restored",
+      "path": "Assets/NoSpark/H18Presentation/Resources/NoSpark/H18Presentation/refuge_garden_restored.png",
+      "source": "Assets/NoSpark/H18Presentation/ArtSource/refuge_garden_restored.svg",
+      "resource_key": "NoSpark/H18Presentation/refuge_garden_restored",
+      "dimensions": [
+        512,
+        256
+      ],
+      "logical_dimensions": [
+        128,
+        64
+      ],
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "ppu": 128,
+      "filter": "Point",
+      "role": "jardín abierto",
+      "proposal": false,
+      "tileable": false,
+      "guid": "a3a52ee2fa215bf5a5d5fc54df3e79a2",
+      "fallback": "Texto/forma neutra existente; no impide progreso",
+      "state_authority": "Perfil validado y evento semántico real. Arte no concede progreso.",
+      "unity": "NOT_RUN"
+    },
+    {
+      "id": "vivero_return_success",
+      "path": "Assets/NoSpark/H18Presentation/Resources/NoSpark/H18Presentation/vivero_return_success.png",
+      "source": "Assets/NoSpark/H18Presentation/ArtSource/vivero_return_success.svg",
+      "resource_key": "NoSpark/H18Presentation/vivero_return_success",
+      "dimensions": [
+        1280,
+        480
+      ],
+      "logical_dimensions": [
+        320,
+        120
+      ],
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "ppu": 128,
+      "filter": "Point",
+      "role": "retorno completado",
+      "proposal": false,
+      "tileable": false,
+      "guid": "74f7d810dcb7544c9d384c11a2299d36",
+      "fallback": "Texto/forma neutra existente; no impide progreso",
+      "state_authority": "Perfil validado y evento semántico real. Arte no concede progreso.",
+      "unity": "NOT_RUN"
+    },
+    {
+      "id": "vivero_return_pending",
+      "path": "Assets/NoSpark/H18Presentation/Resources/NoSpark/H18Presentation/vivero_return_pending.png",
+      "source": "Assets/NoSpark/H18Presentation/ArtSource/vivero_return_pending.svg",
+      "resource_key": "NoSpark/H18Presentation/vivero_return_pending",
+      "dimensions": [
+        1280,
+        480
+      ],
+      "logical_dimensions": [
+        320,
+        120
+      ],
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "ppu": 128,
+      "filter": "Point",
+      "role": "retorno incompleto",
+      "proposal": false,
+      "tileable": false,
+      "guid": "f502db6a91395fb3b5ac43e64a560116",
+      "fallback": "Texto/forma neutra existente; no impide progreso",
+      "state_authority": "Perfil validado y evento semántico real. Arte no concede progreso.",
+      "unity": "NOT_RUN"
+    },
+    {
+      "id": "heart_locked_card",
+      "path": "Assets/NoSpark/H18Presentation/Resources/NoSpark/H18Presentation/heart_locked_card.png",
+      "source": "Assets/NoSpark/H18Presentation/ArtSource/heart_locked_card.svg",
+      "resource_key": "NoSpark/H18Presentation/heart_locked_card",
+      "dimensions": [
+        640,
+        360
+      ],
+      "logical_dimensions": [
+        160,
+        90
+      ],
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "ppu": 128,
+      "filter": "Point",
+      "role": "Corazón bloqueado",
+      "proposal": true,
+      "tileable": false,
+      "guid": "7a00e77079a45e78b0c425c09b30090c",
+      "fallback": "Texto/forma neutra existente; no impide progreso",
+      "state_authority": "Perfil validado y evento semántico real. Arte no concede progreso.",
+      "unity": "NOT_RUN"
+    },
+    {
+      "id": "heart_ready_card",
+      "path": "Assets/NoSpark/H18Presentation/Resources/NoSpark/H18Presentation/heart_ready_card.png",
+      "source": "Assets/NoSpark/H18Presentation/ArtSource/heart_ready_card.svg",
+      "resource_key": "NoSpark/H18Presentation/heart_ready_card",
+      "dimensions": [
+        640,
+        360
+      ],
+      "logical_dimensions": [
+        160,
+        90
+      ],
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "ppu": 128,
+      "filter": "Point",
+      "role": "Corazón accesible",
+      "proposal": true,
+      "tileable": false,
+      "guid": "c5956e21f3b55737bf6132455e35fa3e",
+      "fallback": "Texto/forma neutra existente; no impide progreso",
+      "state_authority": "Perfil validado y evento semántico real. Arte no concede progreso.",
+      "unity": "NOT_RUN"
+    },
+    {
+      "id": "heart_chamber_floor",
+      "path": "Assets/NoSpark/H18Presentation/Resources/NoSpark/H18Presentation/heart_chamber_floor.png",
+      "source": "Assets/NoSpark/H18Presentation/ArtSource/heart_chamber_floor.svg",
+      "resource_key": "NoSpark/H18Presentation/heart_chamber_floor",
+      "dimensions": [
+        512,
+        512
+      ],
+      "logical_dimensions": [
+        128,
+        128
+      ],
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "ppu": 128,
+      "filter": "Point",
+      "role": "suelo Corazón",
+      "proposal": true,
+      "tileable": true,
+      "guid": "f3286364f42f571385752b80c7c9bca5",
+      "fallback": "Texto/forma neutra existente; no impide progreso",
+      "state_authority": "Perfil validado y evento semántico real. Arte no concede progreso.",
+      "unity": "NOT_RUN"
+    },
+    {
+      "id": "heart_chamber_wall",
+      "path": "Assets/NoSpark/H18Presentation/Resources/NoSpark/H18Presentation/heart_chamber_wall.png",
+      "source": "Assets/NoSpark/H18Presentation/ArtSource/heart_chamber_wall.svg",
+      "resource_key": "NoSpark/H18Presentation/heart_chamber_wall",
+      "dimensions": [
+        256,
+        256
+      ],
+      "logical_dimensions": [
+        64,
+        64
+      ],
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "ppu": 128,
+      "filter": "Point",
+      "role": "pared Corazón",
+      "proposal": true,
+      "tileable": false,
+      "guid": "9d2f0931203e5c7eab74692931c5e42c",
+      "fallback": "Texto/forma neutra existente; no impide progreso",
+      "state_authority": "Perfil validado y evento semántico real. Arte no concede progreso.",
+      "unity": "NOT_RUN"
+    },
+    {
+      "id": "heart_chamber_transition",
+      "path": "Assets/NoSpark/H18Presentation/Resources/NoSpark/H18Presentation/heart_chamber_transition.png",
+      "source": "Assets/NoSpark/H18Presentation/ArtSource/heart_chamber_transition.svg",
+      "resource_key": "NoSpark/H18Presentation/heart_chamber_transition",
+      "dimensions": [
+        640,
+        360
+      ],
+      "logical_dimensions": [
+        160,
+        90
+      ],
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "ppu": 128,
+      "filter": "Point",
+      "role": "salas Corazón",
+      "proposal": true,
+      "tileable": false,
+      "guid": "af9d1d710efb50bd89993360803b2178",
+      "fallback": "Texto/forma neutra existente; no impide progreso",
+      "state_authority": "Perfil validado y evento semántico real. Arte no concede progreso.",
+      "unity": "NOT_RUN"
+    },
+    {
+      "id": "heart_pair_warning_one",
+      "path": "Assets/NoSpark/H18Presentation/Resources/NoSpark/H18Presentation/heart_pair_warning_one.png",
+      "source": "Assets/NoSpark/H18Presentation/ArtSource/heart_pair_warning_one.svg",
+      "resource_key": "NoSpark/H18Presentation/heart_pair_warning_one",
+      "dimensions": [
+        256,
+        256
+      ],
+      "logical_dimensions": [
+        64,
+        64
+      ],
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "ppu": 128,
+      "filter": "Point",
+      "role": "aviso parejas, neutral",
+      "proposal": true,
+      "tileable": false,
+      "guid": "9e4704cf1872532cb482fd6839af94af",
+      "fallback": "Texto/forma neutra existente; no impide progreso",
+      "state_authority": "Perfil validado y evento semántico real. Arte no concede progreso.",
+      "unity": "NOT_RUN"
+    },
+    {
+      "id": "heart_pair_warning_two",
+      "path": "Assets/NoSpark/H18Presentation/Resources/NoSpark/H18Presentation/heart_pair_warning_two.png",
+      "source": "Assets/NoSpark/H18Presentation/ArtSource/heart_pair_warning_two.svg",
+      "resource_key": "NoSpark/H18Presentation/heart_pair_warning_two",
+      "dimensions": [
+        256,
+        256
+      ],
+      "logical_dimensions": [
+        64,
+        64
+      ],
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "ppu": 128,
+      "filter": "Point",
+      "role": "aviso pareja secundaria",
+      "proposal": true,
+      "tileable": false,
+      "guid": "919cd07052af5210a734be24e14449c7",
+      "fallback": "Texto/forma neutra existente; no impide progreso",
+      "state_authority": "Perfil validado y evento semántico real. Arte no concede progreso.",
+      "unity": "NOT_RUN"
+    },
+    {
+      "id": "heart_quietud_portrait",
+      "path": "Assets/NoSpark/H18Presentation/Resources/NoSpark/H18Presentation/heart_quietud_portrait.png",
+      "source": "Assets/NoSpark/H18Presentation/ArtSource/heart_quietud_portrait.svg",
+      "resource_key": "NoSpark/H18Presentation/heart_quietud_portrait",
+      "dimensions": [
+        320,
+        320
+      ],
+      "logical_dimensions": [
+        80,
+        80
+      ],
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "ppu": 128,
+      "filter": "Point",
+      "role": "Quietud",
+      "proposal": true,
+      "tileable": false,
+      "guid": "9707102331a45c8e9ab6a3444e3304de",
+      "fallback": "Texto/forma neutra existente; no impide progreso",
+      "state_authority": "Perfil validado y evento semántico real. Arte no concede progreso.",
+      "unity": "NOT_RUN"
+    },
+    {
+      "id": "heart_quietud_warning",
+      "path": "Assets/NoSpark/H18Presentation/Resources/NoSpark/H18Presentation/heart_quietud_warning.png",
+      "source": "Assets/NoSpark/H18Presentation/ArtSource/heart_quietud_warning.svg",
+      "resource_key": "NoSpark/H18Presentation/heart_quietud_warning",
+      "dimensions": [
+        256,
+        256
+      ],
+      "logical_dimensions": [
+        64,
+        64
+      ],
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "ppu": 128,
+      "filter": "Point",
+      "role": "Quietud aviso",
+      "proposal": true,
+      "tileable": false,
+      "guid": "26a5a6d00608545883a07066ee2db626",
+      "fallback": "Texto/forma neutra existente; no impide progreso",
+      "state_authority": "Perfil validado y evento semántico real. Arte no concede progreso.",
+      "unity": "NOT_RUN"
+    },
+    {
+      "id": "heart_quietud_active",
+      "path": "Assets/NoSpark/H18Presentation/Resources/NoSpark/H18Presentation/heart_quietud_active.png",
+      "source": "Assets/NoSpark/H18Presentation/ArtSource/heart_quietud_active.svg",
+      "resource_key": "NoSpark/H18Presentation/heart_quietud_active",
+      "dimensions": [
+        256,
+        256
+      ],
+      "logical_dimensions": [
+        64,
+        64
+      ],
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "ppu": 128,
+      "filter": "Point",
+      "role": "Quietud ataque",
+      "proposal": true,
+      "tileable": false,
+      "guid": "e076306589c1524dba21e9e1b13b7440",
+      "fallback": "Texto/forma neutra existente; no impide progreso",
+      "state_authority": "Perfil validado y evento semántico real. Arte no concede progreso.",
+      "unity": "NOT_RUN"
+    },
+    {
+      "id": "heart_final_choice",
+      "path": "Assets/NoSpark/H18Presentation/Resources/NoSpark/H18Presentation/heart_final_choice.png",
+      "source": "Assets/NoSpark/H18Presentation/ArtSource/heart_final_choice.svg",
+      "resource_key": "NoSpark/H18Presentation/heart_final_choice",
+      "dimensions": [
+        1280,
+        720
+      ],
+      "logical_dimensions": [
+        320,
+        180
+      ],
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "ppu": 128,
+      "filter": "Point",
+      "role": "elección final",
+      "proposal": true,
+      "tileable": false,
+      "guid": "ea491f015a2853ca8479619a0e803fdf",
+      "fallback": "Texto/forma neutra existente; no impide progreso",
+      "state_authority": "Perfil validado y evento semántico real. Arte no concede progreso.",
+      "unity": "NOT_RUN"
+    },
+    {
+      "id": "heart_epilogue_circulation",
+      "path": "Assets/NoSpark/H18Presentation/Resources/NoSpark/H18Presentation/heart_epilogue_circulation.png",
+      "source": "Assets/NoSpark/H18Presentation/ArtSource/heart_epilogue_circulation.svg",
+      "resource_key": "NoSpark/H18Presentation/heart_epilogue_circulation",
+      "dimensions": [
+        1280,
+        720
+      ],
+      "logical_dimensions": [
+        320,
+        180
+      ],
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "ppu": 128,
+      "filter": "Point",
+      "role": "epílogo circulación",
+      "proposal": true,
+      "tileable": false,
+      "guid": "e54b4df8c7a15aab848e4fccff314e57",
+      "fallback": "Texto/forma neutra existente; no impide progreso",
+      "state_authority": "Perfil validado y evento semántico real. Arte no concede progreso.",
+      "unity": "NOT_RUN"
+    },
+    {
+      "id": "heart_epilogue_conservation",
+      "path": "Assets/NoSpark/H18Presentation/Resources/NoSpark/H18Presentation/heart_epilogue_conservation.png",
+      "source": "Assets/NoSpark/H18Presentation/ArtSource/heart_epilogue_conservation.svg",
+      "resource_key": "NoSpark/H18Presentation/heart_epilogue_conservation",
+      "dimensions": [
+        1280,
+        720
+      ],
+      "logical_dimensions": [
+        320,
+        180
+      ],
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "ppu": 128,
+      "filter": "Point",
+      "role": "epílogo conservación",
+      "proposal": true,
+      "tileable": false,
+      "guid": "867926d9454558298542f812b8417fd3",
+      "fallback": "Texto/forma neutra existente; no impide progreso",
+      "state_authority": "Perfil validado y evento semántico real. Arte no concede progreso.",
+      "unity": "NOT_RUN"
+    },
+    {
+      "id": "mission_progress_four_services",
+      "path": "Assets/NoSpark/H18Presentation/Resources/NoSpark/H18Presentation/mission_progress_four_services.png",
+      "source": "Assets/NoSpark/H18Presentation/ArtSource/mission_progress_four_services.svg",
+      "resource_key": "NoSpark/H18Presentation/mission_progress_four_services",
+      "dimensions": [
+        1280,
+        480
+      ],
+      "logical_dimensions": [
+        320,
+        120
+      ],
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "ppu": 128,
+      "filter": "Point",
+      "role": "cuatro reguladores",
+      "proposal": false,
+      "tileable": false,
+      "guid": "a602c656e2245d86bcf7e83b279af3fc",
+      "fallback": "Texto/forma neutra existente; no impide progreso",
+      "state_authority": "Perfil validado y evento semántico real. Arte no concede progreso.",
+      "unity": "NOT_RUN"
+    },
+    {
+      "id": "fx_vivero_foliage",
+      "path": "Assets/NoSpark/H18Presentation/Resources/NoSpark/H18Presentation/fx_vivero_foliage.png",
+      "source": "Assets/NoSpark/H18Presentation/ArtSource/fx_vivero_foliage.svg",
+      "resource_key": "NoSpark/H18Presentation/fx_vivero_foliage",
+      "dimensions": [
+        512,
+        256
+      ],
+      "logical_dimensions": [
+        128,
+        64
+      ],
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "ppu": 128,
+      "filter": "Point",
+      "role": "ambiente follaje",
+      "proposal": false,
+      "tileable": false,
+      "guid": "979316be31c35b07a934b19e5ba5596e",
+      "fallback": "Texto/forma neutra existente; no impide progreso",
+      "state_authority": "Perfil validado y evento semántico real. Arte no concede progreso.",
+      "unity": "NOT_RUN"
+    },
+    {
+      "id": "fx_heart_pulse",
+      "path": "Assets/NoSpark/H18Presentation/Resources/NoSpark/H18Presentation/fx_heart_pulse.png",
+      "source": "Assets/NoSpark/H18Presentation/ArtSource/fx_heart_pulse.svg",
+      "resource_key": "NoSpark/H18Presentation/fx_heart_pulse",
+      "dimensions": [
+        512,
+        256
+      ],
+      "logical_dimensions": [
+        128,
+        64
+      ],
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "ppu": 128,
+      "filter": "Point",
+      "role": "pulso Corazón",
+      "proposal": false,
+      "tileable": false,
+      "guid": "c1171eda93c95dc7b22553180ad93cf1",
+      "fallback": "Texto/forma neutra existente; no impide progreso",
+      "state_authority": "Perfil validado y evento semántico real. Arte no concede progreso.",
+      "unity": "NOT_RUN"
+    },
+    {
+      "id": "heart_room_reference_1",
+      "path": "Assets/NoSpark/H18Presentation/Resources/NoSpark/H18Presentation/heart_room_reference_1.png",
+      "source": "Assets/NoSpark/H18Presentation/ArtSource/heart_room_reference_1.svg",
+      "resource_key": "NoSpark/H18Presentation/heart_room_reference_1",
+      "dimensions": [
+        640,
+        360
+      ],
+      "logical_dimensions": [
+        160,
+        90
+      ],
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "ppu": 128,
+      "filter": "Point",
+      "role": "PROPUESTA: composición artística, sin colisiones ni layout aprobado",
+      "proposal": true,
+      "tileable": false,
+      "guid": "1cfbe340b09250be8a1d39a7b670ccae",
+      "fallback": "Texto/forma neutra existente; no impide progreso",
+      "state_authority": "Perfil validado y evento semántico real. Arte no concede progreso.",
+      "unity": "NOT_RUN"
+    },
+    {
+      "id": "heart_room_reference_2",
+      "path": "Assets/NoSpark/H18Presentation/Resources/NoSpark/H18Presentation/heart_room_reference_2.png",
+      "source": "Assets/NoSpark/H18Presentation/ArtSource/heart_room_reference_2.svg",
+      "resource_key": "NoSpark/H18Presentation/heart_room_reference_2",
+      "dimensions": [
+        640,
+        360
+      ],
+      "logical_dimensions": [
+        160,
+        90
+      ],
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "ppu": 128,
+      "filter": "Point",
+      "role": "PROPUESTA: composición artística, sin colisiones ni layout aprobado",
+      "proposal": true,
+      "tileable": false,
+      "guid": "ae1fa7f268735ba290acbf59c6179c0f",
+      "fallback": "Texto/forma neutra existente; no impide progreso",
+      "state_authority": "Perfil validado y evento semántico real. Arte no concede progreso.",
+      "unity": "NOT_RUN"
+    },
+    {
+      "id": "heart_room_reference_3",
+      "path": "Assets/NoSpark/H18Presentation/Resources/NoSpark/H18Presentation/heart_room_reference_3.png",
+      "source": "Assets/NoSpark/H18Presentation/ArtSource/heart_room_reference_3.svg",
+      "resource_key": "NoSpark/H18Presentation/heart_room_reference_3",
+      "dimensions": [
+        640,
+        360
+      ],
+      "logical_dimensions": [
+        160,
+        90
+      ],
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "ppu": 128,
+      "filter": "Point",
+      "role": "PROPUESTA: composición artística, sin colisiones ni layout aprobado",
+      "proposal": true,
+      "tileable": false,
+      "guid": "fbbca80de45e50f5ae2fa1985ddf782d",
+      "fallback": "Texto/forma neutra existente; no impide progreso",
+      "state_authority": "Perfil validado y evento semántico real. Arte no concede progreso.",
+      "unity": "NOT_RUN"
+    },
+    {
+      "id": "heart_room_reference_4",
+      "path": "Assets/NoSpark/H18Presentation/Resources/NoSpark/H18Presentation/heart_room_reference_4.png",
+      "source": "Assets/NoSpark/H18Presentation/ArtSource/heart_room_reference_4.svg",
+      "resource_key": "NoSpark/H18Presentation/heart_room_reference_4",
+      "dimensions": [
+        640,
+        360
+      ],
+      "logical_dimensions": [
+        160,
+        90
+      ],
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "ppu": 128,
+      "filter": "Point",
+      "role": "PROPUESTA: composición artística, sin colisiones ni layout aprobado",
+      "proposal": true,
+      "tileable": false,
+      "guid": "9789b209cbf2539db8e7666849b89ea0",
+      "fallback": "Texto/forma neutra existente; no impide progreso",
+      "state_authority": "Perfil validado y evento semántico real. Arte no concede progreso.",
+      "unity": "NOT_RUN"
+    },
+    {
+      "id": "jardinero_attack",
+      "path": "Assets/NoSpark/H18Presentation/Resources/NoSpark/H18Presentation/jardinero_attack.png",
+      "source": "Assets/NoSpark/H18Presentation/ArtSource/jardinero_attack.svg",
+      "resource_key": "NoSpark/H18Presentation/jardinero_attack",
+      "dimensions": [
+        256,
+        256
+      ],
+      "logical_dimensions": [
+        64,
+        64
+      ],
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "ppu": 128,
+      "filter": "Point",
+      "role": "Estado visual sin lógica de fase",
+      "proposal": false,
+      "tileable": false,
+      "guid": "1170890f59515af7a4ec255e9e96eaf0",
+      "fallback": "Texto/forma neutra existente; no impide progreso",
+      "state_authority": "Perfil validado y evento semántico real. Arte no concede progreso.",
+      "unity": "NOT_RUN"
+    },
+    {
+      "id": "jardinero_exposed",
+      "path": "Assets/NoSpark/H18Presentation/Resources/NoSpark/H18Presentation/jardinero_exposed.png",
+      "source": "Assets/NoSpark/H18Presentation/ArtSource/jardinero_exposed.svg",
+      "resource_key": "NoSpark/H18Presentation/jardinero_exposed",
+      "dimensions": [
+        256,
+        256
+      ],
+      "logical_dimensions": [
+        64,
+        64
+      ],
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "ppu": 128,
+      "filter": "Point",
+      "role": "Estado visual sin lógica de fase",
+      "proposal": false,
+      "tileable": false,
+      "guid": "951f996ccbfd5780ad733fe215b11fd4",
+      "fallback": "Texto/forma neutra existente; no impide progreso",
+      "state_authority": "Perfil validado y evento semántico real. Arte no concede progreso.",
+      "unity": "NOT_RUN"
+    },
+    {
+      "id": "jardinero_idle",
+      "path": "Assets/NoSpark/H18Presentation/Resources/NoSpark/H18Presentation/jardinero_idle.png",
+      "source": "Assets/NoSpark/H18Presentation/ArtSource/jardinero_idle.svg",
+      "resource_key": "NoSpark/H18Presentation/jardinero_idle",
+      "dimensions": [
+        256,
+        256
+      ],
+      "logical_dimensions": [
+        64,
+        64
+      ],
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "ppu": 128,
+      "filter": "Point",
+      "role": "Estado visual sin lógica de fase",
+      "proposal": false,
+      "tileable": false,
+      "guid": "1922154fd10250e9b0a0eace3aaa76d4",
+      "fallback": "Texto/forma neutra existente; no impide progreso",
+      "state_authority": "Perfil validado y evento semántico real. Arte no concede progreso.",
+      "unity": "NOT_RUN"
+    },
+    {
+      "id": "telegraph_podador",
+      "path": "Assets/NoSpark/H18Presentation/Resources/NoSpark/H18Presentation/telegraph_podador.png",
+      "source": "Assets/NoSpark/H18Presentation/ArtSource/telegraph_podador.svg",
+      "resource_key": "NoSpark/H18Presentation/telegraph_podador",
+      "dimensions": [
+        128,
+        128
+      ],
+      "logical_dimensions": [
+        32,
+        32
+      ],
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "ppu": 128,
+      "filter": "Point",
+      "role": "Anticipación fija: 0,6 s; temporizador propiedad gameplay",
+      "proposal": false,
+      "tileable": false,
+      "guid": "7981d84f10965ac8b76019ebcb8c3050",
+      "fallback": "Texto/forma neutra existente; no impide progreso",
+      "state_authority": "Perfil validado y evento semántico real. Arte no concede progreso.",
+      "unity": "NOT_RUN"
+    },
+    {
+      "id": "telegraph_corredor",
+      "path": "Assets/NoSpark/H18Presentation/Resources/NoSpark/H18Presentation/telegraph_corredor.png",
+      "source": "Assets/NoSpark/H18Presentation/ArtSource/telegraph_corredor.svg",
+      "resource_key": "NoSpark/H18Presentation/telegraph_corredor",
+      "dimensions": [
+        128,
+        128
+      ],
+      "logical_dimensions": [
+        32,
+        32
+      ],
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "ppu": 128,
+      "filter": "Point",
+      "role": "Anticipación fija: 0,8 s; temporizador propiedad gameplay",
+      "proposal": false,
+      "tileable": false,
+      "guid": "1b855dd76f5550b69af7bc13d71a9428",
+      "fallback": "Texto/forma neutra existente; no impide progreso",
+      "state_authority": "Perfil validado y evento semántico real. Arte no concede progreso.",
+      "unity": "NOT_RUN"
+    },
+    {
+      "id": "ui_focus_frame",
+      "path": "Assets/NoSpark/H18Presentation/Resources/NoSpark/H18Presentation/ui_focus_frame.png",
+      "source": "Assets/NoSpark/H18Presentation/ArtSource/ui_focus_frame.svg",
+      "resource_key": "NoSpark/H18Presentation/ui_focus_frame",
+      "dimensions": [
+        128,
+        128
+      ],
+      "logical_dimensions": [
+        32,
+        32
+      ],
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "ppu": 128,
+      "filter": "Point",
+      "role": "UI sin texto horneado",
+      "proposal": false,
+      "tileable": false,
+      "guid": "4983406fa3e550e4aaeabbef2c87e77a",
+      "fallback": "Texto/forma neutra existente; no impide progreso",
+      "state_authority": "Perfil validado y evento semántico real. Arte no concede progreso.",
+      "unity": "NOT_RUN"
+    },
+    {
+      "id": "ui_error_frame",
+      "path": "Assets/NoSpark/H18Presentation/Resources/NoSpark/H18Presentation/ui_error_frame.png",
+      "source": "Assets/NoSpark/H18Presentation/ArtSource/ui_error_frame.svg",
+      "resource_key": "NoSpark/H18Presentation/ui_error_frame",
+      "dimensions": [
+        128,
+        128
+      ],
+      "logical_dimensions": [
+        32,
+        32
+      ],
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "ppu": 128,
+      "filter": "Point",
+      "role": "UI sin texto horneado",
+      "proposal": false,
+      "tileable": false,
+      "guid": "94159073fbff5d978cb616d7f7ba6139",
+      "fallback": "Texto/forma neutra existente; no impide progreso",
+      "state_authority": "Perfil validado y evento semántico real. Arte no concede progreso.",
+      "unity": "NOT_RUN"
+    },
+    {
+      "id": "ui_workshop_panel",
+      "path": "Assets/NoSpark/H18Presentation/Resources/NoSpark/H18Presentation/ui_workshop_panel.png",
+      "source": "Assets/NoSpark/H18Presentation/ArtSource/ui_workshop_panel.svg",
+      "resource_key": "NoSpark/H18Presentation/ui_workshop_panel",
+      "dimensions": [
+        640,
+        360
+      ],
+      "logical_dimensions": [
+        160,
+        90
+      ],
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "ppu": 128,
+      "filter": "Point",
+      "role": "UI sin texto horneado",
+      "proposal": false,
+      "tileable": false,
+      "guid": "fdc5dc114d1357a9b6988b58ea5a31c2",
+      "fallback": "Texto/forma neutra existente; no impide progreso",
+      "state_authority": "Perfil validado y evento semántico real. Arte no concede progreso.",
+      "unity": "NOT_RUN"
+    },
+    {
+      "id": "ui_route_map",
+      "path": "Assets/NoSpark/H18Presentation/Resources/NoSpark/H18Presentation/ui_route_map.png",
+      "source": "Assets/NoSpark/H18Presentation/ArtSource/ui_route_map.svg",
+      "resource_key": "NoSpark/H18Presentation/ui_route_map",
+      "dimensions": [
+        640,
+        360
+      ],
+      "logical_dimensions": [
+        160,
+        90
+      ],
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "ppu": 128,
+      "filter": "Point",
+      "role": "UI sin texto horneado",
+      "proposal": false,
+      "tileable": false,
+      "guid": "bd936a243e7d5819a7f9d36a1e226502",
+      "fallback": "Texto/forma neutra existente; no impide progreso",
+      "state_authority": "Perfil validado y evento semántico real. Arte no concede progreso.",
+      "unity": "NOT_RUN"
+    },
+    {
+      "id": "ui_revisit_marker",
+      "path": "Assets/NoSpark/H18Presentation/Resources/NoSpark/H18Presentation/ui_revisit_marker.png",
+      "source": "Assets/NoSpark/H18Presentation/ArtSource/ui_revisit_marker.svg",
+      "resource_key": "NoSpark/H18Presentation/ui_revisit_marker",
+      "dimensions": [
+        128,
+        128
+      ],
+      "logical_dimensions": [
+        32,
+        32
+      ],
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "ppu": 128,
+      "filter": "Point",
+      "role": "UI sin texto horneado",
+      "proposal": false,
+      "tileable": false,
+      "guid": "2dd2d238bd425f39ad57d4cdfc7e6429",
+      "fallback": "Texto/forma neutra existente; no impide progreso",
+      "state_authority": "Perfil validado y evento semántico real. Arte no concede progreso.",
+      "unity": "NOT_RUN"
+    },
+    {
+      "id": "jardinero_radial_warning_reduced",
+      "path": "Assets/NoSpark/H18Presentation/Resources/NoSpark/H18Presentation/jardinero_radial_warning_reduced.png",
+      "source": "Assets/NoSpark/H18Presentation/ArtSource/jardinero_radial_warning_reduced.svg",
+      "resource_key": "NoSpark/H18Presentation/jardinero_radial_warning_reduced",
+      "dimensions": [
+        256,
+        256
+      ],
+      "logical_dimensions": [
+        64,
+        64
+      ],
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "ppu": 128,
+      "filter": "Point",
+      "role": "Variante estática sin destellos, geometría idéntica",
+      "proposal": false,
+      "tileable": false,
+      "guid": "c9a4495ec48e55ab924a0c7599540d4b",
+      "fallback": "Texto/forma neutra existente; no impide progreso",
+      "state_authority": "Perfil validado y evento semántico real. Arte no concede progreso.",
+      "unity": "NOT_RUN"
+    },
+    {
+      "id": "jardinero_charge_warning_reduced",
+      "path": "Assets/NoSpark/H18Presentation/Resources/NoSpark/H18Presentation/jardinero_charge_warning_reduced.png",
+      "source": "Assets/NoSpark/H18Presentation/ArtSource/jardinero_charge_warning_reduced.svg",
+      "resource_key": "NoSpark/H18Presentation/jardinero_charge_warning_reduced",
+      "dimensions": [
+        256,
+        128
+      ],
+      "logical_dimensions": [
+        64,
+        32
+      ],
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "ppu": 128,
+      "filter": "Point",
+      "role": "Variante estática sin destellos, geometría idéntica",
+      "proposal": false,
+      "tileable": false,
+      "guid": "564315f7b8a553659c6be1805e90c223",
+      "fallback": "Texto/forma neutra existente; no impide progreso",
+      "state_authority": "Perfil validado y evento semántico real. Arte no concede progreso.",
+      "unity": "NOT_RUN"
+    },
+    {
+      "id": "heart_quietud_warning_reduced",
+      "path": "Assets/NoSpark/H18Presentation/Resources/NoSpark/H18Presentation/heart_quietud_warning_reduced.png",
+      "source": "Assets/NoSpark/H18Presentation/ArtSource/heart_quietud_warning_reduced.svg",
+      "resource_key": "NoSpark/H18Presentation/heart_quietud_warning_reduced",
+      "dimensions": [
+        256,
+        256
+      ],
+      "logical_dimensions": [
+        64,
+        64
+      ],
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "ppu": 128,
+      "filter": "Point",
+      "role": "Variante estática sin destellos, geometría idéntica",
+      "proposal": true,
+      "tileable": false,
+      "guid": "d18f79d924c0565a94eb7f78d6680156",
+      "fallback": "Texto/forma neutra existente; no impide progreso",
+      "state_authority": "Perfil validado y evento semántico real. Arte no concede progreso.",
+      "unity": "NOT_RUN"
+    },
+    {
+      "id": "reaction_velo_termico",
+      "path": "Assets/NoSpark/H18Presentation/Resources/NoSpark/H18Presentation/reaction_velo_termico.png",
+      "source": "Assets/NoSpark/H18Presentation/ArtSource/reaction_velo_termico.svg",
+      "resource_key": "NoSpark/H18Presentation/reaction_velo_termico",
+      "dimensions": [
+        128,
+        128
+      ],
+      "logical_dimensions": [
+        32,
+        32
+      ],
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "ppu": 128,
+      "filter": "Point",
+      "role": "Reacción terminal §9; no añade EffectKind",
+      "proposal": false,
+      "tileable": false,
+      "guid": "80be2e87334352bdb60796546c5504e9",
+      "fallback": "Texto/forma neutra existente; no impide progreso",
+      "state_authority": "Perfil validado y evento semántico real. Arte no concede progreso.",
+      "unity": "NOT_RUN"
+    },
+    {
+      "id": "reaction_combustion_dirigida",
+      "path": "Assets/NoSpark/H18Presentation/Resources/NoSpark/H18Presentation/reaction_combustion_dirigida.png",
+      "source": "Assets/NoSpark/H18Presentation/ArtSource/reaction_combustion_dirigida.svg",
+      "resource_key": "NoSpark/H18Presentation/reaction_combustion_dirigida",
+      "dimensions": [
+        128,
+        128
+      ],
+      "logical_dimensions": [
+        32,
+        32
+      ],
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "ppu": 128,
+      "filter": "Point",
+      "role": "Reacción terminal §9; no añade EffectKind",
+      "proposal": false,
+      "tileable": false,
+      "guid": "b63d8b26046c5cb99ca3c577694bc17a",
+      "fallback": "Texto/forma neutra existente; no impide progreso",
+      "state_authority": "Perfil validado y evento semántico real. Arte no concede progreso.",
+      "unity": "NOT_RUN"
+    },
+    {
+      "id": "reaction_puente_conductor",
+      "path": "Assets/NoSpark/H18Presentation/Resources/NoSpark/H18Presentation/reaction_puente_conductor.png",
+      "source": "Assets/NoSpark/H18Presentation/ArtSource/reaction_puente_conductor.svg",
+      "resource_key": "NoSpark/H18Presentation/reaction_puente_conductor",
+      "dimensions": [
+        128,
+        128
+      ],
+      "logical_dimensions": [
+        32,
+        32
+      ],
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "ppu": 128,
+      "filter": "Point",
+      "role": "Reacción terminal §9; no añade EffectKind",
+      "proposal": false,
+      "tileable": false,
+      "guid": "233662ef875459408cf8fa753495e837",
+      "fallback": "Texto/forma neutra existente; no impide progreso",
+      "state_authority": "Perfil validado y evento semántico real. Arte no concede progreso.",
+      "unity": "NOT_RUN"
+    },
+    {
+      "id": "reaction_fractura",
+      "path": "Assets/NoSpark/H18Presentation/Resources/NoSpark/H18Presentation/reaction_fractura.png",
+      "source": "Assets/NoSpark/H18Presentation/ArtSource/reaction_fractura.svg",
+      "resource_key": "NoSpark/H18Presentation/reaction_fractura",
+      "dimensions": [
+        128,
+        128
+      ],
+      "logical_dimensions": [
+        32,
+        32
+      ],
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "ppu": 128,
+      "filter": "Point",
+      "role": "Reacción terminal §9; no añade EffectKind",
+      "proposal": false,
+      "tileable": false,
+      "guid": "0575b11e11d5538a85bc95f3c6873c19",
+      "fallback": "Texto/forma neutra existente; no impide progreso",
+      "state_authority": "Perfil validado y evento semántico real. Arte no concede progreso.",
+      "unity": "NOT_RUN"
+    },
+    {
+      "id": "reaction_relevo_eco",
+      "path": "Assets/NoSpark/H18Presentation/Resources/NoSpark/H18Presentation/reaction_relevo_eco.png",
+      "source": "Assets/NoSpark/H18Presentation/ArtSource/reaction_relevo_eco.svg",
+      "resource_key": "NoSpark/H18Presentation/reaction_relevo_eco",
+      "dimensions": [
+        128,
+        128
+      ],
+      "logical_dimensions": [
+        32,
+        32
+      ],
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "ppu": 128,
+      "filter": "Point",
+      "role": "Reacción terminal §9; no añade EffectKind",
+      "proposal": false,
+      "tileable": false,
+      "guid": "423681fb2f2f5f74910803f83237aa11",
+      "fallback": "Texto/forma neutra existente; no impide progreso",
+      "state_authority": "Perfil validado y evento semántico real. Arte no concede progreso.",
+      "unity": "NOT_RUN"
+    },
+    {
+      "id": "reaction_cristal_eco",
+      "path": "Assets/NoSpark/H18Presentation/Resources/NoSpark/H18Presentation/reaction_cristal_eco.png",
+      "source": "Assets/NoSpark/H18Presentation/ArtSource/reaction_cristal_eco.svg",
+      "resource_key": "NoSpark/H18Presentation/reaction_cristal_eco",
+      "dimensions": [
+        128,
+        128
+      ],
+      "logical_dimensions": [
+        32,
+        32
+      ],
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "ppu": 128,
+      "filter": "Point",
+      "role": "Reacción terminal §9; no añade EffectKind",
+      "proposal": false,
+      "tileable": false,
+      "guid": "174394644c7a5a2480a029a8d946de9d",
+      "fallback": "Texto/forma neutra existente; no impide progreso",
+      "state_authority": "Perfil validado y evento semántico real. Arte no concede progreso.",
+      "unity": "NOT_RUN"
+    }
+  ]
+}

@@ -54,7 +54,8 @@ namespace NoSpark.World
         public static bool Seen(CampaignProfile p,string id)=>p.worldSeen!=null && Array.IndexOf(p.worldSeen,id)>=0;
         public static SectorState Sector(CampaignProfile p,int index,bool reservoirAvailable=false,bool archiveAvailable=false)
         {
-            if(index==0)return SectorState.PendingRestoration;
+            if(index==0)return p.viveroRestored?SectorState.Restored:SectorState.PendingRestoration;
+            if(index==4 && p.HeartReady)return SectorState.Available;
             if(index==1)return p.foundryRestored?SectorState.Restored:SectorState.Available;
             if(index==2 && p.foundryRestored)
                 return p.reservoirRestored?SectorState.Restored:reservoirAvailable?SectorState.Available:SectorState.Blocked;

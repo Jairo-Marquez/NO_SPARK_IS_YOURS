@@ -4,13 +4,13 @@ using UnityEngine;
 
 namespace NoSpark.StageA
 {
-    public enum TriggerKind { Manual = 0, Paso = 1, Aguja = 2, Ritmo = 3 }
-    public enum ShapeKind { Dardo = 0, Halo = 1, Abanico = 2, Lanza = 3, Semilla = 4, Retorno = 5 }
-    public enum EffectKind { Neutro = 0, Chispa = 1, Escarcha = 2, Resina = 3, Brasa = 4 }
+    public enum TriggerKind { Manual = 0, Paso = 1, Aguja = 2, Ritmo = 3, Cercania = 4 }
+    public enum ShapeKind { Dardo = 0, Halo = 1, Abanico = 2, Lanza = 3, Semilla = 4, Retorno = 5, Satelites = 6 }
+    public enum EffectKind { Neutro = 0, Chispa = 1, Escarcha = 2, Resina = 3, Brasa = 4, Impulso = 5 }
     public enum LayoutKind { Cruce, Borde }
     public enum Team { Player, Enemy, Environment }
     public enum HitSource { Needle, Channel, EnemyProjectile, EnemyMelee, SparkDischarge, Arc, EnvironmentPulse, ShapeDamage }
-    public enum EnemyKind { Podador, Artillero, Corredor, Sembrador, Nido, Jardinero, Brote, Remachador, Escudero, Prensa, Campana, BombaMadre, Centinela, Registrador, Archivista }
+    public enum EnemyKind { Podador, Artillero, Corredor, Sembrador, Nido, Jardinero, Brote, Remachador, Escudero, Prensa, Campana, BombaMadre, Centinela, Registrador, Archivista, Quietud }
     public enum TrialPhase { Entry, Combat, Workshop, Cleared, Defeated, Finished }
 
     public static class StageRules
@@ -116,7 +116,7 @@ namespace NoSpark.StageA
         {
             error = null;
             if (channels == null || channels.Length == 0 ||
-                (law != EffectKind.Neutro && law != EffectKind.Chispa && law != EffectKind.Resina && law != EffectKind.Brasa && law != EffectKind.Escarcha) ||
+                (law != EffectKind.Neutro && law != EffectKind.Chispa && law != EffectKind.Resina && law != EffectKind.Brasa && law != EffectKind.Escarcha && law != EffectKind.Impulso) ||
                 (layout != LayoutKind.Cruce && layout != LayoutKind.Borde))
             { error = "Cesión o trazado inválido."; return false; }
             int target = -1;

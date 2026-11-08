@@ -1,0 +1,172 @@
+{
+  "cues": [
+    {
+      "id": "amb_vivero",
+      "loop": true,
+      "priority": 1,
+      "gain": 0.4,
+      "cooldown": 0.15
+    },
+    {
+      "id": "amb_heart",
+      "loop": true,
+      "priority": 1,
+      "gain": 0.4,
+      "cooldown": 0.15
+    },
+    {
+      "id": "combat_vivero_layer",
+      "loop": true,
+      "priority": 1,
+      "gain": 0.4,
+      "cooldown": 0.15
+    },
+    {
+      "id": "combat_heart_layer",
+      "loop": true,
+      "priority": 1,
+      "gain": 0.4,
+      "cooldown": 0.15
+    },
+    {
+      "id": "vivero_arrival",
+      "loop": false,
+      "priority": 1,
+      "gain": 0.65,
+      "cooldown": 0.15
+    },
+    {
+      "id": "vivero_restored",
+      "loop": false,
+      "priority": 1,
+      "gain": 0.65,
+      "cooldown": 0.15
+    },
+    {
+      "id": "vivero_depot_unlock",
+      "loop": false,
+      "priority": 1,
+      "gain": 0.65,
+      "cooldown": 0.15
+    },
+    {
+      "id": "vivero_depot_denied",
+      "loop": false,
+      "priority": 3,
+      "gain": 0.65,
+      "cooldown": 0.35
+    },
+    {
+      "id": "jardinero_cut_warn",
+      "loop": false,
+      "priority": 3,
+      "gain": 0.65,
+      "cooldown": 0.35
+    },
+    {
+      "id": "jardinero_seed_warn",
+      "loop": false,
+      "priority": 3,
+      "gain": 0.65,
+      "cooldown": 0.35
+    },
+    {
+      "id": "jardinero_charge_warn",
+      "loop": false,
+      "priority": 3,
+      "gain": 0.65,
+      "cooldown": 0.35
+    },
+    {
+      "id": "jardinero_defeated",
+      "loop": false,
+      "priority": 1,
+      "gain": 0.65,
+      "cooldown": 0.15
+    },
+    {
+      "id": "heart_locked",
+      "loop": false,
+      "priority": 3,
+      "gain": 0.65,
+      "cooldown": 0.35
+    },
+    {
+      "id": "heart_ready",
+      "loop": false,
+      "priority": 1,
+      "gain": 0.65,
+      "cooldown": 0.15
+    },
+    {
+      "id": "heart_chamber_enter",
+      "loop": false,
+      "priority": 1,
+      "gain": 0.65,
+      "cooldown": 0.15
+    },
+    {
+      "id": "heart_pair_transition",
+      "loop": false,
+      "priority": 1,
+      "gain": 0.65,
+      "cooldown": 0.15
+    },
+    {
+      "id": "quietud_attack_warn",
+      "loop": false,
+      "priority": 3,
+      "gain": 0.65,
+      "cooldown": 0.35
+    },
+    {
+      "id": "quietud_defeated",
+      "loop": false,
+      "priority": 1,
+      "gain": 0.65,
+      "cooldown": 0.15
+    },
+    {
+      "id": "final_choice_select",
+      "loop": false,
+      "priority": 1,
+      "gain": 0.65,
+      "cooldown": 0.15
+    },
+    {
+      "id": "final_circulation",
+      "loop": false,
+      "priority": 1,
+      "gain": 0.65,
+      "cooldown": 0.15
+    },
+    {
+      "id": "final_conservation",
+      "loop": false,
+      "priority": 1,
+      "gain": 0.65,
+      "cooldown": 0.15
+    },
+    {
+      "id": "vivero_support_warn",
+      "loop": false,
+      "priority": 3,
+      "gain": 0.65,
+      "cooldown": 0.35
+    },
+    {
+      "id": "vivero_support_activate",
+      "loop": false,
+      "priority": 2,
+      "gain": 0.65,
+      "cooldown": 0.15
+    },
+    {
+      "id": "vivero_enemies_alert",
+      "loop": false,
+      "priority": 3,
+      "gain": 0.65,
+      "cooldown": 0.35
+    }
+  ]
+}

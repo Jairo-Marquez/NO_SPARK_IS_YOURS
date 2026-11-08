@@ -1,0 +1,19 @@
+{
+  "name": "NoSpark.H18Gameplay.Tests",
+  "references": [
+    "NoSpark.H18Gameplay",
+    "NoSpark.H18Signals",
+    "NoSpark.Core",
+    "NoSpark.Operation",
+    "NoSpark.World",
+    "NoSpark.H14Gameplay",
+    "NoSpark.ViveroBeta"
+  ],
+  "includePlatforms": [
+    "Editor"
+  ],
+  "optionalUnityReferences": [
+    "TestAssemblies"
+  ],
+  "autoReferenced": false
+}

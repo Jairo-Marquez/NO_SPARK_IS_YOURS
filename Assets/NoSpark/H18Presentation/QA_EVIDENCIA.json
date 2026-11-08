@@ -1,0 +1,24 @@
+{
+  "base_files": 2319,
+  "base_original_guid": 1237,
+  "base_changes": 0,
+  "contract_sprites": 48,
+  "total_sprites": 71,
+  "WAV": 24,
+  "loops": 4,
+  "one_shots": 20,
+  "mockups": 46,
+  "static_validator": "STATIC_PASS sprites=71 WAV=24",
+  "unity": "NOT_RUN",
+  "CSharp_compilation": "NOT_RUN",
+  "EditMode": "NOT_RUN",
+  "PlayMode": "NOT_RUN",
+  "Windows": "NOT_RUN",
+  "listening": "NOT_RUN",
+  "blockers": [
+    "B-GDD-01",
+    "B-GDD-02",
+    "B-DOC-03",
+    "B-EXEC-04"
+  ]
+}

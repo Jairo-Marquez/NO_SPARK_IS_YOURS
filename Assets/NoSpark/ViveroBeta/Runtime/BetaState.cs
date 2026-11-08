@@ -13,7 +13,7 @@ namespace NoSpark.ViveroBeta
         public readonly bool Real;
         public BuildPiece(PieceRole role,int value,bool real=true) { Role=role;Value=value;Real=real; }
         public string RoleName => Role==PieceRole.Trigger?"Activador":Role==PieceRole.Shape?"Forma":"Efecto";
-        public string Name => !Real ? "Casilla neutral" : Role==PieceRole.Trigger ? ((TriggerKind)Value).ToString() : Role==PieceRole.Shape ? ((ShapeKind)Value).ToString() : ((EffectKind)Value).ToString();
+        public string Name => Real && Role==PieceRole.Trigger && Value==4?"Cercanía":Real && Role==PieceRole.Shape && Value==6?"Satélites":!Real ? "Casilla neutral" : Role==PieceRole.Trigger ? ((TriggerKind)Value).ToString() : Role==PieceRole.Shape ? ((ShapeKind)Value).ToString() : ((EffectKind)Value).ToString();
         public static BuildPiece Neutral(PieceRole role) => new BuildPiece(role,0,false);
     }
     // Transactions have no Unity objects, clock or GUI side effects.
@@ -50,8 +50,8 @@ namespace NoSpark.ViveroBeta
         {
             if(p.Role==PieceRole.Effect && (p.Value==1 || p.Value==2 || p.Value==4)){var entry=PlayerLanguage.Get(p.Value==1?"spark":p.Value==2?"frost":"ember");return entry.Name+": "+(PlayerLanguage.ShowDetails?entry.Detail:entry.Short);}
             if(p.Role==PieceRole.Shape){var spec=AbilityCatalog.Shape((ShapeKind)p.Value);return $"{p.Name}: daño {spec.Damage:0}, carga {spec.Cost:0}, recarga {spec.Cooldown:0.0}s, alcance/radio {spec.Range:0}px";}
-            if(p.Role==PieceRole.Trigger)return p.Name+": "+(p.Value==(int)TriggerKind.Manual?"pulsación manual":p.Value==(int)TriggerKind.Paso?"final de esquiva":p.Value==(int)TriggerKind.Ritmo?"cada cuarta aguja básica; hasta cuatro marcas":"primer contacto de aguja original")+$" · recarga mínima {AbilityCatalog.TriggerCooldown((TriggerKind)p.Value):0.0}s";
-            return p.Value==(int)EffectKind.Brasa?"Brasa: quemadura 3 daño/s durante 3s; refresca duración, suplemento 4":p.Value==(int)EffectKind.Chispa?"Chispa: marca 3s; siguiente impacto propio descarga 8 a un secundario a 70px; suplemento 6":p.Value==(int)EffectKind.Escarcha?"Escarcha: ralentiza 25% durante 2s; suplemento 4":"Neutro: sin suplemento";
+            if(p.Role==PieceRole.Trigger)return p.Name+": "+(p.Value==(int)TriggerKind.Manual?"pulsación manual":p.Value==(int)TriggerKind.Paso?"final de esquiva":p.Value==(int)TriggerKind.Cercania?"enemigo a 70 px con disparo sostenido":p.Value==(int)TriggerKind.Ritmo?"cada cuarta aguja básica; hasta cuatro marcas":"primer contacto de aguja original")+$" · recarga mínima {AbilityCatalog.TriggerCooldown((TriggerKind)p.Value):0.0}s";
+            return p.Value==(int)EffectKind.Impulso?"Impulso: empuje 24 px; choque con muro +8 una vez; suplemento 4":p.Value==(int)EffectKind.Brasa?"Brasa: quemadura 3 daño/s durante 3s; refresca duración, suplemento 4":p.Value==(int)EffectKind.Chispa?"Chispa: marca 3s; siguiente impacto propio descarga 8 a un secundario a 70px; suplemento 6":p.Value==(int)EffectKind.Escarcha?"Escarcha: ralentiza 25% durante 2s; suplemento 4":"Neutro: sin suplemento";
         }
         public bool ChooseRoute(int room,int choice)
         {
@@ -70,7 +70,8 @@ namespace NoSpark.ViveroBeta
             {
                 return new[]{new BuildPiece(PieceRole.Shape,(int)(FoundryUnlocked?ShapeKind.Lanza:ShapeKind.Abanico)),new BuildPiece(PieceRole.Trigger,(int)(FoundryUnlocked?TriggerKind.Ritmo:TriggerKind.Paso)),new BuildPiece(PieceRole.Effect,(int)EffectKind.Escarcha)};
             }
-            if(ExtendedCatalog && FoundryUnlocked && !EntryOffer)return new[]{new BuildPiece(PieceRole.Shape,(int)ShapeKind.Lanza),new BuildPiece(PieceRole.Trigger,(int)TriggerKind.Ritmo),new BuildPiece(PieceRole.Effect,(int)EffectKind.Brasa)};
+            if(ExtendedCatalog && FoundryUnlocked && !EntryOffer && (!ViveroUnlocked || OfferRoom%2!=0))return new[]{new BuildPiece(PieceRole.Shape,(int)ShapeKind.Lanza),new BuildPiece(PieceRole.Trigger,(int)TriggerKind.Ritmo),new BuildPiece(PieceRole.Effect,(int)EffectKind.Brasa)};
+            if(ViveroUnlocked && !EntryOffer && OfferRoom%2==0)return new[]{new BuildPiece(PieceRole.Trigger,(int)TriggerKind.Cercania),new BuildPiece(PieceRole.Shape,(int)ShapeKind.Satelites),new BuildPiece(PieceRole.Effect,(int)EffectKind.Impulso)};
             if(EntryOffer)return new[]{new BuildPiece(PieceRole.Effect,(int)EffectKind.Chispa),new BuildPiece(PieceRole.Effect,(int)EffectKind.Escarcha)};
             // Both first piece offers contain a non-basic shape and a non-Manual trigger.
             return new[]{new BuildPiece(PieceRole.Shape,(int)ShapeKind.Abanico),new BuildPiece(PieceRole.Trigger,(int)(OfferRoom%2==0?TriggerKind.Aguja:TriggerKind.Paso)),new BuildPiece(PieceRole.Effect,(int)(OfferRoom%2==0?EffectKind.Escarcha:EffectKind.Chispa))};
@@ -128,6 +129,8 @@ namespace NoSpark.ViveroBeta
         public static string RelicText(SupportRelic r)=>r==SupportRelic.Battery?"Batería ancha: +15 carga / -2 regeneración; excluye Dínamo":r==SupportRelic.Dynamo?"Dínamo ligero: -10 carga / +1 regeneración; excluye Batería":r==SupportRelic.Fuse?"Fusible: una vez por expedición evita una muerte, deja 1 integridad y se destruye":r==SupportRelic.TrialChamber?"Cámara de ensayo: devuelve una compra de equipo antes de salir del taller":r==SupportRelic.Insulator?"Aislante: -40% daño de instalaciones cedidas; no peligros locales":"Costura firme: +10 integridad al resolver guardián, una vez";
         public BuildPiece ShopPiece(int slot)
         {
+            if(ViveroUnlocked && Renewal%2==0 && slot>=0 && slot<3)return slot==0?new BuildPiece(PieceRole.Trigger,(int)TriggerKind.Cercania):
+                slot==1?new BuildPiece(PieceRole.Shape,(int)ShapeKind.Satelites):new BuildPiece(PieceRole.Effect,(int)EffectKind.Impulso);
             if(ExtendedCatalog && FoundryUnlocked && slot==0)return new BuildPiece(PieceRole.Trigger,(int)TriggerKind.Ritmo);
             if(ExtendedCatalog && FoundryUnlocked && slot==1)return new BuildPiece(PieceRole.Shape,(int)ShapeKind.Lanza);
             if(ExtendedCatalog && FoundryUnlocked && slot==2)return new BuildPiece(PieceRole.Effect,(int)EffectKind.Brasa);

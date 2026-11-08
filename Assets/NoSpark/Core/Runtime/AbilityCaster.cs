@@ -14,6 +14,7 @@ namespace NoSpark.StageA
         public static bool Cast(StageASession session, int index)
         {
             ChannelState channel = session.Channels[index];
+            if(channel.Shape==ShapeKind.Satelites && session.SatellitesActive(index))return false;
             ShapeSpec shape = AbilityCatalog.Shape(channel.Shape);
             if (!channel.TrySpend())
             { session.Notify(channel.Remaining > 0 ? $"Canal {(index == 0 ? "A" : "B")}: recargando." : $"Canal {(index == 0 ? "A" : "B")}: falta carga."); return false; }
@@ -34,6 +35,9 @@ namespace NoSpark.StageA
                     break;
                 case ShapeKind.Lanza:
                     Lance(session, position, session.Player.Aim, StageRules.U(shape.Range), hit);
+                    break;
+                case ShapeKind.Satelites:
+                    session.StartSatellites(index,hit);
                     break;
                 case ShapeKind.Semilla:
                 case ShapeKind.Retorno:

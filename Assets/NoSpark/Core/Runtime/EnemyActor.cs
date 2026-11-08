@@ -73,6 +73,7 @@ namespace NoSpark.StageA
             core.color = Marked ? StageVisuals.Cyan : Frosted ? StageVisuals.Frost : StageVisuals.Amber;
             sparkMarker.SetActive(Marked); frostMarker.SetActive(Frosted);
             resinMarker.SetActive(Status.ResinRemaining > 0);
+            if(session.IsPostureInterrupted(this))return; // Status/burn/marks already advanced; only behavior pauses.
             float speedFactor = behaviour && behaviour.IsGuardian ? Mathf.Max(.9f,1-Status.Slow) : 1 - Status.Slow;
             if (behaviour) { behaviour.Tick(dt * (session.IsJourney ? session.journey.EnemyTempo : 1),speedFactor); return; }
             Vector2 toPlayer = session.Player.Position - Position;

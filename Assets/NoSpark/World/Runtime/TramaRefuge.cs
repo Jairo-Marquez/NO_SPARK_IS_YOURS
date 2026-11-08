@@ -18,8 +18,9 @@ namespace NoSpark.World
     // while OperationDirector keeps simulation blocked and remains the sole save authority.
     public sealed class TramaRefuge:MonoBehaviour
     {
-        public static Action<string> AlphaHeader;
-        public static Func<bool> AlphaBlocksInput;
+        public static Action<string> AlphaHeader,H18Header;
+        public static Action<OperationDirector> H18Summary;
+        public static Func<bool> AlphaBlocksInput,H18BlocksInput;
         public TextAsset narrative;
         StageASession s;OperationDirector owner;WorldContent content;Transform worldRoot;
         bool active;string panel="",speaker="",seenId="";string[] lines;int line;
@@ -56,7 +57,7 @@ namespace NoSpark.World
             if(ExternalPresentation)return;
             if(owner.InRefuge && !active)EnterWorld();
             else if(!owner.InRefuge && active)LeaveWorld();
-            if(!active || AlphaBlocksInput?.Invoke()==true)return;
+            if(!active || AlphaBlocksInput?.Invoke()==true || H18BlocksInput?.Invoke()==true)return;
             interactLatch=Mathf.Max(0,interactLatch-Time.unscaledDeltaTime);
             if(s.PanelOpen)s.ClosePanel();
             if(s.Input.PausePressed)
@@ -67,7 +68,7 @@ namespace NoSpark.World
         void FixedUpdate()
         {
             if(!active || !s || !s.Player)return;
-            s.Input.Poll(panel!="" || AlphaBlocksInput?.Invoke()==true,true);s.Player.Tick(Time.fixedDeltaTime,false);Physics2D.SyncTransforms();
+            s.Input.Poll(panel!="" || AlphaBlocksInput?.Invoke()==true || H18BlocksInput?.Invoke()==true,true);s.Player.Tick(Time.fixedDeltaTime,false);Physics2D.SyncTransforms();
             nearest=-1;float distance=1.15f;
             for(int i=0;i<Points.Length;i++){float d=Vector2.Distance(s.Player.Position,Points[i]);if(d<distance){nearest=i;distance=d;}}
         }
@@ -120,6 +121,10 @@ namespace NoSpark.World
             if(!active || !owner.TryStartReservoir(plan))return false;
             LeaveWorld();return true;
         }
+        public bool RequestHeart()
+        {if(!active || !owner.TryStartHeart())return false;LeaveWorld();return true;}
+        public bool RequestVivero()
+        {if(!active || !owner.TryStartVivero())return false;LeaveWorld();return true;}
         public bool RequestArchive()
         {
             if(!active || !owner.TryStartArchive())return false;

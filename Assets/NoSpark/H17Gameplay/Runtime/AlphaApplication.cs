@@ -93,7 +93,7 @@ namespace NoSpark.H17Gameplay
             }
             if(id=="refuge_overview")GUILayout.Label("WASD · mover | E · interactuar | Esc · pausa | F10 · menú de alfa. Mapa, Expediciones y Diario están señalados en el refugio.");
             if(owner && AlphaState.ContentComplete(owner.Save.profile) && id=="campaign_progress")
-            {art.Banner("alpha_limit");GUILayout.Label("Has recorrido el contenido disponible de esta alfa. Puedes consultar registros o repetir expediciones. Vivero: estación pendiente. Corazón: bloqueado.");}
+            {art.Banner("alpha_limit");GUILayout.Label("Has recorrido el contenido disponible de esta alfa. Puedes consultar registros o repetir expediciones. Consulta las cuatro estaciones en el Diario.");}
         }
         void OnGUI()
         {
@@ -137,7 +137,7 @@ namespace NoSpark.H17Gameplay
             if(!owner)
             {
                 GUILayout.Label("WASD mueve. E usa estaciones. Esc abre la pausa. En Expediciones se prepara Fundición; al regresar, consulta el Diario.");
-                if(title!=null && title.Ready)GUILayout.Label(CampaignGuide.Next(title.Save.profile,title.Save.profile.foundryRestored,title.Save.profile.foundryRestored));
+                if(title!=null && title.Ready)GUILayout.Label(CampaignGuide.Next(title.Save.profile,title.Save.profile.foundryRestored,title.Save.profile.foundryRestored,true));
                 Choice("menu_continue",title!=null && title.Ready && title.Save.run!=null?"Continuar · entrar al refugio con el intento conservado":"Entrar al refugio",Enter,title!=null && title.Ready);
                 if(title!=null && title.Fresh)Choice("menu_new","Primera partida · entrar",Enter,title.Ready);
                 else GUILayout.Label("El perfil existente se conserva. El reinicio de perfil no está habilitado en esta alfa.");
@@ -152,10 +152,12 @@ namespace NoSpark.H17Gameplay
                 });
                 if(owner.InRefuge)
                 {
+                    if(owner.HeartAvailable)Choice("menu_new","Preparar Interrumpir Quietud",()=>{Close();refuge.OpenCampaignPanel("prepare");});
+                    if(owner.ViveroAvailable)Choice("menu_new","Preparar Abrir el Vivero",()=>{Close();refuge.OpenCampaignPanel("prepare");});
                     Choice("campaign_progress","Abrir Diario",()=>{Close();refuge.OpenCampaignPanel("records");});
                     Choice("menu_new","Preparar o repetir expedición",()=>{Close();refuge.OpenCampaignPanel("prepare");});
                 }
-                if(AlphaState.ContentComplete(owner.Save.profile))Choice("alpha_limit","Contenido disponible recorrido",()=>{page="limit";focus=0;});
+                if(AlphaState.ContentComplete(owner.Save.profile))Choice("alpha_limit","Servicios H17 y siguiente objetivo",()=>{page="limit";focus=0;});
             }
             Choice("menu_options","Opciones y accesibilidad",()=>{page="options";focus=0;});
             Choice("menu_exit","Salir",()=>{page="exit";quit=true;focus=0;});
@@ -180,8 +182,9 @@ namespace NoSpark.H17Gameplay
         }
         void Limit()
         {
-            art.Banner("alpha_limit",140);ReadableUI.Title("Has recorrido el contenido disponible de esta alfa");
-            GUILayout.Label("El refugio, registros y expediciones siguen disponibles. La historia continúa abierta. Vivero: estación pendiente. Corazón: bloqueado.");
+            art.Banner("alpha_limit",140);ReadableUI.Title(owner.Save.profile.HeartReady?"Cuatro servicios restaurados":"Tres servicios de la alfa H17 restaurados");
+            GUILayout.Label(owner.Save.profile.HeartReady?"Corazón: requisitos cumplidos; Interrumpir Quietud disponible en Expediciones.":"Puedes preparar Abrir el Vivero. El acceso al Corazón requiere cuatro restauraciones confirmadas.");
+            GUILayout.Label("El refugio, registros y expediciones siguen disponibles. La historia continúa abierta. Consulta el estado real de las cuatro estaciones en el Diario.");
             Choice("refuge_overview","Volver al refugio",Close);
             Choice("campaign_progress","Diario",()=>{Close();refuge.OpenCampaignPanel("records");});
             Choice("menu_new","Repetir expedición",()=>{Close();refuge.OpenCampaignPanel("prepare");});

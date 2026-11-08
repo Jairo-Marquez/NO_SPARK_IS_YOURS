@@ -1,0 +1,106 @@
+ID	ETAPA	RESPONSABLE	TIPO	PASOS_O_ESTADO	RESULTADO_ESPERADO	ESTADO_INICIAL	EVIDENCIA
+H18-001	PRE	AMBOS	Estática/Unity	ZIP base con manifiesto	Todos los hashes coinciden	NOT_RUN	
+H18-002	PRE	AMBOS	Estática/Unity	GUID base	Todos únicos	NOT_RUN	
+H18-003	PRE	AMBOS	Estática/Unity	Rutas importación	Assets Packages ProjectSettings presentes	NOT_RUN	
+H18-004	PRE	AMBOS	Estática/Unity	Comprobar archivos .meta	Ningún asset nuevo carece de .meta	NOT_RUN	
+H18-005	PRE	AMBOS	Estática/Unity	Comparar contra commit H17	Base declarada y snapshot auditados	NOT_RUN	
+H18-006	PRE	AMBOS	Estática/Unity	Importación Unity 6000.5.5f1	0 fallos C# atribuibles	NOT_RUN	
+H18-007	PRE	AMBOS	Estática/Unity	Paquetes existentes	Sin modificación a manifest, lock, URP	NOT_RUN	
+H18-008	PRE	AMBOS	Estática/Unity	Diff heredado	Solo excepciones declaradas	NOT_RUN	
+H18-009	SAVE	CELULAR	Editor/PlayMode	Perfil con 0 servicios reales: cargar/reiniciar/guardar	Se mantienen 0 servicios sin aumentarlos; Corazón bloqueado	NOT_RUN	
+H18-010	SAVE	CELULAR	Editor/PlayMode	Perfil con 1 servicios reales: cargar/reiniciar/guardar	Se mantienen 1 servicios sin aumentarlos; Corazón bloqueado	NOT_RUN	
+H18-011	SAVE	CELULAR	Editor/PlayMode	Perfil con 2 servicios reales: cargar/reiniciar/guardar	Se mantienen 2 servicios sin aumentarlos; Corazón bloqueado	NOT_RUN	
+H18-012	SAVE	CELULAR	Editor/PlayMode	Perfil con 3 servicios reales: cargar/reiniciar/guardar	Se mantienen 3 servicios sin aumentarlos; Corazón bloqueado	NOT_RUN	
+H18-013	SAVE	CELULAR	Editor/PlayMode	Perfil con 4 servicios reales: cargar/reiniciar/guardar	Se mantienen 4 servicios sin aumentarlos; Corazón habilitado	NOT_RUN	
+H18-014	SAVE	CELULAR	Editor/PlayMode	Perfil H17 antiguo 0/3 restauraciones	Migra compatiblemente sin tocar original	NOT_RUN	
+H18-015	SAVE	CELULAR	Editor/PlayMode	Perfil H17 antiguo 3/3	Nueva cuarta estación pendiente	NOT_RUN	
+H18-016	SAVE	CELULAR	Editor/PlayMode	Archivo corrupto y .bak válido	Restituye último estado íntegro	NOT_RUN	
+H18-017	SAVE	CELULAR	Editor/PlayMode	Fallo de escritura al confirmar Vivero	Rollback y depósito no otorgado	NOT_RUN	
+H18-018	SAVE	CELULAR	Editor/PlayMode	Fallo de lectura durante retorno	No pérdida ni doble pago	NOT_RUN	
+H18-019	SAVE	CELULAR	Editor/PlayMode	Dos clics confirmar restauración	Solo una escritura/hito/recompensa	NOT_RUN	
+H18-020	SAVE	CELULAR	Editor/PlayMode	Revisita de Vivero resuelto	Sin nuevo hito ni bonificación duplicada	NOT_RUN	
+H18-021	SAVE	CELULAR	Editor/PlayMode	Reanudar guardado con ranura de reliquia llena	No pierde pieza ni genera botín	NOT_RUN	
+H18-022	SAVE	CELULAR	Editor/PlayMode	Cerrar Windows antes de checkpoint	Reanuda desde punto seguro definido	NOT_RUN	
+H18-023	VIVERO	CELULAR	Editor/PlayMode	Portada a refugio sin menú de Editor	La cuarta operación accesible solo por flujo real	NOT_RUN	
+H18-024	VIVERO	CELULAR	Editor/PlayMode	Vivero bloqueado y disponible	Mensaje verificable según perfil	NOT_RUN	
+H18-025	VIVERO	CELULAR	Editor/PlayMode	Primer distrito elegido para Vivero	Es diferente a Vivero y accesible	NOT_RUN	
+H18-026	VIVERO	CELULAR	Editor/PlayMode	Cuatro encuentros del tramo previo	Cierre y avance sin salto	NOT_RUN	
+H18-027	VIVERO	CELULAR	Editor/PlayMode	Taller tras cuarto encuentro	Una revisión de cesión disponible	NOT_RUN	
+H18-028	VIVERO	CELULAR	Editor/PlayMode	Siete encuentros antes guardián	Ritmo GDD 4+taller+3	NOT_RUN	
+H18-029	VIVERO	CELULAR	Editor/PlayMode	Ruta bifurcada elegida	Alternativa cerrada y revelan dos próximos nodos	NOT_RUN	
+H18-030	VIVERO	CELULAR	Editor/PlayMode	Hasta dos encuentros opcionales	No superan límite de diseño	NOT_RUN	
+H18-031	VIVERO	CELULAR	Editor/PlayMode	Rescate tres cierres	Se permite extraer sin matar a todos	NOT_RUN	
+H18-032	VIVERO	CELULAR	Editor/PlayMode	Desconexión tres interruptores	Oleadas finitas y confirma extracción	NOT_RUN	
+H18-033	VIVERO	CELULAR	Editor/PlayMode	Combate normal	Solo vence al grupo finito	NOT_RUN	
+H18-034	VIVERO	CELULAR	Editor/PlayMode	Conservar efecto sin cesión	Campaña sigue terminable	NOT_RUN	
+H18-035	VIVERO	CELULAR	Editor/PlayMode	Ceder efecto y sellar canal	Suplemento cero; 1 ley activa	NOT_RUN	
+H18-036	VIVERO	CELULAR	Editor/PlayMode	Cruce contra Borde	Trazados distintos y preview de dos salas	NOT_RUN	
+H18-037	VIVERO	CELULAR	Editor/PlayMode	Una revisión en taller	Cambios atómicos y no retroactivos	NOT_RUN	
+H18-038	VIVERO	CELULAR	Editor/PlayMode	Número soportes por sala	2–4 compatibles, nunca bloquean única salida	NOT_RUN	
+H18-039	VIVERO	CELULAR	Editor/PlayMode	Simultaneidad de peligros	Máximo 2, no aparatos encadenados	NOT_RUN	
+H18-040	VIVERO	CELULAR	Editor/PlayMode	Ataque Podador	Aviso 0,6 s y desplazamiento lateral responde	NOT_RUN	
+H18-041	VIVERO	CELULAR	Editor/PlayMode	Ataque Sembrador	Dos marcas en terreno; piso seguro visible	NOT_RUN	
+H18-042	VIVERO	CELULAR	Editor/PlayMode	Ataque Corredor	Aviso 0,8 s, trayectoria sin corregir	NOT_RUN	
+H18-043	VIVERO	CELULAR	Editor/PlayMode	Nido en encuentro	Máximo 4 brotes y fuente puede priorizarse	NOT_RUN	
+H18-044	VIVERO	CELULAR	Editor/PlayMode	Jardinero radial	Lectura segura, ataque ejecutable	NOT_RUN	
+H18-045	VIVERO	CELULAR	Editor/PlayMode	Jardinero semillas	Zonas marcadas y esquiva útil	NOT_RUN	
+H18-046	VIVERO	CELULAR	Editor/PlayMode	Jardinero pasillo	Carga visible, sin encierro inevitable	NOT_RUN	
+H18-047	VIVERO	CELULAR	Editor/PlayMode	Derrota Jardinero y no liberar depósito	No restaura Vivero	NOT_RUN	
+H18-048	VIVERO	CELULAR	Editor/PlayMode	Liberar depósito sin victoria real	No restaura Vivero	NOT_RUN	
+H18-049	VIVERO	CELULAR	Editor/PlayMode	Victoria+depósito+escritura válida	Restaura cuarta estación y actualiza refugio	NOT_RUN	
+H18-050	VIVERO	CELULAR	Editor/PlayMode	Muerte/retirada antes de confirmar	No borra progreso anterior	NOT_RUN	
+H18-051	SISTEMAS	CELULAR	Editor/PlayMode	Cercanía antes de restauración	No aparece en ofertas	NOT_RUN	
+H18-052	SISTEMAS	CELULAR	Editor/PlayMode	Cercanía después de restauración	Activador 70 px y recarga 2,5 s	NOT_RUN	
+H18-053	SISTEMAS	CELULAR	Editor/PlayMode	Satélites después restauración	Radio 40, duración 3, coste 24 y recarga 3	NOT_RUN	
+H18-054	SISTEMAS	CELULAR	Editor/PlayMode	Impulso después restauración	24 px empuje + golpe pared único 8, suplemento 4	NOT_RUN	
+H18-055	SISTEMAS	CELULAR	Editor/PlayMode	Impulso en guardianes	Postura sin mover cuerpo de jefe	NOT_RUN	
+H18-056	SISTEMAS	CELULAR	Editor/PlayMode	Reacciones prioritarias	Solo primera válida, sin cadenas	NOT_RUN	
+H18-057	SISTEMAS	CELULAR	Editor/PlayMode	Muerte de jefe y transición	Limpia peligros, duración <=1,2s	NOT_RUN	
+H18-058	SISTEMAS	CELULAR	Editor/PlayMode	Recompensas por rescate	Equivalencia con limpiar combates; no farmeo	NOT_RUN	
+H18-059	SISTEMAS	CELULAR	Editor/PlayMode	Tienda y reciclaje	Valores GDD y no botín nuevo	NOT_RUN	
+H18-060	CORAZÓN	CELULAR	Editor/PlayMode	Cuatro servicios comprobados	Corazón elegible y mapa actualizado	NOT_RUN	
+H18-061	CORAZÓN	CELULAR	Editor/PlayMode	Tres servicios y leyenda H17 de alfa	Fin de alfa no es final del juego	NOT_RUN	
+H18-062	CORAZÓN	CELULAR	Editor/PlayMode	Ruta final dos distritos	Ninguna nueva ley, economía/cesión conservadas	NOT_RUN	
+H18-063	CORAZÓN	CELULAR	Editor/PlayMode	Corazón cuatro salas	Secuencia de 4 salas accesibles	NOT_RUN	
+H18-064	CORAZÓN	CELULAR	Editor/PlayMode	Problemas combinados de Corazón	Solo patrones previos, no sistemas nuevos	NOT_RUN	
+H18-065	CORAZÓN	CELULAR	Editor/PlayMode	Acceso Quietud sin completar cuatro salas	No se concede victoria	NOT_RUN	
+H18-066	CORAZÓN	CELULAR	Editor/PlayMode	Quietud 6000 de integridad	Parámetro GDD comprobable	NOT_RUN	
+H18-067	CORAZÓN	CELULAR	Editor/PlayMode	Quietud combinaciones de patrones	Sin variantes inventadas por falta de especificación	NOT_RUN	
+H18-068	CORAZÓN	CELULAR	Editor/PlayMode	Quietud transiciones	No más de 1,2 s y peligros limpiados	NOT_RUN	
+H18-069	CORAZÓN	CELULAR	Editor/PlayMode	Quietud pierde combate	Progreso permanente no se borra	NOT_RUN	
+H18-070	CORAZÓN	CELULAR	Editor/PlayMode	Quietud victoria auténtica	Solo entonces presenta decisión final	NOT_RUN	
+H18-071	CORAZÓN	CELULAR	Editor/PlayMode	Elegir circulación	Epílogo propio sin power bonus	NOT_RUN	
+H18-072	CORAZÓN	CELULAR	Editor/PlayMode	Elegir conservación	Epílogo alternativo, consulta sin repetir campaña	NOT_RUN	
+H18-073	CORAZÓN	CELULAR	Editor/PlayMode	Final con parámetro no aprobado	BLOQUEO_GDD explícito, no resultado ficticio	NOT_RUN	
+H18-074	VISUAL	LAPTOP	Arte/Unity	Sprite atlas/PNG para 640×360	Píxel/forma legible sin contaminación del HUD	NOT_RUN	
+H18-075	VISUAL	LAPTOP	Arte/Unity	Cuatro enemigos entre 24–48px de referencia	Distinguir siluetas de enemigos	NOT_RUN	
+H18-076	VISUAL	LAPTOP	Arte/Unity	Jardinero y anticipaciones	Radial, semilla, carga reconocibles	NOT_RUN	
+H18-077	VISUAL	LAPTOP	Arte/Unity	Peligro con paleta monocroma	Se entiende por forma + texto	NOT_RUN	
+H18-078	VISUAL	LAPTOP	Arte/Unity	Sprite 100% y UI a 150%	No solapa elementos	NOT_RUN	
+H18-079	VISUAL	LAPTOP	Arte/Unity	Arte Vivero antes/después	Sin fingir restauración	NOT_RUN	
+H18-080	VISUAL	LAPTOP	Arte/Unity	Arte Corazón 0–4 restauraciones	No altera gate por estética	NOT_RUN	
+H18-081	VISUAL	LAPTOP	Arte/Unity	Arte Quietud y epílogos	Solo mostrar tras eventos válidos	NOT_RUN	
+H18-082	VISUAL	LAPTOP	Arte/Unity	Modo reducir destellos	Sin strobe o dependencia de destellos	NOT_RUN	
+H18-083	VISUAL	LAPTOP	Arte/Unity	Fuente SVG original/licencia	Editables e inventario de procedencia	NOT_RUN	
+H18-084	VISUAL	LAPTOP	Arte/Unity	PNG alpha/guías de import	No halos ni mipmap inesperado	NOT_RUN	
+H18-085	VISUAL	LAPTOP	Arte/Unity	GUID y referencias de importación	Todos .meta únicos y presentes	NOT_RUN	
+H18-086	VISUAL	LAPTOP	Arte/Unity	Catálogo recursos H18	IDs exactos y fallbacks	NOT_RUN	
+H18-087	VISUAL	LAPTOP	Arte/Unity	Mockups 12+	Indicados como maquetas, no capturas del juego	NOT_RUN	
+H18-088	AUDIO	LAPTOP	Escucha/Unity	Ambiente Vivero	Bucle sin clic perceptible	NOT_RUN	
+H18-089	AUDIO	LAPTOP	Escucha/Unity	Ambiente Corazón	Bucle continuo y sin saturación	NOT_RUN	
+H18-090	AUDIO	LAPTOP	Escucha/Unity	Audio campana aviso Jardinero	Aviso prevalece sobre ambiente	NOT_RUN	
+H18-091	AUDIO	LAPTOP	Escucha/Unity	SFX menú y alertas	No se duplican por frame ni al abrir menús	NOT_RUN	
+H18-092	AUDIO	LAPTOP	Escucha/Unity	Salir/volver escena	Una sola instancia ambient, sin fuga	NOT_RUN	
+H18-093	AUDIO	LAPTOP	Escucha/Unity	Silenciar todo	Juego completamente funcional	NOT_RUN	
+H18-094	AUDIO	LAPTOP	Escucha/Unity	Altavoces desactivados	Avisos visuales suficientes	NOT_RUN	
+H18-095	AUDIO	LAPTOP	Escucha/Unity	Varios impactos simultáneos	Control de solapes y clipping	NOT_RUN	
+H18-096	AUDIO	LAPTOP	Escucha/Unity	Cues depósito y restauración	Solo por evento semántico real confirmado	NOT_RUN	
+H18-097	AUDIO	LAPTOP	Escucha/Unity	Falta clip o falla consumidor	Ninguna interrupción de gameplay	NOT_RUN	
+H18-098	CIERRE	DIRECCION/CELULAR	Tests/Windows	Rutas H17 Fundición/Embalse/Archivo	No hay regresión de restauraciones ni desbloqueos	NOT_RUN	
+H18-099	CIERRE	DIRECCION/CELULAR	Tests/Windows	Suite EditMode total	Resultado exacto y log XML	NOT_RUN	
+H18-100	CIERRE	DIRECCION/CELULAR	Tests/Windows	EditMode H18	Resultados por conjunto + logs	NOT_RUN	
+H18-101	CIERRE	DIRECCION/CELULAR	Tests/Windows	PlayMode Vivero	Grabación/capturas reales	NOT_RUN	
+H18-102	CIERRE	DIRECCION/CELULAR	Tests/Windows	PlayMode Corazón	Probar final o documentar bloqueo	NOT_RUN	
+H18-103	CIERRE	DIRECCION/CELULAR	Tests/Windows	Windows build con módulo instalado	Ejecutable fuera de Assets, ruta y build log	NOT_RUN	
+H18-104	CIERRE	DIRECCION/CELULAR	Tests/Windows	Ejecutable fuera del Editor	Portada, Vivero, guardado, cierre/reinicio y Player.log	NOT_RUN	
+H18-105	CIERRE	DIRECCION/CELULAR	Tests/Windows	Trabajo sin módulo Windows	Marcar NOT_RUN sin afirmar PASS	NOT_RUN	

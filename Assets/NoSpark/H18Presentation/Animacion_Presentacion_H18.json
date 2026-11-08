@@ -1,0 +1,24 @@
+{
+  "coordinate_system": "Origen centro del PNG. X derecha, Y arriba en Unity. Pixel data SVG Y abajo. Pivotes 0.5/0.5.",
+  "jardinero_states": [
+    "jardinero_idle",
+    "jardinero_attack",
+    "jardinero_exposed"
+  ],
+  "signals": {
+    "podador": {
+      "anticipation_seconds": 0.6,
+      "sprite": "telegraph_podador"
+    },
+    "corredor": {
+      "anticipation_seconds": 0.8,
+      "sprite": "telegraph_corredor",
+      "lock_direction": true
+    }
+  },
+  "seed_positions": "Las define gameplay. Marcador nunca crea semilla ni determina colisión.",
+  "quietud": "BLOQUEO_GDD B-GDD-01, sin orden o duraciones inventadas.",
+  "reduced_flashes": "Avisos fijos; no necesitan parpadeo.",
+  "transition": "No animación que supere 1.2 s; gameplay limpia peligros.",
+  "sources": "Sprites individuales y atlas de referencia Guias/Inventario_*.png, no atlas runtime."
+}

@@ -1,0 +1,72 @@
+ID	RUTA	FUNCION	ESTADO	CONDICION
+vivero_mission_card	NoSpark/H18Presentation/vivero_mission_card	tarjeta operación	ARTE_PARA_INTEGRACION	Perfil validado y evento semántico real. Arte no concede progreso.
+vivero_arrival_panel	NoSpark/H18Presentation/vivero_arrival_panel	llegada	ARTE_PARA_INTEGRACION	Perfil validado y evento semántico real. Arte no concede progreso.
+vivero_floor_tiles	NoSpark/H18Presentation/vivero_floor_tiles	suelo modular	ARTE_PARA_INTEGRACION	Perfil validado y evento semántico real. Arte no concede progreso.
+vivero_planters	NoSpark/H18Presentation/vivero_planters	jardineras modular	ARTE_PARA_INTEGRACION	Perfil validado y evento semántico real. Arte no concede progreso.
+vivero_cover_low	NoSpark/H18Presentation/vivero_cover_low	cobertura	ARTE_PARA_INTEGRACION	Perfil validado y evento semántico real. Arte no concede progreso.
+vivero_exit_gate	NoSpark/H18Presentation/vivero_exit_gate	portón	ARTE_PARA_INTEGRACION	Perfil validado y evento semántico real. Arte no concede progreso.
+vivero_depot_locked	NoSpark/H18Presentation/vivero_depot_locked	depósito cerrado	ARTE_PARA_INTEGRACION	Perfil validado y evento semántico real. Arte no concede progreso.
+vivero_depot_open	NoSpark/H18Presentation/vivero_depot_open	depósito abierto	ARTE_PARA_INTEGRACION	Perfil validado y evento semántico real. Arte no concede progreso.
+vivero_service_off	NoSpark/H18Presentation/vivero_service_off	estación inactiva	ARTE_PARA_INTEGRACION	Perfil validado y evento semántico real. Arte no concede progreso.
+vivero_service_on	NoSpark/H18Presentation/vivero_service_on	estación activa	ARTE_PARA_INTEGRACION	Perfil validado y evento semántico real. Arte no concede progreso.
+vivero_route_cross	NoSpark/H18Presentation/vivero_route_cross	Cruce	ARTE_PARA_INTEGRACION	Perfil validado y evento semántico real. Arte no concede progreso.
+vivero_route_edge	NoSpark/H18Presentation/vivero_route_edge	Borde	ARTE_PARA_INTEGRACION	Perfil validado y evento semántico real. Arte no concede progreso.
+vivero_support_idle	NoSpark/H18Presentation/vivero_support_idle	soporte inactivo	ARTE_PARA_INTEGRACION	Perfil validado y evento semántico real. Arte no concede progreso.
+vivero_support_warning	NoSpark/H18Presentation/vivero_support_warning	soporte aviso	ARTE_PARA_INTEGRACION	Perfil validado y evento semántico real. Arte no concede progreso.
+vivero_support_active	NoSpark/H18Presentation/vivero_support_active	soporte activo	ARTE_PARA_INTEGRACION	Perfil validado y evento semántico real. Arte no concede progreso.
+vivero_boss_arena	NoSpark/H18Presentation/vivero_boss_arena	arena Jardinero	ARTE_PARA_INTEGRACION	Perfil validado y evento semántico real. Arte no concede progreso.
+jardinero_portrait	NoSpark/H18Presentation/jardinero_portrait	Jardinero	ARTE_PARA_INTEGRACION	Perfil validado y evento semántico real. Arte no concede progreso.
+jardinero_charge_warning	NoSpark/H18Presentation/jardinero_charge_warning	carga	ARTE_PARA_INTEGRACION	Perfil validado y evento semántico real. Arte no concede progreso.
+jardinero_seed_marker	NoSpark/H18Presentation/jardinero_seed_marker	semilla	ARTE_PARA_INTEGRACION	Perfil validado y evento semántico real. Arte no concede progreso.
+jardinero_radial_warning	NoSpark/H18Presentation/jardinero_radial_warning	radial	ARTE_PARA_INTEGRACION	Perfil validado y evento semántico real. Arte no concede progreso.
+enemy_podador	NoSpark/H18Presentation/enemy_podador	Podador	ARTE_PARA_INTEGRACION	Perfil validado y evento semántico real. Arte no concede progreso.
+enemy_sembrador	NoSpark/H18Presentation/enemy_sembrador	Sembrador	ARTE_PARA_INTEGRACION	Perfil validado y evento semántico real. Arte no concede progreso.
+enemy_corredor	NoSpark/H18Presentation/enemy_corredor	Corredor	ARTE_PARA_INTEGRACION	Perfil validado y evento semántico real. Arte no concede progreso.
+enemy_nido	NoSpark/H18Presentation/enemy_nido	Nido	ARTE_PARA_INTEGRACION	Perfil validado y evento semántico real. Arte no concede progreso.
+enemy_nido_sprout	NoSpark/H18Presentation/enemy_nido_sprout	brote	ARTE_PARA_INTEGRACION	Perfil validado y evento semántico real. Arte no concede progreso.
+pickup_cercania	NoSpark/H18Presentation/pickup_cercania	Cercanía	ARTE_PARA_INTEGRACION	Perfil validado y evento semántico real. Arte no concede progreso.
+pickup_satelites	NoSpark/H18Presentation/pickup_satelites	Satélites	ARTE_PARA_INTEGRACION	Perfil validado y evento semántico real. Arte no concede progreso.
+pickup_impulso	NoSpark/H18Presentation/pickup_impulso	Impulso	ARTE_PARA_INTEGRACION	Perfil validado y evento semántico real. Arte no concede progreso.
+refuge_garden_dormant	NoSpark/H18Presentation/refuge_garden_dormant	jardín apagado	ARTE_PARA_INTEGRACION	Perfil validado y evento semántico real. Arte no concede progreso.
+refuge_garden_restored	NoSpark/H18Presentation/refuge_garden_restored	jardín abierto	ARTE_PARA_INTEGRACION	Perfil validado y evento semántico real. Arte no concede progreso.
+vivero_return_success	NoSpark/H18Presentation/vivero_return_success	retorno completado	ARTE_PARA_INTEGRACION	Perfil validado y evento semántico real. Arte no concede progreso.
+vivero_return_pending	NoSpark/H18Presentation/vivero_return_pending	retorno incompleto	ARTE_PARA_INTEGRACION	Perfil validado y evento semántico real. Arte no concede progreso.
+heart_locked_card	NoSpark/H18Presentation/heart_locked_card	Corazón bloqueado	PROPUESTA_PENDIENTE	Perfil validado y evento semántico real. Arte no concede progreso.
+heart_ready_card	NoSpark/H18Presentation/heart_ready_card	Corazón accesible	PROPUESTA_PENDIENTE	Perfil validado y evento semántico real. Arte no concede progreso.
+heart_chamber_floor	NoSpark/H18Presentation/heart_chamber_floor	suelo Corazón	PROPUESTA_PENDIENTE	Perfil validado y evento semántico real. Arte no concede progreso.
+heart_chamber_wall	NoSpark/H18Presentation/heart_chamber_wall	pared Corazón	PROPUESTA_PENDIENTE	Perfil validado y evento semántico real. Arte no concede progreso.
+heart_chamber_transition	NoSpark/H18Presentation/heart_chamber_transition	salas Corazón	PROPUESTA_PENDIENTE	Perfil validado y evento semántico real. Arte no concede progreso.
+heart_pair_warning_one	NoSpark/H18Presentation/heart_pair_warning_one	aviso parejas, neutral	PROPUESTA_PENDIENTE	Perfil validado y evento semántico real. Arte no concede progreso.
+heart_pair_warning_two	NoSpark/H18Presentation/heart_pair_warning_two	aviso pareja secundaria	PROPUESTA_PENDIENTE	Perfil validado y evento semántico real. Arte no concede progreso.
+heart_quietud_portrait	NoSpark/H18Presentation/heart_quietud_portrait	Quietud	PROPUESTA_PENDIENTE	Perfil validado y evento semántico real. Arte no concede progreso.
+heart_quietud_warning	NoSpark/H18Presentation/heart_quietud_warning	Quietud aviso	PROPUESTA_PENDIENTE	Perfil validado y evento semántico real. Arte no concede progreso.
+heart_quietud_active	NoSpark/H18Presentation/heart_quietud_active	Quietud ataque	PROPUESTA_PENDIENTE	Perfil validado y evento semántico real. Arte no concede progreso.
+heart_final_choice	NoSpark/H18Presentation/heart_final_choice	elección final	PROPUESTA_PENDIENTE	Perfil validado y evento semántico real. Arte no concede progreso.
+heart_epilogue_circulation	NoSpark/H18Presentation/heart_epilogue_circulation	epílogo circulación	PROPUESTA_PENDIENTE	Perfil validado y evento semántico real. Arte no concede progreso.
+heart_epilogue_conservation	NoSpark/H18Presentation/heart_epilogue_conservation	epílogo conservación	PROPUESTA_PENDIENTE	Perfil validado y evento semántico real. Arte no concede progreso.
+mission_progress_four_services	NoSpark/H18Presentation/mission_progress_four_services	cuatro reguladores	ARTE_PARA_INTEGRACION	Perfil validado y evento semántico real. Arte no concede progreso.
+fx_vivero_foliage	NoSpark/H18Presentation/fx_vivero_foliage	ambiente follaje	ARTE_PARA_INTEGRACION	Perfil validado y evento semántico real. Arte no concede progreso.
+fx_heart_pulse	NoSpark/H18Presentation/fx_heart_pulse	pulso Corazón	ARTE_PARA_INTEGRACION	Perfil validado y evento semántico real. Arte no concede progreso.
+heart_room_reference_1	NoSpark/H18Presentation/heart_room_reference_1	PROPUESTA: composición artística, sin colisiones ni layout aprobado	PROPUESTA_PENDIENTE	Perfil validado y evento semántico real. Arte no concede progreso.
+heart_room_reference_2	NoSpark/H18Presentation/heart_room_reference_2	PROPUESTA: composición artística, sin colisiones ni layout aprobado	PROPUESTA_PENDIENTE	Perfil validado y evento semántico real. Arte no concede progreso.
+heart_room_reference_3	NoSpark/H18Presentation/heart_room_reference_3	PROPUESTA: composición artística, sin colisiones ni layout aprobado	PROPUESTA_PENDIENTE	Perfil validado y evento semántico real. Arte no concede progreso.
+heart_room_reference_4	NoSpark/H18Presentation/heart_room_reference_4	PROPUESTA: composición artística, sin colisiones ni layout aprobado	PROPUESTA_PENDIENTE	Perfil validado y evento semántico real. Arte no concede progreso.
+jardinero_attack	NoSpark/H18Presentation/jardinero_attack	Estado visual sin lógica de fase	ARTE_PARA_INTEGRACION	Perfil validado y evento semántico real. Arte no concede progreso.
+jardinero_exposed	NoSpark/H18Presentation/jardinero_exposed	Estado visual sin lógica de fase	ARTE_PARA_INTEGRACION	Perfil validado y evento semántico real. Arte no concede progreso.
+jardinero_idle	NoSpark/H18Presentation/jardinero_idle	Estado visual sin lógica de fase	ARTE_PARA_INTEGRACION	Perfil validado y evento semántico real. Arte no concede progreso.
+telegraph_podador	NoSpark/H18Presentation/telegraph_podador	Anticipación fija: 0,6 s; temporizador propiedad gameplay	ARTE_PARA_INTEGRACION	Perfil validado y evento semántico real. Arte no concede progreso.
+telegraph_corredor	NoSpark/H18Presentation/telegraph_corredor	Anticipación fija: 0,8 s; temporizador propiedad gameplay	ARTE_PARA_INTEGRACION	Perfil validado y evento semántico real. Arte no concede progreso.
+ui_focus_frame	NoSpark/H18Presentation/ui_focus_frame	UI sin texto horneado	ARTE_PARA_INTEGRACION	Perfil validado y evento semántico real. Arte no concede progreso.
+ui_error_frame	NoSpark/H18Presentation/ui_error_frame	UI sin texto horneado	ARTE_PARA_INTEGRACION	Perfil validado y evento semántico real. Arte no concede progreso.
+ui_workshop_panel	NoSpark/H18Presentation/ui_workshop_panel	UI sin texto horneado	ARTE_PARA_INTEGRACION	Perfil validado y evento semántico real. Arte no concede progreso.
+ui_route_map	NoSpark/H18Presentation/ui_route_map	UI sin texto horneado	ARTE_PARA_INTEGRACION	Perfil validado y evento semántico real. Arte no concede progreso.
+ui_revisit_marker	NoSpark/H18Presentation/ui_revisit_marker	UI sin texto horneado	ARTE_PARA_INTEGRACION	Perfil validado y evento semántico real. Arte no concede progreso.
+jardinero_radial_warning_reduced	NoSpark/H18Presentation/jardinero_radial_warning_reduced	Variante estática sin destellos, geometría idéntica	ARTE_PARA_INTEGRACION	Perfil validado y evento semántico real. Arte no concede progreso.
+jardinero_charge_warning_reduced	NoSpark/H18Presentation/jardinero_charge_warning_reduced	Variante estática sin destellos, geometría idéntica	ARTE_PARA_INTEGRACION	Perfil validado y evento semántico real. Arte no concede progreso.
+heart_quietud_warning_reduced	NoSpark/H18Presentation/heart_quietud_warning_reduced	Variante estática sin destellos, geometría idéntica	PROPUESTA_PENDIENTE	Perfil validado y evento semántico real. Arte no concede progreso.
+reaction_velo_termico	NoSpark/H18Presentation/reaction_velo_termico	Reacción terminal §9; no añade EffectKind	ARTE_PARA_INTEGRACION	Perfil validado y evento semántico real. Arte no concede progreso.
+reaction_combustion_dirigida	NoSpark/H18Presentation/reaction_combustion_dirigida	Reacción terminal §9; no añade EffectKind	ARTE_PARA_INTEGRACION	Perfil validado y evento semántico real. Arte no concede progreso.
+reaction_puente_conductor	NoSpark/H18Presentation/reaction_puente_conductor	Reacción terminal §9; no añade EffectKind	ARTE_PARA_INTEGRACION	Perfil validado y evento semántico real. Arte no concede progreso.
+reaction_fractura	NoSpark/H18Presentation/reaction_fractura	Reacción terminal §9; no añade EffectKind	ARTE_PARA_INTEGRACION	Perfil validado y evento semántico real. Arte no concede progreso.
+reaction_relevo_eco	NoSpark/H18Presentation/reaction_relevo_eco	Reacción terminal §9; no añade EffectKind	ARTE_PARA_INTEGRACION	Perfil validado y evento semántico real. Arte no concede progreso.
+reaction_cristal_eco	NoSpark/H18Presentation/reaction_cristal_eco	Reacción terminal §9; no añade EffectKind	ARTE_PARA_INTEGRACION	Perfil validado y evento semántico real. Arte no concede progreso.

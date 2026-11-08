@@ -24,9 +24,9 @@ namespace NoSpark.H14Gameplay
     [Preserve]
     sealed class CampaignView : IRefugeCampaignView
     {
-        static readonly CampaignOperation[] Operations={CampaignOperation.Foundry,CampaignOperation.Reservoir,CampaignOperation.Archive};
-        static readonly string[] MissionIcons={"ui_mission_foundry","ui_mission_reservoir","ui_mission_archive"};
-        static readonly string[] ReturnIcons={"return_foundry_warm","return_reservoir_water","return_archive_record"};
+        static readonly CampaignOperation[] Operations={CampaignOperation.Foundry,CampaignOperation.Reservoir,CampaignOperation.Archive,CampaignOperation.Vivero,CampaignOperation.Heart};
+        static readonly string[] MissionIcons={"ui_mission_foundry","ui_mission_reservoir","ui_mission_archive","vivero_mission_card","heart_ready_card"};
+        static readonly string[] ReturnIcons={"return_foundry_warm","return_reservoir_water","return_archive_record","vivero_return_success","heart_final_choice"};
         static readonly string[] Names={"Vivero de cobre","Fundición de barro","Embalse suspendido","Archivo de ecos","Corazón","Refugio"};
         static readonly string[] Sectors={"map_sector_vivero","map_sector_foundry","map_sector_reservoir","map_sector_archive","map_sector_heart","hub_wayfinder"};
         static readonly Vector2[] Nodes={new Vector2(.29f,.44f),new Vector2(.52f,.2f),new Vector2(.54f,.67f),
@@ -141,6 +141,7 @@ namespace NoSpark.H14Gameplay
                 DrawReturnSummary();
                 return true; // Do not offer actions or show a fresh profile after a load error.
             }
+            TramaRefuge.H18Header?.Invoke(panel);
             TramaRefuge.AlphaHeader?.Invoke(panel=="prepare"?"refuge_overview":panel=="records"?"campaign_progress":panel=="consequences"?"return_summary":"");
             switch(panel)
             {
@@ -161,11 +162,14 @@ namespace NoSpark.H14Gameplay
         }
 
         string Next()=>owner.CanUseCampaign?
-            CampaignGuide.Next(owner.Save.profile,owner.ReservoirAvailable,owner.ArchiveAvailable):
+            CampaignGuide.Next(owner.Save.profile,owner.ReservoirAvailable,owner.ArchiveAvailable,owner.ViveroAvailable):
             "La partida requiere recuperación antes de iniciar o reanudar una expedición.";
 
-        void DrawReturnSummary()=>returnSummary.Draw(
-            CampaignReturnSnapshot.From(owner,Available(CampaignOperation.Foundry)));
+        void DrawReturnSummary()
+        {
+            if(owner.HasViveroContent && TramaRefuge.H18Summary!=null){TramaRefuge.H18Summary(owner);return;}
+            returnSummary.Draw(CampaignReturnSnapshot.From(owner,Available(CampaignOperation.Foundry)));
+        }
 
         bool Available(CampaignOperation operation)
         {
@@ -173,6 +177,8 @@ namespace NoSpark.H14Gameplay
             {
                 case CampaignOperation.Foundry:return owner.CanUseCampaign && (refuge.NewAttemptOverride!=null || owner.H08Enabled);
                 case CampaignOperation.Reservoir:return owner.ReservoirAvailable;
+                case CampaignOperation.Vivero:return owner.ViveroAvailable;
+                case CampaignOperation.Heart:return owner.HeartAvailable;
                 default:return owner.ArchiveAvailable;
             }
         }
@@ -214,10 +220,11 @@ namespace NoSpark.H14Gameplay
                     TramaRefuge.AlphaHeader?.Invoke(operation==CampaignOperation.Foundry?"mission_foundry":operation==CampaignOperation.Reservoir?"mission_reservoir":"mission_archive");
                     Header(MissionIcons[(int)operation],CampaignGuide.Mission(operation));
                     Header(restored?"ui_mission_restored":available?"ui_mission_available":"ui_mission_locked",
-                        restored?"Servicio restaurado":available?"Disponible":"Bloqueada");
+                        restored?(operation==CampaignOperation.Heart?"Quietud vencida":"Servicio restaurado"):available?"Disponible":"Bloqueada");
                     GUILayout.Label(CampaignGuide.Objective(operation));
-                    GUILayout.Label((restored?"Consecuencia confirmada · ":"Al restaurar · ")+CampaignGuide.Result(operation));
-                    if(!available && !owner.Save.profile.foundryRestored && operation!=CampaignOperation.Foundry)
+                    GUILayout.Label((restored?"Consecuencia confirmada · ":operation==CampaignOperation.Heart?"Al vencer · ":"Al restaurar · ")+CampaignGuide.Result(operation));
+                    if(operation==CampaignOperation.Heart && !owner.Save.profile.HeartReady)GUILayout.Label("Requisito · cuatro servicios restaurados y guardados.");
+                    if(!available && !owner.Save.profile.foundryRestored && operation!=CampaignOperation.Foundry && operation!=CampaignOperation.Vivero && operation!=CampaignOperation.Heart)
                         GUILayout.Label("Requisito · confirmar la restauración de Fundición.");
                     if(!available)continue;
                     if(ReadableUI.Button("Preparar · "+CampaignGuide.Mission(operation)))
@@ -235,7 +242,7 @@ namespace NoSpark.H14Gameplay
                 for(int i=0;i<Itineraries.Length;i++)
                     if(ReadableUI.Button((i==plan?"Elegido · ":"")+LivingRoute.Label(i)+"\n"+Itineraries[i]))plan=i;
             }
-            else Header("ui_route_preview","Salida desde Vivero · destino "+Names[mission==CampaignOperation.Foundry?1:3]);
+            else Header("ui_route_preview",mission==CampaignOperation.Heart?"Vivero → Fundición → cuatro salas del Corazón":mission==CampaignOperation.Vivero?"Salida desde Fundición · destino Vivero":"Salida desde Vivero · destino "+Names[mission==CampaignOperation.Foundry?1:3]);
             if(ReadableUI.Button("Volver a la lista de expediciones")){Close();return;}
             GUI.enabled=Available(mission);
             if(ReadableUI.Button(run==null?"Iniciar expedición":"Revisar reemplazo del intento"))
@@ -252,6 +259,8 @@ namespace NoSpark.H14Gameplay
             {
                 case CampaignOperation.Foundry:return refuge.RequestNewAttempt();
                 case CampaignOperation.Reservoir:return refuge.RequestReservoir(plan);
+                case CampaignOperation.Vivero:return refuge.RequestVivero();
+                case CampaignOperation.Heart:return refuge.RequestHeart();
                 default:return refuge.RequestArchive();
             }
         }
@@ -314,8 +323,8 @@ namespace NoSpark.H14Gameplay
             DrawEdge(map,0,1,State(1));
             DrawEdge(map,0,2,State(2));
             DrawEdge(map,0,3,State(3));
-            DrawEdge(map,2,4,SectorState.Blocked);
-            DrawEdge(map,3,4,SectorState.Blocked);
+            DrawEdge(map,2,4,State(4));
+            DrawEdge(map,3,4,State(4));
             for(int i=0;i<Nodes.Length;i++)
             {
                 Vector2 p=Point(map,i);
@@ -325,7 +334,7 @@ namespace NoSpark.H14Gameplay
             }
             for(int i=0;i<Names.Length;i++)
             {
-                string status=i==4?"Bloqueado · sin expedición":i==5?"Disponible · centro seguro":WorldFacts.Status(State(i));
+                string status=i==4?(owner.Save.profile.HeartReady?"Cuatro estaciones confirmadas · Interrumpir Quietud disponible":"Bloqueado · requiere cuatro estaciones"):i==5?"Disponible · centro seguro":WorldFacts.Status(State(i));
                 GUILayout.Label((i+1)+". "+Names[i]+" · "+status);
             }
             GUILayout.Label("El mapa informa. Los destinos jugables se eligen en Expediciones; los enlaces grises no se pueden recorrer.");

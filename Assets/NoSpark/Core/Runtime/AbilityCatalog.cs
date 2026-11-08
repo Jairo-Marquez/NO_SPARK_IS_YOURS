@@ -26,6 +26,7 @@ namespace NoSpark.StageA
                 case ShapeKind.Lanza: return new ShapeSpec(18, 20, 1.5f, 260);
                 case ShapeKind.Semilla: return new ShapeSpec(6, 22, 3, 240, 320);
                 case ShapeKind.Retorno: return new ShapeSpec(12, 18, 1.5f, 180, 260);
+                case ShapeKind.Satelites: return new ShapeSpec(8,24,3,40);
                 default: throw new ArgumentOutOfRangeException(nameof(shape));
             }
         }
@@ -37,6 +38,7 @@ namespace NoSpark.StageA
                 case TriggerKind.Paso: return 1.5f;
                 case TriggerKind.Aguja: return 1.2f;
                 case TriggerKind.Ritmo: return 1.5f;
+                case TriggerKind.Cercania: return 2.5f;
                 default: throw new ArgumentOutOfRangeException(nameof(trigger));
             }
         }
@@ -49,6 +51,7 @@ namespace NoSpark.StageA
                 case EffectKind.Escarcha: return 4;
                 case EffectKind.Resina: return 3;
                 case EffectKind.Brasa: return 4;
+                case EffectKind.Impulso: return 4;
                 default: throw new ArgumentOutOfRangeException(nameof(effect));
             }
         }
@@ -61,6 +64,7 @@ namespace NoSpark.StageA
                 case TriggerKind.Paso: return "trigger.paso";
                 case TriggerKind.Aguja: return "trigger.aguja";
                 case TriggerKind.Ritmo: return "trigger.ritmo";
+                case TriggerKind.Cercania: return "trigger.cercania";
                 default: throw new ArgumentOutOfRangeException(nameof(kind));
             }
         }
@@ -74,6 +78,7 @@ namespace NoSpark.StageA
                 case ShapeKind.Lanza: return "shape.lanza";
                 case ShapeKind.Semilla: return "shape.semilla";
                 case ShapeKind.Retorno: return "shape.retorno";
+                case ShapeKind.Satelites: return "shape.satelites";
                 default: throw new ArgumentOutOfRangeException(nameof(kind));
             }
         }
@@ -86,6 +91,7 @@ namespace NoSpark.StageA
                 case EffectKind.Escarcha: return "effect.escarcha";
                 case EffectKind.Resina: return "effect.resina";
                 case EffectKind.Brasa: return "effect.brasa";
+                case EffectKind.Impulso: return "effect.impulso";
                 default: throw new ArgumentOutOfRangeException(nameof(kind));
             }
         }
@@ -97,6 +103,7 @@ namespace NoSpark.StageA
                 case EffectKind.Escarcha: return StageVisuals.Frost;
                 case EffectKind.Brasa: return new Color(1,.42f,.16f);
                 case EffectKind.Resina: return new Color(.64f, .86f, .32f);
+                case EffectKind.Impulso: return new Color(.9f,.78f,.5f);
                 default: return StageVisuals.Amber;
             }
         }

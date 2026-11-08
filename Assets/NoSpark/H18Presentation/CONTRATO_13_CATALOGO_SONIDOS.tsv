@@ -1,0 +1,25 @@
+CUE_EXACTO	TIPO	PAQUETE	RUTA_RESOURCES	FALLBACK
+amb_vivero	loop	L09	NoSpark/H18Audio/amb_vivero	silencio + aviso visual cuando corresponda
+amb_heart	loop	L09	NoSpark/H18Audio/amb_heart	silencio + aviso visual cuando corresponda
+combat_vivero_layer	loop	L09	NoSpark/H18Audio/combat_vivero_layer	silencio + aviso visual cuando corresponda
+combat_heart_layer	loop	L09	NoSpark/H18Audio/combat_heart_layer	silencio + aviso visual cuando corresponda
+vivero_arrival	one_shot	L09	NoSpark/H18Audio/vivero_arrival	silencio + aviso visual cuando corresponda
+vivero_restored	one_shot	L09	NoSpark/H18Audio/vivero_restored	silencio + aviso visual cuando corresponda
+vivero_depot_unlock	one_shot	L09	NoSpark/H18Audio/vivero_depot_unlock	silencio + aviso visual cuando corresponda
+vivero_depot_denied	one_shot	L09	NoSpark/H18Audio/vivero_depot_denied	silencio + aviso visual cuando corresponda
+jardinero_cut_warn	one_shot	L09	NoSpark/H18Audio/jardinero_cut_warn	silencio + aviso visual cuando corresponda
+jardinero_seed_warn	one_shot	L09	NoSpark/H18Audio/jardinero_seed_warn	silencio + aviso visual cuando corresponda
+jardinero_charge_warn	one_shot	L09	NoSpark/H18Audio/jardinero_charge_warn	silencio + aviso visual cuando corresponda
+jardinero_defeated	one_shot	L09	NoSpark/H18Audio/jardinero_defeated	silencio + aviso visual cuando corresponda
+heart_locked	one_shot	L09	NoSpark/H18Audio/heart_locked	silencio + aviso visual cuando corresponda
+heart_ready	one_shot	L09	NoSpark/H18Audio/heart_ready	silencio + aviso visual cuando corresponda
+heart_chamber_enter	one_shot	L09	NoSpark/H18Audio/heart_chamber_enter	silencio + aviso visual cuando corresponda
+heart_pair_transition	one_shot	L09	NoSpark/H18Audio/heart_pair_transition	silencio + aviso visual cuando corresponda
+quietud_attack_warn	one_shot	L09	NoSpark/H18Audio/quietud_attack_warn	silencio + aviso visual cuando corresponda
+quietud_defeated	one_shot	L09	NoSpark/H18Audio/quietud_defeated	silencio + aviso visual cuando corresponda
+final_choice_select	one_shot	L09	NoSpark/H18Audio/final_choice_select	silencio + aviso visual cuando corresponda
+final_circulation	one_shot	L09	NoSpark/H18Audio/final_circulation	silencio + aviso visual cuando corresponda
+final_conservation	one_shot	L09	NoSpark/H18Audio/final_conservation	silencio + aviso visual cuando corresponda
+vivero_support_warn	one_shot	L09	NoSpark/H18Audio/vivero_support_warn	silencio + aviso visual cuando corresponda
+vivero_support_activate	one_shot	L09	NoSpark/H18Audio/vivero_support_activate	silencio + aviso visual cuando corresponda
+vivero_enemies_alert	one_shot	L09	NoSpark/H18Audio/vivero_enemies_alert	silencio + aviso visual cuando corresponda

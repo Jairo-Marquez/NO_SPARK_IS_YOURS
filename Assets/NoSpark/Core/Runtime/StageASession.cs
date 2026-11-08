@@ -22,6 +22,14 @@ namespace NoSpark.StageA
         public ProjectileActor projectilePrefab;
         public ConductorPair conductorPrefab;
         readonly List<EnemyActor> enemies = new List<EnemyActor>();
+        readonly List<OrbitPair> satellitePairs=new List<OrbitPair>();
+        readonly List<ImpulseBellows> bellows=new List<ImpulseBellows>();
+        readonly Dictionary<EnemyActor,PostureClock> posture=new Dictionary<EnemyActor,PostureClock>();
+        public bool SatellitesActive(int channel)=>satellitePairs.Exists(p=>p.Channel==channel && p.Alive);
+        public void StartSatellites(int channel,HitInfo hit)=>satellitePairs.Add(new OrbitPair(this,channel,hit));
+        public bool HasEnvironmentalSlot=>devices.FindAll(d=>d.Enabled && d.Cycle.Phase==DevicePhase.Active).Count+
+            bellows.FindAll(b=>b.Active).Count<2;
+
         readonly List<ConductorPair> pairs = new List<ConductorPair>();
         readonly List<EnvironmentalDevice> devices=new List<EnvironmentalDevice>();
         public IReadOnlyList<EnvironmentalDevice> Devices=>devices;
@@ -54,6 +62,7 @@ namespace NoSpark.StageA
         LayoutKind comparisonLayout;
         readonly List<TravelForm> travelForms = new List<TravelForm>();
         readonly List<ProjectileActor> shots = new List<ProjectileActor>();
+        readonly HashSet<ProjectileActor> hostileShots=new HashSet<ProjectileActor>();
         readonly List<GameObject> flashes = new List<GameObject>();
         readonly List<float> flashTimes = new List<float>();
         readonly List<string> roomResults = new List<string>();
@@ -173,6 +182,7 @@ namespace NoSpark.StageA
                 {
                     if (!TryInteractObjective()) TryAdvanceAtExit();
                 }
+                else if (Phase==TrialPhase.Cleared && IsJourney && journey.TryRoomInteraction(this)) { }
                 else if (Phase == TrialPhase.Cleared && Vector2.Distance(Player.Position, RoomLayout.Exit) < 1.5f)
                 {
                     if (IsJourney) TryAdvanceAtExit(); else Advance();
@@ -203,9 +213,13 @@ namespace NoSpark.StageA
                 foreach (var enemy in enemies) enemy.Status.BridgeActive = false;
                 for (int i = bridges.Count - 1; i >= 0; i--) if (!bridges[i].Tick(dt)) bridges.RemoveAt(i);
                 int tickCount = enemies.Count;
-                for (int e=0;e<tickCount;e++){enemies[e].Status.EnvironmentalFrost=false;foreach(var device in devices)if(device.Cycle.Law==EffectKind.Escarcha && device.Contains(enemies[e].Position,enemies[e].Radius))enemies[e].Status.EnvironmentalFrost=true;enemies[e].Tick(dt);}
+                for (int e=0;e<tickCount;e++){enemies[e].Status.EnvironmentalFrost=false;foreach(var device in devices)if(device.Cycle.Law==EffectKind.Escarcha && device.Contains(enemies[e].Position,enemies[e].Radius))enemies[e].Status.EnvironmentalFrost=true;if(posture.TryGetValue(enemies[e],out var clock))clock.Tick(dt);enemies[e].Tick(dt);}
                 Physics2D.SyncTransforms();
                 TickShots(dt);
+                for(int i=satellitePairs.Count-1;i>=0 && InCombat;i--)if(!satellitePairs[i].Tick(dt)){satellitePairs[i].Stop();satellitePairs.RemoveAt(i);}
+                foreach(var bellow in bellows)bellow.Tick(dt);
+                if(Input.Fire && HasNearbyEnemy(StageRules.U(70)))
+                    for(int i=0;i<Channels.Length;i++)if(Channels[i].Trigger==TriggerKind.Cercania)AbilityCaster.Cast(this,i);
                 for(int i=travelForms.Count-1;i>=0 && InCombat;i--)
                     if(!travelForms[i].Tick(dt)){travelForms[i].Stop();travelForms.RemoveAt(i);}
                 foreach (var pair in pairs) { if (!InCombat) break; pair.Tick(dt); }
@@ -223,7 +237,7 @@ namespace NoSpark.StageA
             recorded = false; roomResults.Clear();
             if(IsJourney)journey.BeginTrial();
             foreach (var shot in shots) if (shot) Destroy(shot.gameObject);
-            shots.Clear(); ClearRoom();
+            shots.Clear();hostileShots.Clear(); ClearRoom();
             if (Player) { Player.gameObject.SetActive(false); Destroy(Player.gameObject); }
             Channels = new[] {
                 new ChannelState(config.triggerA, config.shapeA, config.effectA, config.channelCapacity, config.channelRegen),
@@ -322,6 +336,17 @@ namespace NoSpark.StageA
                     var go=new GameObject(donation.Law==EffectKind.Brasa?"Rejilla cedida":"Ventilación cedida");go.transform.SetParent(RoomRoot,false);
                     var device=go.AddComponent<EnvironmentalDevice>();device.Initialize(this,position,donation.Law);devices.Add(device);
                 }
+            }
+            if(combat && donation.Law==EffectKind.Impulso)
+            {
+                var lanes=BellowsLayouts.Resolve(UsesScenario?Scenario(RoomIndex):null,donation.Layout,
+                    Conductors(RoomIndex,donation.Layout),Covers(RoomIndex),ObjectiveDefinition);
+                foreach(var lane in lanes)
+                {
+                    var device=new GameObject("Fuelle cedido · corredor anunciado");device.transform.SetParent(RoomRoot,false);
+                    var b=device.AddComponent<ImpulseBellows>();b.Initialize(this,lane.Origin,lane.Direction,1.5f+bellows.Count*2.5f);bellows.Add(b);
+                }
+                if(bellows.Count<2)Notify("No hay espacio seguro para activar ambos fuelles.");
             }
             if (combat)
             {
@@ -444,7 +469,12 @@ namespace NoSpark.StageA
                     BuildRoom(false); OpenPlan(); Notify("Taller seguro: conservar, recuperar Chispa o cambiar Cruce/Borde. Cancelar no gasta la revisión; F confirma y continúa.");
                 }
                 else if (Phase == TrialPhase.Entry)
-                { donation.Recover(Channels); donation=new DonationState(); journey.DistrictEntered(this); BuildRoom(false);OpenPlan(); }
+                {
+                    // H18 carries the confirmed law/layout/slot into its destination; only the district revision renews.
+                    if(journey is IDistrictDonationContinuity continuity && continuity.CarryDonationAcrossDistrict)donation.Restore(donation.Law,donation.Layout,false,Channels,donation.SourceChannel);
+                    else {donation.Recover(Channels);donation=new DonationState();}
+                    journey.DistrictEntered(this);BuildRoom(false);OpenPlan();
+                }
                 else StartRoom(RoomIndex);
                 return;
             }
@@ -547,8 +577,11 @@ namespace NoSpark.StageA
         public long NextExecution() { return ++execution; }
         internal void StartTravelForm(Vector2 origin,Vector2 aim,ShapeSpec shape,HitInfo hit) =>
             travelForms.Add(new TravelForm(this,origin,aim,shape,hit));
+        public void ClearGuardianProjectiles(){foreach(var shot in shots)if(shot && shot.Active && hostileShots.Contains(shot))shot.Despawn();}
         void StopTravelForms()
         {
+            foreach(var p in satellitePairs)p.Stop();satellitePairs.Clear();
+            foreach(var b in bellows)if(b)b.Stop();bellows.Clear();posture.Clear();
             foreach(var form in travelForms)form.Stop();
             travelForms.Clear();
         }
@@ -556,6 +589,7 @@ namespace NoSpark.StageA
         {
             ProjectileActor shot = shots.Find(p => !p.Active);
             if (!shot) { shot = Instantiate(projectilePrefab, transform); shots.Add(shot); }
+            if(hit.Faction==Team.Enemy)hostileShots.Add(shot);else hostileShots.Remove(shot);
             shot.Launch(this, from, direction, speed, range, hit);
         }
         void TickShots(float dt)
@@ -577,6 +611,29 @@ namespace NoSpark.StageA
                 first.ResolveContact(target); remaining = Mathf.Max(0, remaining - earliest);
             }
         }
+        public bool IsPostureInterrupted(EnemyActor actor)=>posture.TryGetValue(actor,out var clock) && clock.BlockedThisStep;
+        public bool HasNearbyEnemy(float radius)
+        {
+            foreach(var e in enemies)if(e.Alive && Vector2.Distance(Player.Position,e.Position)<=radius)return true;
+            return false;
+        }
+        public void ApplyImpulse(EnemyActor target,Vector2 origin,float pixels=24,bool wallDamage=true,int units=1)
+        {
+            if(!target.Alive)return;
+            var behaviour=target.GetComponent<EnemyBehaviour>();
+            if(behaviour && behaviour.IsGuardian)
+            {
+                if(!posture.TryGetValue(target,out var clock)){clock=new PostureClock();posture.Add(target,clock);}
+                if(clock.Add(units))Notify("Postura · ataque interrumpido 0,7 s; protección 5 s.");
+                return;
+            }
+            Vector2 direction=(target.Position-origin).normalized;if(direction.sqrMagnitude<.001f)direction=Player.Aim;
+            Vector2 delta=direction*StageRules.U(pixels);
+            var hits=new RaycastHit2D[64];Vector2 previous=target.Position;
+            Vector2 next=StagePhysics.Move(previous,target.Radius,delta,hits,false);
+            target.GetComponent<Rigidbody2D>().position=next;Physics2D.SyncTransforms();
+            if(wallDamage && (next-previous).magnitude+.015f<delta.magnitude)target.Damage(8);
+        }
         public void ResolveHit(EnemyActor target, HitInfo hit)
         {
             if (!target.Alive || !InCombat) return;
@@ -588,6 +645,19 @@ namespace NoSpark.StageA
             target.Damage(hit.Damage * scale); // Always first, even when it kills the preparer.
             if (!hit.DirectPlayer) return; // Terminal damage cannot apply states, react, or activate channels.
             bool reacted = history.Reacted(hit.Execution, target.SpawnIndex);
+            if(target.Alive && !reacted && hit.Effect==EffectKind.Impulso)
+            {
+                bool fracture=target.Status.FrostRemaining>0;
+                if(fracture)
+                {
+                    // Consume frost through the published timer API, preserving resin's exact remaining time.
+                    float resin=target.Status.ResinRemaining;
+                    target.Status.Tick(target.Status.FrostRemaining);
+                    if(resin>0){target.Status.Resin();target.Status.Tick(4-resin);}
+                    history.RecordReaction(hit.Execution,target.SpawnIndex);reacted=true;target.Damage(8);
+                }
+                ApplyImpulse(target,hit.HasOrigin?hit.Origin:Player.Position,fracture?48:24,true,fracture?2:1);
+            }
             if (target.Alive && !reacted && hit.Effect == EffectKind.Chispa && target.Status.ResinRemaining > 0)
             {
                 var secondary = NearestEnemy(target, origin, StageRules.U(80));
