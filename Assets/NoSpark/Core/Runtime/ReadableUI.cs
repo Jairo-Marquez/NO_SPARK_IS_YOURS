@@ -10,19 +10,25 @@ namespace NoSpark.StageA
         public readonly float Width,Height;
         public static float TextScale=1;
         public static bool ReduceFlashes=true;
+        public static Vector2 LogicalSize(int pixelWidth,int pixelHeight)
+        {
+            if(pixelWidth<=0 || pixelHeight<=0)throw new ArgumentOutOfRangeException();
+            float width=Mathf.Clamp(pixelWidth,640,1280);
+            return new Vector2(width,pixelHeight/(pixelWidth/width));
+        }
         public ReadableUI()
         {
             matrix=GUI.matrix;previous=GUI.skin;
-            Width=Mathf.Clamp(Screen.width,640,1280);float scale=Screen.width/Width;Height=Screen.height/scale;
+            var size=LogicalSize(Screen.width,Screen.height);Width=size.x;Height=size.y;float scale=Screen.width/Width;
             GUI.matrix=Matrix4x4.Scale(new Vector3(scale,scale,1));
             float textScale=Mathf.Clamp(TextScale,1,1.5f);
             if(!cachedSkin || sourceSkin!=previous || !Mathf.Approximately(cachedScale,textScale))
             {
                 if(cachedSkin)UnityEngine.Object.Destroy(cachedSkin);
                 cachedSkin=UnityEngine.Object.Instantiate(previous);sourceSkin=previous;cachedScale=textScale;
-                int size=Mathf.RoundToInt(20*textScale);
+                int fontSize=Mathf.RoundToInt(20*textScale);
                 foreach(var style in new[]{cachedSkin.label,cachedSkin.button,cachedSkin.box,cachedSkin.toggle,cachedSkin.textField})
-                {style.fontSize=size;style.wordWrap=true;style.clipping=TextClipping.Clip;style.normal.textColor=Color.white;style.padding=new RectOffset(10,10,7,7);}
+                {style.fontSize=fontSize;style.wordWrap=true;style.clipping=TextClipping.Clip;style.normal.textColor=Color.white;style.padding=new RectOffset(10,10,7,7);}
                 cachedSkin.button.fixedHeight=0;cachedSkin.button.stretchHeight=false;cachedSkin.button.alignment=TextAnchor.MiddleLeft;
                 cachedSkin.button.margin=new RectOffset(4,4,5,5);cachedSkin.label.margin=new RectOffset(4,4,3,3);
                 cachedSkin.box.normal.background=Texture2D.whiteTexture;

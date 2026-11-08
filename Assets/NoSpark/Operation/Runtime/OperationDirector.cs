@@ -8,6 +8,8 @@ namespace NoSpark.Operation
 {
     public sealed class OperationDirector : MonoBehaviour
     {
+        // H19: isolated QA uses the same writer; null keeps the published profile path.
+        public static Func<OperationSaveStore> StoreOverride;
         StageASession s;OperationJourney journey;OperationSaveStore store;
         public OperationSave Save {get;private set;}=new OperationSave();
         public BetaState State {get;private set;}=new BetaState{ExtendedCatalog=true};
@@ -59,9 +61,9 @@ namespace NoSpark.Operation
             s=session;journey=definition;s.LawSelectionRule=CanSelectLaw;
             if(!loaded)
             {
-                loaded=true;store=new OperationSaveStore(Path.Combine(Application.persistentDataPath,"NoSpark","operation-v1.json"));
+                loaded=true;store=StoreOverride?.Invoke()??new OperationSaveStore(Path.Combine(Application.persistentDataPath,"NoSpark","operation-v1.json"));
                 try{Save=store.Read(out bool recovered);Message=recovered?"Guardado recuperado desde la copia anterior.":"Refugio · prepara la operación.";}
-                catch(Exception ex) when(ex is InvalidDataException || ex is IOException || ex is ArgumentException || ex is NotSupportedException){loadError=true;Message="No se sobrescribe el guardado: "+ex.Message;}
+                catch(Exception ex) when(ex is InvalidDataException || ex is IOException || ex is ArgumentException || ex is NotSupportedException || ex is UnauthorizedAccessException){loadError=true;Message="No se sobrescribe el guardado: "+ex.Message;}
                 ReadableUI.TextScale=Save.textScale;ReadableUI.ReduceFlashes=Save.reduceFlashes;
             }
             if(IsFoundry && s.RoomIndex==15)for(int i=0;i<3;i++)s.Visuals.Ring("Válvula segura "+(i+1),s.RoomRoot,ValvePoints[i],.45f,.12f,restoration[i]?StageVisuals.Cyan:StageVisuals.Copper,4,6);

@@ -12,14 +12,14 @@ namespace NoSpark.H18Gameplay
         readonly EncounterDefinition[] objectives=new EncounterDefinition[4];
         readonly RaycastHit2D[] hits=new RaycastHit2D[64];
         readonly GardenArt art=new GardenArt();
-        StageASession s;OperationDirector owner;bool choose,epilogue;Vector2 scroll;
+        StageASession s;OperationDirector owner;bool choose,epilogue;Vector2 scroll;int releaseChoiceFrame=-1;
         // Presentation-only combat transition tracking; never changes encounter state.
         bool wasHeartCombat;
         public bool Ready {get;private set;}
-        public bool Selecting=>choose;
+        public bool Selecting=>choose || Time.frameCount==releaseChoiceFrame;
         public void Bind(StageASession session,OperationJourney journey,OperationDirector director)
         {
-            s=session;owner=director;Ready=true;TramaRefuge.H18BlocksInput=()=>choose || epilogue;
+            s=session;owner=director;Ready=true;TramaRefuge.H18BlocksInput=()=>Selecting || epilogue;
             for(int i=0;i<4;i++)
             {
                 string key="NoSpark/H18Gameplay/Heart0"+(i+1);
@@ -58,10 +58,16 @@ namespace NoSpark.H18Gameplay
         }
         void Update()
         {
+            // Presentacion de audio: emitir solo cuando cambia el estado del combate.
             bool inCombat=owner && owner.IsHeart && !owner.InRefuge && s && s.InCombat;
-            if(inCombat==wasHeartCombat)return;
-            wasHeartCombat=inCombat;
-            H18SignalBus.Emit(inCombat?"combat_heart_layer":"combat_layer_stop");
+            if(inCombat!=wasHeartCombat)
+            {
+                wasHeartCombat=inCombat;
+                H18SignalBus.Emit(inCombat?"combat_heart_layer":"combat_layer_stop");
+            }
+            // Volver de consulta/eleccion sin confirmar un final ni alterar la campana.
+            if((choose || epilogue) && s && s.Input!=null && s.Input.PausePressed)
+            {releaseChoiceFrame=Time.frameCount;choose=false;epilogue=false;s.Input.Flush();}
         }
         public void Tick(StageASession session,float dt)
         {

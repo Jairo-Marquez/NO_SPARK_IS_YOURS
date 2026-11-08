@@ -18,10 +18,11 @@ namespace NoSpark.H17Gameplay
         AlphaTitleSave title;
         readonly AlphaArt art=new AlphaArt();
         OperationDirector owner;StageASession session;TramaRefuge refuge;
-        bool loading,open,ownsPause,activate,sessionEnabled,attached;int focus,button;Vector2 scroll;
+        bool loading,open,ownsPause,activate,sessionEnabled,attached,releasePending;int focus,button;Vector2 scroll;
         string page="main",error="";bool quit;int releaseFrame=-1;
         float scale=1,damage=1,tempo=1;bool flashes=true;
         public bool MenuOpen=>open;
+        public bool Ready=>attached || title!=null;
         public static Func<OperationSaveStore> StoreOverride;
         public static Action QuitOverride;
 
@@ -55,28 +56,30 @@ namespace NoSpark.H17Gameplay
         {scale=save.textScale;damage=save.damageHelp;tempo=save.enemyTempo;flashes=save.reduceFlashes;ReadableUI.TextScale=scale;ReadableUI.ReduceFlashes=flashes;}
         void Update()
         {
-            var k=Keyboard.current;if(k==null)return;
-            if(owner && k.f10Key.wasPressedThisFrame){if(open)Close();else Open();}
+            // Activation belongs to this input frame, including disabled choices.
+            activate=false;
+            var k=Keyboard.current;var pad=Gamepad.current;
+            if(owner && (k?.f10Key.wasPressedThisFrame==true || pad?.startButton.wasPressedThisFrame==true)){if(open)Close();else Open();}
             if(!open)return;
-            if(owner && k.escapeKey.wasPressedThisFrame){Close();return;}
-            if(k.upArrowKey.wasPressedThisFrame)focus=Math.Max(0,focus-1);
-            if(k.downArrowKey.wasPressedThisFrame || k.tabKey.wasPressedThisFrame)focus=button==0?0:(focus+1)%button;
-            if(k.enterKey.wasPressedThisFrame)activate=true;
-            if(k.escapeKey.wasPressedThisFrame && !owner){page="main";focus=0;}
+            if(owner && (k?.escapeKey.wasPressedThisFrame==true || pad?.buttonEast.wasPressedThisFrame==true)){Close();return;}
+            if(k?.upArrowKey.wasPressedThisFrame==true || pad?.dpad.up.wasPressedThisFrame==true)focus=Math.Max(0,focus-1);
+            if(k?.downArrowKey.wasPressedThisFrame==true || k?.tabKey.wasPressedThisFrame==true || pad?.dpad.down.wasPressedThisFrame==true)focus=button==0?0:(focus+1)%button;
+            if(k?.enterKey.wasPressedThisFrame==true || pad?.buttonSouth.wasPressedThisFrame==true)activate=true;
+            if((k?.escapeKey.wasPressedThisFrame==true || pad?.buttonEast.wasPressedThisFrame==true) && !owner){page="main";focus=0;}
         }
         public void Open()
         {
             if(loading || open)return;
             open=true;page="main";focus=0;error="";
-            if(owner){ReadPreferences(owner.Save);ownsPause=!session.Paused;if(ownsPause)session.TogglePause();session.Input.Flush();sessionEnabled=session.enabled;session.enabled=false;}
+            if(owner){ReadPreferences(owner.Save);ownsPause=!session.Paused;if(ownsPause)session.TogglePause();session.Input.Flush();if(!releasePending)sessionEnabled=session.enabled;session.enabled=false;}
         }
         public void Close()
         {
-            if(!owner)return;
+            if(!owner || !open)return;
             open=false;page="main";releaseFrame=Time.frameCount;
-            if(ownsPause && session.Paused)session.TogglePause();ownsPause=false;session.Input.Flush();StartCoroutine(ReleaseInput());
+            if(ownsPause && session.Paused)session.TogglePause();ownsPause=false;session.Input.Flush();releasePending=true;StartCoroutine(ReleaseInput());
         }
-        IEnumerator ReleaseInput(){yield return null;if(session)session.enabled=sessionEnabled;}
+        IEnumerator ReleaseInput(){yield return null;if(session && !open)session.enabled=sessionEnabled;releasePending=false;}
         void OnDestroy()
         {
             if(attached){TramaRefuge.AlphaHeader=null;TramaRefuge.AlphaBlocksInput=null;}
@@ -116,7 +119,7 @@ namespace NoSpark.H17Gameplay
                 else Main();
                 GUILayout.Label(error);
                 if(owner)GUILayout.Label(owner.Message);else if(title!=null)GUILayout.Label(title.Message);
-                GUILayout.Label("↑ ↓ / Tab · elegir | Enter · activar | F10 · cerrar menú en campaña");
+                GUILayout.Label("↑ ↓ / Tab o cruceta · elegir | Enter / A · activar | Esc / B · volver | F10 / Start · menú");
                 GUILayout.EndScrollView();GUILayout.EndArea();
             }
             if(Event.current.isMouse || Event.current.isKey)Event.current.Use();
@@ -127,6 +130,7 @@ namespace NoSpark.H17Gameplay
             int i=button++;art.Banner(id,30);
             bool previous=GUI.enabled;GUI.enabled=previous && enabled && !loading;
             GUI.SetNextControlName("alpha-"+i);
+            if(focus==i && Event.current.type==EventType.Repaint)GUI.FocusControl("alpha-"+i);
             bool clicked=ReadableUI.Button((focus==i?"› ":"")+text);
             bool key=activate && focus==i && Event.current.type==EventType.Repaint;
             if((clicked || key) && GUI.enabled){activate=false;action();}
@@ -198,17 +202,26 @@ namespace NoSpark.H17Gameplay
             Choice("menu_continue","Cancelar · conservar sesión",()=>{page="main";focus=0;});
             Choice("menu_exit",unsafePoint?"Confirmar salida desde el último checkpoint":"Confirmar salida",()=>
             {
-                if(owner && !owner.InRefuge && !unsafePoint && !owner.ReturnToRefuge())
-                {error="La escritura falló. No se cierra la sesión.";return;}
-                if(quit){if(QuitOverride!=null)QuitOverride();else Application.Quit();}
-                else {loading=true;SceneManager.LoadSceneAsync(AlphaState.StartScene,LoadSceneMode.Single);}
+                ConfirmExit(quit);
             });
         }
-        void Enter()
+        // Functional commands shared by the real menu and deterministic PlayMode tests.
+        public bool ConfirmExit(bool quitApplication)
         {
-            if(loading || title==null || !title.Ready)return;
-            if(!Application.CanStreamedLevelBeLoaded(AlphaState.CampaignScene)){error="La campaña no está incluida en este build.";return;}
-            loading=true;SceneManager.LoadSceneAsync(AlphaState.CampaignScene,LoadSceneMode.Single);
+            if(loading)return false;
+            bool unsafePoint=owner && !owner.InRefuge && !session.CanEdit && session.Phase!=TrialPhase.Cleared && session.Phase!=TrialPhase.Defeated;
+            if(owner && !owner.InRefuge && !unsafePoint && !owner.ReturnToRefuge())
+            {error="La escritura falló. No se cierra la sesión.";return false;}
+            if(quitApplication){if(QuitOverride!=null)QuitOverride();else Application.Quit();}
+            else {loading=true;SceneManager.LoadSceneAsync(AlphaState.StartScene,LoadSceneMode.Single);}
+            return true;
+        }
+        void Enter(){EnterCampaign();}
+        public bool EnterCampaign()
+        {
+            if(loading || title==null || !title.Ready)return false;
+            if(!Application.CanStreamedLevelBeLoaded(AlphaState.CampaignScene)){error="La campaña no está incluida en este build.";return false;}
+            loading=true;SceneManager.LoadSceneAsync(AlphaState.CampaignScene,LoadSceneMode.Single);return true;
         }
     }
 }

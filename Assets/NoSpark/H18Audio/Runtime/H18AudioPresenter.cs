@@ -38,6 +38,8 @@ namespace NoSpark.H18Audio
         readonly float[] bedWeight = new float[2];
         readonly float[] bedGain = new float[2];
         float layerGain;
+        float duck = 1;
+        public bool IsMuted => muted;
         string wantedBed, wantedLayer;
         Coroutine fading;
 
@@ -165,12 +167,14 @@ namespace NoSpark.H18Audio
                 if(voices[i].isPlaying && voicePriority[i]>=3) alert=true;
                 voices[i].volume=muted?0:Mathf.Clamp01(master)*Mathf.Clamp01(signals)*voiceGain[i];
             }
-            float volume=muted?0:Mathf.Clamp01(master)*Mathf.Clamp01(ambience)*(alert ? .35f : 1);
+            duck=Mathf.MoveTowards(duck,alert ? .35f : 1,Time.unscaledDeltaTime*4);
+            float volume=muted?0:Mathf.Clamp01(master)*Mathf.Clamp01(ambience)*duck;
             for(int i=0;i<beds.Length;i++) beds[i].volume=volume*bedWeight[i]*bedGain[i];
             layer.volume=volume*layerGain;
         }
         public void SetMuted(bool value)
         {
+            if(muted==value)return;
             muted=value;
             if(value)
             {

@@ -26,7 +26,9 @@ namespace NoSpark.H18Gameplay
             if(phase==2)
             {
                 Vector2 old=actor.Position;
-                var next=StagePhysics.Move(old,Radius,aim*StageRules.U(260)*speed*dt,hits,false);
+                // Never move beyond the remaining approved 0.62 s charge on a long frame.
+                float step=Mathf.Min(dt,Mathf.Max(0,remaining+dt));
+                var next=StagePhysics.Move(old,Radius,aim*StageRules.U(260)*speed*step,hits,false);
                 actor.GetComponent<Rigidbody2D>().position=next;
                 if(StageRules.SegmentDistance(s.Player.Position,old,next)<Radius+s.Player.Radius)Hurt();
                 if(remaining<=0){Clear();phase=0;remaining=1;pattern=(pattern+1)%3;}
