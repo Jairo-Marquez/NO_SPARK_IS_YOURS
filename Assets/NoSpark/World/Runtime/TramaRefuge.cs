@@ -18,6 +18,8 @@ namespace NoSpark.World
     // while OperationDirector keeps simulation blocked and remains the sole save authority.
     public sealed class TramaRefuge:MonoBehaviour
     {
+        public static Action<string> AlphaHeader;
+        public static Func<bool> AlphaBlocksInput;
         public TextAsset narrative;
         StageASession s;OperationDirector owner;WorldContent content;Transform worldRoot;
         bool active;string panel="",speaker="",seenId="";string[] lines;int line;
@@ -54,7 +56,7 @@ namespace NoSpark.World
             if(ExternalPresentation)return;
             if(owner.InRefuge && !active)EnterWorld();
             else if(!owner.InRefuge && active)LeaveWorld();
-            if(!active)return;
+            if(!active || AlphaBlocksInput?.Invoke()==true)return;
             interactLatch=Mathf.Max(0,interactLatch-Time.unscaledDeltaTime);
             if(s.PanelOpen)s.ClosePanel();
             if(s.Input.PausePressed)
@@ -65,7 +67,7 @@ namespace NoSpark.World
         void FixedUpdate()
         {
             if(!active || !s || !s.Player)return;
-            s.Input.Poll(panel!="",true);s.Player.Tick(Time.fixedDeltaTime,false);Physics2D.SyncTransforms();
+            s.Input.Poll(panel!="" || AlphaBlocksInput?.Invoke()==true,true);s.Player.Tick(Time.fixedDeltaTime,false);Physics2D.SyncTransforms();
             nearest=-1;float distance=1.15f;
             for(int i=0;i<Points.Length;i++){float d=Vector2.Distance(s.Player.Position,Points[i]);if(d<distance){nearest=i;distance=d;}}
         }

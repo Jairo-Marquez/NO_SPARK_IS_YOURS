@@ -141,6 +141,7 @@ namespace NoSpark.H14Gameplay
                 DrawReturnSummary();
                 return true; // Do not offer actions or show a fresh profile after a load error.
             }
+            TramaRefuge.AlphaHeader?.Invoke(panel=="prepare"?"refuge_overview":panel=="records"?"campaign_progress":panel=="consequences"?"return_summary":"");
             switch(panel)
             {
                 case "map":DrawMap(width);return true;
@@ -210,6 +211,7 @@ namespace NoSpark.H14Gameplay
                 {
                     bool restored=CampaignGuide.Restored(owner.Save.profile,operation);
                     bool available=Available(operation);
+                    TramaRefuge.AlphaHeader?.Invoke(operation==CampaignOperation.Foundry?"mission_foundry":operation==CampaignOperation.Reservoir?"mission_reservoir":"mission_archive");
                     Header(MissionIcons[(int)operation],CampaignGuide.Mission(operation));
                     Header(restored?"ui_mission_restored":available?"ui_mission_available":"ui_mission_locked",
                         restored?"Servicio restaurado":available?"Disponible":"Bloqueada");

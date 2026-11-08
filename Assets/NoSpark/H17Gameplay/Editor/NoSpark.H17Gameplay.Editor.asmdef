@@ -1,0 +1,10 @@
+{
+  "name": "NoSpark.H17Gameplay.Editor",
+  "references": [
+    "NoSpark.H17Gameplay"
+  ],
+  "includePlatforms": [
+    "Editor"
+  ],
+  "autoReferenced": true
+}

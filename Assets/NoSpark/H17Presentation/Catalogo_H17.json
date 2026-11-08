@@ -1,0 +1,427 @@
+{
+  "base_commit_declared": "a1cf323",
+  "base_manifest_sha256": "e827acc431145bb52e48d576086da650b4c09ae64c5f769e360e9c69d86ceeb7",
+  "sprites": [
+    {
+      "id": "title_background",
+      "path": "Assets/NoSpark/H17Presentation/Resources/NoSpark/H17Presentation/title_background.png",
+      "source": "Assets/NoSpark/H17Presentation/ArtSource/title_background.svg",
+      "resource_key": "NoSpark/H17Presentation/title_background",
+      "dimensions": [
+        1920,
+        1080
+      ],
+      "ppu": 128,
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "guid": "aca6a8d5a267519bb2422bcbca94a51e",
+      "filter": "Bilinear",
+      "compression": "None",
+      "condition": "Superficie neutra; el estado lo decide gameplay",
+      "fallback": "Conservar UI y texto existentes sobre fondo carbón sólido; omitir imagen",
+      "safe_area_reference": [
+        24,
+        24,
+        278,
+        310
+      ],
+      "license": "Arte vectorial original para NO SPARK IS YOURS",
+      "unity": "NOT_RUN"
+    },
+    {
+      "id": "title_logo",
+      "path": "Assets/NoSpark/H17Presentation/Resources/NoSpark/H17Presentation/title_logo.png",
+      "source": "Assets/NoSpark/H17Presentation/ArtSource/title_logo.svg",
+      "resource_key": "NoSpark/H17Presentation/title_logo",
+      "dimensions": [
+        960,
+        320
+      ],
+      "ppu": 128,
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "guid": "da8c99ecad1a536fa0869696035ad285",
+      "filter": "Bilinear",
+      "compression": "None",
+      "condition": "Superficie neutra; el estado lo decide gameplay",
+      "fallback": "Conservar UI y texto existentes sobre fondo carbón sólido; omitir imagen",
+      "safe_area_reference": null,
+      "license": "Arte vectorial original para NO SPARK IS YOURS",
+      "unity": "NOT_RUN"
+    },
+    {
+      "id": "menu_continue",
+      "path": "Assets/NoSpark/H17Presentation/Resources/NoSpark/H17Presentation/menu_continue.png",
+      "source": "Assets/NoSpark/H17Presentation/ArtSource/menu_continue.svg",
+      "resource_key": "NoSpark/H17Presentation/menu_continue",
+      "dimensions": [
+        64,
+        64
+      ],
+      "ppu": 128,
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "guid": "2b221374e2aa56a8adefe5575761b0e7",
+      "filter": "Bilinear",
+      "compression": "None",
+      "condition": "Superficie neutra; el estado lo decide gameplay",
+      "fallback": "Conservar UI y texto existentes sobre fondo carbón sólido; omitir imagen",
+      "safe_area_reference": null,
+      "license": "Arte vectorial original para NO SPARK IS YOURS",
+      "unity": "NOT_RUN"
+    },
+    {
+      "id": "menu_new",
+      "path": "Assets/NoSpark/H17Presentation/Resources/NoSpark/H17Presentation/menu_new.png",
+      "source": "Assets/NoSpark/H17Presentation/ArtSource/menu_new.svg",
+      "resource_key": "NoSpark/H17Presentation/menu_new",
+      "dimensions": [
+        64,
+        64
+      ],
+      "ppu": 128,
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "guid": "83697a926a765e59bcad37008831be57",
+      "filter": "Bilinear",
+      "compression": "None",
+      "condition": "Superficie neutra; el estado lo decide gameplay",
+      "fallback": "Conservar UI y texto existentes sobre fondo carbón sólido; omitir imagen",
+      "safe_area_reference": null,
+      "license": "Arte vectorial original para NO SPARK IS YOURS",
+      "unity": "NOT_RUN"
+    },
+    {
+      "id": "menu_options",
+      "path": "Assets/NoSpark/H17Presentation/Resources/NoSpark/H17Presentation/menu_options.png",
+      "source": "Assets/NoSpark/H17Presentation/ArtSource/menu_options.svg",
+      "resource_key": "NoSpark/H17Presentation/menu_options",
+      "dimensions": [
+        64,
+        64
+      ],
+      "ppu": 128,
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "guid": "1d015265577c5454a62faf78db0abd73",
+      "filter": "Bilinear",
+      "compression": "None",
+      "condition": "Superficie neutra; el estado lo decide gameplay",
+      "fallback": "Conservar UI y texto existentes sobre fondo carbón sólido; omitir imagen",
+      "safe_area_reference": null,
+      "license": "Arte vectorial original para NO SPARK IS YOURS",
+      "unity": "NOT_RUN"
+    },
+    {
+      "id": "menu_exit",
+      "path": "Assets/NoSpark/H17Presentation/Resources/NoSpark/H17Presentation/menu_exit.png",
+      "source": "Assets/NoSpark/H17Presentation/ArtSource/menu_exit.svg",
+      "resource_key": "NoSpark/H17Presentation/menu_exit",
+      "dimensions": [
+        64,
+        64
+      ],
+      "ppu": 128,
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "guid": "547b32d51120599687935f2a4891f751",
+      "filter": "Bilinear",
+      "compression": "None",
+      "condition": "Superficie neutra; el estado lo decide gameplay",
+      "fallback": "Conservar UI y texto existentes sobre fondo carbón sólido; omitir imagen",
+      "safe_area_reference": null,
+      "license": "Arte vectorial original para NO SPARK IS YOURS",
+      "unity": "NOT_RUN"
+    },
+    {
+      "id": "mission_foundry",
+      "path": "Assets/NoSpark/H17Presentation/Resources/NoSpark/H17Presentation/mission_foundry.png",
+      "source": "Assets/NoSpark/H17Presentation/ArtSource/mission_foundry.svg",
+      "resource_key": "NoSpark/H17Presentation/mission_foundry",
+      "dimensions": [
+        640,
+        360
+      ],
+      "ppu": 128,
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "guid": "ffe831956ee45943b5ea6088fd875b18",
+      "filter": "Bilinear",
+      "compression": "None",
+      "condition": "Superficie neutra; el estado lo decide gameplay",
+      "fallback": "Conservar UI y texto existentes sobre fondo carbón sólido; omitir imagen",
+      "safe_area_reference": null,
+      "license": "Arte vectorial original para NO SPARK IS YOURS",
+      "unity": "NOT_RUN"
+    },
+    {
+      "id": "mission_reservoir",
+      "path": "Assets/NoSpark/H17Presentation/Resources/NoSpark/H17Presentation/mission_reservoir.png",
+      "source": "Assets/NoSpark/H17Presentation/ArtSource/mission_reservoir.svg",
+      "resource_key": "NoSpark/H17Presentation/mission_reservoir",
+      "dimensions": [
+        640,
+        360
+      ],
+      "ppu": 128,
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "guid": "48380644c5925950b73e1da98dc0fd9a",
+      "filter": "Bilinear",
+      "compression": "None",
+      "condition": "Superficie neutra; el estado lo decide gameplay",
+      "fallback": "Conservar UI y texto existentes sobre fondo carbón sólido; omitir imagen",
+      "safe_area_reference": null,
+      "license": "Arte vectorial original para NO SPARK IS YOURS",
+      "unity": "NOT_RUN"
+    },
+    {
+      "id": "mission_archive",
+      "path": "Assets/NoSpark/H17Presentation/Resources/NoSpark/H17Presentation/mission_archive.png",
+      "source": "Assets/NoSpark/H17Presentation/ArtSource/mission_archive.svg",
+      "resource_key": "NoSpark/H17Presentation/mission_archive",
+      "dimensions": [
+        640,
+        360
+      ],
+      "ppu": 128,
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "guid": "b5d7af0dfdae51919cac0f55ae4ab002",
+      "filter": "Bilinear",
+      "compression": "None",
+      "condition": "Superficie neutra; el estado lo decide gameplay",
+      "fallback": "Conservar UI y texto existentes sobre fondo carbón sólido; omitir imagen",
+      "safe_area_reference": null,
+      "license": "Arte vectorial original para NO SPARK IS YOURS",
+      "unity": "NOT_RUN"
+    },
+    {
+      "id": "refuge_overview",
+      "path": "Assets/NoSpark/H17Presentation/Resources/NoSpark/H17Presentation/refuge_overview.png",
+      "source": "Assets/NoSpark/H17Presentation/ArtSource/refuge_overview.svg",
+      "resource_key": "NoSpark/H17Presentation/refuge_overview",
+      "dimensions": [
+        1280,
+        480
+      ],
+      "ppu": 128,
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "guid": "98ff4a3133d258a894003b342a51f14e",
+      "filter": "Bilinear",
+      "compression": "None",
+      "condition": "Superficie neutra; el estado lo decide gameplay",
+      "fallback": "Conservar UI y texto existentes sobre fondo carbón sólido; omitir imagen",
+      "safe_area_reference": [
+        32,
+        32,
+        306,
+        176
+      ],
+      "license": "Arte vectorial original para NO SPARK IS YOURS",
+      "unity": "NOT_RUN"
+    },
+    {
+      "id": "return_summary",
+      "path": "Assets/NoSpark/H17Presentation/Resources/NoSpark/H17Presentation/return_summary.png",
+      "source": "Assets/NoSpark/H17Presentation/ArtSource/return_summary.svg",
+      "resource_key": "NoSpark/H17Presentation/return_summary",
+      "dimensions": [
+        1280,
+        480
+      ],
+      "ppu": 128,
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "guid": "7165878c95be51e59f66f00b24ccc2e2",
+      "filter": "Bilinear",
+      "compression": "None",
+      "condition": "Superficie neutra; el estado lo decide gameplay",
+      "fallback": "Conservar UI y texto existentes sobre fondo carbón sólido; omitir imagen",
+      "safe_area_reference": [
+        32,
+        32,
+        306,
+        176
+      ],
+      "license": "Arte vectorial original para NO SPARK IS YOURS",
+      "unity": "NOT_RUN"
+    },
+    {
+      "id": "campaign_progress",
+      "path": "Assets/NoSpark/H17Presentation/Resources/NoSpark/H17Presentation/campaign_progress.png",
+      "source": "Assets/NoSpark/H17Presentation/ArtSource/campaign_progress.svg",
+      "resource_key": "NoSpark/H17Presentation/campaign_progress",
+      "dimensions": [
+        1280,
+        480
+      ],
+      "ppu": 128,
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "guid": "5be65bf643af52249f071d0169056d7c",
+      "filter": "Bilinear",
+      "compression": "None",
+      "condition": "Superficie neutra; el estado lo decide gameplay",
+      "fallback": "Conservar UI y texto existentes sobre fondo carbón sólido; omitir imagen",
+      "safe_area_reference": [
+        32,
+        32,
+        306,
+        176
+      ],
+      "license": "Arte vectorial original para NO SPARK IS YOURS",
+      "unity": "NOT_RUN"
+    },
+    {
+      "id": "alpha_limit",
+      "path": "Assets/NoSpark/H17Presentation/Resources/NoSpark/H17Presentation/alpha_limit.png",
+      "source": "Assets/NoSpark/H17Presentation/ArtSource/alpha_limit.svg",
+      "resource_key": "NoSpark/H17Presentation/alpha_limit",
+      "dimensions": [
+        1280,
+        720
+      ],
+      "ppu": 128,
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "guid": "9e5b706763515704931d63fc7d5b3f5a",
+      "filter": "Bilinear",
+      "compression": "None",
+      "condition": "Tres servicios confirmados; pantalla informativa, sin cierre de historia",
+      "fallback": "Conservar UI y texto existentes sobre fondo carbón sólido; omitir imagen",
+      "safe_area_reference": [
+        32,
+        32,
+        350,
+        294
+      ],
+      "license": "Arte vectorial original para NO SPARK IS YOURS",
+      "unity": "NOT_RUN"
+    },
+    {
+      "id": "pause_background",
+      "path": "Assets/NoSpark/H17Presentation/Resources/NoSpark/H17Presentation/pause_background.png",
+      "source": "Assets/NoSpark/H17Presentation/ArtSource/pause_background.svg",
+      "resource_key": "NoSpark/H17Presentation/pause_background",
+      "dimensions": [
+        1280,
+        720
+      ],
+      "ppu": 128,
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "guid": "986b1444107851838f4bf7b44fa5c59c",
+      "filter": "Bilinear",
+      "compression": "None",
+      "condition": "Pausa y ajustes de la operación existente",
+      "fallback": "Conservar UI y texto existentes sobre fondo carbón sólido; omitir imagen",
+      "safe_area_reference": [
+        32,
+        32,
+        500,
+        294
+      ],
+      "license": "Arte vectorial original para NO SPARK IS YOURS",
+      "unity": "NOT_RUN"
+    },
+    {
+      "id": "fx_foundry_embers",
+      "path": "Assets/NoSpark/H17Presentation/Resources/NoSpark/H17Presentation/fx_foundry_embers.png",
+      "source": "Assets/NoSpark/H17Presentation/ArtSource/fx_foundry_embers.svg",
+      "resource_key": "NoSpark/H17Presentation/fx_foundry_embers",
+      "dimensions": [
+        512,
+        256
+      ],
+      "ppu": 128,
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "guid": "80dba561bed151889dd3e54cc0bf50c0",
+      "filter": "Bilinear",
+      "compression": "None",
+      "condition": "Acento estático opcional. Deshabilitar con reducir destellos; no acredita restauración",
+      "fallback": "Conservar UI y texto existentes sobre fondo carbón sólido; omitir imagen",
+      "safe_area_reference": null,
+      "license": "Arte vectorial original para NO SPARK IS YOURS",
+      "unity": "NOT_RUN"
+    },
+    {
+      "id": "fx_reservoir_water",
+      "path": "Assets/NoSpark/H17Presentation/Resources/NoSpark/H17Presentation/fx_reservoir_water.png",
+      "source": "Assets/NoSpark/H17Presentation/ArtSource/fx_reservoir_water.svg",
+      "resource_key": "NoSpark/H17Presentation/fx_reservoir_water",
+      "dimensions": [
+        512,
+        256
+      ],
+      "ppu": 128,
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "guid": "613035ea13be527ba9839e579a708fd2",
+      "filter": "Bilinear",
+      "compression": "None",
+      "condition": "Acento estático opcional. Deshabilitar con reducir destellos; no acredita restauración",
+      "fallback": "Conservar UI y texto existentes sobre fondo carbón sólido; omitir imagen",
+      "safe_area_reference": null,
+      "license": "Arte vectorial original para NO SPARK IS YOURS",
+      "unity": "NOT_RUN"
+    },
+    {
+      "id": "fx_archive_echo",
+      "path": "Assets/NoSpark/H17Presentation/Resources/NoSpark/H17Presentation/fx_archive_echo.png",
+      "source": "Assets/NoSpark/H17Presentation/ArtSource/fx_archive_echo.svg",
+      "resource_key": "NoSpark/H17Presentation/fx_archive_echo",
+      "dimensions": [
+        512,
+        256
+      ],
+      "ppu": 128,
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "guid": "2d8b40e0c8955ed3904ba35d5ce98ef0",
+      "filter": "Bilinear",
+      "compression": "None",
+      "condition": "Acento estático opcional. Deshabilitar con reducir destellos; no acredita restauración",
+      "fallback": "Conservar UI y texto existentes sobre fondo carbón sólido; omitir imagen",
+      "safe_area_reference": null,
+      "license": "Arte vectorial original para NO SPARK IS YOURS",
+      "unity": "NOT_RUN"
+    }
+  ]
+}

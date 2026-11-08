@@ -115,6 +115,16 @@ namespace NoSpark.Operation
             if(!SaveSafe())return false;
             hub=true;Overlay=true;Message="Expedición suspendida. Reanudar conserva el mismo intento.";return true;
         }
+        public bool SaveAlphaPreferences(float scale,bool reduced,float damage,float tempo)
+        {
+            if(!hub || loadError || !(scale==1 || scale==1.25f || scale==1.5f) ||
+                !(damage==1 || damage==.75f || damage==.5f || damage==.25f) ||
+                !(tempo==1 || tempo==.9f || tempo==.8f))return false;
+            float a=Save.textScale,b=Save.damageHelp,c=Save.enemyTempo;bool f=Save.reduceFlashes;
+            Save.textScale=scale;Save.reduceFlashes=reduced;Save.damageHelp=damage;Save.enemyTempo=tempo;
+            if(Write())return true;
+            Save.textScale=a;Save.reduceFlashes=f;Save.damageHelp=b;Save.enemyTempo=c;return false;
+        }
         public bool SaveWorldPreferences(float scale,bool reduced)
         {
             if(!hub || loadError || scale<1 || scale>1.5f)return false;
