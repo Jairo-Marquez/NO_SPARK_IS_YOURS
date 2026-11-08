@@ -10,6 +10,7 @@ namespace NoSpark.H18Gameplay
         StageASession s;EnemyActor actor;GameObject warning;float remaining=1.5f;
         int phase,pattern,produced;Vector2 aim;Vector2[] marks;
         readonly RaycastHit2D[] hits=new RaycastHit2D[64];
+        public bool WarningActive=>actor && actor.Alive && phase==1 && warning && warning.activeInHierarchy;
         public override bool IsGuardian=>GetComponent<EnemyActor>().kind==EnemyKind.Jardinero;
         public override float MaximumHealth(StageAConfig config)=>IsGuardian?3500:config.podadorHealth;
         public override float Radius=>IsGuardian?.65f:StageRules.U(11);

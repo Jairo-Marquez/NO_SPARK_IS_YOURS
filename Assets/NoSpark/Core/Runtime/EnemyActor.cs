@@ -28,6 +28,8 @@ namespace NoSpark.StageA
         public bool Marked => sparkMark.Active;
         public bool Frosted => Status.FrostRemaining > 0;
         public int SpawnIndex { get; private set; }
+        // H20 presentation reads the existing telegraph, never a range/timer prediction.
+        public bool WarningActive => Alive && state == 1 && telegraph && telegraph.activeInHierarchy;
 
         public void Initialize(StageASession owner, Vector2 position, int index)
         {

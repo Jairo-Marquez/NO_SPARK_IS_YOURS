@@ -1,0 +1,292 @@
+{
+  "sprites": [
+    {
+      "id": "atmosphere_refuge",
+      "resource": "NoSpark/H20Presentation/atmosphere_refuge",
+      "path": "Assets/NoSpark/H20Presentation/Resources/NoSpark/H20Presentation/atmosphere_refuge.png",
+      "source": "Assets/NoSpark/H20Presentation/ArtSource/atmosphere_refuge.svg",
+      "logical": [
+        160,
+        90
+      ],
+      "dimensions": [
+        640,
+        360
+      ],
+      "guid": "99817863279a543688e2fb5e705a17f3",
+      "ppu": 128,
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "consumer": "H20LayerSet/H20SceneView",
+      "condition": "RoomRoot context; no progress implication",
+      "evidence": "STATIC_ONLY; Unity NOT_RUN",
+      "binding": "SOURCE_CONNECTED_NOT_RUN"
+    },
+    {
+      "id": "atmosphere_vivero",
+      "resource": "NoSpark/H20Presentation/atmosphere_vivero",
+      "path": "Assets/NoSpark/H20Presentation/Resources/NoSpark/H20Presentation/atmosphere_vivero.png",
+      "source": "Assets/NoSpark/H20Presentation/ArtSource/atmosphere_vivero.svg",
+      "logical": [
+        160,
+        90
+      ],
+      "dimensions": [
+        640,
+        360
+      ],
+      "guid": "8458966cdf2a57829099e7656ec06c64",
+      "ppu": 128,
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "consumer": "H20LayerSet/H20SceneView",
+      "condition": "RoomRoot context; no progress implication",
+      "evidence": "STATIC_ONLY; Unity NOT_RUN",
+      "binding": "SOURCE_CONNECTED_NOT_RUN"
+    },
+    {
+      "id": "atmosphere_heart_copper",
+      "resource": "NoSpark/H20Presentation/atmosphere_heart_copper",
+      "path": "Assets/NoSpark/H20Presentation/Resources/NoSpark/H20Presentation/atmosphere_heart_copper.png",
+      "source": "Assets/NoSpark/H20Presentation/ArtSource/atmosphere_heart_copper.svg",
+      "logical": [
+        160,
+        90
+      ],
+      "dimensions": [
+        640,
+        360
+      ],
+      "guid": "0a4e592372ee54f2bcae9d49e854ba4c",
+      "ppu": 128,
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "consumer": "H20LayerSet/H20SceneView",
+      "condition": "RoomRoot context; no progress implication",
+      "evidence": "STATIC_ONLY; Unity NOT_RUN",
+      "binding": "SOURCE_CONNECTED_NOT_RUN"
+    },
+    {
+      "id": "atmosphere_heart_ceramic",
+      "resource": "NoSpark/H20Presentation/atmosphere_heart_ceramic",
+      "path": "Assets/NoSpark/H20Presentation/Resources/NoSpark/H20Presentation/atmosphere_heart_ceramic.png",
+      "source": "Assets/NoSpark/H20Presentation/ArtSource/atmosphere_heart_ceramic.svg",
+      "logical": [
+        160,
+        90
+      ],
+      "dimensions": [
+        640,
+        360
+      ],
+      "guid": "4d0c0563aa195b7c942392f0deef5549",
+      "ppu": 128,
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "consumer": "H20LayerSet/H20SceneView",
+      "condition": "RoomRoot context; no progress implication",
+      "evidence": "STATIC_ONLY; Unity NOT_RUN",
+      "binding": "SOURCE_CONNECTED_NOT_RUN"
+    },
+    {
+      "id": "atmosphere_heart_pulse",
+      "resource": "NoSpark/H20Presentation/atmosphere_heart_pulse",
+      "path": "Assets/NoSpark/H20Presentation/Resources/NoSpark/H20Presentation/atmosphere_heart_pulse.png",
+      "source": "Assets/NoSpark/H20Presentation/ArtSource/atmosphere_heart_pulse.svg",
+      "logical": [
+        160,
+        90
+      ],
+      "dimensions": [
+        640,
+        360
+      ],
+      "guid": "dff8b49b51a25f2aa0b978554be998cc",
+      "ppu": 128,
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "consumer": "H20LayerSet/H20SceneView",
+      "condition": "RoomRoot context; no progress implication",
+      "evidence": "STATIC_ONLY; Unity NOT_RUN",
+      "binding": "SOURCE_CONNECTED_NOT_RUN"
+    },
+    {
+      "id": "atmosphere_heart_core",
+      "resource": "NoSpark/H20Presentation/atmosphere_heart_core",
+      "path": "Assets/NoSpark/H20Presentation/Resources/NoSpark/H20Presentation/atmosphere_heart_core.png",
+      "source": "Assets/NoSpark/H20Presentation/ArtSource/atmosphere_heart_core.svg",
+      "logical": [
+        160,
+        90
+      ],
+      "dimensions": [
+        640,
+        360
+      ],
+      "guid": "06f047215b475aea84942ec791e6c57a",
+      "ppu": 128,
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "consumer": "H20LayerSet/H20SceneView",
+      "condition": "RoomRoot context; no progress implication",
+      "evidence": "STATIC_ONLY; Unity NOT_RUN",
+      "binding": "SOURCE_CONNECTED_NOT_RUN"
+    },
+    {
+      "id": "depot_brackets",
+      "resource": "NoSpark/H20Presentation/depot_brackets",
+      "path": "Assets/NoSpark/H20Presentation/Resources/NoSpark/H20Presentation/depot_brackets.png",
+      "source": "Assets/NoSpark/H20Presentation/ArtSource/depot_brackets.svg",
+      "logical": [
+        40,
+        40
+      ],
+      "dimensions": [
+        160,
+        160
+      ],
+      "guid": "2fe2b1d3a12b58e9979899e06e6440e8",
+      "ppu": 128,
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "consumer": "H20SceneView",
+      "condition": "Vivero room 15; public Garden.depotReleased controls opening animation",
+      "evidence": "STATIC_ONLY; Unity NOT_RUN",
+      "binding": "SOURCE_CONNECTED_NOT_RUN"
+    },
+    {
+      "id": "service_shimmer",
+      "resource": "NoSpark/H20Presentation/service_shimmer",
+      "path": "Assets/NoSpark/H20Presentation/Resources/NoSpark/H20Presentation/service_shimmer.png",
+      "source": "Assets/NoSpark/H20Presentation/ArtSource/service_shimmer.svg",
+      "logical": [
+        32,
+        32
+      ],
+      "dimensions": [
+        128,
+        128
+      ],
+      "guid": "49205eb3b29a57fbbb31254c79d1173a",
+      "ppu": 128,
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "consumer": "H20SceneView",
+      "condition": "Only persisted profile.viveroRestored in physical refuge",
+      "evidence": "STATIC_ONLY; Unity NOT_RUN",
+      "binding": "SOURCE_CONNECTED_NOT_RUN"
+    },
+    {
+      "id": "impact_dust",
+      "resource": "NoSpark/H20Presentation/impact_dust",
+      "path": "Assets/NoSpark/H20Presentation/Resources/NoSpark/H20Presentation/impact_dust.png",
+      "source": "Assets/NoSpark/H20Presentation/ArtSource/impact_dust.svg",
+      "logical": [
+        32,
+        32
+      ],
+      "dimensions": [
+        128,
+        128
+      ],
+      "guid": "e02ff3fd4f3259ed9c9c7d899ece36df",
+      "ppu": 128,
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "consumer": "H20ActorAccent",
+      "condition": "Observed health decrement; own child only; never damage",
+      "evidence": "STATIC_ONLY; Unity NOT_RUN",
+      "binding": "SOURCE_CONNECTED_NOT_RUN"
+    },
+    {
+      "id": "leaf_drift",
+      "resource": "NoSpark/H20Presentation/leaf_drift",
+      "path": "Assets/NoSpark/H20Presentation/Resources/NoSpark/H20Presentation/leaf_drift.png",
+      "source": "Assets/NoSpark/H20Presentation/ArtSource/leaf_drift.svg",
+      "logical": [
+        32,
+        16
+      ],
+      "dimensions": [
+        128,
+        64
+      ],
+      "guid": "42aa19674a9c56c4997a7f0ffbaea1f8",
+      "ppu": 128,
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "consumer": "H20LayerSet",
+      "condition": "Ambient accent, no collider",
+      "evidence": "STATIC_ONLY; Unity NOT_RUN",
+      "binding": "SOURCE_CONNECTED_NOT_RUN"
+    },
+    {
+      "id": "transition_edge",
+      "resource": "NoSpark/H20Presentation/transition_edge",
+      "path": "Assets/NoSpark/H20Presentation/Resources/NoSpark/H20Presentation/transition_edge.png",
+      "source": "Assets/NoSpark/H20Presentation/ArtSource/transition_edge.svg",
+      "logical": [
+        64,
+        32
+      ],
+      "dimensions": [
+        256,
+        128
+      ],
+      "guid": "ea080652454b588988a1501f33ea3273",
+      "ppu": 128,
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "consumer": "H20PresentationPort.DrawTransition; explicit UI hook",
+      "condition": "Explicit screen rect from functional UI; optional",
+      "evidence": "STATIC_ONLY; Unity NOT_RUN",
+      "binding": "EXPLICIT_UI_HOOK_PENDING"
+    },
+    {
+      "id": "focus_line",
+      "resource": "NoSpark/H20Presentation/focus_line",
+      "path": "Assets/NoSpark/H20Presentation/Resources/NoSpark/H20Presentation/focus_line.png",
+      "source": "Assets/NoSpark/H20Presentation/ArtSource/focus_line.svg",
+      "logical": [
+        32,
+        32
+      ],
+      "dimensions": [
+        128,
+        128
+      ],
+      "guid": "d0f147d5c14a58ca82b6252e7c547970",
+      "ppu": 128,
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "consumer": "H20PresentationPort.DrawFocus; explicit UI hook",
+      "condition": "Explicit focus owned by UI; not a selector",
+      "evidence": "STATIC_ONLY; Unity NOT_RUN",
+      "binding": "EXPLICIT_UI_HOOK_PENDING"
+    }
+  ]
+}

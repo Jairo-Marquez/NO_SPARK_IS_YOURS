@@ -334,6 +334,14 @@ namespace NoSpark.Operation
     }
     public sealed class OperationSaveStore
     {
+        // Read-only notification after real I/O. It is not a second writer or save format.
+        public static event Action<OperationSave,bool> WriteObserved;
+        static void NotifyWrite(OperationSave model,bool success)
+        {
+            var listeners=WriteObserved;if(listeners==null)return;
+            foreach(Delegate listener in listeners.GetInvocationList())
+                try{((Action<OperationSave,bool>)listener)(model,success);}catch(Exception){ }
+        }
         readonly string path;
         public OperationSaveStore(string path){this.path=path;}
         static string Hash(string s){using(var sha=SHA256.Create())return BitConverter.ToString(sha.ComputeHash(Encoding.UTF8.GetBytes(s))).Replace("-","").ToLowerInvariant();}
@@ -372,6 +380,11 @@ namespace NoSpark.Operation
         }
 
         public void Write(OperationSave save)
+        {
+            try{WriteCore(save);}catch(Exception){NotifyWrite(save,false);throw;}
+            NotifyWrite(save,true);
+        }
+        void WriteCore(OperationSave save)
         {
             string json=Encode(save);
             bool primaryValid=false,backupValid=false;

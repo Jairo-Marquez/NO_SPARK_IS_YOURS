@@ -10,6 +10,8 @@ namespace NoSpark.StageA
         public readonly float Width,Height;
         public static float TextScale=1;
         public static bool ReduceFlashes=true;
+        public static event Action<Rect,bool,int,string> ButtonObserved;
+        static int buttonOrdinal;readonly int previousOrdinal;
         public static Vector2 LogicalSize(int pixelWidth,int pixelHeight)
         {
             if(pixelWidth<=0 || pixelHeight<=0)throw new ArgumentOutOfRangeException();
@@ -18,6 +20,7 @@ namespace NoSpark.StageA
         }
         public ReadableUI()
         {
+            previousOrdinal=buttonOrdinal;buttonOrdinal=0;
             matrix=GUI.matrix;previous=GUI.skin;
             var size=LogicalSize(Screen.width,Screen.height);Width=size.x;Height=size.y;float scale=Screen.width/Width;
             GUI.matrix=Matrix4x4.Scale(new Vector3(scale,scale,1));
@@ -36,8 +39,17 @@ namespace NoSpark.StageA
             GUI.skin=cachedSkin;
         }
         public static void Backdrop(Rect r) {Color c=GUI.color;GUI.color=new Color(.025f,.04f,.055f,.99f);GUI.DrawTexture(r,Texture2D.whiteTexture);GUI.color=c;}
-        public static bool Button(string label) => GUILayout.Button(label,GUILayout.MinHeight(48));
+        public static bool Button(string label)
+        {
+            int ordinal=buttonOrdinal++;
+            bool clicked=GUILayout.Button(label,GUILayout.MinHeight(48));
+            var listeners=ButtonObserved;
+            if(Event.current.type==EventType.Repaint && listeners!=null)
+                foreach(Delegate listener in listeners.GetInvocationList())
+                    try{((Action<Rect,bool,int,string>)listener)(GUILayoutUtility.GetLastRect(),GUI.enabled,ordinal,GUI.GetNameOfFocusedControl());}catch(Exception){ }
+            return clicked;
+        }
         public static void Title(string label) {var s=new GUIStyle(GUI.skin.label){fontSize=Mathf.RoundToInt(27*TextScale),fontStyle=FontStyle.Bold};GUILayout.Label(label,s);}
-        public void Dispose(){GUI.matrix=matrix;GUI.skin=previous;}
+        public void Dispose(){buttonOrdinal=previousOrdinal;GUI.matrix=matrix;GUI.skin=previous;}
     }
 }

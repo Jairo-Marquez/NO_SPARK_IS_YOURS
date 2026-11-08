@@ -166,18 +166,18 @@ namespace NoSpark.Operation
         public bool UseStore(OperationSaveStore replacementStore)
         {if(!hub || replacementStore==null)return false;store=replacementStore;Save=store.Read(out _);loadError=false;restorationNotice=null;return true;}
         public void StartOperation(){TryStartOperation();}
-        public bool TryStartOperation(bool beginExploration=false)=>Start(CampaignOperation.Foundry,beginExploration,default);
-        public bool TryStartHeart()=>HeartAvailable && Start(CampaignOperation.Heart,false,default);
-        public bool TryStartVivero()=>ViveroAvailable && Start(CampaignOperation.Vivero,false,default);
-        public bool TryStartArchive()=>ArchiveAvailable && Start(CampaignOperation.Archive,false,default);
+        public bool TryStartOperation(bool beginExploration=false)=>BeginOperation(CampaignOperation.Foundry,beginExploration,default);
+        public bool TryStartHeart()=>HeartAvailable && BeginOperation(CampaignOperation.Heart,false,default);
+        public bool TryStartVivero()=>ViveroAvailable && BeginOperation(CampaignOperation.Vivero,false,default);
+        public bool TryStartArchive()=>ArchiveAvailable && BeginOperation(CampaignOperation.Archive,false,default);
         public bool TryStartReservoir()=>TryStartReservoir(0);
         public bool TryStartReservoir(int plan)
         {
             if(!ReservoirAvailable)return false;
             var route=HasLivingContent?new LivingRoute{plan=plan,seed=UnityEngine.Random.Range(1,int.MaxValue)}:default;
-            return route.Valid && Start(CampaignOperation.Reservoir,false,route);
+            return route.Valid && BeginOperation(CampaignOperation.Reservoir,false,route);
         }
-        bool Start(CampaignOperation operation,bool beginExploration,LivingRoute route)
+        bool BeginOperation(CampaignOperation operation,bool beginExploration,LivingRoute route)
         {
             if(loadError || !hub || beginExploration && !H08Enabled)return false;
             if(RequireReplacementConfirmation && Save.run!=null && !ReferenceEquals(Save.run,authorizedReplacement))
