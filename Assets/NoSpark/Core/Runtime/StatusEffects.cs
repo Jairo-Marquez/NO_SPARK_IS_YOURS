@@ -11,6 +11,9 @@ namespace NoSpark.StageA
         public bool EnvironmentalFrost;
         public bool BridgeActive { get; set; }
         public float Slow => BridgeActive ? .30f : (FrostRemaining > 0 || EnvironmentalFrost) ? .25f : ResinRemaining > 0 ? .15f : 0;
+        internal void RestoreTimers(float frost, float resin) { FrostRemaining = frost; ResinRemaining = resin; }
+        public void ConsumeFrost() => FrostRemaining = 0;
+        public void ConsumeResin() => ResinRemaining = 0;
         public void Frost() { FrostRemaining = 2; }
         public void Resin() { ResinRemaining = 4; }
         public void Tick(float dt)
@@ -32,6 +35,12 @@ namespace NoSpark.StageA
         {
             if (!reactions.TryGetValue(execution, out var set)) { set = new HashSet<int>(); reactions.Add(execution, set); }
             set.Add(target);
+        }
+        internal long[] CaptureNeedles() => new List<long>(needles).ToArray();
+        internal void RestoreNeedles(long[] executionIds)
+        {
+            Clear();
+            foreach (long id in executionIds) needles.Add(id);
         }
         public void Clear() { needles.Clear(); reactions.Clear(); }
     }

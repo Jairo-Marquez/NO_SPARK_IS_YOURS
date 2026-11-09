@@ -28,6 +28,7 @@ namespace NoSpark.Core
         public virtual bool CanResolveCombat(StageASession session)=>true;
         public virtual string CombatNotice(StageASession session) =>
             "VIVERO · " + session.RoomName + ". Despeja el encuentro; E en la salida continúa.";
+        public virtual bool AllowsArcCheckpoint => false;
         public virtual bool AllowsResinLaw => false;
         public virtual bool ExtendedLaws => false;
         public virtual string WorkshopName => "Vivero · Taller seguro";

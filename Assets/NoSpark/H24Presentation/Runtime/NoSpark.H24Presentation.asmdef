@@ -1,0 +1,15 @@
+{
+  "name": "NoSpark.H24Presentation",
+  "references": [
+    "NoSpark.Core",
+    "NoSpark.Operation",
+    "NoSpark.H21Gameplay",
+    "NoSpark.H21Presentation",
+    "NoSpark.H21Presentation.Integration",
+    "NoSpark.H21Audio.Integration",
+    "NoSpark.H18Audio",
+    "NoSpark.H22Presentation",
+    "NoSpark.H23Presentation"
+  ],
+  "autoReferenced": true
+}

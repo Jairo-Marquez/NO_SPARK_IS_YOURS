@@ -1,0 +1,16 @@
+{
+  "version": 1,
+  "status": "BLOQUEADO_HOST_PUBLICO",
+  "source": "NoSpark.H21Audio.H21CueAssets.Resolve",
+  "no_new_wav": true,
+  "new_cue_ids": [],
+  "reuse_only_if_actual_event_matches": [
+    "h21.research.clue",
+    "h21.research.chamber",
+    "h21.contract.progress",
+    "h21.contract.complete",
+    "h21.protocol.select",
+    "h21.ui.save_error"
+  ],
+  "notes": "No emitir cues a partir de contadores o GetSnapshot. No mapear un progreso a restauración. No se crean fuentes ni mixer."
+}

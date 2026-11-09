@@ -1,0 +1,10 @@
+{
+  "name": "NoSpark.H21Presentation.Integration",
+  "references": [
+    "NoSpark.H21Gameplay",
+    "NoSpark.H21Presentation",
+    "NoSpark.H21Audio",
+    "NoSpark.Core"
+  ],
+  "autoReferenced": true
+}

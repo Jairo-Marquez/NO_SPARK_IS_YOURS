@@ -33,12 +33,12 @@ namespace NoSpark.StageA
             for (int i = 0; i < count; i++)
             {
                 Collider2D c = hits[i].collider;
-                bool valid = c.GetComponent<SolidWall>();
-                var device=c.GetComponent<EnvironmentalDevice>();if(device && device.Enabled)valid=true;
+                bool valid = c.GetComponent<SolidWall>() || session.CanAbsorb(c.GetComponent<ReactionShield>());
+                var device=c.GetComponent<EnvironmentalDevice>();if(device && device.Enabled && hit.CanCharge)valid=true;
                 var node = c.GetComponent<ConductorNode>();
-                if (node && node.Pair.Enabled) valid = true;
+                if (node && node.Pair.Enabled && hit.CanCharge) valid = true;
                 var valve = c.GetComponent<ResinValve>();
-                if (valve && valve.Enabled) valid = true;
+                if (valve && valve.Enabled && hit.CanCharge) valid = true;
                 var enemy = c.GetComponent<EnemyActor>();
                 if (enemy && enemy.Alive && hit.Faction == Team.Player) valid = true;
                 if (c.GetComponent<PlayerActor>() && hit.Faction == Team.Enemy) valid = true;
@@ -51,14 +51,17 @@ namespace NoSpark.StageA
         {
             if (!Active) return;
             float distance = Mathf.Min(speed * dt, remaining);
-            transform.position = (Vector2)transform.position + direction * distance; remaining -= distance;
+            Vector2 from=transform.position,to=from+direction*distance;
+            foreach(var plate in session.EchoPlates)plate.Observe(from,to,direction,speed,remaining,hit);
+            transform.position=to;remaining-=distance;
             if (remaining <= .00001f) Despawn();
         }
         public void ResolveContact(Collider2D collision)
         {
+            if (session.TryAbsorb(collision.GetComponent<ReactionShield>())) { Despawn(); return; }
             var device=collision.GetComponent<EnvironmentalDevice>();if(device)device.Receive(hit);
             var enemy = collision.GetComponent<EnemyActor>();
-            if (enemy) session.ResolveHit(enemy, hit);
+            if (enemy) session.ResolveHit(enemy,new HitInfo(hit.Execution,hit.Faction,hit.Source,hit.Damage,hit.Effect,hit.ChannelIndex,hit.Shape,hit.DonatedDevice,(Vector2)transform.position-direction*.1f));
             var player = collision.GetComponent<PlayerActor>();
             if (player) player.Hit(hit);
             var node = collision.GetComponent<ConductorNode>();
@@ -70,6 +73,14 @@ namespace NoSpark.StageA
             Despawn();
             session.OriginalNeedleContact(original);
         }
+        internal ArcShotCheckpoint CaptureArcState() => new ArcShotCheckpoint
+        {
+            position = transform.position, direction = direction, origin = hit.Origin, speed = speed,
+            remaining = remaining, damage = hit.Damage, execution = hit.Execution, team = (int)hit.Faction,
+            source = (int)hit.Source, effect = (int)hit.Effect, channel = hit.ChannelIndex, shape = (int)hit.Shape,
+            donated = hit.DonatedDevice, hasOrigin = hit.HasOrigin
+        };
+
         public void Despawn() { Active = false; gameObject.SetActive(false); }
     }
 }

@@ -7,6 +7,77 @@ using NoSpark.ViveroBeta;
 using UnityEngine;
 namespace NoSpark.Operation
 {
+    // Additional data in the same profile and writer, never a parallel store.
+    public static class H21Ids
+    {
+        public const string Vivero="research.vivero.01",Foundry="research.fundicion.01",Reservoir="research.embalse.01",Archive="research.archivo.01";
+        public const string Circuit="contract.circuito_publico",Furnace="contract.horno_abierto",Winter="contract.paso_invierno",Return="contract.mensaje_retorno";
+        public const string Guard="protocol.guardia",Precision="protocol.precision",Cross="protocol.cruce",Repair="protocol.reparacion",Resonance="protocol.resonancia";
+        public const string Vivero2="research.vivero.02",Foundry2="research.fundicion.02",Reservoir2="research.embalse.02",Archive2="research.archivo.02";
+        public const string Reserve="contract.reserva_minima",Rhythms="contract.dos_ritmos",Custodian="contract.guardiana_taller",Routes="contract.rutas_cruzadas";
+        public const string Seed="contract.semilla_viajera",Echo="contract.eco_prestado",Common="contract.piezas_comunes",City="contract.ciudad_responde";
+        public static bool Research(string id)=>id==Vivero || id==Foundry || id==Reservoir || id==Archive || id==Vivero2 || id==Foundry2 || id==Reservoir2 || id==Archive2;
+        public static bool Contract(string id)=>id==Circuit || id==Furnace || id==Winter || id==Return || id==Reserve || id==Rhythms || id==Custodian || id==Routes || id==Seed || id==Echo || id==Common || id==City;
+        public static bool Protocol(string id)=>id==Guard || id==Precision || id==Cross || id==Repair || id==Resonance;
+        public static bool Activity(string id)=>Research(id) || Contract(id);
+        public static bool Supported(string id)=>Research(id) || id==Circuit || id==Furnace || id==Winter || id==Return || id==Rhythms || id==Seed || Advanced(id);
+        public static bool Advanced(string id) => id == Reserve || id == Custodian || id == Routes ||
+            id == Echo || id == Common || id == City;
+        public static string AdvancedTitle(string id)
+        {
+            switch (id)
+            {
+                case Reserve: return "Reserva mínima";
+                case Custodian: return "Guardiana del taller";
+                case Routes: return "Rutas cruzadas";
+                case Echo: return "Eco prestado";
+                case Common: return "Piezas comunes";
+                case City: return "La ciudad responde";
+                default: return "";
+            }
+        }
+        public static int Rooms(string id)=>Research(id) || id==Custodian?3:Advanced(id)?16:2;
+        public static int Required(string id)=>id==Furnace || id==Echo?4:id==Winter || id==Rhythms || id==Reserve || id==Common || id==City || id==Routes?2:id==Circuit || id==Return || id==Seed || id==Custodian?3:1;
+        public static EffectKind Law(string id)=>id==Vivero || id==Circuit?EffectKind.Chispa:id==Foundry || id==Foundry2 || id==Furnace?EffectKind.Brasa:id==Reservoir || id==Reservoir2?EffectKind.Resina:id==Archive || id==Archive2?EffectKind.Eco:id==Vivero2?EffectKind.Impulso:EffectKind.Neutro;
+        public static TriggerKind TriggerA(string id)=>id==Winter?TriggerKind.Paso:id==Rhythms?TriggerKind.Ritmo:TriggerKind.Manual;
+        public static TriggerKind TriggerB(string id)=>id==Winter || id==Rhythms?TriggerKind.Manual:TriggerKind.Paso;
+        public static ShapeKind ShapeA(string id)=>id==Return?ShapeKind.Retorno:id==Seed?ShapeKind.Semilla:ShapeKind.Dardo;
+        public static EffectKind EffectA(string id)=>id==Winter?EffectKind.Escarcha:Law(id);
+        public static EffectKind EffectB(string id)=>id==Winter?EffectKind.Chispa:EffectKind.Escarcha;
+    }
+
+    [Serializable] public sealed class H21ProfileData
+    {
+        public int version,clueMask;
+        public string[] completed=Array.Empty<string>();
+        public bool Has(string id)=>Array.IndexOf(completed??Array.Empty<string>(),id)>=0;
+        public bool Valid()
+        {
+            if(version<0 || version>2 || clueMask<0 || clueMask>15 || completed==null || completed.Length>20 || version==0 && (clueMask!=0 || completed.Length!=0))return false;
+            var unique=new System.Collections.Generic.HashSet<string>();
+            foreach(string id in completed)if(!H21Ids.Activity(id) || !unique.Add(id))return false;return true;
+        }
+    }
+    [Serializable] public sealed class H21Attempt
+    {
+        public string id,key;public int progress;public SessionCheckpoint checkpoint;
+        public bool Valid()
+        {
+            if(!H21Ids.Supported(id) || H21Ids.Advanced(id) || !Guid.TryParseExact(key,"N",out _) || checkpoint==null || !checkpoint.Validate(H21Ids.Rooms(id), id==H21Ids.Circuit) || progress<0 || progress>H21Ids.Required(id))return false;
+            var phase=(TrialPhase)checkpoint.phase;int room=checkpoint.room,rooms=H21Ids.Rooms(id);
+            var law=H21Ids.Law(id);var a=checkpoint.channels[0];var b=checkpoint.channels[1];
+            if(a.trigger!=(int)H21Ids.TriggerA(id) || a.shape!=(int)H21Ids.ShapeA(id) || a.effect!=(int)H21Ids.EffectA(id) ||
+                b.trigger!=(int)H21Ids.TriggerB(id) || b.shape!=(int)ShapeKind.Halo || b.effect!=(int)H21Ids.EffectB(id))return false;
+            if(phase==TrialPhase.Entry?checkpoint.law!=0:checkpoint.law!=(int)law)return false;
+            if(phase==TrialPhase.Entry && room!=0 || phase==TrialPhase.Workshop && room!=rooms-2)return false;
+            if(phase==TrialPhase.Cleared && room==rooms-1 && progress!=H21Ids.Required(id))return false;
+            if(H21Ids.Research(id))return room==2 || progress==0;
+            if(id==H21Ids.Furnace)return progress==(phase==TrialPhase.Entry?0:room==0?2:4);
+            if(id==H21Ids.Winter || id==H21Ids.Rhythms)return progress==(phase==TrialPhase.Entry?0:room+1);
+            if(id==H21Ids.Return || id==H21Ids.Seed)return room==rooms-1 || progress==0;
+            return true;
+        }
+    }
     public enum EndingChoice { None=0, Circulation=1, Conservation=2 }
     [Serializable] public class CampaignProfile
     {
@@ -14,6 +85,8 @@ namespace NoSpark.Operation
         public bool firstRescue,foundryRestored,tutorialSeen;
         public bool reservoirRestored,archiveRestored,viveroRestored;
         public bool quietudDefeated;public EndingChoice ending;
+        public H21ProfileData h21=new H21ProfileData();
+        public bool H21Completed(string id)=>id==H21Ids.Vivero && viveroResearch || id==H21Ids.Foundry && foundryResearch || h21!=null && h21.Has(id);
         public bool HeartReady=>foundryRestored && reservoirRestored && archiveRestored && viveroRestored;
         public bool viveroClue,foundryClue,viveroResearch,foundryResearch;
         // 0: legacy profile; 1: additive World narrative fields.
@@ -78,15 +151,22 @@ namespace NoSpark.Operation
             phase==TrialPhase.Cleared && access && !offerPending && (channel==WaterRoute.North || channel==WaterRoute.South);
     }
 
-    // The itinerary is fixed before departure; positions 8..11 are standard rooms, 12 is the guardian.
+    // Keep the four-room legacy itineraries readable. New campaign departures use all seven templates.
     [Serializable] public struct LivingRoute
     {
         static readonly int[][] Plans={new[]{0,2,4,5},new[]{1,3,4,6},new[]{0,1,5,6}};
+        static readonly int[][] FullPlans =
+        {
+            new[]{0,2,4,5,1,3,6}, new[]{1,3,4,6,0,2,5}, new[]{0,1,5,6,2,3,4}
+        };
         public const int BossRoom=12;
-        public int seed, plan, roomMask;
+        public int seed, plan, roomMask, version;
+        public bool Full => version == 1;
+        public int GuardianRoom => Full ? 15 : BossRoom;
         public bool Active => seed>0;
-        public bool Valid => seed==0?plan==0 && roomMask==0:seed>0 && plan>=0 && plan<Plans.Length && roomMask>=0 && roomMask<=7;
-        public int TemplateAt(int slot) => Plans[plan][slot];
+        public bool Valid => seed==0?plan==0 && roomMask==0 && version==0:
+            seed>0 && plan>=0 && plan<Plans.Length && roomMask>=0 && roomMask<=7 && version>=0 && version<=1;
+        public int TemplateAt(int slot) => (Full ? FullPlans : Plans)[plan][slot];
         public bool Mirrored(int template)
         {
             uint n=unchecked((uint)seed*0x9e3779b9u+(uint)(template+1)*0x85ebca6bu);
@@ -108,10 +188,11 @@ namespace NoSpark.Operation
         public bool PaidIsValid(int room,TrialPhase phase,int[] paid)
         {
             if(room<8)return true;
-            int count=phase==TrialPhase.Entry?0:Math.Min(room-7,4)+(room==BossRoom?1:0);
+            int mainCount=GuardianRoom-8;
+            int count=phase==TrialPhase.Entry?0:Math.Min(room-7,mainCount)+(room==GuardianRoom?1:0);
             if(paid.Length!=count)return false;
             for(int i=0;i<count;i++)
-                if(Array.IndexOf(paid,i==4?7:i)<0)return false;
+                if(Array.IndexOf(paid,i==mainCount?7:i)<0)return false;
             return true;
         }
     }
@@ -123,23 +204,45 @@ namespace NoSpark.Operation
         internal static bool IsLivingShape(PieceSnapshot p) =>
             p!=null && p.role==(int)PieceRole.Shape && AbilityCatalog.IsLivingShape(p.value);
 
-        internal static bool TryRestore(BetaSnapshot snapshot,bool allowed,out BetaState state)
+        internal static bool IsEcho(PieceSnapshot piece) =>
+            piece != null && piece.role == (int)PieceRole.Effect && piece.value == (int)EffectKind.Eco;
+
+        internal static bool ContainsEcho(BetaSnapshot snapshot) =>
+            snapshot?.equipped != null && Array.Exists(snapshot.equipped, IsEcho) ||
+            snapshot?.reserve != null && Array.Exists(snapshot.reserve, IsEcho);
+
+        internal static bool TryRestore(BetaSnapshot snapshot, bool shapes, out BetaState state, bool echo = false)
         {
-            state=null;
-            if(snapshot?.equipped==null || snapshot.reserve==null)return false;
-            bool extended=Array.Exists(snapshot.equipped,IsLivingShape) || Array.Exists(snapshot.reserve,IsLivingShape);
-            if(!extended)return BetaState.TryRestore(snapshot,out state);
-            if(!allowed)return false;
-            var copy=JsonUtility.FromJson<BetaSnapshot>(JsonUtility.ToJson(snapshot));
-            foreach(var p in copy.equipped)if(IsLivingShape(p)){if(!p.real)return false;p.value=0;}
-            foreach(var p in copy.reserve)if(IsLivingShape(p)){if(!p.real)return false;p.value=0;}
-            if(!BetaState.TryRestore(copy,out state))return false;
-            for(int i=0;i<snapshot.equipped.Length;i++)
-                if(IsLivingShape(snapshot.equipped[i]))
-                    state.Equipped[i]=new BuildPiece(PieceRole.Shape,snapshot.equipped[i].value);
-            for(int i=0;i<snapshot.reserve.Length;i++)
-                if(IsLivingShape(snapshot.reserve[i]))
-                    state.Reserve[i]=new BuildPiece(PieceRole.Shape,snapshot.reserve[i].value);
+            state = null;
+            if (snapshot?.equipped == null || snapshot.reserve == null) return false;
+            bool hasShapes = Array.Exists(snapshot.equipped, IsLivingShape) || Array.Exists(snapshot.reserve, IsLivingShape);
+            bool hasEcho = ContainsEcho(snapshot);
+            if (hasShapes && !shapes || hasEcho && !echo) return false;
+            if (!hasShapes && !hasEcho) return BetaState.TryRestore(snapshot, out state);
+
+            var copy = JsonUtility.FromJson<BetaSnapshot>(JsonUtility.ToJson(snapshot));
+            if (!Normalize(copy.equipped) || !Normalize(copy.reserve) || !BetaState.TryRestore(copy, out state)) return false;
+            for (int i = 0; i < snapshot.equipped.Length; i++)
+            {
+                var piece = snapshot.equipped[i];
+                if (IsLivingShape(piece) || IsEcho(piece)) state.Equipped[i] = new BuildPiece((PieceRole)piece.role, piece.value);
+            }
+            for (int i = 0; i < snapshot.reserve.Length; i++)
+            {
+                var piece = snapshot.reserve[i];
+                if (IsLivingShape(piece) || IsEcho(piece)) state.Reserve[i] = new BuildPiece((PieceRole)piece.role, piece.value);
+            }
+            return true;
+        }
+
+        static bool Normalize(PieceSnapshot[] pieces)
+        {
+            foreach (var piece in pieces)
+            {
+                if (!IsLivingShape(piece) && !IsEcho(piece)) continue;
+                if (!piece.real) return false;
+                piece.value = 0;
+            }
             return true;
         }
     }
@@ -232,17 +335,34 @@ namespace NoSpark.Operation
         public FoundryApproach foundryApproach;
         public CampaignOperation operation;public ReservoirProgress reservoir;public LivingRoute livingRoute;public ArchiveProgress archive;public ViveroProgress vivero;
         public BetaSnapshot refundBefore;public string refundAfter;public bool[] restoration=new bool[3];
+        public string h21Protocol;public int h21Cures;
+        public string contractId;public int contractProof;
     }
     [Serializable] public class OperationSave
     {
         public int schema=1;public CampaignProfile profile=new CampaignProfile();public RunSave run;
+        public H21Attempt h21Attempt;
         public float textScale=1,damageHelp=1,enemyTempo=1;public bool reduceFlashes=true;
         public bool Validate()
         {
             if(schema!=1 || profile==null || string.IsNullOrEmpty(profile.id) || !profile.CanUse(profile.shell) || !Allowed(damageHelp,new[]{1f,.75f,.5f,.25f}) || !Allowed(enemyTempo,new[]{1f,.9f,.8f}) || textScale<1 || textScale>1.5f)return false;
             if((profile.reservoirRestored || profile.archiveRestored) && !profile.foundryRestored)return false;
             if(!Enum.IsDefined(typeof(EndingChoice),profile.ending) || profile.quietudDefeated && !profile.HeartReady || profile.ending!=EndingChoice.None && !profile.quietudDefeated)return false;
+            if(profile.h21==null || !profile.h21.Valid() || h21Attempt!=null && (profile.h21.version<1 || !h21Attempt.Valid()))return false;
             if(run==null)return true;
+            if(string.IsNullOrEmpty(run.h21Protocol)){if(run.h21Cures!=0)return false;}
+            else if(!H21Ids.Protocol(run.h21Protocol) || profile.h21.version<1 || !profile.quietudDefeated || run.operation!=CampaignOperation.Foundry || run.h21Cures<0 || run.h21Cures>1)return false;
+            if(!string.IsNullOrEmpty(run.h21Protocol) && (h21Attempt!=null || run.h21Protocol!=H21Ids.Precision && run.h21Cures!=0))return false;
+            if (!string.IsNullOrEmpty(run.contractId))
+            {
+                if (profile.h21.version != 2 || !profile.archiveRestored || h21Attempt != null ||
+                    !string.IsNullOrEmpty(run.h21Protocol) || !ValidateContract()) return false;
+                if (run.contractId == H21Ids.Custodian) return true;
+            }
+            else if (run.contractProof != 0) return false;
+            if (!profile.archiveRestored && (CampaignInventory.ContainsEcho(run.economy) ||
+                run.session?.channels != null && Array.Exists(run.session.channels, c => c != null && c.effect == (int)EffectKind.Eco)))
+                return false;
             if(run.operation==CampaignOperation.Heart)return ValidateHeartRun();
             bool reservoir=run.operation==CampaignOperation.Reservoir;
             bool archive=run.operation==CampaignOperation.Archive;
@@ -256,9 +376,9 @@ namespace NoSpark.Operation
             if(!run.livingRoute.Valid || run.livingRoute.Active && !reservoir)return false;
             bool living=run.livingRoute.Active;
             bool newShapes=(living || archive || vivero) && profile.reservoirRestored && run.session!=null && run.session.room>=8;
-            int rooms=living?13:reservoir?9:16;
-            if(string.IsNullOrEmpty(run.id) || run.shell<0 || run.shell>3 || !profile.CanUse(run.shell) || run.session==null || !run.session.Validate(rooms) || run.restoration==null || run.restoration.Length!=3 || !CampaignInventory.TryRestore(run.economy,newShapes,out var state) || state.Ended)return false;
-            var progress=new NoSpark.Core.JourneyProgress(rooms,3,reservoir?Array.Empty<int>():new[]{11},new[]{8});
+            int rooms=living?run.livingRoute.GuardianRoom+1:reservoir?9:16;
+            if(string.IsNullOrEmpty(run.id) || run.shell<0 || run.shell>3 || !profile.CanUse(run.shell) || run.session==null || !run.session.Validate(rooms) || run.restoration==null || run.restoration.Length!=3 || !CampaignInventory.TryRestore(run.economy,newShapes,out var state,profile.archiveRestored) || state.Ended)return false;
+            var progress=new NoSpark.Core.JourneyProgress(rooms,3,reservoir && !run.livingRoute.Full?Array.Empty<int>():new[]{11},new[]{8});
             if(!progress.Restore(run.session.room,(TrialPhase)run.session.phase))return false;
             if(run.h08Version<0 || run.h08Version>1 || run.h08Exploration!=(run.h08Version==1))return false;
             if(run.h08Exploration && (run.session.phase!=(int)TrialPhase.Entry || (run.session.room!=0 && run.session.room!=8)))return false;
@@ -276,9 +396,10 @@ namespace NoSpark.Operation
             if(!newShapes && Array.Exists(run.session.channels,c=>AbilityCatalog.IsLivingShape(c.shape)))return false;
             if(!profile.viveroRestored && (run.session.law==5 || Array.Exists(run.session.channels,c=>c.trigger==4 || c.shape==6 || c.effect==5)))return false;
             var phase=(TrialPhase)run.session.phase;
-            bool standardClear=living && run.session.room>=8 && run.session.room<LivingRoute.BossRoom && phase==TrialPhase.Cleared;
+            bool standardClear=living && run.session.room>=8 && run.session.room<run.livingRoute.GuardianRoom &&
+                (phase==TrialPhase.Cleared || run.livingRoute.Full && phase==TrialPhase.Workshop);
             if(living && (standardClear!=(run.livingRoute.roomMask!=0) || standardClear && !run.livingRoute.CompletedMaskValid(run.session.room) || !run.livingRoute.PaidIsValid(run.session.room,phase,run.economy.paid) ||
-                run.session.room>8 && !run.reservoir.access || run.session.room!=LivingRoute.BossRoom && run.reservoir.channel!=WaterRoute.None ||
+                run.session.room>8 && !run.reservoir.access || run.session.room!=run.livingRoute.GuardianRoom && run.reservoir.channel!=WaterRoute.None ||
                 run.reservoir.channel!=WaterRoute.None && state.OfferPending))return false;
             int hydraulicRoom=living && run.session.room>=8?8:run.session.room;
             if(reservoir && (run.h08Exploration || run.foundryApproach!=FoundryApproach.Unset ||
@@ -288,16 +409,56 @@ namespace NoSpark.Operation
                 Array.Exists(run.restoration,v=>v) || !run.archive.Validate(run.session.room,phase,run.economy)))return false;
             if(!living && reservoir && run.session.room==ReservoirProgress.ArenaRoom && run.session.phase==(int)TrialPhase.Cleared &&
                 (run.economy.paid.Length!=1 || run.reservoir.channel!=WaterRoute.None && state.OfferPending))return false;
-            int room=living && run.session.room>=8?(run.session.room==LivingRoute.BossRoom?7:run.session.room-8):
+            int room=living && run.session.room>=8?(run.session.room==run.livingRoute.GuardianRoom?7:run.session.room-8):
                 reservoir && run.session.room==ReservoirProgress.ArenaRoom?7:run.session.room%8;
             if((run.session.phase==(int)TrialPhase.Cleared || run.session.phase==(int)TrialPhase.Workshop) && Array.IndexOf(run.economy.paid,room)<0)return false;
             if(run.session.phase==(int)TrialPhase.Entry && run.economy.paid.Length!=0)return false;
             return true;
         }
+        bool ValidateContract()
+        {
+            string id = run.contractId;
+            if (!H21Ids.Advanced(id) || run.session == null || run.economy == null ||
+                run.operation != (id == H21Ids.Echo ? CampaignOperation.Archive : CampaignOperation.Foundry) ||
+                run.h08Exploration || run.h08Version != 0 || run.foundryApproach != FoundryApproach.Unset ||
+                !run.reservoir.Empty || run.vivero.depotReleased || !run.livingRoute.Valid || run.livingRoute.Active ||
+                run.restoration == null || run.restoration.Length != 3 || Array.Exists(run.restoration, value => value) ||
+                string.IsNullOrEmpty(run.id)) return false;
+            int room = run.session.room;
+            var phase = (TrialPhase)run.session.phase;
+            if (id == H21Ids.Custodian)
+            {
+                if (run.shell != 2 || run.session.maximum != 120 || !run.archive.Empty ||
+                    !run.session.Validate(3) || !CampaignInventory.TryRestore(run.economy, false, out var state, profile.archiveRestored) ||
+                    state.Ended || !new NoSpark.Core.JourneyProgress(3, 1).Restore(room, phase)) return false;
+                int roomsCleared = phase == TrialPhase.Entry ? 0 : room + 1;
+                if (run.contractProof != (1 << roomsCleared) - 1 || run.economy.paid.Length != roomsCleared ||
+                    state.AtWorkshop != (phase == TrialPhase.Workshop) || room == 2 && !state.HealUsed) return false;
+                for (int i = 0; i < roomsCleared; i++)
+                    if (Array.IndexOf(run.economy.paid, OperationDirector.CustodianSlot(i)) < 0) return false;
+                return true;
+            }
+            if (run.shell != 0 || !run.session.Validate(16)) return false;
+            if (id == H21Ids.Reserve && (run.economy.reserve == null || run.economy.reserve.Length > 2)) return false;
+            if (id == H21Ids.Common && (run.economy.relics == null || Array.Exists(run.economy.relics, value => value >= 0))) return false;
+            if (id == H21Ids.Echo)
+            {
+                int expected = room < 8 || phase == TrialPhase.Entry ? 0 : room == 8 ? 3 : room < 15 ? 7 : 15;
+                return run.contractProof == expected && (room < 8 || phase == TrialPhase.Entry ||
+                    run.session.law == (int)EffectKind.Eco);
+            }
+            if (id == H21Ids.City && phase != TrialPhase.Entry &&
+                run.session.law != (int)(room < 8 ? EffectKind.Chispa : EffectKind.Escarcha)) return false;
+            int expectedMask = id == H21Ids.Routes
+                ? (phase == TrialPhase.Entry ? (room == 0 ? 0 : 1) : room < 8 ? 1 : 3)
+                : (room < 7 ? 0 : room < 15 ? 1 : 3);
+            return run.contractProof == expectedMask;
+        }
+
         bool ValidateHeartRun()
         {
             if(!profile.HeartReady || string.IsNullOrEmpty(run.id) || !profile.CanUse(run.shell) || run.session==null || !run.session.Validate(20) ||
-                run.economy==null || !run.economy.viveroUnlocked || !run.economy.foundryUnlocked || !CampaignInventory.TryRestore(run.economy,true,out var state) || state.Ended ||
+                run.economy==null || !run.economy.viveroUnlocked || !run.economy.foundryUnlocked || !CampaignInventory.TryRestore(run.economy,true,out var state,profile.archiveRestored) || state.Ended ||
                 run.h08Exploration || run.h08Version!=0 || run.foundryApproach!=FoundryApproach.Unset || !run.reservoir.Empty || !run.archive.Empty || run.vivero.depotReleased ||
                 !run.livingRoute.Valid || run.livingRoute.Active || run.restoration==null || run.restoration.Length!=3 || Array.Exists(run.restoration,v=>v))return false;
             var phase=(TrialPhase)run.session.phase;int room=run.session.room;
@@ -321,7 +482,7 @@ namespace NoSpark.Operation
     [Serializable] class SaveEnvelope {public int schema;public string payload,sha256;}
     [Serializable] class SaveDocument
     {
-        public int modelSchema;public string profileJson,runJson;
+        public int modelSchema;public string profileJson,runJson,h21Json;
         public float textScale,damageHelp,enemyTempo;public bool reduceFlashes;
     }
     [Serializable] class RunDocument
@@ -331,6 +492,8 @@ namespace NoSpark.Operation
         public FoundryApproach foundryApproach;
         public CampaignOperation operation;public ReservoirProgress reservoir;public LivingRoute livingRoute;public ArchiveProgress archive;public ViveroProgress vivero;
         public string refundBeforeJson,refundAfter;public bool[] restoration;
+        public string h21Protocol;public int h21Cures;
+        public string contractId;public int contractProof;
     }
     public sealed class OperationSaveStore
     {
@@ -361,10 +524,10 @@ namespace NoSpark.Operation
             {
                 var r=save.run;
                 runJson=JsonUtility.ToJson(new RunDocument{id=r.id,shell=r.shell,session=r.session,economy=r.economy,
-                    restoration=r.restoration,h08Exploration=r.h08Exploration,h08Version=r.h08Version,foundryApproach=r.foundryApproach,operation=r.operation,reservoir=r.reservoir,livingRoute=r.livingRoute,archive=r.archive,vivero=r.vivero,refundBeforeJson=r.refundBefore==null?"":JsonUtility.ToJson(r.refundBefore),refundAfter=r.refundAfter??""});
+                    restoration=r.restoration,h08Exploration=r.h08Exploration,h08Version=r.h08Version,foundryApproach=r.foundryApproach,operation=r.operation,reservoir=r.reservoir,livingRoute=r.livingRoute,archive=r.archive,vivero=r.vivero,refundBeforeJson=r.refundBefore==null?"":JsonUtility.ToJson(r.refundBefore),refundAfter=r.refundAfter??"",h21Protocol=r.h21Protocol??"",h21Cures=r.h21Cures,contractId=r.contractId??"",contractProof=r.contractProof});
             }
             var disk=new SaveDocument{modelSchema=save.schema,profileJson=JsonUtility.ToJson(save.profile),runJson=runJson,
-                textScale=save.textScale,damageHelp=save.damageHelp,enemyTempo=save.enemyTempo,reduceFlashes=save.reduceFlashes};
+                textScale=save.textScale,damageHelp=save.damageHelp,enemyTempo=save.enemyTempo,reduceFlashes=save.reduceFlashes,h21Json=save.h21Attempt==null?"":JsonUtility.ToJson(save.h21Attempt)};
             string payload=JsonUtility.ToJson(disk);
             string result=JsonUtility.ToJson(new SaveEnvelope{schema=DiskVersion(save),payload=payload,sha256=Hash(payload)});
             Decode(result); // Verify the actual representation, not only the object before serialization.
@@ -372,6 +535,13 @@ namespace NoSpark.Operation
         }
         static int DiskVersion(OperationSave save)
         {
+            if(!string.IsNullOrEmpty(save.h21Attempt?.checkpoint?.arcCombatJson) || save.run?.livingRoute.Full == true || H21Ids.Advanced(save.run?.contractId) || save.run?.h21Protocol == H21Ids.Resonance ||
+                Array.Exists(save.profile.h21.completed, H21Ids.Advanced)) return 10;
+            if (CampaignInventory.ContainsEcho(save.run?.economy) || CampaignInventory.ContainsEcho(save.run?.refundBefore) ||
+                save.run?.session?.channels != null && Array.Exists(save.run.session.channels, c => c.effect == (int)EffectKind.Eco))
+                return 10;
+            if(save.profile.h21.version==2)return 9;
+            if(save.profile.h21.version==1)return 8;
             if(save.profile.quietudDefeated || save.profile.ending!=EndingChoice.None || save.run?.operation==CampaignOperation.Heart)return 7;
             if(save.profile.viveroRestored || save.run?.operation==CampaignOperation.Vivero)return 6;
             if(save.profile.archiveRestored || save.run?.operation==CampaignOperation.Archive)return 5;
@@ -431,8 +601,8 @@ namespace NoSpark.Operation
         {
             var e=Parse<SaveEnvelope>(json);
             if(e==null)throw new InvalidDataException("Sin documento.");
-            if(e.schema>7)throw new NotSupportedException("Versión futura de guardado; no se sobrescribe ni se sustituye por un respaldo antiguo.");
-            if(e.schema!=1 && e.schema!=2 && e.schema!=3 && e.schema!=4 && e.schema!=5 && e.schema!=6 && e.schema!=7)throw new InvalidDataException("Versión de guardado inválida.");
+            if(e.schema>10)throw new NotSupportedException("Versión futura de guardado; no se sobrescribe ni se sustituye por un respaldo antiguo.");
+            if(e.schema!=1 && e.schema!=2 && e.schema!=3 && e.schema!=4 && e.schema!=5 && e.schema!=6 && e.schema!=7 && e.schema!=8 && e.schema!=9 && e.schema!=10)throw new InvalidDataException("Versión de guardado inválida.");
             if(e.payload==null || e.sha256!=Hash(e.payload))throw new InvalidDataException("Checksum de guardado incorrecto.");
             OperationSave save;
             if(e.schema==1)
@@ -458,25 +628,39 @@ namespace NoSpark.Operation
                 if(Member(disk.profileJson,"id")==null)throw new InvalidDataException("Perfil sin identidad explícita.");
                 save=new OperationSave{schema=disk.modelSchema,profile=Parse<CampaignProfile>(disk.profileJson),
                     textScale=disk.textScale,damageHelp=disk.damageHelp,enemyTempo=disk.enemyTempo,reduceFlashes=disk.reduceFlashes,run=null};
+                if(e.schema>=8 && disk.h21Json==null)throw new InvalidDataException("Falta indicador de actividad H21.");
+                if(!string.IsNullOrEmpty(disk.h21Json))save.h21Attempt=Parse<H21Attempt>(disk.h21Json);
                 if(disk.runJson.Length>0)
                 {
                     var r=Parse<RunDocument>(disk.runJson);
                     if(r==null || r.refundBeforeJson==null || r.refundAfter==null)throw new InvalidDataException("Expedición o recibo incompletos.");
                     save.run=new RunSave{id=r.id,shell=r.shell,session=r.session,economy=r.economy,restoration=r.restoration,h08Exploration=r.h08Exploration,h08Version=r.h08Version,foundryApproach=r.foundryApproach,operation=r.operation,reservoir=r.reservoir,livingRoute=r.livingRoute,archive=r.archive,vivero=r.vivero,
-                        refundBefore=r.refundBeforeJson.Length==0?null:Parse<BetaSnapshot>(r.refundBeforeJson),refundAfter=r.refundAfter.Length==0?null:r.refundAfter};
+                        refundBefore=r.refundBeforeJson.Length==0?null:Parse<BetaSnapshot>(r.refundBeforeJson),refundAfter=r.refundAfter.Length==0?null:r.refundAfter,h21Protocol=r.h21Protocol,h21Cures=r.h21Cures,contractId=r.contractId,contractProof=r.contractProof};
                 }
             }
             if(save!=null && save.schema>1)throw new NotSupportedException("Versión interior futura; se conserva la información.");
+            if (save?.run?.livingRoute.version > 1)
+                throw new NotSupportedException("Versión futura del itinerario de Embalse. Se conserva el intento.");
             if(save!=null && save.run!=null && save.run.h08Version>1)throw new NotSupportedException("Versión de exploración futura; se conserva el intento.");
             if(save!=null && save.run!=null && (int)save.run.foundryApproach>2)
                 throw new NotSupportedException("Decisión de Fundición de una versión futura; se conserva el intento.");
             if(save!=null && save.profile!=null && save.profile.worldVersion>1)throw new NotSupportedException("Versión narrativa futura; se conserva el perfil.");
             if(save?.profile!=null && (int)save.profile.ending>2)throw new NotSupportedException("Elección de epílogo de una versión futura; se conserva la partida.");
             if(save!=null && save.run!=null && (int)save.run.operation>4)throw new NotSupportedException("Operación de una versión futura.");
+            if(save?.profile!=null && save.profile.h21==null)save.profile.h21=new H21ProfileData();
+            if(save?.profile?.h21?.version>2)throw new NotSupportedException("Perfil H21 futuro; se conserva el archivo.");
+            if(save?.profile?.h21?.completed!=null && Array.Exists(save.profile.h21.completed,id=>!H21Ids.Activity(id)))throw new NotSupportedException("Identificador H21 desconocido; se conserva el archivo.");
+            if(save?.h21Attempt!=null && !H21Ids.Supported(save.h21Attempt.id))throw new NotSupportedException("Actividad H21 desconocida; se conserva el intento.");
+            if(!string.IsNullOrEmpty(save?.run?.h21Protocol) && !H21Ids.Protocol(save.run.h21Protocol))throw new NotSupportedException("Protocolo futuro; se conserva el intento.");
+            if(!string.IsNullOrEmpty(save?.run?.contractId) && !H21Ids.Advanced(save.run.contractId))
+                throw new NotSupportedException("Contrato futuro. Se conserva el intento.");
+            if(save?.h21Attempt?.checkpoint?.ArcCombat?.version > 1)
+                throw new NotSupportedException("Versión futura de la suspensión de combate. Se conserva el intento.");
+            if(e.schema>=8 && e.schema<=9 && save?.profile?.h21?.version!=(e.schema>=9?2:1))throw new InvalidDataException("Versión de payload H21 inválida.");
             if(save==null || !save.Validate() || e.schema!=1 && e.schema<DiskVersion(save) || e.schema==1 && DiskVersion(save)>=3)
                 throw new InvalidDataException("Estado o versión interior incompatible.");
             if(save.run!=null && ((save.run.refundBefore==null)!=string.IsNullOrEmpty(save.run.refundAfter) ||
-                save.run.refundBefore!=null && !BetaState.TryRestore(save.run.refundBefore,out _)))throw new InvalidDataException("Recibo de taller inválido; no se descarta la expedición.");
+                save.run.refundBefore!=null && !CampaignInventory.TryRestore(save.run.refundBefore,true,out _,save.profile.archiveRestored)))throw new InvalidDataException("Recibo de taller inválido; no se descarta la expedición.");
             return save;
         }
         // Locate a top-level member, skipping quoted strings and nested objects. Never use id==empty

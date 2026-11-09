@@ -32,8 +32,10 @@ namespace NoSpark.Operation
             var brood=s.GetComponent<NoSpark.ViveroAlpha.AlphaDirector>();if(!brood)brood=s.gameObject.AddComponent<NoSpark.ViveroAlpha.AlphaDirector>();brood.Built(s);brood.enabled=false;
             if(!guide)guide=s.gameObject.AddComponent<ResearchGuide>();guide.Bind(s,this,owner,original,index);
         }
+        public static System.Func<StageASession,OperationDirector,int,bool> H21Launch;
         public static void Launch(StageASession existing,OperationDirector owner,int index)
         {
+            if(H21Launch?.Invoke(existing,owner,index)==true)return;
             var original=existing.gameObject;var source=(OperationJourney)existing.journey;
             var journey=CreateInstance<ResearchJourney>();journey.source=source;journey.owner=owner;journey.original=original;journey.index=index;
             var host=new GameObject("Investigación piloto independiente");var s=host.AddComponent<StageASession>();

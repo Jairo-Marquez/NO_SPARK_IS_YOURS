@@ -89,6 +89,12 @@ namespace NoSpark.H18Audio
             clips[id] = clip;
             return clip;
         }
+        public bool RegisterExternalCue(string id,AudioClip clip,int priority=1,float gain=.65f,float cooldown=.12f)
+        {
+            if(string.IsNullOrEmpty(id) || !(id.StartsWith("h21.",StringComparison.Ordinal) || id.StartsWith("h22.",StringComparison.Ordinal) || id.StartsWith("h23.",StringComparison.Ordinal) || id.StartsWith("h24.",StringComparison.Ordinal)) || !clip || float.IsNaN(gain) || float.IsNaN(cooldown))return false;
+            cues[id]=new Cue{id=id,loop=false,priority=Mathf.Clamp(priority,0,2),gain=Mathf.Clamp01(gain),cooldown=Mathf.Max(.08f,cooldown)};clips[id]=clip;return true;
+        }
+        public void PlayExternalCue(string id){if(!string.IsNullOrEmpty(id) && id.StartsWith("h",StringComparison.Ordinal))Receive(id);}
         void Receive(string id)
         {
             if(!isActiveAndEnabled || beds == null)return;

@@ -1,0 +1,88 @@
+{
+  "version": 1,
+  "entries": [
+    {
+      "id": "research.vivero.02",
+      "title": "Vivero · investigación 02",
+      "icon": "NoSpark/H22Presentation/research_vivero_02",
+      "panel": "NoSpark/H22Presentation/research_vivero_02_panel",
+      "state": "NOT_RUN",
+      "integration": "API H21 compatible; emisor H22/H23 pendiente",
+      "narrative": "Sin nombre ni solución de secreto inventados"
+    },
+    {
+      "id": "research.fundicion.02",
+      "title": "Fundición · investigación 02",
+      "icon": "NoSpark/H22Presentation/research_fundicion_02",
+      "panel": "NoSpark/H22Presentation/research_fundicion_02_panel",
+      "state": "NOT_RUN",
+      "integration": "API H21 compatible; emisor H22/H23 pendiente",
+      "narrative": "Sin nombre ni solución de secreto inventados"
+    },
+    {
+      "id": "research.embalse.02",
+      "title": "Embalse · investigación 02",
+      "icon": "NoSpark/H22Presentation/research_embalse_02",
+      "panel": "NoSpark/H22Presentation/research_embalse_02_panel",
+      "state": "NOT_RUN",
+      "integration": "API H21 compatible; emisor H22/H23 pendiente",
+      "narrative": "Sin nombre ni solución de secreto inventados"
+    },
+    {
+      "id": "research.archivo.02",
+      "title": "Archivo · investigación 02",
+      "icon": "NoSpark/H22Presentation/research_archivo_02",
+      "panel": "NoSpark/H22Presentation/research_archivo_02_panel",
+      "state": "NOT_RUN",
+      "integration": "API H21 compatible; emisor H22/H23 pendiente",
+      "narrative": "Sin nombre ni solución de secreto inventados"
+    },
+    {
+      "id": "contract.reserva_minima",
+      "title": "Reserva mínima",
+      "icon": "NoSpark/H22Presentation/contract_reserva_minima",
+      "panel": "NoSpark/H22Presentation/contract_reserva_minima_panel",
+      "state": "NOT_RUN",
+      "integration": "API H21 compatible; emisor H22/H23 pendiente",
+      "narrative": "Sin nombre ni solución de secreto inventados"
+    },
+    {
+      "id": "contract.dos_ritmos",
+      "title": "Dos ritmos",
+      "icon": "NoSpark/H22Presentation/contract_dos_ritmos",
+      "panel": "NoSpark/H22Presentation/contract_dos_ritmos_panel",
+      "state": "NOT_RUN",
+      "integration": "API H21 compatible; emisor H22/H23 pendiente",
+      "narrative": "Sin nombre ni solución de secreto inventados"
+    },
+    {
+      "id": "contract.guardiana_taller",
+      "title": "Guardiana del taller",
+      "icon": "NoSpark/H22Presentation/contract_guardiana_taller",
+      "panel": "NoSpark/H22Presentation/contract_guardiana_taller_panel",
+      "state": "NOT_RUN",
+      "integration": "API H21 compatible; emisor H22/H23 pendiente",
+      "narrative": "Sin nombre ni solución de secreto inventados"
+    },
+    {
+      "id": "contract.rutas_cruzadas",
+      "title": "Rutas cruzadas",
+      "icon": "NoSpark/H22Presentation/contract_rutas_cruzadas",
+      "panel": "NoSpark/H22Presentation/contract_rutas_cruzadas_panel",
+      "state": "NOT_RUN",
+      "integration": "API H21 compatible; emisor H22/H23 pendiente",
+      "narrative": "Sin nombre ni solución de secreto inventados"
+    },
+    {
+      "id": "protocol.cruce",
+      "title": "Cruce",
+      "icon": "NoSpark/H22Presentation/protocol_cruce",
+      "panel": "NoSpark/H22Presentation/protocol_cruce_panel",
+      "state": "NOT_RUN",
+      "integration": "API H21 compatible; emisor H22/H23 pendiente",
+      "narrative": "Sin nombre ni solución de secreto inventados"
+    }
+  ],
+  "consumer": "H22PresentationAdapter",
+  "scope": "presentation_only"
+}

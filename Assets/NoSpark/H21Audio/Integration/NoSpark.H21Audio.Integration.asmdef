@@ -1,0 +1,8 @@
+{
+  "name": "NoSpark.H21Audio.Integration",
+  "references": [
+    "NoSpark.H21Audio",
+    "NoSpark.H18Audio"
+  ],
+  "autoReferenced": true
+}

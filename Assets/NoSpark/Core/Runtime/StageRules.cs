@@ -6,10 +6,10 @@ namespace NoSpark.StageA
 {
     public enum TriggerKind { Manual = 0, Paso = 1, Aguja = 2, Ritmo = 3, Cercania = 4 }
     public enum ShapeKind { Dardo = 0, Halo = 1, Abanico = 2, Lanza = 3, Semilla = 4, Retorno = 5, Satelites = 6 }
-    public enum EffectKind { Neutro = 0, Chispa = 1, Escarcha = 2, Resina = 3, Brasa = 4, Impulso = 5 }
+    public enum EffectKind { Neutro = 0, Chispa = 1, Escarcha = 2, Resina = 3, Brasa = 4, Impulso = 5, Eco = 6 }
     public enum LayoutKind { Cruce, Borde }
     public enum Team { Player, Enemy, Environment }
-    public enum HitSource { Needle, Channel, EnemyProjectile, EnemyMelee, SparkDischarge, Arc, EnvironmentPulse, ShapeDamage }
+    public enum HitSource { Needle, Channel, EnemyProjectile, EnemyMelee, SparkDischarge, Arc, EnvironmentPulse, ShapeDamage, EchoCopy }
     public enum EnemyKind { Podador, Artillero, Corredor, Sembrador, Nido, Jardinero, Brote, Remachador, Escudero, Prensa, Campana, BombaMadre, Centinela, Registrador, Archivista, Quietud }
     public enum TrialPhase { Entry, Combat, Workshop, Cleared, Defeated, Finished }
 
@@ -92,6 +92,7 @@ namespace NoSpark.StageA
         public float Remaining { get; private set; }
         public bool Active => Remaining > .00001f;
         public void Apply() { Remaining = 3; }
+        internal void Restore(float remaining) => Remaining = remaining;
         public void Tick(float dt) { Remaining = Math.Max(0, Remaining - dt); }
         public bool TryConsume(bool secondaryAvailable)
         {
@@ -116,7 +117,7 @@ namespace NoSpark.StageA
         {
             error = null;
             if (channels == null || channels.Length == 0 ||
-                (law != EffectKind.Neutro && law != EffectKind.Chispa && law != EffectKind.Resina && law != EffectKind.Brasa && law != EffectKind.Escarcha && law != EffectKind.Impulso) ||
+                (law != EffectKind.Neutro && law != EffectKind.Chispa && law != EffectKind.Resina && law != EffectKind.Brasa && law != EffectKind.Escarcha && law != EffectKind.Impulso && law != EffectKind.Eco) ||
                 (layout != LayoutKind.Cruce && layout != LayoutKind.Borde))
             { error = "Cesión o trazado inválido."; return false; }
             int target = -1;
@@ -155,6 +156,15 @@ namespace NoSpark.StageA
         public ConductorPhase Phase { get; private set; }
         public int Count { get; private set; }
         public float Remaining { get; private set; }
+        internal long[] CaptureExecutions() => new List<long>(executions).ToArray();
+        internal void RestoreArcState(ArcPairCheckpoint data)
+        {
+            Phase = (ConductorPhase)data.phase;
+            Count = data.count;
+            Remaining = data.remaining;
+            executions.Clear();
+            foreach (long id in data.executions) executions.Add(id);
+        }
         public void Reset(bool enabled)
         { Phase = enabled ? ConductorPhase.Charging : ConductorPhase.Off; Count = 0; Remaining = 0; executions.Clear(); }
         public bool TryHit(HitInfo hit)

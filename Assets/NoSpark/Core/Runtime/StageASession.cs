@@ -8,7 +8,7 @@ using UnityEngine.Rendering.Universal;
 namespace NoSpark.StageA
 {
     [DisallowMultipleComponent]
-    public sealed class StageASession : MonoBehaviour
+    public sealed partial class StageASession : MonoBehaviour
     {
         [Header("Referencias incluidas; no modificar ProjectSettings ni Packages")]
         public StageAConfig config;
@@ -31,6 +31,9 @@ namespace NoSpark.StageA
             bellows.FindAll(b=>b.Active).Count<2;
 
         readonly List<ConductorPair> pairs = new List<ConductorPair>();
+        readonly List<EchoPlate> echoPlates=new List<EchoPlate>();
+        public IReadOnlyList<EchoPlate> EchoPlates=>echoPlates;
+        public SessionFacts Facts {get;} = new SessionFacts();
         readonly List<EnvironmentalDevice> devices=new List<EnvironmentalDevice>();
         public IReadOnlyList<EnvironmentalDevice> Devices=>devices;
         readonly List<ResinValve> valves = new List<ResinValve>();
@@ -215,6 +218,8 @@ namespace NoSpark.StageA
                 int tickCount = enemies.Count;
                 for (int e=0;e<tickCount;e++){enemies[e].Status.EnvironmentalFrost=false;foreach(var device in devices)if(device.Cycle.Law==EffectKind.Escarcha && device.Contains(enemies[e].Position,enemies[e].Radius))enemies[e].Status.EnvironmentalFrost=true;if(posture.TryGetValue(enemies[e],out var clock))clock.Tick(dt);enemies[e].Tick(dt);}
                 Physics2D.SyncTransforms();
+                TickDelayedReactions();
+                foreach(var plate in echoPlates)if(InCombat)plate.Tick(dt);
                 TickShots(dt);
                 for(int i=satellitePairs.Count-1;i>=0 && InCombat;i--)if(!satellitePairs[i].Tick(dt)){satellitePairs[i].Stop();satellitePairs.RemoveAt(i);}
                 foreach(var bellow in bellows)bellow.Tick(dt);
@@ -260,6 +265,10 @@ namespace NoSpark.StageA
         public SessionCheckpoint CaptureSafeCheckpoint()
         {
             if(!IsJourney || !Player || Player.Dodging || InCombat || Phase==TrialPhase.Defeated || Phase==TrialPhase.Finished)return null;
+            return CaptureCheckpointHeader();
+        }
+        SessionCheckpoint CaptureCheckpointHeader()
+        {
             return new SessionCheckpoint{room=RoomIndex,phase=(int)Phase,law=(int)Donation.Law,source=Donation.SourceChannel,layout=(int)Donation.Layout,revision=Donation.RevisionUsed,
                 integrity=Player.Integrity.Value,maximum=Player.Integrity.Maximum,elapsed=Elapsed,protection=Player.Integrity.Protection,dodge=Player.DodgeRemaining,
                 channels=System.Array.ConvertAll(Channels,c=>new ChannelCheckpoint{trigger=(int)c.Trigger,shape=(int)c.Shape,effect=(int)c.Effect,capacity=c.Capacity,regen=c.Regen,charge=c.Charge,remaining=c.Remaining})};
@@ -336,6 +345,12 @@ namespace NoSpark.StageA
                     var go=new GameObject(donation.Law==EffectKind.Brasa?"Rejilla cedida":"Ventilación cedida");go.transform.SetParent(RoomRoot,false);
                     var device=go.AddComponent<EnvironmentalDevice>();device.Initialize(this,position,donation.Law);devices.Add(device);
                 }
+            }
+            if(combat && donation.Law==EffectKind.Eco)
+            {
+                var positions=Conductors(RoomIndex,donation.Layout);
+                for(int i=0;i<2;i++)
+                {var go=new GameObject("Placa Eco cedida");go.transform.SetParent(RoomRoot,false);var plate=go.AddComponent<EchoPlate>();plate.Initialize(this,positions[i*2]);echoPlates.Add(plate);}
             }
             if(combat && donation.Law==EffectKind.Impulso)
             {
@@ -494,7 +509,10 @@ namespace NoSpark.StageA
         }
         public void OpenPlan()
         {
-            ResetPreview(); PanelOpen = true; Input.Flush();
+            ResetPreview();
+            var suggested = SuggestedLaw?.Invoke();
+            if (suggested.HasValue) SelectLaw(suggested.Value, PreviewLayout);
+            PanelOpen = true; Input.Flush();
         }
         public void ClosePanel()
         { ResetPreview(); PanelOpen = false; suppression = .15f; Input.Flush(); }
@@ -510,6 +528,7 @@ namespace NoSpark.StageA
                 copy[i] = new ChannelState(source[i].Trigger, source[i].Shape, source[i].Effect, source[i].Capacity, source[i].Regen) { Sealed = source[i].Sealed };
             return copy;
         }
+        public System.Func<EffectKind?> SuggestedLaw { private get; set; }
         public System.Func<EffectKind,bool> LawSelectionRule {private get;set;}
         public bool CanSelectLaw(EffectKind law) => LawSelectionRule?.Invoke(law) ?? true;
 
@@ -580,6 +599,8 @@ namespace NoSpark.StageA
         public void ClearGuardianProjectiles(){foreach(var shot in shots)if(shot && shot.Active && hostileShots.Contains(shot))shot.Despawn();}
         void StopTravelForms()
         {
+            echoPlates.Clear();
+            ClearReactions();
             foreach(var p in satellitePairs)p.Stop();satellitePairs.Clear();
             foreach(var b in bellows)if(b)b.Stop();bellows.Clear();posture.Clear();
             foreach(var form in travelForms)form.Stop();
@@ -644,30 +665,9 @@ namespace NoSpark.StageA
             if(scale<=0)return;
             target.Damage(hit.Damage * scale); // Always first, even when it kills the preparer.
             if (!hit.DirectPlayer) return; // Terminal damage cannot apply states, react, or activate channels.
-            bool reacted = history.Reacted(hit.Execution, target.SpawnIndex);
-            if(target.Alive && !reacted && hit.Effect==EffectKind.Impulso)
-            {
-                bool fracture=target.Status.FrostRemaining>0;
-                if(fracture)
-                {
-                    // Consume frost through the published timer API, preserving resin's exact remaining time.
-                    float resin=target.Status.ResinRemaining;
-                    target.Status.Tick(target.Status.FrostRemaining);
-                    if(resin>0){target.Status.Resin();target.Status.Tick(4-resin);}
-                    history.RecordReaction(hit.Execution,target.SpawnIndex);reacted=true;target.Damage(8);
-                }
-                ApplyImpulse(target,hit.HasOrigin?hit.Origin:Player.Position,fracture?48:24,true,fracture?2:1);
-            }
-            if (target.Alive && !reacted && hit.Effect == EffectKind.Chispa && target.Status.ResinRemaining > 0)
-            {
-                var secondary = NearestEnemy(target, origin, StageRules.U(80));
-                if (target.Status.TryBridge(hit.Effect, secondary != null, false))
-                {
-                    history.RecordReaction(hit.Execution, target.SpawnIndex); reacted = true;
-                    bridges.Add(new BridgeLink(this, target, secondary, hit.Execution));
-                    Notify("Puente conductor: Resina consumida, ambos -30% durante 1,5 s; sin daño ni nueva marca.");
-                }
-            }
+            bool reacted = target.Alive && TryResolveReaction(target, hit, origin);
+            if (target.Alive && !reacted && hit.Effect == EffectKind.Impulso)
+                ApplyImpulse(target, hit.HasOrigin ? hit.Origin : Player.Position);
             bool discharged = false;
             // An existing mark responds to a direct hit independently of the incoming effect.
             if (marked)
@@ -685,6 +685,7 @@ namespace NoSpark.StageA
             switch (hit.Effect)
             {
                 case EffectKind.Brasa: target.ApplyBurn(); break;
+                case EffectKind.Eco: ScheduleEcho(target, hit.Damage * scale); break;
                 case EffectKind.Escarcha: target.ApplyFrost(); break;
                 case EffectKind.Resina: target.ApplyResin(); break;
                 case EffectKind.Chispa:

@@ -53,6 +53,14 @@ namespace NoSpark.Core
             Array.Clear(resolved,0,resolved.Length);RoomIndex=room;Phase=phase;ResolvedCount=phase==TrialPhase.Entry?room:room+1;
             for(int i=0;i<ResolvedCount;i++)resolved[i]=true;return true;
         }
+        internal bool RestoreCombat(int room)
+        {
+            if (!Restore(room, TrialPhase.Cleared)) return false;
+            resolved[room] = false;
+            ResolvedCount = room;
+            Phase = TrialPhase.Combat;
+            return true;
+        }
         public void Restart()
         {
             Array.Clear(resolved, 0, resolved.Length);

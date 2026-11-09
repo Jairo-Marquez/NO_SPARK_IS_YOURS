@@ -14,6 +14,7 @@ namespace NoSpark.StageA
         public bool Fire { get; private set; }
         bool requestedDodge, requestedA, requestedB;
         public bool InteractPressed => interact.WasPressedThisFrame();
+        public bool InteractHeld => interact.IsPressed();
         public bool ResetPressed => reset.WasPressedThisFrame();
         public bool StartPressed => start.WasPressedThisFrame();
         public bool PausePressed => pause.WasPressedThisFrame();

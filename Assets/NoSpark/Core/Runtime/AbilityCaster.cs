@@ -5,6 +5,8 @@ using UnityEngine;
 
 // Tests drive the real travel form synchronously, without a rendered frame boundary.
 [assembly: InternalsVisibleTo("NoSpark.H14Gameplay.Tests")]
+[assembly: InternalsVisibleTo("NoSpark.H21Gameplay.PlayModeTests")]
+[assembly: InternalsVisibleTo("NoSpark.H21Gameplay.EditorTests")]
 
 namespace NoSpark.StageA
 {
@@ -45,6 +47,7 @@ namespace NoSpark.StageA
                     break;
                 default: throw new ArgumentOutOfRangeException(nameof(channel.Shape));
             }
+            session.Facts.Cast(index,hit.Execution);
             return true;
         }
         static void Halo(StageASession session, Vector2 position, float radius, HitInfo hit)
@@ -128,7 +131,9 @@ namespace NoSpark.StageA
             }
             float distance=Mathf.Min(speed*dt,returning?Vector2.Distance(session.Player.Position,position):remaining);
             Collider2D contact=Contact(distance,out float travel);
+            Vector2 from=position;
             position+=direction*travel;
+            if(returning && travel>0)session.Facts.Return(new ReturnSegmentFact(hit.Execution,session.RoomIndex,from,position));
             visual.transform.position=position;
             if(!returning)remaining-=travel;
             if(!contact)

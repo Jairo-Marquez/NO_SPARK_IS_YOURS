@@ -8,26 +8,30 @@ namespace NoSpark.Operation
         StageASession s;EnemyActor actor;Rigidbody2D body;GameObject warning;Transform shieldVisual;
         Vector2 facing=Vector2.left,locked,mark;float timer=1.2f;int phase,pattern,sequence;
         readonly RaycastHit2D[] hits=new RaycastHit2D[64];
+        public Vector2 Facing=>facing;
+        public bool Armored {get;private set;}
+        public void EnableArmor(){if(!IsGuardian)Armored=true;}
         public override bool IsGuardian=>GetComponent<EnemyActor>().kind==EnemyKind.Campana;
         public override float Radius=>IsGuardian?.7f:StageRules.U(11);
         public override float MaximumHealth(StageAConfig c)=>IsGuardian?3500:c.podadorHealth;
         public override float IncomingDamageScale(Vector2 origin)
         {
             // The shield is a block while closed, not an unannounced permanent resistance.
-            if(actor.kind!=EnemyKind.Escudero || phase==1 || phase==2)return 1;
-            return Vector2.Dot((origin-actor.Position).normalized,facing)>.5f?0:1;
+            float armor=Armored && Vector2.Dot((origin-actor.Position).normalized,facing)>.5f?.75f:1;
+            if(actor.kind!=EnemyKind.Escudero || phase==1 || phase==2)return armor;
+            return Vector2.Dot((origin-actor.Position).normalized,facing)>.5f?0:armor;
         }
         public override void Initialize(StageASession session,EnemyActor owner)
         {
             s=session;actor=owner;body=GetComponent<Rigidbody2D>();
             s.Visuals.Ring(owner.kind.ToString(),transform,Vector2.zero,IsGuardian?.95f:.5f,.08f,StageVisuals.Copper,12,actor.kind==EnemyKind.Prensa?4:actor.kind==EnemyKind.Escudero?3:8);
-            if(actor.kind==EnemyKind.Escudero)
+            if(actor.kind==EnemyKind.Escudero || Armored)
             {shieldVisual=new GameObject("Orientación del escudo").transform;shieldVisual.SetParent(transform,false);s.Visuals.Line("Escudo frontal · esperar apertura",shieldVisual,new Vector2(.45f,-.35f),new Vector2(.45f,.35f),.12f,StageVisuals.Cyan,13);}
         }
         public override void Tick(float dt,float speed)
         {
             if(!s.InCombat){Clear();return;}
-            if(shieldVisual){shieldVisual.gameObject.SetActive(phase==0);shieldVisual.localRotation=Quaternion.Euler(0,0,Mathf.Atan2(facing.y,facing.x)*Mathf.Rad2Deg);}
+            if(shieldVisual){shieldVisual.gameObject.SetActive(Armored || phase==0);shieldVisual.localRotation=Quaternion.Euler(0,0,Mathf.Atan2(facing.y,facing.x)*Mathf.Rad2Deg);}
             timer-=dt;
             if(phase==0 && !IsGuardian && actor.kind!=EnemyKind.Prensa && actor.kind!=EnemyKind.Artillero)
             {
@@ -49,7 +53,7 @@ namespace NoSpark.Operation
         void Announce()
         {
             Clear();warning=new GameObject("AVISO Fundición · trayectoria fija");warning.transform.SetParent(s.RoomRoot,false);
-            locked=(s.Player.Position-actor.Position).normalized;mark=s.Player.Position;
+            locked=(s.Player.Position-actor.Position).normalized;facing=locked;mark=s.Player.Position;
             if(actor.kind==EnemyKind.Prensa || IsGuardian && pattern==2)
             {
                 // One strip at a time. The next blow has its own complete warning.

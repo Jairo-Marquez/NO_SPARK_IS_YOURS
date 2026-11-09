@@ -1,0 +1,9 @@
+{
+  "name": "NoSpark.H22Presentation",
+  "references": [
+    "NoSpark.Core",
+    "NoSpark.H21Presentation",
+    "NoSpark.H21Gameplay"
+  ],
+  "autoReferenced": true
+}

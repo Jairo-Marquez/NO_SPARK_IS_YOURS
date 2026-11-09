@@ -93,6 +93,26 @@ namespace NoSpark.StageA
         public void RestoreSafeDodge(float remaining){dashTime=0;DodgeRemaining=Mathf.Max(0,remaining);needleCooldown=0;rhythmA=rhythmB=0;}
         public void FinishRoom()
         { dashTime = DodgeRemaining = needleCooldown = 0; rhythmA=rhythmB=0; }
+        internal ArcPlayerCheckpoint CaptureArcState() => new ArcPlayerCheckpoint
+        {
+            position = Position, aim = Aim, dashDirection = dashDirection, dash = dashTime, needle = needleCooldown,
+            rhythmA = rhythmA, rhythmB = rhythmB, damageHistory = damageHistory.ToArray()
+        };
+
+        internal void RestoreArcState(ArcPlayerCheckpoint data, float dodge)
+        {
+            Teleport(data.position);
+            Aim = data.aim;
+            dashDirection = data.dashDirection;
+            dashTime = data.dash;
+            needleCooldown = data.needle;
+            DodgeRemaining = dodge;
+            rhythmA = data.rhythmA;
+            rhythmB = data.rhythmB;
+            damageHistory.Clear();
+            foreach (var entry in data.damageHistory) damageHistory.Enqueue(entry);
+        }
+
         public void Teleport(Vector2 position) { body.position = position; }
     }
 }

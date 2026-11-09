@@ -52,6 +52,7 @@ namespace NoSpark.StageA
                 case EffectKind.Resina: return 3;
                 case EffectKind.Brasa: return 4;
                 case EffectKind.Impulso: return 4;
+                case EffectKind.Eco: return 6;
                 default: throw new ArgumentOutOfRangeException(nameof(effect));
             }
         }
@@ -92,6 +93,7 @@ namespace NoSpark.StageA
                 case EffectKind.Resina: return "effect.resina";
                 case EffectKind.Brasa: return "effect.brasa";
                 case EffectKind.Impulso: return "effect.impulso";
+                case EffectKind.Eco: return "effect.eco";
                 default: throw new ArgumentOutOfRangeException(nameof(kind));
             }
         }

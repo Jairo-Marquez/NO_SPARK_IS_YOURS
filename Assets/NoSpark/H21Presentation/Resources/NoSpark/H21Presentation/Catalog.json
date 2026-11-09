@@ -1,0 +1,926 @@
+{
+  "activities": [
+    "research.vivero.01",
+    "research.fundicion.01",
+    "research.embalse.01",
+    "research.archivo.01",
+    "contract.circuito_publico",
+    "contract.horno_abierto",
+    "contract.paso_invierno",
+    "contract.mensaje_retorno",
+    "protocol.guardia",
+    "protocol.precision"
+  ],
+  "sprites": [
+    {
+      "id": "h21_research_vivero_01",
+      "activityId": "research.vivero.01",
+      "path": "Assets/NoSpark/H21Presentation/Resources/NoSpark/H21Presentation/h21_research_vivero_01.png",
+      "source": "Assets/NoSpark/H21Presentation/ArtSource/h21_research_vivero_01.svg",
+      "resource": "NoSpark/H21Presentation/h21_research_vivero_01",
+      "dimensions": [
+        128,
+        128
+      ],
+      "logical": [
+        32,
+        32
+      ],
+      "ppu": 128,
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "guid": "00ce60d381a6524e9fcbf1f161270c5c",
+      "consumer": "H21CardView.Draw",
+      "role": "Activity symbol; no baked counters or reward",
+      "state": "PROTOTIPO_API_BLOQUEADA",
+      "evidence": "SIMULACION; Unity NOT_RUN",
+      "fallback": "native objective and status text"
+    },
+    {
+      "id": "h21_research_vivero_01_panel",
+      "activityId": "research.vivero.01",
+      "path": "Assets/NoSpark/H21Presentation/Resources/NoSpark/H21Presentation/h21_research_vivero_01_panel.png",
+      "source": "Assets/NoSpark/H21Presentation/ArtSource/h21_research_vivero_01_panel.svg",
+      "resource": "NoSpark/H21Presentation/h21_research_vivero_01_panel",
+      "dimensions": [
+        640,
+        160
+      ],
+      "logical": [
+        160,
+        40
+      ],
+      "ppu": 128,
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "guid": "da44b137ff675220af14aca11844ed32",
+      "consumer": "H21CardView.Draw",
+      "role": "Activity header; title/objective remains native text",
+      "state": "PROTOTIPO_API_BLOQUEADA",
+      "evidence": "SIMULACION; Unity NOT_RUN",
+      "fallback": "native objective and status text"
+    },
+    {
+      "id": "h21_research_fundicion_01",
+      "activityId": "research.fundicion.01",
+      "path": "Assets/NoSpark/H21Presentation/Resources/NoSpark/H21Presentation/h21_research_fundicion_01.png",
+      "source": "Assets/NoSpark/H21Presentation/ArtSource/h21_research_fundicion_01.svg",
+      "resource": "NoSpark/H21Presentation/h21_research_fundicion_01",
+      "dimensions": [
+        128,
+        128
+      ],
+      "logical": [
+        32,
+        32
+      ],
+      "ppu": 128,
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "guid": "5d51bd69b9c7534fbc101f8033ca74d1",
+      "consumer": "H21CardView.Draw",
+      "role": "Activity symbol; no baked counters or reward",
+      "state": "PROTOTIPO_API_BLOQUEADA",
+      "evidence": "SIMULACION; Unity NOT_RUN",
+      "fallback": "native objective and status text"
+    },
+    {
+      "id": "h21_research_fundicion_01_panel",
+      "activityId": "research.fundicion.01",
+      "path": "Assets/NoSpark/H21Presentation/Resources/NoSpark/H21Presentation/h21_research_fundicion_01_panel.png",
+      "source": "Assets/NoSpark/H21Presentation/ArtSource/h21_research_fundicion_01_panel.svg",
+      "resource": "NoSpark/H21Presentation/h21_research_fundicion_01_panel",
+      "dimensions": [
+        640,
+        160
+      ],
+      "logical": [
+        160,
+        40
+      ],
+      "ppu": 128,
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "guid": "7b2aea7bb42f5a30a8263e43ed289bba",
+      "consumer": "H21CardView.Draw",
+      "role": "Activity header; title/objective remains native text",
+      "state": "PROTOTIPO_API_BLOQUEADA",
+      "evidence": "SIMULACION; Unity NOT_RUN",
+      "fallback": "native objective and status text"
+    },
+    {
+      "id": "h21_research_embalse_01",
+      "activityId": "research.embalse.01",
+      "path": "Assets/NoSpark/H21Presentation/Resources/NoSpark/H21Presentation/h21_research_embalse_01.png",
+      "source": "Assets/NoSpark/H21Presentation/ArtSource/h21_research_embalse_01.svg",
+      "resource": "NoSpark/H21Presentation/h21_research_embalse_01",
+      "dimensions": [
+        128,
+        128
+      ],
+      "logical": [
+        32,
+        32
+      ],
+      "ppu": 128,
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "guid": "4c0476b4fa8c50478c524e1a1d677287",
+      "consumer": "H21CardView.Draw",
+      "role": "Activity symbol; no baked counters or reward",
+      "state": "PROTOTIPO_API_BLOQUEADA",
+      "evidence": "SIMULACION; Unity NOT_RUN",
+      "fallback": "native objective and status text"
+    },
+    {
+      "id": "h21_research_embalse_01_panel",
+      "activityId": "research.embalse.01",
+      "path": "Assets/NoSpark/H21Presentation/Resources/NoSpark/H21Presentation/h21_research_embalse_01_panel.png",
+      "source": "Assets/NoSpark/H21Presentation/ArtSource/h21_research_embalse_01_panel.svg",
+      "resource": "NoSpark/H21Presentation/h21_research_embalse_01_panel",
+      "dimensions": [
+        640,
+        160
+      ],
+      "logical": [
+        160,
+        40
+      ],
+      "ppu": 128,
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "guid": "27ab608eacab5a4db81a69c9014782bd",
+      "consumer": "H21CardView.Draw",
+      "role": "Activity header; title/objective remains native text",
+      "state": "PROTOTIPO_API_BLOQUEADA",
+      "evidence": "SIMULACION; Unity NOT_RUN",
+      "fallback": "native objective and status text"
+    },
+    {
+      "id": "h21_research_archivo_01",
+      "activityId": "research.archivo.01",
+      "path": "Assets/NoSpark/H21Presentation/Resources/NoSpark/H21Presentation/h21_research_archivo_01.png",
+      "source": "Assets/NoSpark/H21Presentation/ArtSource/h21_research_archivo_01.svg",
+      "resource": "NoSpark/H21Presentation/h21_research_archivo_01",
+      "dimensions": [
+        128,
+        128
+      ],
+      "logical": [
+        32,
+        32
+      ],
+      "ppu": 128,
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "guid": "5ea345f642a15767bdebeae9aeed7666",
+      "consumer": "H21CardView.Draw",
+      "role": "Activity symbol; no baked counters or reward",
+      "state": "PROTOTIPO_API_BLOQUEADA",
+      "evidence": "SIMULACION; Unity NOT_RUN",
+      "fallback": "native objective and status text"
+    },
+    {
+      "id": "h21_research_archivo_01_panel",
+      "activityId": "research.archivo.01",
+      "path": "Assets/NoSpark/H21Presentation/Resources/NoSpark/H21Presentation/h21_research_archivo_01_panel.png",
+      "source": "Assets/NoSpark/H21Presentation/ArtSource/h21_research_archivo_01_panel.svg",
+      "resource": "NoSpark/H21Presentation/h21_research_archivo_01_panel",
+      "dimensions": [
+        640,
+        160
+      ],
+      "logical": [
+        160,
+        40
+      ],
+      "ppu": 128,
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "guid": "e7e8953960f6503a82f3b8af76df4e9b",
+      "consumer": "H21CardView.Draw",
+      "role": "Activity header; title/objective remains native text",
+      "state": "PROTOTIPO_API_BLOQUEADA",
+      "evidence": "SIMULACION; Unity NOT_RUN",
+      "fallback": "native objective and status text"
+    },
+    {
+      "id": "h21_contract_circuito_publico",
+      "activityId": "contract.circuito_publico",
+      "path": "Assets/NoSpark/H21Presentation/Resources/NoSpark/H21Presentation/h21_contract_circuito_publico.png",
+      "source": "Assets/NoSpark/H21Presentation/ArtSource/h21_contract_circuito_publico.svg",
+      "resource": "NoSpark/H21Presentation/h21_contract_circuito_publico",
+      "dimensions": [
+        128,
+        128
+      ],
+      "logical": [
+        32,
+        32
+      ],
+      "ppu": 128,
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "guid": "707183c96f01585aa8120b1d729d822a",
+      "consumer": "H21CardView.Draw",
+      "role": "Activity symbol; no baked counters or reward",
+      "state": "PROTOTIPO_API_BLOQUEADA",
+      "evidence": "SIMULACION; Unity NOT_RUN",
+      "fallback": "native objective and status text"
+    },
+    {
+      "id": "h21_contract_circuito_publico_panel",
+      "activityId": "contract.circuito_publico",
+      "path": "Assets/NoSpark/H21Presentation/Resources/NoSpark/H21Presentation/h21_contract_circuito_publico_panel.png",
+      "source": "Assets/NoSpark/H21Presentation/ArtSource/h21_contract_circuito_publico_panel.svg",
+      "resource": "NoSpark/H21Presentation/h21_contract_circuito_publico_panel",
+      "dimensions": [
+        640,
+        160
+      ],
+      "logical": [
+        160,
+        40
+      ],
+      "ppu": 128,
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "guid": "a9f2f0e80277560fb4aaea87bfa8437c",
+      "consumer": "H21CardView.Draw",
+      "role": "Activity header; title/objective remains native text",
+      "state": "PROTOTIPO_API_BLOQUEADA",
+      "evidence": "SIMULACION; Unity NOT_RUN",
+      "fallback": "native objective and status text"
+    },
+    {
+      "id": "h21_contract_horno_abierto",
+      "activityId": "contract.horno_abierto",
+      "path": "Assets/NoSpark/H21Presentation/Resources/NoSpark/H21Presentation/h21_contract_horno_abierto.png",
+      "source": "Assets/NoSpark/H21Presentation/ArtSource/h21_contract_horno_abierto.svg",
+      "resource": "NoSpark/H21Presentation/h21_contract_horno_abierto",
+      "dimensions": [
+        128,
+        128
+      ],
+      "logical": [
+        32,
+        32
+      ],
+      "ppu": 128,
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "guid": "91e2de340a025137ab601112d1e6e76b",
+      "consumer": "H21CardView.Draw",
+      "role": "Activity symbol; no baked counters or reward",
+      "state": "PROTOTIPO_API_BLOQUEADA",
+      "evidence": "SIMULACION; Unity NOT_RUN",
+      "fallback": "native objective and status text"
+    },
+    {
+      "id": "h21_contract_horno_abierto_panel",
+      "activityId": "contract.horno_abierto",
+      "path": "Assets/NoSpark/H21Presentation/Resources/NoSpark/H21Presentation/h21_contract_horno_abierto_panel.png",
+      "source": "Assets/NoSpark/H21Presentation/ArtSource/h21_contract_horno_abierto_panel.svg",
+      "resource": "NoSpark/H21Presentation/h21_contract_horno_abierto_panel",
+      "dimensions": [
+        640,
+        160
+      ],
+      "logical": [
+        160,
+        40
+      ],
+      "ppu": 128,
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "guid": "73fc9f427b1358d4a9ee5259323ca68b",
+      "consumer": "H21CardView.Draw",
+      "role": "Activity header; title/objective remains native text",
+      "state": "PROTOTIPO_API_BLOQUEADA",
+      "evidence": "SIMULACION; Unity NOT_RUN",
+      "fallback": "native objective and status text"
+    },
+    {
+      "id": "h21_contract_paso_invierno",
+      "activityId": "contract.paso_invierno",
+      "path": "Assets/NoSpark/H21Presentation/Resources/NoSpark/H21Presentation/h21_contract_paso_invierno.png",
+      "source": "Assets/NoSpark/H21Presentation/ArtSource/h21_contract_paso_invierno.svg",
+      "resource": "NoSpark/H21Presentation/h21_contract_paso_invierno",
+      "dimensions": [
+        128,
+        128
+      ],
+      "logical": [
+        32,
+        32
+      ],
+      "ppu": 128,
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "guid": "2a09aa5be3b4577eb5de8b8bfde2724e",
+      "consumer": "H21CardView.Draw",
+      "role": "Activity symbol; no baked counters or reward",
+      "state": "PROTOTIPO_API_BLOQUEADA",
+      "evidence": "SIMULACION; Unity NOT_RUN",
+      "fallback": "native objective and status text"
+    },
+    {
+      "id": "h21_contract_paso_invierno_panel",
+      "activityId": "contract.paso_invierno",
+      "path": "Assets/NoSpark/H21Presentation/Resources/NoSpark/H21Presentation/h21_contract_paso_invierno_panel.png",
+      "source": "Assets/NoSpark/H21Presentation/ArtSource/h21_contract_paso_invierno_panel.svg",
+      "resource": "NoSpark/H21Presentation/h21_contract_paso_invierno_panel",
+      "dimensions": [
+        640,
+        160
+      ],
+      "logical": [
+        160,
+        40
+      ],
+      "ppu": 128,
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "guid": "1f6d95fbd02855b48cde5e988e5e1bd6",
+      "consumer": "H21CardView.Draw",
+      "role": "Activity header; title/objective remains native text",
+      "state": "PROTOTIPO_API_BLOQUEADA",
+      "evidence": "SIMULACION; Unity NOT_RUN",
+      "fallback": "native objective and status text"
+    },
+    {
+      "id": "h21_contract_mensaje_retorno",
+      "activityId": "contract.mensaje_retorno",
+      "path": "Assets/NoSpark/H21Presentation/Resources/NoSpark/H21Presentation/h21_contract_mensaje_retorno.png",
+      "source": "Assets/NoSpark/H21Presentation/ArtSource/h21_contract_mensaje_retorno.svg",
+      "resource": "NoSpark/H21Presentation/h21_contract_mensaje_retorno",
+      "dimensions": [
+        128,
+        128
+      ],
+      "logical": [
+        32,
+        32
+      ],
+      "ppu": 128,
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "guid": "367eee4c81db5dff8a7dd28e9b2c14e1",
+      "consumer": "H21CardView.Draw",
+      "role": "Activity symbol; no baked counters or reward",
+      "state": "PROTOTIPO_API_BLOQUEADA",
+      "evidence": "SIMULACION; Unity NOT_RUN",
+      "fallback": "native objective and status text"
+    },
+    {
+      "id": "h21_contract_mensaje_retorno_panel",
+      "activityId": "contract.mensaje_retorno",
+      "path": "Assets/NoSpark/H21Presentation/Resources/NoSpark/H21Presentation/h21_contract_mensaje_retorno_panel.png",
+      "source": "Assets/NoSpark/H21Presentation/ArtSource/h21_contract_mensaje_retorno_panel.svg",
+      "resource": "NoSpark/H21Presentation/h21_contract_mensaje_retorno_panel",
+      "dimensions": [
+        640,
+        160
+      ],
+      "logical": [
+        160,
+        40
+      ],
+      "ppu": 128,
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "guid": "de3e895b4efa502dbe5ce6b3c9a01100",
+      "consumer": "H21CardView.Draw",
+      "role": "Activity header; title/objective remains native text",
+      "state": "PROTOTIPO_API_BLOQUEADA",
+      "evidence": "SIMULACION; Unity NOT_RUN",
+      "fallback": "native objective and status text"
+    },
+    {
+      "id": "h21_protocol_guardia",
+      "activityId": "protocol.guardia",
+      "path": "Assets/NoSpark/H21Presentation/Resources/NoSpark/H21Presentation/h21_protocol_guardia.png",
+      "source": "Assets/NoSpark/H21Presentation/ArtSource/h21_protocol_guardia.svg",
+      "resource": "NoSpark/H21Presentation/h21_protocol_guardia",
+      "dimensions": [
+        128,
+        128
+      ],
+      "logical": [
+        32,
+        32
+      ],
+      "ppu": 128,
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "guid": "a9efc5ae394b5704a4fd767a185b85fc",
+      "consumer": "H21CardView.Draw",
+      "role": "Activity symbol; no baked counters or reward",
+      "state": "PROTOTIPO_API_BLOQUEADA",
+      "evidence": "SIMULACION; Unity NOT_RUN",
+      "fallback": "native objective and status text"
+    },
+    {
+      "id": "h21_protocol_guardia_panel",
+      "activityId": "protocol.guardia",
+      "path": "Assets/NoSpark/H21Presentation/Resources/NoSpark/H21Presentation/h21_protocol_guardia_panel.png",
+      "source": "Assets/NoSpark/H21Presentation/ArtSource/h21_protocol_guardia_panel.svg",
+      "resource": "NoSpark/H21Presentation/h21_protocol_guardia_panel",
+      "dimensions": [
+        640,
+        160
+      ],
+      "logical": [
+        160,
+        40
+      ],
+      "ppu": 128,
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "guid": "5069ac515d37579b8196e22d22bfd34c",
+      "consumer": "H21CardView.Draw",
+      "role": "Activity header; title/objective remains native text",
+      "state": "PROTOTIPO_API_BLOQUEADA",
+      "evidence": "SIMULACION; Unity NOT_RUN",
+      "fallback": "native objective and status text"
+    },
+    {
+      "id": "h21_protocol_precision",
+      "activityId": "protocol.precision",
+      "path": "Assets/NoSpark/H21Presentation/Resources/NoSpark/H21Presentation/h21_protocol_precision.png",
+      "source": "Assets/NoSpark/H21Presentation/ArtSource/h21_protocol_precision.svg",
+      "resource": "NoSpark/H21Presentation/h21_protocol_precision",
+      "dimensions": [
+        128,
+        128
+      ],
+      "logical": [
+        32,
+        32
+      ],
+      "ppu": 128,
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "guid": "2cd298a4c74c55fa88cc00fb35af6b63",
+      "consumer": "H21CardView.Draw",
+      "role": "Activity symbol; no baked counters or reward",
+      "state": "PROTOTIPO_API_BLOQUEADA",
+      "evidence": "SIMULACION; Unity NOT_RUN",
+      "fallback": "native objective and status text"
+    },
+    {
+      "id": "h21_protocol_precision_panel",
+      "activityId": "protocol.precision",
+      "path": "Assets/NoSpark/H21Presentation/Resources/NoSpark/H21Presentation/h21_protocol_precision_panel.png",
+      "source": "Assets/NoSpark/H21Presentation/ArtSource/h21_protocol_precision_panel.svg",
+      "resource": "NoSpark/H21Presentation/h21_protocol_precision_panel",
+      "dimensions": [
+        640,
+        160
+      ],
+      "logical": [
+        160,
+        40
+      ],
+      "ppu": 128,
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "guid": "6837c1ea930453028562308c50a0219d",
+      "consumer": "H21CardView.Draw",
+      "role": "Activity header; title/objective remains native text",
+      "state": "PROTOTIPO_API_BLOQUEADA",
+      "evidence": "SIMULACION; Unity NOT_RUN",
+      "fallback": "native objective and status text"
+    },
+    {
+      "id": "h21_state_clue",
+      "activityId": "",
+      "path": "Assets/NoSpark/H21Presentation/Resources/NoSpark/H21Presentation/h21_state_clue.png",
+      "source": "Assets/NoSpark/H21Presentation/ArtSource/h21_state_clue.svg",
+      "resource": "NoSpark/H21Presentation/h21_state_clue",
+      "dimensions": [
+        128,
+        128
+      ],
+      "logical": [
+        32,
+        32
+      ],
+      "ppu": 128,
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "guid": "fce270c82ddb58e399e44ff87aaf0a03",
+      "consumer": "H21CardView.Status (explicit authority-controlled status request)",
+      "role": "Read-only status. Display only when corresponding canonical source is defined.",
+      "state": "PROTOTIPO_API_BLOQUEADA",
+      "evidence": "SIMULACION; Unity NOT_RUN",
+      "fallback": "native objective and status text"
+    },
+    {
+      "id": "h21_state_available",
+      "activityId": "",
+      "path": "Assets/NoSpark/H21Presentation/Resources/NoSpark/H21Presentation/h21_state_available.png",
+      "source": "Assets/NoSpark/H21Presentation/ArtSource/h21_state_available.svg",
+      "resource": "NoSpark/H21Presentation/h21_state_available",
+      "dimensions": [
+        128,
+        128
+      ],
+      "logical": [
+        32,
+        32
+      ],
+      "ppu": 128,
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "guid": "00e6b56404ee5ec18987f744d30c110d",
+      "consumer": "H21CardView.Status (explicit authority-controlled status request)",
+      "role": "Read-only status. Display only when corresponding canonical source is defined.",
+      "state": "PROTOTIPO_API_BLOQUEADA",
+      "evidence": "SIMULACION; Unity NOT_RUN",
+      "fallback": "native objective and status text"
+    },
+    {
+      "id": "h21_state_loan",
+      "activityId": "",
+      "path": "Assets/NoSpark/H21Presentation/Resources/NoSpark/H21Presentation/h21_state_loan.png",
+      "source": "Assets/NoSpark/H21Presentation/ArtSource/h21_state_loan.svg",
+      "resource": "NoSpark/H21Presentation/h21_state_loan",
+      "dimensions": [
+        128,
+        128
+      ],
+      "logical": [
+        32,
+        32
+      ],
+      "ppu": 128,
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "guid": "6704b34d57475485890f6cb7091ad8ea",
+      "consumer": "H21CardView.Status (explicit authority-controlled status request)",
+      "role": "Read-only status. Display only when corresponding canonical source is defined.",
+      "state": "PROTOTIPO_API_BLOQUEADA",
+      "evidence": "SIMULACION; Unity NOT_RUN",
+      "fallback": "native objective and status text"
+    },
+    {
+      "id": "h21_state_combat_progress",
+      "activityId": "",
+      "path": "Assets/NoSpark/H21Presentation/Resources/NoSpark/H21Presentation/h21_state_combat_progress.png",
+      "source": "Assets/NoSpark/H21Presentation/ArtSource/h21_state_combat_progress.svg",
+      "resource": "NoSpark/H21Presentation/h21_state_combat_progress",
+      "dimensions": [
+        128,
+        128
+      ],
+      "logical": [
+        32,
+        32
+      ],
+      "ppu": 128,
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "guid": "0a8a187a108858a0ac67ee4905d8f594",
+      "consumer": "H21CardView.Status (explicit authority-controlled status request)",
+      "role": "Read-only status. Display only when corresponding canonical source is defined.",
+      "state": "PROTOTIPO_API_BLOQUEADA",
+      "evidence": "SIMULACION; Unity NOT_RUN",
+      "fallback": "native objective and status text"
+    },
+    {
+      "id": "h21_state_chamber",
+      "activityId": "",
+      "path": "Assets/NoSpark/H21Presentation/Resources/NoSpark/H21Presentation/h21_state_chamber.png",
+      "source": "Assets/NoSpark/H21Presentation/ArtSource/h21_state_chamber.svg",
+      "resource": "NoSpark/H21Presentation/h21_state_chamber",
+      "dimensions": [
+        128,
+        128
+      ],
+      "logical": [
+        32,
+        32
+      ],
+      "ppu": 128,
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "guid": "bf6c0d4706485c30b47c32d13e3e68ca",
+      "consumer": "H21CardView.Status (explicit authority-controlled status request)",
+      "role": "Read-only status. Display only when corresponding canonical source is defined.",
+      "state": "PROTOTIPO_API_BLOQUEADA",
+      "evidence": "SIMULACION; Unity NOT_RUN",
+      "fallback": "native objective and status text"
+    },
+    {
+      "id": "h21_state_principle",
+      "activityId": "",
+      "path": "Assets/NoSpark/H21Presentation/Resources/NoSpark/H21Presentation/h21_state_principle.png",
+      "source": "Assets/NoSpark/H21Presentation/ArtSource/h21_state_principle.svg",
+      "resource": "NoSpark/H21Presentation/h21_state_principle",
+      "dimensions": [
+        128,
+        128
+      ],
+      "logical": [
+        32,
+        32
+      ],
+      "ppu": 128,
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "guid": "eb594439dfd05ad5ad43aff58eed7e01",
+      "consumer": "H21CardView.Status (explicit authority-controlled status request)",
+      "role": "Read-only status. Display only when corresponding canonical source is defined.",
+      "state": "PROTOTIPO_API_BLOQUEADA",
+      "evidence": "SIMULACION; Unity NOT_RUN",
+      "fallback": "native objective and status text"
+    },
+    {
+      "id": "h21_state_solution",
+      "activityId": "",
+      "path": "Assets/NoSpark/H21Presentation/Resources/NoSpark/H21Presentation/h21_state_solution.png",
+      "source": "Assets/NoSpark/H21Presentation/ArtSource/h21_state_solution.svg",
+      "resource": "NoSpark/H21Presentation/h21_state_solution",
+      "dimensions": [
+        128,
+        128
+      ],
+      "logical": [
+        32,
+        32
+      ],
+      "ppu": 128,
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "guid": "e1988fa6928d51b397bfd27d5b6991ea",
+      "consumer": "H21CardView.Status (explicit authority-controlled status request)",
+      "role": "Read-only status. Display only when corresponding canonical source is defined.",
+      "state": "PROTOTIPO_API_BLOQUEADA",
+      "evidence": "SIMULACION; Unity NOT_RUN",
+      "fallback": "native objective and status text"
+    },
+    {
+      "id": "h21_state_reward_confirmed",
+      "activityId": "",
+      "path": "Assets/NoSpark/H21Presentation/Resources/NoSpark/H21Presentation/h21_state_reward_confirmed.png",
+      "source": "Assets/NoSpark/H21Presentation/ArtSource/h21_state_reward_confirmed.svg",
+      "resource": "NoSpark/H21Presentation/h21_state_reward_confirmed",
+      "dimensions": [
+        128,
+        128
+      ],
+      "logical": [
+        32,
+        32
+      ],
+      "ppu": 128,
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "guid": "b8d56c061a1059759532d1637a4628b7",
+      "consumer": "H21CardView.Status (explicit authority-controlled status request)",
+      "role": "Read-only status. Display only when corresponding canonical source is defined.",
+      "state": "PROTOTIPO_API_BLOQUEADA",
+      "evidence": "SIMULACION; Unity NOT_RUN",
+      "fallback": "native objective and status text"
+    },
+    {
+      "id": "h21_state_repeat",
+      "activityId": "",
+      "path": "Assets/NoSpark/H21Presentation/Resources/NoSpark/H21Presentation/h21_state_repeat.png",
+      "source": "Assets/NoSpark/H21Presentation/ArtSource/h21_state_repeat.svg",
+      "resource": "NoSpark/H21Presentation/h21_state_repeat",
+      "dimensions": [
+        128,
+        128
+      ],
+      "logical": [
+        32,
+        32
+      ],
+      "ppu": 128,
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "guid": "16fad31ae41d50d5be0da0ec5de35113",
+      "consumer": "H21CardView.Status (explicit authority-controlled status request)",
+      "role": "Read-only status. Display only when corresponding canonical source is defined.",
+      "state": "PROTOTIPO_API_BLOQUEADA",
+      "evidence": "SIMULACION; Unity NOT_RUN",
+      "fallback": "native objective and status text"
+    },
+    {
+      "id": "h21_state_locked",
+      "activityId": "",
+      "path": "Assets/NoSpark/H21Presentation/Resources/NoSpark/H21Presentation/h21_state_locked.png",
+      "source": "Assets/NoSpark/H21Presentation/ArtSource/h21_state_locked.svg",
+      "resource": "NoSpark/H21Presentation/h21_state_locked",
+      "dimensions": [
+        128,
+        128
+      ],
+      "logical": [
+        32,
+        32
+      ],
+      "ppu": 128,
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "guid": "3ad966fa968c522abac9a8ea295c13de",
+      "consumer": "H21CardView.Status (explicit authority-controlled status request)",
+      "role": "Read-only status. Display only when corresponding canonical source is defined.",
+      "state": "PROTOTIPO_API_BLOQUEADA",
+      "evidence": "SIMULACION; Unity NOT_RUN",
+      "fallback": "native objective and status text"
+    },
+    {
+      "id": "h21_state_elite",
+      "activityId": "",
+      "path": "Assets/NoSpark/H21Presentation/Resources/NoSpark/H21Presentation/h21_state_elite.png",
+      "source": "Assets/NoSpark/H21Presentation/ArtSource/h21_state_elite.svg",
+      "resource": "NoSpark/H21Presentation/h21_state_elite",
+      "dimensions": [
+        128,
+        128
+      ],
+      "logical": [
+        32,
+        32
+      ],
+      "ppu": 128,
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "guid": "023ece8c5c85573799ed52e45eb2509a",
+      "consumer": "H21CardView.Status (explicit authority-controlled status request)",
+      "role": "Read-only status. Display only when corresponding canonical source is defined.",
+      "state": "PROTOTIPO_API_BLOQUEADA",
+      "evidence": "SIMULACION; Unity NOT_RUN",
+      "fallback": "native objective and status text"
+    },
+    {
+      "id": "h21_state_heal_used",
+      "activityId": "",
+      "path": "Assets/NoSpark/H21Presentation/Resources/NoSpark/H21Presentation/h21_state_heal_used.png",
+      "source": "Assets/NoSpark/H21Presentation/ArtSource/h21_state_heal_used.svg",
+      "resource": "NoSpark/H21Presentation/h21_state_heal_used",
+      "dimensions": [
+        128,
+        128
+      ],
+      "logical": [
+        32,
+        32
+      ],
+      "ppu": 128,
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "guid": "7bfa704f01f95ea887b1a3510730a654",
+      "consumer": "H21CardView.Status (explicit authority-controlled status request)",
+      "role": "Read-only status. Display only when corresponding canonical source is defined.",
+      "state": "PROTOTIPO_API_BLOQUEADA",
+      "evidence": "SIMULACION; Unity NOT_RUN",
+      "fallback": "native objective and status text"
+    },
+    {
+      "id": "h21_state_heal_available",
+      "activityId": "",
+      "path": "Assets/NoSpark/H21Presentation/Resources/NoSpark/H21Presentation/h21_state_heal_available.png",
+      "source": "Assets/NoSpark/H21Presentation/ArtSource/h21_state_heal_available.svg",
+      "resource": "NoSpark/H21Presentation/h21_state_heal_available",
+      "dimensions": [
+        128,
+        128
+      ],
+      "logical": [
+        32,
+        32
+      ],
+      "ppu": 128,
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "guid": "b34fc89868f65fffa0bb3f129f363d85",
+      "consumer": "H21CardView.Status (explicit authority-controlled status request)",
+      "role": "Read-only status. Display only when corresponding canonical source is defined.",
+      "state": "PROTOTIPO_API_BLOQUEADA",
+      "evidence": "SIMULACION; Unity NOT_RUN",
+      "fallback": "native objective and status text"
+    },
+    {
+      "id": "h21_state_exclusive",
+      "activityId": "",
+      "path": "Assets/NoSpark/H21Presentation/Resources/NoSpark/H21Presentation/h21_state_exclusive.png",
+      "source": "Assets/NoSpark/H21Presentation/ArtSource/h21_state_exclusive.svg",
+      "resource": "NoSpark/H21Presentation/h21_state_exclusive",
+      "dimensions": [
+        128,
+        128
+      ],
+      "logical": [
+        32,
+        32
+      ],
+      "ppu": 128,
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "guid": "664fd92773dc59e3b74084bc372547ea",
+      "consumer": "H21CardView.Status (explicit authority-controlled status request)",
+      "role": "Read-only status. Display only when corresponding canonical source is defined.",
+      "state": "PROTOTIPO_API_BLOQUEADA",
+      "evidence": "SIMULACION; Unity NOT_RUN",
+      "fallback": "native objective and status text"
+    },
+    {
+      "id": "h21_state_save_error",
+      "activityId": "",
+      "path": "Assets/NoSpark/H21Presentation/Resources/NoSpark/H21Presentation/h21_state_save_error.png",
+      "source": "Assets/NoSpark/H21Presentation/ArtSource/h21_state_save_error.svg",
+      "resource": "NoSpark/H21Presentation/h21_state_save_error",
+      "dimensions": [
+        128,
+        128
+      ],
+      "logical": [
+        32,
+        32
+      ],
+      "ppu": 128,
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "guid": "6a0b97cb1688546fa4ae67be7ba60257",
+      "consumer": "H21CardView.Status (explicit authority-controlled status request)",
+      "role": "Read-only status. Display only when corresponding canonical source is defined.",
+      "state": "PROTOTIPO_API_BLOQUEADA",
+      "evidence": "SIMULACION; Unity NOT_RUN",
+      "fallback": "native objective and status text"
+    }
+  ]
+}

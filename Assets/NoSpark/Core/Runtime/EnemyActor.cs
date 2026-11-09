@@ -18,6 +18,8 @@ namespace NoSpark.StageA
         public StatusEffects Status { get; } = new StatusEffects();
         readonly SparkMarkState sparkMark = new SparkMarkState();
         float burn, burnTick;
+        public bool Burning => burn > 0;
+        public void ConsumeBurn() { burn = 0; burnTick = 0; }
         public void ApplyBurn() { if(Alive){burn=3;if(burnTick<=0)burnTick=1;} }
         float maximum;
         int state;
@@ -175,6 +177,34 @@ namespace NoSpark.StageA
             ClearTelegraph(); GetComponent<Collider2D>().enabled = false;
             session.EnemyKilled(this); gameObject.SetActive(false);
         }
+        internal ArcEnemyCheckpoint CaptureArcState() => behaviour ? null : new ArcEnemyCheckpoint
+        {
+            kind = (int)kind, position = Position, lockedDirection = lockedDirection, health = Health, state = state,
+            timer = timer, recovery = recovery, dashRemaining = dashRemaining, clock = clock, burn = burn,
+            burnTick = burnTick, frost = Status.FrostRemaining, resin = Status.ResinRemaining, mark = sparkMark.Remaining
+        };
+
+        internal void RestoreArcState(ArcEnemyCheckpoint data)
+        {
+            body.position = data.position;
+            Damage(maximum - Mathf.Clamp(data.health, 0, maximum));
+            if (!Alive) return;
+            lockedDirection = data.lockedDirection;
+            state = data.state;
+            if (state == 1) BeginAttack(lockedDirection);
+            timer = data.timer;
+            recovery = data.recovery;
+            dashRemaining = data.dashRemaining;
+            clock = data.clock;
+            burn = data.burn;
+            burnTick = data.burnTick;
+            Status.RestoreTimers(data.frost, data.resin);
+            sparkMark.Restore(data.mark);
+            sparkMarker.SetActive(Marked);
+            frostMarker.SetActive(Frosted);
+            resinMarker.SetActive(Status.ResinRemaining > 0);
+        }
+
         public void ClearTelegraph() { if (telegraph) { Destroy(telegraph); telegraph = null; } }
     }
 }

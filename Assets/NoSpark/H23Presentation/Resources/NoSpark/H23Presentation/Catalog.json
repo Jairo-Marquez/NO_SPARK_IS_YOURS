@@ -1,0 +1,61 @@
+{
+  "version": 1,
+  "entries": [
+    {
+      "id": "contract.semilla_viajera",
+      "title": "Semilla viajera",
+      "icon": "NoSpark/H23Presentation/contract_semilla_viajera",
+      "panel": "NoSpark/H23Presentation/contract_semilla_viajera_panel",
+      "state": "NOT_RUN",
+      "integration": "API H21 compatible; emisor H22/H23 pendiente",
+      "narrative": "Sin nombre ni solución de secreto inventados"
+    },
+    {
+      "id": "contract.eco_prestado",
+      "title": "Eco prestado",
+      "icon": "NoSpark/H23Presentation/contract_eco_prestado",
+      "panel": "NoSpark/H23Presentation/contract_eco_prestado_panel",
+      "state": "NOT_RUN",
+      "integration": "API H21 compatible; emisor H22/H23 pendiente",
+      "narrative": "Sin nombre ni solución de secreto inventados"
+    },
+    {
+      "id": "contract.piezas_comunes",
+      "title": "Piezas comunes",
+      "icon": "NoSpark/H23Presentation/contract_piezas_comunes",
+      "panel": "NoSpark/H23Presentation/contract_piezas_comunes_panel",
+      "state": "NOT_RUN",
+      "integration": "API H21 compatible; emisor H22/H23 pendiente",
+      "narrative": "Sin nombre ni solución de secreto inventados"
+    },
+    {
+      "id": "contract.ciudad_responde",
+      "title": "La ciudad responde",
+      "icon": "NoSpark/H23Presentation/contract_ciudad_responde",
+      "panel": "NoSpark/H23Presentation/contract_ciudad_responde_panel",
+      "state": "NOT_RUN",
+      "integration": "API H21 compatible; emisor H22/H23 pendiente",
+      "narrative": "Sin nombre ni solución de secreto inventados"
+    },
+    {
+      "id": "protocol.reparacion",
+      "title": "Reparación",
+      "icon": "NoSpark/H23Presentation/protocol_reparacion",
+      "panel": "NoSpark/H23Presentation/protocol_reparacion_panel",
+      "state": "NOT_RUN",
+      "integration": "API H21 compatible; emisor H22/H23 pendiente",
+      "narrative": "Sin nombre ni solución de secreto inventados"
+    },
+    {
+      "id": "protocol.resonancia",
+      "title": "Resonancia",
+      "icon": "NoSpark/H23Presentation/protocol_resonancia",
+      "panel": "NoSpark/H23Presentation/protocol_resonancia_panel",
+      "state": "NOT_RUN",
+      "integration": "API H21 compatible; emisor H22/H23 pendiente",
+      "narrative": "Sin nombre ni solución de secreto inventados"
+    }
+  ],
+  "consumer": "H23PresentationAdapter",
+  "scope": "presentation_only"
+}

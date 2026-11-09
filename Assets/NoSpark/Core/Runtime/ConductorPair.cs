@@ -61,12 +61,30 @@ namespace NoSpark.StageA
                 flash = .13f; session.ArcFired();
                 var hit = new HitInfo(session.NextExecution(), Team.Environment, HitSource.Arc, 18, donatedDevice: session.IsDonatedPair(this));
                 // Terminal damage: it never enters ResolveHit, so it cannot mark or charge another pair.
+                var victims=new List<int>();
                 foreach (var enemy in session.Enemies)
-                    if (enemy.Alive && StageRules.SegmentDistance(enemy.Position, a, b) <= enemy.Radius + ArcHalfWidth) enemy.Damage(18);
+                    if (enemy.Alive && StageRules.SegmentDistance(enemy.Position, a, b) <= enemy.Radius + ArcHalfWidth)
+                    {float before=enemy.Health;enemy.Damage(18);if(enemy.Health<before && !victims.Contains(enemy.SpawnIndex))victims.Add(enemy.SpawnIndex);}
+                int pairId=0;for(int i=0;i<session.Pairs.Count;i++)if(session.Pairs[i]==this){pairId=i;break;}
+                session.Facts.Arc(new ArcResolvedFact(hit.Execution,session.RoomIndex,pairId,hit.DonatedDevice,victims));
                 if (StageRules.SegmentDistance(session.Player.Position, a, b) <= session.Player.Radius + ArcHalfWidth) session.Player.Hit(hit);
             }
             Paint();
         }
+        internal ArcPairCheckpoint CaptureArcState() => new ArcPairCheckpoint
+        {
+            phase = (int)Charge.Phase, count = Charge.Count, remaining = Charge.Remaining,
+            flash = flash, warningStarted = warningStarted, executions = Charge.CaptureExecutions()
+        };
+
+        internal void RestoreArcState(ArcPairCheckpoint data)
+        {
+            Charge.RestoreArcState(data);
+            flash = data.flash;
+            warningStarted = data.warningStarted;
+            Paint();
+        }
+
         public void Stop() { Charge.Reset(false); warningStarted = false; flash = 0; Paint(); }
         void Paint()
         {

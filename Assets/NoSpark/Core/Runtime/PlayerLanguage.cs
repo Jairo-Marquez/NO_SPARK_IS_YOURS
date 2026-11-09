@@ -31,7 +31,7 @@ namespace NoSpark.StageA
             new HelpEntry("route","Ruta — elegir el próximo encuentro","Elegir cierra la alternativa; las ramas vuelven a reunirse.","Consulta objetivo, enemigos, aparatos y categoría de recompensa en las dos posiciones siguientes. No eliges dos recompensas ni añades encuentros al contador.")
         };
         public static HelpEntry Get(string key){foreach(var e in Entries)if(e.Key==key)return e;throw new KeyNotFoundException(key);}
-        public static string Effect(EffectKind e)=>e==EffectKind.Chispa?Get("spark").Short:e==EffectKind.Escarcha?Get("frost").Short:e==EffectKind.Brasa?Get("ember").Short:"Sin propiedad personal adicional.";
+        public static string Effect(EffectKind e)=>e==EffectKind.Chispa?Get("spark").Short:e==EffectKind.Escarcha?Get("frost").Short:e==EffectKind.Brasa?Get("ember").Short:e==EffectKind.Eco?"Eco personal · repite 30 % del daño tras 0,6 s.":"Sin propiedad personal adicional.";
         public static void Glossary(ref bool details){details=GUILayout.Toggle(details,"Mostrar números y límites");ShowDetails=details;foreach(var e in Entries){ReadableUI.Title(e.Name);GUILayout.Label(details?e.Detail:e.Short);}}
     }
     public static class DecisionMap

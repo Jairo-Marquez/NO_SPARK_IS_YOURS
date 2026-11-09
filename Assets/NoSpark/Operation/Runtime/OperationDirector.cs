@@ -6,11 +6,103 @@ using NoSpark.ViveroBeta;
 using UnityEngine;
 namespace NoSpark.Operation
 {
-    public sealed class OperationDirector : MonoBehaviour
+    public sealed partial class OperationDirector : MonoBehaviour
     {
         // H19: isolated QA uses the same writer; null keeps the published profile path.
         public static Func<OperationSaveStore> StoreOverride;
         StageASession s;OperationJourney journey;OperationSaveStore store;
+        public event Action<string> H21ClueCommitted;
+        public Func<string,string,bool> H21CompletionProof {private get;set;}
+        string pendingH21Protocol;
+        public string H21Protocol {get;private set;}
+        public int H21Cures {get;private set;}
+        public bool H21CanStartFree=>gameObject.activeInHierarchy && hub && CanUseCampaign && Save.profile.quietudDefeated && Save.run==null && Save.h21Attempt==null;
+        public bool StartH21Free(string id)
+        {
+            if(!H21Ids.Protocol(id) || !H21CanStartFree)return false;
+            int version=Save.profile.h21.version;Save.profile.h21.version=2;pendingH21Protocol=id;
+            try
+            {
+                if(TryStartOperation()){Message="Expedición libre · "+id+". Un único protocolo por intento.";return true;}
+                Save.profile.h21.version=version;H21Protocol=null;H21Cures=0;return false;
+            }
+            finally{pendingH21Protocol=null;}
+        }
+        public bool H21Available(string id)
+        {
+            if(!hub || !CanUseCampaign || !H21Ids.Supported(id))return false;
+            if(H21Ids.Advanced(id))return CanEnterAdvancedContract(id);
+            if(H21Ids.Advanced(Save.run?.contractId) || H21Ids.Protocol(Save.run?.h21Protocol))return false;
+            if(id==H21Ids.Vivero || id==H21Ids.Vivero2)return Save.profile.viveroClue;
+            if(id==H21Ids.Foundry || id==H21Ids.Foundry2)return Save.profile.foundryClue;
+            if(id==H21Ids.Reservoir || id==H21Ids.Reservoir2)return (Save.profile.h21.clueMask&4)!=0;
+            if(id==H21Ids.Archive || id==H21Ids.Archive2)return (Save.profile.h21.clueMask&8)!=0;
+            return Save.profile.archiveRestored;
+        }
+        public bool SaveH21Attempt(H21Attempt attempt)
+        {
+            if(!hub || !CanUseCampaign || attempt==null || H21Ids.Advanced(attempt.id) || !H21Available(attempt.id) || !attempt.Valid())return false;
+            var previous=Save.h21Attempt;
+            if(previous!=null && (previous.key!=attempt.key || previous.id!=attempt.id))return false;
+            int version=Save.profile.h21.version;Save.profile.h21.version=2;Save.h21Attempt=attempt;
+            if(Write())return true;
+            Save.profile.h21.version=version;Save.h21Attempt=previous;return false;
+        }
+        public bool AbandonH21Attempt()
+        {
+            if(!hub || !CanUseCampaign)return false;var previous=Save.h21Attempt;if(previous==null)return true;
+            Save.h21Attempt=null;if(Write())return true;Save.h21Attempt=previous;return false;
+        }
+        public bool CommitH21Activity(string id,string key,out bool first)
+        {
+            first=false;var attempt=Save.h21Attempt;
+            if(!hub || !CanUseCampaign || attempt==null || attempt.id!=id || attempt.key!=key || !H21Available(id) ||
+                attempt.checkpoint.room!=H21Ids.Rooms(id)-1 || attempt.checkpoint.phase!=(int)TrialPhase.Cleared ||
+                attempt.progress!=H21Ids.Required(id) || H21CompletionProof?.Invoke(id,key)!=true)return false;
+            var profile=Save.profile;var records=profile.h21.completed;bool v=profile.viveroResearch,f=profile.foundryResearch;
+            bool already=profile.H21Completed(id);
+            if(!already)
+            {
+                var next=new string[records.Length+1];Array.Copy(records,next,records.Length);next[records.Length]=id;profile.h21.completed=next;
+                if(id==H21Ids.Vivero)profile.viveroResearch=true;if(id==H21Ids.Foundry)profile.foundryResearch=true;
+            }
+            Save.h21Attempt=null;
+            if(Write()){first=!already;return true;}
+            Save.h21Attempt=attempt;profile.h21.completed=records;profile.viveroResearch=v;profile.foundryResearch=f;return false;
+        }
+        public int H21VisibleClue
+        {
+            get
+            {
+                if(!s || !s.Player || hub || HasAdvancedContract || loadError || Overlay || s.Paused || s.PanelOpen || !s.InCombat)return -1;
+                if(IsArchive && s.RoomIndex==9 && (Save.profile.h21.clueMask&8)==0)return 3;
+                if(IsReservoir && s.RoomIndex==8 && (Save.profile.h21.clueMask&4)==0)return 2;
+                if(s.RoomIndex!=1 && (!(IsFoundry || IsVivero) || s.RoomIndex!=9))return -1;
+                bool vivero=IsVivero?s.RoomIndex>=8:s.RoomIndex==1;
+                return vivero?(Save.profile.viveroClue?-1:0):(Save.profile.foundryClue?-1:1);
+            }
+        }
+        void DiscoverH21Clue(int clue)
+        {
+            var profile=Save.profile;bool v=profile.viveroClue,f=profile.foundryClue;int mask=profile.h21.clueMask,version=profile.h21.version;
+            if(clue==0)profile.viveroClue=true;else if(clue==1)profile.foundryClue=true;
+            else {profile.h21.clueMask|=1<<clue;profile.h21.version=2;}
+            if(!Write()){profile.viveroClue=v;profile.foundryClue=f;profile.h21.clueMask=mask;profile.h21.version=version;s.Notify(Message);return;}
+            Message="Pista registrada. Consulta Investigaciones en el refugio.";s.Notify(Message);
+            H21ClueCommitted?.Invoke(clue==0?H21Ids.Vivero:clue==1?H21Ids.Foundry:clue==2?H21Ids.Reservoir:H21Ids.Archive);
+        }
+        public bool H21CanBuyHeal=>!hub && !loadError && s && s.Phase==TrialPhase.Workshop && !State.HealUsed && s.Player.Integrity.Value<s.Player.Integrity.Maximum && State.Money>=25 && (H21Protocol!=H21Ids.Precision || H21Cures==0) && (!CustodianContract || H21ContractProgress==2);
+        public bool BuyWorkshopHeal()
+        {
+            if(!H21CanBuyHeal)return false;
+            if(!CampaignInventory.TryRestore(State.Capture(),true,out var previous,Save.profile.archiveRestored))return false;
+            previous.RefundBefore=State.RefundBefore;previous.RefundAfter=State.RefundAfter;
+            float maximum=s.Player.Integrity.Maximum,value=s.Player.Integrity.Value,protection=s.Player.Integrity.Protection;
+            if(!State.BuyHeal())return false;
+            int previousCures=H21Cures;s.Player.Integrity.Heal(30);if(H21Protocol==H21Ids.Precision)H21Cures=1;
+            if(SaveSafe()){Message=H21Protocol==H21Ids.Precision?"Cura comprada. Precisión: límite de este intento alcanzado.":"Cura confirmada: 30 integridad por 25 remaches.";return true;}
+            State=previous;H21Cures=previousCures;s.Player.ConfigureIntegrity(maximum,value,protection);return false;
+        }
         public OperationSave Save {get;private set;}=new OperationSave();
         public BetaState State {get;private set;}=new BetaState{ExtendedCatalog=true};
         public bool Overlay {get;private set;}=true;
@@ -39,7 +131,8 @@ namespace NoSpark.Operation
         public bool ReservoirAvailable => CanUseCampaign && HasReservoirContent && Save.profile.foundryRestored;
         public bool HasLivingContent=>HasReservoirContent && journey.Living!=null;
         public LivingRoute RoutePlan=>journey?journey.RoutePlan:default;
-        public int ReservoirBossRoom=>RoutePlan.Active?LivingRoute.BossRoom:ReservoirProgress.ArenaRoom;
+        public int ReservoirBossRoom=>RoutePlan.Active?RoutePlan.GuardianRoom:ReservoirProgress.ArenaRoom;
+        public bool UseFullReservoirItinerary { get; set; }
         public ReservoirProgress Water {get;private set;}
         public bool ReservoirExploring => IsReservoir && !hub && s.RoomIndex==ReservoirProgress.ArenaRoom &&
             s.Phase==TrialPhase.Entry && !Water.access;
@@ -58,7 +151,7 @@ namespace NoSpark.Operation
         bool[] restoration=new bool[3];Vector2 scroll;int targetRelic,replacement=-1;
         public void Built(StageASession session,OperationJourney definition)
         {
-            s=session;journey=definition;s.LawSelectionRule=CanSelectLaw;
+            s=session;journey=definition;s.LawSelectionRule=CanSelectLaw;s.SuggestedLaw=()=>RequiredContractLaw;
             if(!loaded)
             {
                 loaded=true;store=StoreOverride?.Invoke()??new OperationSaveStore(Path.Combine(Application.persistentDataPath,"NoSpark","operation-v1.json"));
@@ -66,7 +159,7 @@ namespace NoSpark.Operation
                 catch(Exception ex) when(ex is InvalidDataException || ex is IOException || ex is ArgumentException || ex is NotSupportedException || ex is UnauthorizedAccessException){loadError=true;Message="No se sobrescribe el guardado: "+ex.Message;}
                 ReadableUI.TextScale=Save.textScale;ReadableUI.ReduceFlashes=Save.reduceFlashes;
             }
-            if(IsFoundry && s.RoomIndex==15)for(int i=0;i<3;i++)s.Visuals.Ring("Válvula segura "+(i+1),s.RoomRoot,ValvePoints[i],.45f,.12f,restoration[i]?StageVisuals.Cyan:StageVisuals.Copper,4,6);
+            if(IsFoundry && !HasAdvancedContract && s.RoomIndex==15)for(int i=0;i<3;i++)s.Visuals.Ring("Válvula segura "+(i+1),s.RoomRoot,ValvePoints[i],.45f,.12f,restoration[i]?StageVisuals.Cyan:StageVisuals.Copper,4,6);
             var coach=s.GetComponent<FirstJourneyCoach>();if(!coach)coach=s.gameObject.AddComponent<FirstJourneyCoach>();coach.Bind(s,this);
             if(s.RoomIndex==1 || (IsFoundry || IsVivero) && s.RoomIndex==9)s.Visuals.Ring("Pista investigable · E junto al relé",s.RoomRoot,RoomLayout.Relay,.85f,.08f,StageVisuals.Amber,5,3);
             if(restoring)return;
@@ -77,9 +170,9 @@ namespace NoSpark.Operation
                 Overlay=true;
                 if(!hub && !starting)
                 {
-                    if(IsFoundry && PrepareFoundryExploration && H08Enabled && s.RoomIndex==8) H08Exploring=true;
+                    if(IsFoundry && !HasAdvancedContract && PrepareFoundryExploration && H08Enabled && s.RoomIndex==8) H08Exploring=true;
                     bool entered=SaveSafe();
-                    if(IsFoundry)SafeDistrictEntry?.Invoke(s.RoomIndex);
+                    if(IsFoundry && !HasAdvancedContract)SafeDistrictEntry?.Invoke(s.RoomIndex);
                     if((IsVivero || IsHeart) && entered)DistrictCommitted?.Invoke(ActiveOperation,s.RoomIndex);
                 }
             }
@@ -87,7 +180,9 @@ namespace NoSpark.Operation
         public void ResetRun()
         {
             State=new BetaState{ExtendedCatalog=true,FoundryUnlocked=Save.profile.foundryRestored,ViveroUnlocked=Save.profile.viveroRestored};
-            quietudCue=false;runId=Guid.NewGuid().ToString("N");runShell=Save.profile.shell;restoration=new bool[3];Water=default;ArchiveState=default;Garden=default;confirmWithdrawal=false;
+            H21Protocol=pendingH21Protocol;H21Cures=0;
+            ActiveContract=pendingContract;contractProof=0;
+            quietudCue=false;runId=Guid.NewGuid().ToString("N");runShell=CustodianContract?2:HasAdvancedContract?0:Save.profile.shell;restoration=new bool[3];Water=default;ArchiveState=default;Garden=default;confirmWithdrawal=false;
             hub=false;Overlay=true;resultCommitted=false;defeatWriteAttempted=false;H08Exploring=false;Approach=FoundryApproach.Unset;replacement=-1;scroll=Vector2.zero;
         }
         public bool RecordResearch(int index)
@@ -174,12 +269,12 @@ namespace NoSpark.Operation
         public bool TryStartReservoir(int plan)
         {
             if(!ReservoirAvailable)return false;
-            var route=HasLivingContent?new LivingRoute{plan=plan,seed=UnityEngine.Random.Range(1,int.MaxValue)}:default;
+            var route=HasLivingContent?new LivingRoute{plan=plan,seed=UnityEngine.Random.Range(1,int.MaxValue),version=UseFullReservoirItinerary?1:0}:default;
             return route.Valid && BeginOperation(CampaignOperation.Reservoir,false,route);
         }
         bool BeginOperation(CampaignOperation operation,bool beginExploration,LivingRoute route)
         {
-            if(loadError || !hub || beginExploration && !H08Enabled)return false;
+            if(loadError || !hub || H21Ids.Advanced(Save.run?.contractId) || beginExploration && !H08Enabled)return false;
             if(RequireReplacementConfirmation && Save.run!=null && !ReferenceEquals(Save.run,authorizedReplacement))
             {Message="Confirma el reemplazo del intento suspendido antes de iniciar otro.";return false;}
             var previousOperation=journey.Operation;
@@ -192,7 +287,8 @@ namespace NoSpark.Operation
             starting=true;journey.Operation=operation;journey.RoutePlan=route;
             try
             {
-                s.NewTrial();s.Player.ConfigureIntegrity(Save.profile.Maximum,Save.profile.Maximum);
+                s.NewTrial();float maximum=CustodianContract?120:HasAdvancedContract?100:Save.profile.Maximum;
+                s.Player.ConfigureIntegrity(maximum,maximum);
                 ConfigureShell();Apply();H08Exploring=beginExploration;
             }
             finally{starting=false;}
@@ -229,6 +325,8 @@ namespace NoSpark.Operation
 
         bool CanSelectLaw(EffectKind law)
         {
+            var required=RequiredContractLaw;
+            if(required.HasValue)return law==required.Value;
             if(s.RoomIndex!=8 || s.Phase!=TrialPhase.Entry || Approach==FoundryApproach.Unset)return true;
             return law==(Approach==FoundryApproach.Ceded?EffectKind.Chispa:EffectKind.Neutro);
         }
@@ -278,11 +376,12 @@ namespace NoSpark.Operation
         }
         public void Resolved()
         {
-            int local=IsHeart && s.RoomIndex==19 || IsReservoir && s.RoomIndex==ReservoirBossRoom?7:s.RoomIndex%8;
+            int local=CustodianContract?CustodianSlot(s.RoomIndex):IsHeart && s.RoomIndex==19 || IsReservoir && s.RoomIndex==ReservoirBossRoom?7:s.RoomIndex%8;
             bool archiveRoom=IsArchive && District==1;
             int archiveMask=archiveRoom && s.RoomIndex!=ArchiveProgress.BossRoom?journey.Archive.CompletedMask:0;
             if(archiveRoom && !ArchiveState.CanCommit(s.RoomIndex,archiveMask))return;
             if(!State.PayAndOffer(local))return;
+            RecordAdvancedContractResolution();
             if(archiveRoom)ArchiveState=ArchiveState.Commit(s.RoomIndex,archiveMask);
             if(IsReservoir && RoutePlan.Active && s.RoomIndex>=8)
             {
@@ -290,23 +389,26 @@ namespace NoSpark.Operation
                 route.roomMask=s.RoomIndex==ReservoirBossRoom?0:journey.Living.CompletedMask;
                 journey.RoutePlan=route;
             }
-            if(local==7 && State.Has(SupportRelic.Stitch))s.Player.Integrity.Heal(10);
+            if(local==7 && HasRunRelic(SupportRelic.Stitch))s.Player.Integrity.Heal(10);
             Overlay=true;scroll=Vector2.zero;replacement=-1;
             Message="Encuentro resuelto: compara y elige una opción. No hay pago por enemigos individuales.";if(SaveSafe())EncounterCommitted?.Invoke(ActiveOperation,s.RoomIndex);
         }
         public bool Apply()
         {
-            if(s==null || s.Channels==null)return false;
+            if(s==null || s.Channels==null || !ContractInventoryValid())return false;
             float regen=runShell==2?State.Regen-2:State.Regen;
             float capacity=State.Capacity+(runShell==3?15:0);
             var channels=new ChannelState[2];
             for(int i=0;i<2;i++)channels[i]=new ChannelState((TriggerKind)State.Equipped[i*3].Value,(ShapeKind)State.Equipped[i*3+1].Value,(EffectKind)State.Equipped[i*3+2].Value,capacity,regen);
+            if(RequiredContractLaw.HasValue)channels[0].Effect=RequiredContractLaw.Value;
             return s.TryApplyLoadout(channels);
         }
         int NextLocal=>IsHeart && s.RoomIndex>=16?(s.Phase==TrialPhase.Entry?0:s.RoomIndex>=18?7:s.RoomIndex-15):s.Phase==TrialPhase.Entry?s.RoomIndex%8:s.Phase==TrialPhase.Workshop?4:Mathf.Min(7,s.RoomIndex%8+1);
-        bool Locked(int channel)=>s.Donation.Active && s.Donation.SourceChannel==channel;
+        bool Locked(int channel)=>channel==0 && RequiredContractLaw.HasValue || s.Donation.Active && s.Donation.SourceChannel==channel;
         public bool Continue()
         {
+            if(HasAdvancedContract && !CanContinueAdvancedContract())return false;
+            if(CustodianContract)return ContinueCustodian();
             if(IsHeart && s.RoomIndex>=16)
             {
                 if(hub || State.OfferPending || !Apply())return false;
@@ -342,9 +444,9 @@ namespace NoSpark.Operation
         }
         void Update()
         {
-            if(s && s.Player && !Overlay && s.InCombat && (s.RoomIndex==1 || (IsFoundry || IsVivero) && s.RoomIndex==9) && s.Input.InteractPressed && Vector2.Distance(s.Player.Position,RoomLayout.Relay)<1.2f)
-            {if(IsVivero?s.RoomIndex>=8:s.RoomIndex==1)Save.profile.viveroClue=true;else Save.profile.foundryClue=true;Message="Pista descubierta. Investigación disponible en el refugio al guardar el siguiente punto seguro.";s.Notify(Message);}
-            if(!IsFoundry || !s || !s.Player || Overlay || s.Paused || s.PanelOpen || s.RoomIndex!=15 || s.Phase!=TrialPhase.Cleared || State.OfferPending)return;
+            int clue=H21VisibleClue;
+            if(clue>=0 && s.Input.InteractPressed && Vector2.Distance(s.Player.Position,RoomLayout.Relay)<1.2f)DiscoverH21Clue(clue);
+            if(!IsFoundry || HasAdvancedContract || !s || !s.Player || Overlay || s.Paused || s.PanelOpen || s.RoomIndex!=15 || s.Phase!=TrialPhase.Cleared || State.OfferPending)return;
             s.Notify("Campana vencida · abre las tres válvulas de cobre con E: "+Array.FindAll(restoration,v=>v).Length+"/3. Busca los hexágonos al norte y al sur.");
             if(s.Input.InteractPressed)for(int i=0;i<3;i++)
                 if(!restoration[i] && Vector2.Distance(s.Player.Position,ValvePoints[i])<1.15f && StagePhysics.Visible(s.Player.Position,ValvePoints[i],valveHits))
@@ -375,9 +477,9 @@ namespace NoSpark.Operation
             float previousScale=Save.textScale;bool previousFlashes=Save.reduceFlashes;
             Save.textScale=ReadableUI.TextScale;Save.reduceFlashes=ReadableUI.ReduceFlashes;
             var previousRun=Save.run;
-            Save.run=new RunSave{id=runId,shell=runShell,session=checkpoint,economy=State.Capture(),restoration=(bool[])restoration.Clone(),refundBefore=State.RefundBefore,refundAfter=State.RefundAfter,h08Exploration=H08Exploring,h08Version=H08Exploring?1:0,foundryApproach=Approach,operation=ActiveOperation,reservoir=Water,livingRoute=RoutePlan,archive=ArchiveState,vivero=Garden};
+            Save.run=new RunSave{id=runId,shell=runShell,session=checkpoint,economy=State.Capture(),restoration=(bool[])restoration.Clone(),refundBefore=State.RefundBefore,refundAfter=State.RefundAfter,h08Exploration=H08Exploring,h08Version=H08Exploring?1:0,foundryApproach=Approach,operation=ActiveOperation,reservoir=Water,livingRoute=RoutePlan,archive=ArchiveState,vivero=Garden,h21Protocol=H21Protocol,h21Cures=H21Cures,contractId=ActiveContract,contractProof=contractProof};
             bool priorQuietud=Save.profile.quietudDefeated,priorRescue=Save.profile.firstRescue;
-            if(s.Phase==TrialPhase.Cleared && s.Objective!=null && s.Objective.Kind==EncounterKind.Rescue)Save.profile.firstRescue=true;
+            if(!HasAdvancedContract && s.Phase==TrialPhase.Cleared && s.Objective!=null && s.Objective.Kind==EncounterKind.Rescue)Save.profile.firstRescue=true;
             if(IsHeart && s.RoomIndex==19 && s.Phase==TrialPhase.Cleared)Save.profile.quietudDefeated=true;
             if(Write()){if(IsHeart && s.RoomIndex==19 && s.Phase==TrialPhase.Cleared && !quietudCue){quietudCue=true;QuietudCommitted?.Invoke();}return true;}
             Save.profile.quietudDefeated=priorQuietud;Save.profile.firstRescue=priorRescue;
@@ -404,11 +506,13 @@ namespace NoSpark.Operation
             if(run!=null && run.h08Exploration && !H08Enabled){Message="Este intento requiere la escena H08 y su paquete de contenido para reanudar la exploración.";return false;}
             if(run!=null && run.h08Exploration && run.foundryApproach!=FoundryApproach.Unset && !FoundryApproachEnabled)
             {Message="Abre la escena H10 para reanudar el cruce guardado de Fundición.";return false;}
-            if(loadError || run==null || !Save.Validate() || !CampaignInventory.TryRestore(run.economy,(run.livingRoute.Active || run.operation==CampaignOperation.Archive || run.operation==CampaignOperation.Vivero || run.operation==CampaignOperation.Heart) && Save.profile.reservoirRestored,out var economy))return false;
+            if(loadError || run==null || !Save.Validate() || !CampaignInventory.TryRestore(run.economy,(run.livingRoute.Active || run.operation==CampaignOperation.Archive || run.operation==CampaignOperation.Vivero || run.operation==CampaignOperation.Heart) && Save.profile.reservoirRestored,out var economy,Save.profile.archiveRestored))return false;
             restoring=true;
             try
             {
                 journey.Operation=run.operation;journey.RoutePlan=run.livingRoute;Water=run.reservoir;ArchiveState=run.archive;Garden=run.vivero;confirmWithdrawal=false;
+                H21Protocol=run.h21Protocol;H21Cures=run.h21Cures;
+                ActiveContract=run.contractId;contractProof=run.contractProof;
                 State=economy;quietudCue=run.operation==CampaignOperation.Heart && run.session.room==19 && run.session.phase==(int)TrialPhase.Cleared;runId=run.id;runShell=run.shell;restoration=(bool[])run.restoration.Clone();
                 State.RefundBefore=run.refundBefore;State.RefundAfter=run.refundAfter;
                 if(!s.RestoreSafeCheckpoint(run.session))return false;
@@ -420,14 +524,14 @@ namespace NoSpark.Operation
         }
         public bool OpenRestoration(int index)
         {
-            if(!IsFoundry || s.RoomIndex!=15 || s.Phase!=TrialPhase.Cleared || State.OfferPending || index<0 || index>=3 || restoration[index])return false;
+            if(!IsFoundry || HasAdvancedContract || s.RoomIndex!=15 || s.Phase!=TrialPhase.Cleared || State.OfferPending || index<0 || index>=3 || restoration[index])return false;
             restoration[index]=true;
             if(SaveSafe())return true;
             restoration[index]=false;return false;
         }
         public bool CompleteOperation()
         {
-            if(!IsFoundry)return false;
+            if(!IsFoundry || HasAdvancedContract)return false;
             if(PrepareFoundryExploration && (hub || resultCommitted))return false;
             if(s.RoomIndex!=15 || s.Phase!=TrialPhase.Cleared || State.OfferPending || Array.Exists(restoration,v=>!v))return false;
             bool previousMilestone=Save.profile.foundryRestored;var previousRun=Save.run;
@@ -494,7 +598,7 @@ namespace NoSpark.Operation
             EndingCommitted?.Invoke(choice);return true;
         }
 
-        public bool ArchiveRecordStationsAvailable=>IsArchive && !hub && !Overlay && !s.Paused && !s.PanelOpen &&
+        public bool ArchiveRecordStationsAvailable=>IsArchive && !HasAdvancedContract && !hub && !Overlay && !s.Paused && !s.PanelOpen &&
             s.RoomIndex==ArchiveProgress.BossRoom && s.Phase==TrialPhase.Cleared && !State.OfferPending &&
             ArchiveState.fragments==ArchiveProgress.AllFragments;
 
@@ -553,22 +657,29 @@ namespace NoSpark.Operation
         {
             if(ArchiveWingReward)return ArchiveWingOffer();
             var options=State.PieceOffer();
+            if(HasBranchReward)options[0]=BranchReward(State.Route(0));
             if(ArchiveFormReward)
                 options[0]=new BuildPiece(PieceRole.Shape,(int)(s.RoomIndex==12?ShapeKind.Semilla:ShapeKind.Retorno));
             if(LivingShapeOffer)
                 options[0]=new BuildPiece(PieceRole.Shape,(int)(State.OfferRoom%2==0?ShapeKind.Semilla:ShapeKind.Retorno));
-            if(!State.EntryOffer || !Save.profile.reservoirRestored)return options;
-            return new[]{options[0],options[1],new BuildPiece(PieceRole.Effect,(int)EffectKind.Resina)};
+            if (!State.EntryOffer) return options;
+            var initial = new System.Collections.Generic.List<BuildPiece>(options);
+            if (Save.profile.reservoirRestored) initial.Add(new BuildPiece(PieceRole.Effect, (int)EffectKind.Resina));
+            if (Save.profile.archiveRestored && !HasAdvancedContract) initial.Add(new BuildPiece(PieceRole.Effect, (int)EffectKind.Eco));
+            return initial.ToArray();
         }
         bool LivingShapeOffer=>IsReservoir && RoutePlan.Active && s.RoomIndex>=8 && s.RoomIndex<ReservoirBossRoom &&
             Save.profile.reservoirRestored && State.OfferPending && !State.RelicOffer && !State.EntryOffer;
         public bool TakeCurrentPiece(int index,int replace=-1)
         {
-            bool living=(LivingShapeOffer || ArchiveFormReward) && index==0;
+            if(State.Reserve.Count>=ContractReserveLimit && ContractReserveLimit<6)return false;
+            bool living=(LivingShapeOffer || ArchiveFormReward || HasBranchReward) && index==0;
             bool wing=ArchiveWingReward && index>=0 && index<3;
-            bool resin=State.EntryOffer && Save.profile.reservoirRestored && index==2;
-            if(!living && !resin && !wing)return State.TakePiece(index,replace);
-            BuildPiece granted=CurrentPieceOffer()[index];
+            var choices = CurrentPieceOffer();
+            if (index < 0 || index >= choices.Length) return false;
+            bool extraEntryEffect = State.EntryOffer && index >= State.PieceOffer().Length;
+            if (!living && !extraEntryEffect && !wing) return State.TakePiece(index, replace);
+            BuildPiece granted = choices[index];
             // Reuse the normal entry-offer transaction and its slot/replacement validation.
             int destination=State.Reserve.Count<6?State.Reserve.Count:replace;
             if(!State.TakePiece(wing?index:0,replace))return false;
@@ -587,6 +698,7 @@ namespace NoSpark.Operation
                 if(!Overlay)
                 {
                     GUI.Label(new Rect(12,104,ui.Width-24,48),$"{(IsHeart && District==2?"CORAZÓN":IsVivero?(District==0?"FUNDICIÓN":"VIVERO"):District==0?"VIVERO":IsArchive?"ARCHIVO":IsReservoir?"EMBALSE":"FUNDICIÓN")} · remaches {State.Money} · {s.Donation.Law}/{s.Donation.Layout} · revisión {(s.Donation.RevisionUsed?"gastada":"disponible")}");
+                    if(HasAdvancedContract)GUI.Label(new Rect(12,152,ui.Width-24,34),ContractTitle+" · "+H21ContractProgress+"/"+H21Ids.Required(ActiveContract));
                     if(!s.InCombat && GUI.Button(new Rect(ui.Width-270,112,258,48),"Decisiones / guardar"))Overlay=true;
                     if(IsReservoir && s.RoomIndex==ReservoirBossRoom && s.InCombat)
                         foreach(var enemy in s.Enemies)
@@ -600,6 +712,7 @@ namespace NoSpark.Operation
                     GUILayout.BeginArea(new Rect(20,16,ui.Width-40,ui.Height-32));scroll=GUILayout.BeginScrollView(scroll);
                     ReadableUI.Title(hub?"REFUGIO · NO SPARK IS YOURS":IsHeart?"INTERRUMPIR QUIETUD · pausa segura":IsVivero?"ABRIR EL VIVERO · pausa segura":IsArchive?"RECUPERAR EL ARCHIVO · pausa segura":IsReservoir?"DEVOLVER EL AGUA · pausa segura":"ENCENDER LA FUNDICIÓN · pausa segura");
                     GUILayout.Label(Message);
+                    if(HasAdvancedContract && !hub)GUILayout.Label(ContractTitle+" · "+H21ContractProgress+"/"+H21Ids.Required(ActiveContract));
                     if(hub)DrawHub();
                     else if(s.Phase==TrialPhase.Defeated)
                     {GUILayout.Label(s.Player.DamageHistory);if(ReadableUI.Button("Volver al refugio")){if(ReturnToRefuge())Message="El perfil permanente se conserva.";}}
@@ -610,7 +723,14 @@ namespace NoSpark.Operation
                         GUILayout.Label(IsHeart && s.RoomIndex>=16?$"Corazón · sala {s.RoomIndex-15}/4 · {State.Money} remaches":reservoirArena?$"Embalse suspendido · {State.Money} remaches":$"{(IsVivero?(District==0?"Fundición de barro":"Vivero de cobre"):District==0?"Vivero de cobre":IsArchive?"Archivo de Ecos":"Fundición de barro")} · principal {Mathf.Min(7,s.RoomIndex%8+1)}/7 + guardián · {State.Money} remaches");
                         if(State.OfferPending)DrawReward();
                         DrawBuild();if(s.Phase==TrialPhase.Workshop)DrawShop();
-                        if(IsArchive && District==1)
+                        if(HasAdvancedContract && s.Phase==TrialPhase.Cleared && s.RoomIndex==journey.RoomCount-1)
+                        {
+                            GUI.enabled=CanConfirmAdvancedContract;
+                            if(ReadableUI.Button("Confirmar resultado del contrato"))ConfirmAdvancedContract();
+                            GUI.enabled=true;
+                        }
+                        else if(CustodianContract)GUILayout.Label("Tres desconexiones consecutivas. Compra la cura en el taller antes de la tercera.");
+                        else if(IsArchive && District==1)
                         {
                             GUILayout.Label("Ruta "+ArchiveProgress.WingName(ArchiveState.wing)+" · fragmentos "+
                                 ((ArchiveState.fragments&1)+((ArchiveState.fragments>>1)&1)+((ArchiveState.fragments>>2)&1))+"/3");
@@ -626,11 +746,15 @@ namespace NoSpark.Operation
                         else if(IsHeart && (s.RoomIndex>=16 || s.RoomIndex==15 && s.Phase==TrialPhase.Cleared))GUILayout.Label(s.RoomIndex>=16?"Corazón · itinerario fijo. Tras Quietud, confirma el epílogo junto a la salida.":"Vence al guardián y continúa con la misma build. No hay restauración de servicio en esta salida.");
                         else if(s.RoomIndex==15 && s.Phase==TrialPhase.Cleared)DrawRestoration();
                         else DrawRoutes(ui.Width-60);
-                        if(!IsFoundry || s.RoomIndex!=15 || s.Phase!=TrialPhase.Cleared)
+                        if((!HasAdvancedContract || s.RoomIndex!=journey.RoomCount-1 || s.Phase!=TrialPhase.Cleared) && (!IsFoundry || s.RoomIndex!=15 || s.Phase!=TrialPhase.Cleared))
                             if(ReadableUI.Button(reservoirArena && s.Phase==TrialPhase.Cleared?"Volver a las pasarelas":"Confirmar decisiones y continuar"))if(!Continue())Message="Resuelve la oferta y elige una ruta antes de continuar.";
                         if(ReadableUI.Button("Guardar en este punto seguro"))Message=SaveSafe()?"Punto seguro guardado. Puedes cerrar y reanudar desde el refugio.":"Guardado no disponible aquí.";
                         if(ReadableUI.Button("Guardar y volver al refugio"))ReturnToRefuge();
-                        if(IsArchive)
+                        if(HasAdvancedContract)
+                        {
+                            if(ReadableUI.Button("Abandonar contrato"))WithdrawAdvancedContract();
+                        }
+                        else if(IsArchive)
                         {
                             if(!confirmWithdrawal && ReadableUI.Button("Retirarse y cerrar el intento"))confirmWithdrawal=true;
                             else if(confirmWithdrawal)
@@ -686,26 +810,37 @@ namespace NoSpark.Operation
             if(ReadableUI.Button(ReadableUI.ReduceFlashes?"Destellos reducidos · cambiar":"Destellos normales · cambiar")){ReadableUI.ReduceFlashes=!ReadableUI.ReduceFlashes;Save.reduceFlashes=ReadableUI.ReduceFlashes;Write();}
             GUILayout.Label("Controles: WASD mover · ratón apuntar · clic izquierdo aguja · espacio esquivar · clic derecho canal A · Q canal B · E interactuar/salir · F confirmar cesión · Tab bastidor · Esc pausa. Las decisiones detienen el tiempo; se hacen con botones, sin arrastrar. No hay sacudida de cámara. Reasignación completa y navegación con mando pendientes.");
         }
+        bool TryRestoreWorkshopRefund(out BetaState previous)
+        {
+            previous = null;
+            return State.AtWorkshop && State.RefundBefore != null &&
+                State.RefundAfter == JsonUtility.ToJson(State.Capture()) &&
+                CampaignInventory.TryRestore(State.RefundBefore, true, out previous, Save.profile.archiveRestored);
+        }
+
         static string DescribePiece(BuildPiece piece) =>
             piece.Role==PieceRole.Effect && piece.Value==(int)EffectKind.Resina
                 ?"Resina: ralentiza un 30 %. Cedida, activa válvulas que cubren el suelo. Suplemento 3."
-                :BetaState.Describe(piece);
+                :piece.Role==PieceRole.Effect && piece.Value==(int)EffectKind.Eco
+                    ?"Eco: repite 30 % del daño directo elegible tras 0,6 s. Cedido, permite registrar tiros en las placas."
+                    :BetaState.Describe(piece);
         void DrawReward()
         {
             ReadableUI.Title(State.EntryOffer?"EFECTO ADICIONAL INICIAL":State.RelicOffer?"ELIGE UNA RELIQUIA":"ELIGE UNA PIEZA");
-            if(State.RelicOffer){var choices=State.RelicChoices();for(int i=0;i<choices.Length;i++)if(ReadableUI.Button("Obtener → ranura "+(targetRelic+1)+" · "+BetaState.RelicText(choices[i])))Result(State.TakeRelic(i,targetRelic));}
+            if(State.RelicOffer && ActiveContract==H21Ids.Common)GUILayout.Label("Piezas comunes · no se pueden adquirir reliquias.");
+            else if(State.RelicOffer){var choices=State.RelicChoices();for(int i=0;i<choices.Length;i++)if(ReadableUI.Button("Obtener → ranura "+(targetRelic+1)+" · "+BetaState.RelicText(choices[i])))Result(TakeOfferedRelic(i,targetRelic));}
             else{var choices=CurrentPieceOffer();for(int i=0;i<choices.Length;i++)if(ReadableUI.Button("Obtener → reserva · "+DescribePiece(choices[i])))Result(TakeCurrentPiece(i,replacement));}
             if(ReadableUI.Button(State.EntryOffer?"Omitir efecto adicional (sin remaches)":"Rechazar la oferta completa · +8 remaches"))Result(State.ResolveOffer(false));
             if(!State.EntryOffer && ReadableUI.Button("Reciclar una opción de la oferta · +"+(State.RelicOffer?10:6)))Result(State.ResolveOffer(true));
         }
         void DrawBuild()
         {
-            ReadableUI.Title("BASTIDOR · reserva "+State.Reserve.Count+"/6");
+            ReadableUI.Title("BASTIDOR · reserva "+State.Reserve.Count+"/"+ContractReserveLimit);
             if(IsFoundry && FoundryApproachEnabled && District==0)
                 GUILayout.Label("En Fundición podrás conservar tu efecto o ceder Chispa. Deja una Chispa equipada para tener las dos opciones.");
             for(int c=0;c<2;c++)
             {
-                GUILayout.Label($"Canal {(c==0?"A":"B")} · {State.Equipped[c*3].Name} + {State.Equipped[c*3+1].Name} + {State.Equipped[c*3+2].Name}"+(Locked(c)?" · EFECTO CEDIDO PROTEGIDO":""));
+                GUILayout.Label($"Canal {(c==0?"A":"B")} · {State.Equipped[c*3].Name} + {State.Equipped[c*3+1].Name} + {(c==0 && RequiredContractLaw.HasValue?RequiredContractLaw.Value.ToString():State.Equipped[c*3+2].Name)}"+(Locked(c)?" · EFECTO CEDIDO PROTEGIDO":""));
                 for(int role=0;role<3;role++)
                 {int index=c*3+role;GUI.enabled=State.Equipped[index].Real && !(role==2 && Locked(c));if(ReadableUI.Button("Reciclar "+State.Equipped[index].Name+" · +6"))Result(State.RecycleEquipped(index,Locked(c)));GUI.enabled=true;}
             }
@@ -733,15 +868,15 @@ namespace NoSpark.Operation
             ReadableUI.Title("TALLER · saldo "+State.Money);
             for(int i=0;i<4;i++)
             {
-                GUI.enabled=!State.Sold[i] && State.Money>=30;
+                GUI.enabled=!State.Sold[i] && State.Money>=30 && (ContractReserveLimit==6 || State.Reserve.Count<ContractReserveLimit);
                 if(ReadableUI.Button("Comprar · 30 · "+BetaState.Describe(State.ShopPiece(i)))){State.BeginPurchase();bool ok=State.BuyPiece(i,replacement);State.EndPurchase(ok);Result(ok);}
             }
-            GUI.enabled=!State.Sold[4] && State.Money>=55;
-            if(ReadableUI.Button("Comprar · 55 · "+BetaState.RelicText(State.ShopRelic))){State.BeginPurchase();bool ok=State.BuyRelic(targetRelic);State.EndPurchase(ok);Result(ok);}
-            GUI.enabled=!State.HealUsed && s.Player.Integrity.Value<s.Player.Integrity.Maximum && State.Money>=25;
-            if(ReadableUI.Button("Curar 30 integridad · 25 · una vez por distrito")){bool ok=State.BuyHeal();if(ok)s.Player.Integrity.Heal(30);Result(ok);}
+            GUI.enabled=ActiveContract!=H21Ids.Common && !State.Sold[4] && State.Money>=55;
+            if(ReadableUI.Button("Comprar · 55 · "+BetaState.RelicText(State.ShopRelic)))Result(BuyWorkshopRelic(targetRelic));
+            GUI.enabled=H21CanBuyHeal;
+            if(ReadableUI.Button(H21Protocol==H21Ids.Precision?"Curar 30 integridad · 25 · Precisión: "+H21Cures+"/1 en la expedición":"Curar 30 integridad · 25 · una vez por distrito"))BuyWorkshopHeal();
             GUI.enabled=State.Money>=15;if(ReadableUI.Button("Renovar cuatro piezas y reliquia · 15 (no repone cura)"))Result(State.Renew());GUI.enabled=true;
-            if(State.Has(SupportRelic.TrialChamber) && ReadableUI.Button("Cámara de ensayo · devolver última compra intacta")){if(State.TryRefund(out var previous)){State=previous;Result(true);}else Message="La compra ya fue modificada o no hay una compra retornable. No se devuelven cura ni renovación.";}
+            if(State.Has(SupportRelic.TrialChamber) && ReadableUI.Button("Cámara de ensayo · devolver última compra intacta")){if(TryRestoreWorkshopRefund(out var previous)){State=previous;Result(true);}else Message="La compra ya fue modificada o no hay una compra retornable. No se devuelven cura ni renovación.";}
             GUILayout.Label("Al continuar se abre el bastidor para conservar, recuperar o ceder Chispa / cambiar trazado. La revisión solo se consume al confirmar un cambio.");
         }
         void DrawRoutes(float width)
@@ -753,7 +888,12 @@ namespace NoSpark.Operation
             {
                 DrawPreview(global,r,width);
                 GUI.enabled=State.Route(local)<0;
-                if(ReadableUI.Button(State.Route(local)==r?"[RUTA CONFIRMADA]":"Elegir esta ruta y cerrar la otra")){Result(State.ChooseRoute(local,r));}
+                if(ReadableUI.Button(State.Route(local)==r?"[RUTA CONFIRMADA]":"Elegir esta ruta y cerrar la otra"))
+                {
+                    bool chosen = ChooseOperationRoute(local, r);
+                    if (!HasAdvancedContract) Result(chosen);
+                    else if (chosen) Message = "Ruta confirmada. La alternativa permanece cerrada.";
+                }
                 GUI.enabled=true;
             }
             if(local<7)
@@ -766,6 +906,7 @@ namespace NoSpark.Operation
         {
             var room=journey.Preview(index,route);var objective=journey.PreviewObjective(index,route);
             GUILayout.Label($"{room.DisplayName} · {objective.kind}\nAmenazas: "+string.Join(", ",Array.ConvertAll(room.EnemyKinds,k=>k.ToString()))+$"\nPremio: {(index%8==2 || index%8==7?"reliquias":"piezas")} · trazado {s.PreviewLayout} · ley {s.PreviewLaw}");
+            if(ActiveContract==H21Ids.Routes && index%8==0)GUILayout.Label("Recompensa de la rama: "+DescribePiece(BranchReward(route)));
             Rect box=GUILayoutUtility.GetRect(Mathf.Min(600,width),180);ReadableUI.Backdrop(box);Color old=GUI.color;
             Func<Vector2,Vector2> p=v=>new Vector2(box.x+(v.x+10)/20*box.width,box.y+(3.8f-v.y)/7.6f*box.height);
             GUI.color=new Color(.45f,.5f,.5f);foreach(var c in room.Cover){Vector2 a=p(new Vector2(c.xMin,c.yMax));GUI.DrawTexture(new Rect(a.x,a.y,c.width/20*box.width,c.height/7.6f*box.height),Texture2D.whiteTexture);}

@@ -55,6 +55,10 @@ namespace NoSpark.StageA
                         var laws=s.IsJourney && s.journey.ExtendedLaws?new[]{EffectKind.Chispa,EffectKind.Escarcha,EffectKind.Brasa}:new[]{EffectKind.Chispa};
                         if(s.IsJourney && s.journey.AllowsResinLaw)
                             laws=new[]{EffectKind.Chispa,EffectKind.Escarcha,EffectKind.Brasa,EffectKind.Resina};
+                        if (s.IsJourney && s.journey.ExtendedLaws && System.Array.Exists(s.Drafts, c => c.Effect == EffectKind.Eco))
+                            laws = s.journey.AllowsResinLaw
+                                ? new[]{EffectKind.Chispa,EffectKind.Escarcha,EffectKind.Brasa,EffectKind.Resina,EffectKind.Eco}
+                                : new[]{EffectKind.Chispa,EffectKind.Escarcha,EffectKind.Brasa,EffectKind.Eco};
                         foreach(var law in laws)
                         {
                             bool equipped=System.Array.Exists(s.Drafts,c=>c.Effect==law);
