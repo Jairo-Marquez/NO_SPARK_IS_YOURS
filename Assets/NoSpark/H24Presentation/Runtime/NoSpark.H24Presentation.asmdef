@@ -9,7 +9,10 @@
     "NoSpark.H21Audio.Integration",
     "NoSpark.H18Audio",
     "NoSpark.H22Presentation",
-    "NoSpark.H23Presentation"
+    "NoSpark.H23Presentation",
+    "NoSpark.H29Presentation",
+    "NoSpark.H27Presentation",
+    "NoSpark.World"
   ],
   "autoReferenced": true
 }

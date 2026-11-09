@@ -15,6 +15,14 @@ using NUnit.Framework;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 using UnityEngine.TestTools;
+using NoSpark.H24Presentation;
+using NoSpark.H25Presentation;
+using NoSpark.H26Presentation;
+using NoSpark.H28Presentation;
+using NoSpark.H29Presentation;
+using NoSpark.H18Audio;
+using UnityEngine.InputSystem;
+using UnityEngine.InputSystem.LowLevel;
 using Object=UnityEngine.Object;
 #if UNITY_EDITOR
 using UnityEditor.SceneManagement;
@@ -58,6 +66,9 @@ namespace NoSpark.H21Gameplay.Tests
         }
         static void At(StageASession s,Vector2 p){s.Player.GetComponent<Rigidbody2D>().position=p;Physics2D.SyncTransforms();}
         static void ClearEnemies(StageASession s){foreach(var actor in s.Enemies.ToArray())if(actor.Alive)actor.Damage(99999);}
+        H24PresentationCoordinator Presentation=>h?h.GetComponent<H24PresentationCoordinator>():null;
+        IEnumerator PresentationReady()
+        {yield return Until(()=>Presentation && Presentation.Adapter && Presentation.Adapter.Current.Campaign!=null && Presentation.Signals,"actual H24/H29 runtime connection");}
         static HitInfo Needle(StageASession s)=>new HitInfo(s.NextExecution(),Team.Player,HitSource.Needle,8);
         IEnumerator ToChamber()
         {
@@ -665,6 +676,157 @@ namespace NoSpark.H21Gameplay.Tests
             Assert.IsFalse(d.CompleteArchive());
             Assert.IsTrue(d.ConfirmAdvancedContract());
             Assert.IsTrue(data.Store.Read(out _).profile.H21Completed(H21Ids.Echo));
+        }
+
+        [UnityTest,Category("H291Integration")]
+        public IEnumerator CampaignPresentationTracksActualObjectiveAndExtraction()
+        {
+            yield return Load(Ready());yield return PresentationReady();
+            Assert.AreEqual("journey",H29UnifiedPresentation.ViewFor(Presentation.Adapter.Current));
+            Assert.IsTrue(d.TryStartOperation(),d.Message);yield return Until(()=>!refuge.Active,"real campaign entry");
+            Assert.IsTrue(d.State.ResolveOffer(false));Assert.IsTrue(d.State.ChooseRoute(0,0));Assert.IsTrue(d.Continue());
+            original.ConfirmAndStart();ClearEnemies(original);yield return Until(()=>original.Phase==TrialPhase.Cleared,"first room");
+            Assert.IsTrue(d.State.ResolveOffer(false));Assert.IsTrue(d.State.ChooseRoute(1,0));Assert.IsTrue(d.Continue());
+            At(original,RoomLayout.Exit);Assert.IsTrue(original.TryAdvanceAtExit());
+            Assert.AreNotEqual(EncounterKind.Combat,original.Objective.Kind);
+            for(int index=0;index<original.ObjectiveDefinition.interactions.Length;index++)
+            {
+                At(original,original.ObjectiveDefinition.interactions[index]);Assert.IsTrue(original.TryInteractObjective());
+                int expected=index+1;yield return Until(()=>Presentation.Adapter.Current.Campaign.progress==expected,"unique objective activation reaches UI");
+                original.TryInteractObjective();Assert.AreEqual(expected,original.Objective.Count);
+                Assert.IsFalse(Presentation.Adapter.Current.Campaign.exitConfirmed);
+            }
+            Assert.IsTrue(original.InCombat);Assert.AreEqual("extract",H25JourneyView.Stage(Presentation.Adapter.Current));
+            Assert.That(H26ObjectiveView.Detail(Presentation.Adapter.Current),Does.Contain("Falta confirmar"));
+            var signals=Presentation.Signals;int before=signals.CommittedCount;var audio=new List<string>();signals.AudioCue+=audio.Add;
+            At(original,RoomLayout.Exit);original.TryAdvanceAtExit();
+            yield return Until(()=>Presentation.Adapter.Current.Campaign.exitConfirmed && Presentation.Adapter.Current.Campaign.rewardPending,"actual extraction and persisted reward reach UI");
+            Assert.AreEqual("reward",H25JourneyView.Stage(Presentation.Adapter.Current));
+            Assert.AreEqual("journey",H29UnifiedPresentation.ViewFor(Presentation.Adapter.Current));
+            Assert.AreEqual(before+1,signals.CommittedCount);Assert.AreEqual(1,audio.Count(id=>id=="h21.contract.progress"));
+            Assert.IsFalse(d.RetryEncounterCommit());yield return null;Assert.AreEqual(before+1,signals.CommittedCount);
+            var clip=Resources.Load<AudioClip>("NoSpark/H21Audio/h21_contract_progress");Assert.IsNotNull(clip);
+            Assert.IsTrue(original.GetComponents<AudioSource>().Any(voice=>voice.clip==clip && !voice.loop),"existing H18 host received the committed cue");
+            int frame=Time.frameCount;yield return Until(()=>Presentation.LastDrawFrame>=frame,"campaign card actually repainted");
+        }
+
+        [UnityTest,Category("H291Integration")]
+        public IEnumerator CampaignDistrictTransitionKeepsTheSameSessionAndEconomy()
+        {
+            var model=Ready(H19DemoFixtures.HeartCheckpoint(7,TrialPhase.Cleared));model.run.operation=CampaignOperation.Foundry;
+            model.run.economy.reserve=new[]{new PieceSnapshot{role=(int)PieceRole.Shape,value=(int)ShapeKind.Dardo,real=true}};
+            Assert.IsTrue(model.Validate());yield return Load(model);yield return PresentationReady();
+            Assert.IsTrue(refuge.RequestResume());yield return Until(()=>Presentation.Adapter.Current.districtId=="vivero","resumed first district");
+            var stage=original;var director=d;int money=d.State.Money;
+            Assert.IsTrue(d.Continue(),d.Message);At(original,RoomLayout.Exit);Assert.IsTrue(original.TryAdvanceAtExit());
+            yield return Until(()=>Presentation.Adapter.Current.roomIndex==8 && Presentation.Adapter.Current.districtId=="fundicion","actual district transition reaches presentation");
+            Assert.AreSame(stage,original);Assert.AreSame(director,d);Assert.AreEqual(money,d.State.Money);
+            Assert.AreEqual(1,d.State.Reserve.Count);Assert.AreEqual((int)ShapeKind.Dardo,d.State.Reserve[0].Value);
+            Assert.AreEqual("prepare",H25JourneyView.Stage(Presentation.Adapter.Current));
+            Assert.AreEqual("journey",H29UnifiedPresentation.ViewFor(Presentation.Adapter.Current));
+            Assert.AreEqual(1,Object.FindObjectsByType<StageASession>(FindObjectsSortMode.None).Length);
+            Assert.AreEqual(8,data.Store.Read(out _).run.session.room);
+        }
+
+        [UnityTest,Category("H291Integration")]
+        public IEnumerator CampaignSaveFailureRecoveryAndReloadReachPresentation()
+        {
+            yield return Load(Ready());yield return PresentationReady();
+            var errors=new List<string>();Presentation.Signals.AudioCue+=errors.Add;
+            byte[] good=File.ReadAllBytes(data.Path);File.Delete(data.Path+".bak");File.WriteAllText(data.Path,"{broken");
+            Assert.IsFalse(d.SaveWorldPreferences(1.25f,true));
+            yield return Until(()=>Presentation.Adapter.Current.Campaign.saveStatus=="write_failed","failure status reaches actual adapter");
+            Assert.AreEqual("save_error",H28ContinuityView.State(Presentation.Adapter.Current));
+            Assert.AreEqual("continuity",H29UnifiedPresentation.ViewFor(Presentation.Adapter.Current));
+            yield return null;yield return null;Assert.AreEqual(1,errors.Count(id=>id=="h21.ui.save_error"));
+            File.WriteAllBytes(data.Path,good);Assert.IsTrue(d.SaveWorldPreferences(1.25f,true));
+            yield return Until(()=>Presentation.Adapter.Current.Campaign.saveStatus=="saved","confirmed recovery reaches adapter");
+            Assert.AreEqual("confirmed",H28ContinuityView.State(Presentation.Adapter.Current));
+            Assert.IsTrue(d.TryStartOperation());yield return Until(()=>!refuge.Active,"operation active");Assert.IsTrue(d.ReturnToRefuge());
+            yield return Until(()=>Presentation.Adapter.Current.operationSuspended,"suspension reaches UI");
+            string attempt=JsonUtility.ToJson(d.Save.run);byte[] saved=File.ReadAllBytes(data.Path);var old=Presentation;
+            yield return Load(null);yield return PresentationReady();
+            Assert.IsFalse(old);Assert.AreEqual(attempt,JsonUtility.ToJson(d.Save.run));CollectionAssert.AreEqual(saved,File.ReadAllBytes(data.Path));
+            Assert.IsTrue(Presentation.Adapter.Current.operationSuspended);Assert.AreEqual(0,Presentation.Signals.CommittedCount);
+            Assert.AreEqual(1,Object.FindObjectsByType<H24PresentationCoordinator>(FindObjectsSortMode.None).Length);
+            Assert.IsTrue(refuge.RequestResume());yield return Until(()=>!Presentation.Adapter.Current.operationSuspended,"resumption reaches UI");
+            Assert.AreEqual(original.RoomIndex,Presentation.Adapter.Current.roomIndex);Assert.IsFalse(h.TryBegin(H21Ids.Vivero));
+        }
+
+        [UnityTest,Category("H291Integration")]
+        public IEnumerator LoanPresentationUsesOneActiveAudioHostAndRealCastFacts()
+        {
+            yield return Load(Ready());yield return PresentationReady();var originalHost=original.GetComponent<H18AudioPresenter>();Assert.IsNotNull(originalHost);
+            originalHost.SetMuted(true);yield return Begin(H21Ids.Vivero);
+            yield return Until(()=>h.ActivitySession.GetComponent<H18AudioPresenter>(),"loan's existing presenter type attached to its actual session");
+            var temporary=h.ActivitySession.GetComponent<H18AudioPresenter>();Assert.IsTrue(temporary.IsMuted);
+            Assert.AreEqual(1,Object.FindObjectsByType<H18AudioPresenter>(FindObjectsSortMode.None).Count(host=>host.isActiveAndEnabled));
+            Assert.IsTrue(h.ConfirmRoom());yield return null;Assert.IsTrue(AbilityCaster.Cast(h.ActivitySession,0));
+            yield return Until(()=>Presentation.Signals.Signal=="execute","real ChannelCast reaches visual signal");
+            int frame=Time.frameCount;yield return Until(()=>Presentation.LastDrawFrame>=frame,"loan card actually repainted");
+            var coordinator=Presentation;coordinator.enabled=false;Assert.IsFalse(coordinator.Signals);
+            coordinator.enabled=true;yield return PresentationReady();Assert.IsNull(Presentation.Signals.Signal,"binding does not replay a cast");
+            Assert.IsTrue(h.Suspend());yield return null;
+            yield return Until(()=>originalHost.isActiveAndEnabled,"original presenter restored");Assert.IsFalse(temporary);
+            Assert.IsTrue(originalHost.IsMuted);Assert.AreEqual(1,Object.FindObjectsByType<H18AudioPresenter>(FindObjectsSortMode.None).Count(host=>host.isActiveAndEnabled));
+        }
+
+        [UnityTest,Category("H291Integration")]
+        public IEnumerator InputSystemNavigationSelectsActualActivityControl()
+        {
+            yield return Load(Ready());yield return PresentationReady();
+            typeof(H21Experience).GetField("menu",System.Reflection.BindingFlags.Instance|System.Reflection.BindingFlags.NonPublic).SetValue(h,true);
+            int frame=Time.frameCount;yield return Until(()=>Presentation.LastDrawFrame>=frame,"native panel repaint before navigation");
+            var pad=InputSystem.AddDevice<Gamepad>();
+            try
+            {
+                InputSystem.QueueStateEvent(pad,new GamepadState{leftStick=Vector2.down});yield return null;yield return null;
+                InputSystem.QueueStateEvent(pad,new GamepadState());yield return null;
+                InputSystem.QueueStateEvent(pad,new GamepadState().WithButton(GamepadButton.South));
+                yield return Until(()=>h.GetSnapshot().activityId==H21Catalog.Recipes[1].Id,"UI Navigate/Submit select the actual second recipe button");
+                Assert.IsNull(h.ActivitySession);Assert.IsNull(d.Save.h21Attempt);
+            }
+            finally{InputSystem.RemoveDevice(pad);}
+        }
+
+        [UnityTest,Category("H291Integration")]
+        public IEnumerator InputSystemSubmitAppliesActualCampaignOfferOnce()
+        {
+            yield return Load(Ready());yield return PresentationReady();Assert.IsTrue(d.TryStartOperation());
+            yield return Until(()=>!refuge.Active,"campaign panel active");
+            int frame=Time.frameCount;yield return Until(()=>Presentation.LastDrawFrame>=frame,"campaign panel actual repaint");
+            Assert.IsTrue(d.State.EntryOffer);int reserve=d.State.Reserve.Count,money=d.State.Money;
+            var offered=d.CurrentPieceOffer()[0];var pad=InputSystem.AddDevice<Gamepad>();
+            try
+            {
+                InputSystem.QueueStateEvent(pad,new GamepadState().WithButton(GamepadButton.South));
+                yield return Until(()=>!d.State.OfferPending,"UI Submit accepts actual entry offer");
+                InputSystem.QueueStateEvent(pad,new GamepadState());yield return null;yield return null;
+                Assert.AreEqual(reserve+1,d.State.Reserve.Count);Assert.AreEqual(money,d.State.Money);
+                Assert.AreEqual(offered.Role,d.State.Reserve[reserve].Role);Assert.AreEqual(offered.Value,d.State.Reserve[reserve].Value);
+                Assert.AreEqual(reserve+1,data.Store.Read(out _).run.economy.reserve.Length);
+            }
+            finally{InputSystem.RemoveDevice(pad);}
+        }
+
+        static int TargetListeners(object source,Type type,string eventName,object target)
+        {
+            var field=type.GetField(eventName,System.Reflection.BindingFlags.Instance|System.Reflection.BindingFlags.NonPublic);
+            var callbacks=(Delegate)field.GetValue(source);return callbacks==null?0:callbacks.GetInvocationList().Count(callback=>ReferenceEquals(callback.Target,target));
+        }
+        [UnityTest,Category("H291Integration")]
+        public IEnumerator CoordinatorDisableAndReenableKeepExactlyOneRealSubscription()
+        {
+            yield return Load(Ready());yield return PresentationReady();var coordinator=Presentation;
+            for(int cycle=0;cycle<3;cycle++)
+            {
+                Assert.AreEqual(1,TargetListeners(d,typeof(OperationDirector),"PresentationSlot",coordinator));
+                Assert.AreEqual(1,TargetListeners(d,typeof(OperationDirector),"CampaignCueCommitted",coordinator.Signals));
+                var signals=coordinator.Signals;coordinator.enabled=false;
+                Assert.AreEqual(0,TargetListeners(d,typeof(OperationDirector),"PresentationSlot",coordinator));
+                Assert.AreEqual(0,TargetListeners(d,typeof(OperationDirector),"CampaignCueCommitted",signals));
+                coordinator.enabled=true;yield return PresentationReady();Assert.AreEqual(0,coordinator.Signals.CommittedCount);
+            }
         }
 
     }

@@ -37,7 +37,7 @@ namespace NoSpark.H19Audio
                 if(owner && !session)session=owner.Session;
                 if(owner && !cues) { cues=owner.GetComponent<H18AudioPresenter>();if(cues && Muted)cues.SetMuted(true); }
             }
-            bool refuge=owner && owner.InRefuge;
+            bool refuge=owner && owner.InRefuge && owner.gameObject.activeInHierarchy;
             bool title=gameObject.scene.path==AlphaState.StartScene;
             bool paused=session && (session.Paused || menu && menu.MenuOpen);
             if(refuge && !wasRefuge && cues)cues.StopAmbience();

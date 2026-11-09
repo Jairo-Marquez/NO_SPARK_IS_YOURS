@@ -2,7 +2,10 @@
   "name": "NoSpark.H27Presentation",
   "references": [
     "NoSpark.H21Gameplay",
-    "NoSpark.H21Presentation"
+    "NoSpark.H21Presentation",
+    "NoSpark.Operation",
+    "NoSpark.Core",
+    "NoSpark.H18Signals"
   ],
   "autoReferenced": true
 }

@@ -28,7 +28,10 @@ namespace NoSpark.H26Presentation
             string progress=s.required>0?"Progreso observado: "+Mathf.Max(0,s.progress)+" / "+s.required+". ":"Progreso no disponible. ";
             string loan=s.loanActive?"Préstamo temporal; no es mejora permanente. ":"";
             string hint=s.hintState=="principle"?"Pista de principio solicitada. ":s.hintState=="solution"?"Consulta la solución en la actividad. ":"";
-            return progress+loan+hint+"La salida y las recompensas solo las confirma gameplay.";
+            string action=s.Campaign?.nextAction??"";
+            if(s.Campaign?.exitConfirmed==true)action="Extracción confirmada. "+action;
+            else if(s.Campaign?.exitReady==true)action="Falta confirmar la extracción. "+action;
+            return progress+loan+hint+action;
         }
         public static bool Draw(Rect area,ref Vector2 scroll,H21PresentationSnapshot s)
         {

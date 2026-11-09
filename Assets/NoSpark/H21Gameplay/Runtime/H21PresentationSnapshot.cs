@@ -1,3 +1,4 @@
+using NoSpark.Operation;
 namespace NoSpark.H21Gameplay
 {
     public sealed class H21PresentationSnapshot
@@ -21,6 +22,7 @@ namespace NoSpark.H21Gameplay
         public int restoredMask { get; }
         public string endingId { get; }
         public bool operationSuspended { get; }
+        public CampaignGameplaySnapshot Campaign { get; }
 
         public static readonly H21PresentationSnapshot Empty =
             new H21PresentationSnapshot("none", "", "", "locked", "", 0, 0, "none", false, false, true, false);
@@ -32,7 +34,7 @@ namespace NoSpark.H21Gameplay
 
         H21PresentationSnapshot(string context, string activity, string district, string phase, string objective,
             int value, int count, string hint, bool reward, bool loan, bool reduced, bool complete, string cue,
-            string operation, int room, int restoration, string ending, bool suspended)
+            string operation, int room, int restoration, string ending, bool suspended,CampaignGameplaySnapshot campaign=null)
         {
             contextId = context;
             activityId = activity;
@@ -52,6 +54,7 @@ namespace NoSpark.H21Gameplay
             restoredMask = restoration;
             endingId = ending;
             operationSuspended = suspended;
+            Campaign=campaign;
         }
 
         internal H21PresentationSnapshot WithCampaign(string operation, int room, int restoration, string ending, bool suspended) =>
@@ -59,10 +62,15 @@ namespace NoSpark.H21Gameplay
                 hintState, firstRewardConfirmed, loanActive, reduceFlashes, profileComplete, AudioCueId,
                 operation, room, restoration, ending, suspended);
 
+        internal H21PresentationSnapshot WithCampaign(CampaignGameplaySnapshot fact,string ending) =>
+            new H21PresentationSnapshot(contextId,activityId,districtId,phaseId,currentObjective,progress,@required,
+                hintState,firstRewardConfirmed,loanActive,reduceFlashes,profileComplete,AudioCueId,
+                fact.operationId,fact.roomIndex,fact.restoredMask,ending,fact.suspended,fact);
+
         internal H21PresentationSnapshot WithCue(string cue) =>
             new H21PresentationSnapshot(contextId, activityId, districtId, phaseId, currentObjective, progress, @required,
                 hintState, firstRewardConfirmed, loanActive, reduceFlashes, profileComplete, cue,
-                operationId, roomIndex, restoredMask, endingId, operationSuspended);
+                operationId, roomIndex, restoredMask, endingId, operationSuspended,Campaign);
 
         internal bool Same(H21PresentationSnapshot other) =>
             other != null && contextId == other.contextId && activityId == other.activityId &&
@@ -71,6 +79,7 @@ namespace NoSpark.H21Gameplay
             firstRewardConfirmed == other.firstRewardConfirmed && loanActive == other.loanActive &&
             reduceFlashes == other.reduceFlashes && profileComplete == other.profileComplete &&
             operationId == other.operationId && roomIndex == other.roomIndex && restoredMask == other.restoredMask &&
-            endingId == other.endingId && operationSuspended == other.operationSuspended;
+            endingId == other.endingId && operationSuspended == other.operationSuspended &&
+            (Campaign==null?other.Campaign==null:Campaign.Same(other.Campaign));
     }
 }

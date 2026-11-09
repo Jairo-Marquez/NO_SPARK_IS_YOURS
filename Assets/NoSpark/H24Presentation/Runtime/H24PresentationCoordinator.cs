@@ -8,6 +8,8 @@ using NoSpark.H18Audio;
 using NoSpark.H22Presentation;
 using NoSpark.H23Presentation;
 using NoSpark.Operation;
+using NoSpark.H29Presentation;
+using NoSpark.H27Presentation;
 namespace NoSpark.H24Presentation
 {
     [DisallowMultipleComponent]
@@ -18,6 +20,9 @@ namespace NoSpark.H24Presentation
         bool cardAttached;
         H18AudioPresenter audioHost;
         OperationDirector campaignOwner;
+        H27SignalObserver signals;
+        public H27SignalObserver Signals=>signals;
+        public int LastDrawFrame {get;private set;}=-1;
         float nextAudioScan;
         Vector2 scroll;
         string lastActivity;
@@ -39,7 +44,7 @@ namespace NoSpark.H24Presentation
         }
         void Update()
         {
-            if(!UniqueSource){DetachCard();audioBridge.Clear();audioHost=null;return;}
+            if(!UniqueSource || !source || !source.isActiveAndEnabled){DetachCard();DetachCampaign();audioBridge.Clear();audioHost=null;return;}
             AttachCard();
             if(Time.unscaledTime>=nextAudioScan)ScanAudio();
         }
@@ -47,19 +52,30 @@ namespace NoSpark.H24Presentation
         {
             nextAudioScan=Time.unscaledTime+.5f;
             if(!UniqueSource || gameObject.scene!=SceneManager.GetActiveScene()){audioBridge.Clear();audioHost=null;return;}
-            if(!audioHost || !audioHost.isActiveAndEnabled || audioHost.gameObject.scene!=gameObject.scene)
-            {
-                audioHost=null;
-                foreach(var candidate in FindObjectsByType<H18AudioPresenter>(FindObjectsInactive.Exclude,FindObjectsSortMode.None))
-                    if(candidate.isActiveAndEnabled && candidate.gameObject.scene==gameObject.scene){audioHost=candidate;break;}
-            }
-            audioBridge.BindHost(audioHost); // Re-registration after host OnEnable; no replay.
             if(!campaignOwner || campaignOwner.gameObject.scene!=gameObject.scene)
             {
-                campaignOwner=null;
-                foreach(var candidate in FindObjectsByType<OperationDirector>(FindObjectsInactive.Exclude,FindObjectsSortMode.None))
-                    if(candidate.gameObject.scene==gameObject.scene){campaignOwner=candidate;break;}
+                DetachCampaign();
+                foreach(var candidate in FindObjectsByType<OperationDirector>(FindObjectsInactive.Include,FindObjectsSortMode.None))
+                    if(candidate.gameObject.scene==gameObject.scene)
+                    {campaignOwner=candidate;campaignOwner.PresentationSlot+=CampaignCard;break;}
             }
+            signals=H29ObserverBootstrap.Bind(source,campaignOwner);
+            if(signals){signals.AudioCue-=Cue;signals.AudioCue+=Cue;}
+            var session=source && source.ActivitySession?source.ActivitySession:campaignOwner?campaignOwner.Session:null;
+            audioHost=session?session.GetComponent<H18AudioPresenter>():null;
+            // A loan suspends the original root. Reuse its presenter type on the temporary
+            // session, with the same mix/mute; it dies with that session, never persists.
+            if(source && source.ActivitySession && campaignOwner && campaignOwner.Session)
+            {
+                var original=campaignOwner.Session.GetComponent<H18AudioPresenter>();
+                if(original)
+                {
+                    if(!audioHost)audioHost=session.gameObject.AddComponent<H18AudioPresenter>();
+                    audioHost.master=original.master;audioHost.ambience=original.ambience;audioHost.signals=original.signals;
+                    audioHost.SetMuted(original.IsMuted);
+                }
+            }
+            audioBridge.BindHost(audioHost); // Re-registration after host OnEnable; no replay.
         }
         void Cue(string id)
         {
@@ -97,7 +113,18 @@ namespace NoSpark.H24Presentation
         {
             DetachCard();
             if(adapter)adapter.TransientCue-=Cue;
-            audioBridge.Clear();audioHost=null;campaignOwner=null;scroll=Vector2.zero;lastActivity=null;
+            DetachCampaign();audioBridge.Clear();audioHost=null;scroll=Vector2.zero;lastActivity=null;LastDrawFrame=-1;
+        }
+        void DetachCampaign()
+        {
+            if(!ReferenceEquals(campaignOwner,null))campaignOwner.PresentationSlot-=CampaignCard;
+            if(signals){signals.AudioCue-=Cue;signals.enabled=false;}
+            signals=null;campaignOwner=null;
+        }
+        void CampaignCard(Rect area)
+        {
+            if(NoSpark.World.TramaRefuge.AlphaBlocksInput?.Invoke()==true)return;
+            DrawCard(area,adapter.Current);
         }
         // CALL ONLY INSIDE A SLOT RESERVED BY THE EXISTING GAMEPLAY UI.
         public bool DrawReserved(Rect area)
@@ -105,10 +132,16 @@ namespace NoSpark.H24Presentation
             if(!UniqueSource || gameObject.scene!=SceneManager.GetActiveScene() || !isActiveAndEnabled || !adapter || !adapter.Connected || !H21ReadableCard.ValidRect(area))return false;
             var s=adapter.Current;
             if(lastActivity!=s.activityId){lastActivity=s.activityId;scroll=Vector2.zero;}
-            if(H21CardView.KnownActivity(s.activityId))return adapter.DrawReserved(area,ref scroll);
-            if(H22PresentationAdapter.Draw(area,ref scroll,s))return true;
-            if(H23PresentationAdapter.Draw(area,ref scroll,s))return true;
-            return false;
+            bool rendered;
+            if(H29UnifiedPresentation.ViewFor(s)!="legacy")rendered=H29UnifiedPresentation.Draw(area,ref scroll,s,signals);
+            else
+            {
+                rendered=H21CardView.KnownActivity(s.activityId)?adapter.DrawReserved(area,ref scroll):
+                    H22PresentationAdapter.Draw(area,ref scroll,s) || H23PresentationAdapter.Draw(area,ref scroll,s);
+                if(rendered && signals)H27FeedbackView.Draw(new Rect(area.xMax-56,area.y+8,44,44),signals.Signal,signals.Opacity);
+            }
+            if(rendered && Event.current?.type==EventType.Repaint)LastDrawFrame=Time.frameCount;
+            return rendered;
         }
     }
 }

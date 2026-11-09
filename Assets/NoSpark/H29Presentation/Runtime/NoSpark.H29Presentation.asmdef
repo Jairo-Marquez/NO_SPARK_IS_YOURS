@@ -6,7 +6,8 @@
     "NoSpark.H25Presentation",
     "NoSpark.H26Presentation",
     "NoSpark.H27Presentation",
-    "NoSpark.H28Presentation"
+    "NoSpark.H28Presentation",
+    "NoSpark.Operation"
   ],
   "autoReferenced": true
 }

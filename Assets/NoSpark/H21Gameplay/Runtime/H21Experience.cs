@@ -19,6 +19,7 @@ namespace NoSpark.H21Gameplay
         string attemptedStamp="",persistedStamp="";int priorProgress;
         Transform clueRoom;GameObject clueMarker;
         Vector2 scroll;
+        readonly ReadableUI.Navigation navigation=new ReadableUI.Navigation();
         H21PresentationSnapshot current=H21PresentationSnapshot.Empty;
         public event Action<H21PresentationSnapshot> SnapshotChanged;
         public H21PresentationSnapshot GetSnapshot()=>current;
@@ -35,6 +36,11 @@ namespace NoSpark.H21Gameplay
                 foreach(var s in FindObjectsByType<StageASession>(FindObjectsSortMode.None))if(s.gameObject.scene==gameObject.scene && s.Player && s.GetComponent<OperationDirector>())
                 {Bind(s);break;}
             }
+            var input=session?session.Input?.Asset:original?original.Input?.Asset:null;
+            bool controls=IsBound && TramaRefuge.AlphaBlocksInput?.Invoke()!=true &&
+                (menu || host && (!session || !session.InCombat || session.Paused || writeError));
+            navigation.Poll(input,controls);
+            if(menu && input?.FindAction("UI/Cancel",false)?.WasPressedThisFrame()==true){menu=false;original.Input?.Flush();}
         }
         void Bind(StageASession s)
         {
@@ -203,18 +209,18 @@ namespace NoSpark.H21Gameplay
             if(!owner.InRefuge && owner.HasAdvancedContract)
             {
                 var active=H21Catalog.Find(owner.ActiveContract);
-                return new H21PresentationSnapshot("contract",active.Id,owner.District==0?"vivero":active.Id==H21Ids.Echo?"archivo":"fundicion",
+                return new H21PresentationSnapshot("contract",active.Id,owner.GetCampaignSnapshot().districtId,
                     original.Phase==TrialPhase.Defeated?"failed":original.InCombat?"combat":original.CanEdit?"intro":"return",
                     active.Principle,owner.H21ContractProgress,H21Ids.Required(active.Id),"none",owner.Save.profile.H21Completed(active.Id),
                     active.Id==H21Ids.Echo || active.Id==H21Ids.Custodian,ReadableUI.ReduceFlashes,owner.Save.profile.quietudDefeated);
             }
             bool precision=!owner.InRefuge && H21Ids.Protocol(owner.H21Protocol);
-            if(precision)return new H21PresentationSnapshot("protocol",owner.H21Protocol,"fundicion",original.Phase==TrialPhase.Defeated?"failed":original.InCombat?"combat":original.CanEdit?"intro":"return",H21Catalog.Find(owner.H21Protocol)?.Principle??"",owner.H21Protocol==H21Ids.Precision?owner.H21Cures:0,owner.H21Protocol==H21Ids.Precision?1:0,"none",false,false,ReadableUI.ReduceFlashes,owner.Save.profile.quietudDefeated);
+            if(precision)return new H21PresentationSnapshot("protocol",owner.H21Protocol,owner.GetCampaignSnapshot().districtId,original.Phase==TrialPhase.Defeated?"failed":original.InCombat?"combat":original.CanEdit?"intro":"return",H21Catalog.Find(owner.H21Protocol)?.Principle??"",owner.H21Protocol==H21Ids.Precision?owner.H21Cures:0,owner.H21Protocol==H21Ids.Precision?1:0,"none",false,false,ReadableUI.ReduceFlashes,owner.Save.profile.quietudDefeated);
             // H26: the normal campaign publishes objective truth, not a generic "none" card.
-            if(!owner.InRefuge)
+            if(!owner.InRefuge || string.IsNullOrEmpty(selected))
             {
                 var fact=owner.GetCampaignSnapshot();
-                return new H21PresentationSnapshot("operation","",fact.districtId,
+                return new H21PresentationSnapshot(owner.InRefuge?"refuge":"operation","",fact.districtId,
                     fact.phaseId,fact.objective,fact.progress,fact.required,"none",false,false,
                     ReadableUI.ReduceFlashes,owner.Save.profile.quietudDefeated);
             }
@@ -237,16 +243,8 @@ namespace NoSpark.H21Gameplay
             if (IsBound)
             {
                 var profile = owner.Save.profile;
-                var run = owner.Save.run;
-                bool suspended = owner.InRefuge && run != null;
-                string operation = owner.InRefuge
-                    ? run?.operation.ToString().ToLowerInvariant() ?? ""
-                    : owner.ActiveOperation.ToString().ToLowerInvariant();
-                int room = owner.InRefuge ? run?.session.room ?? -1 : original.RoomIndex;
-                int mask = (profile.foundryRestored ? 1 : 0) | (profile.reservoirRestored ? 2 : 0) |
-                    (profile.archiveRestored ? 4 : 0) | (profile.viveroRestored ? 8 : 0);
                 string ending = profile.ending == EndingChoice.None ? "" : profile.ending.ToString().ToLowerInvariant();
-                next = next.WithCampaign(operation, room, mask, ending, suspended);
+                next = next.WithCampaign(owner.GetCampaignSnapshot(),ending);
             }
             if(current.Same(next))return;current=next;var listeners=SnapshotChanged;
             if(listeners!=null)foreach(Delegate listener in listeners.GetInvocationList())try{((Action<H21PresentationSnapshot>)listener)(next.WithCue(cue));}catch(Exception){}
@@ -261,13 +259,19 @@ namespace NoSpark.H21Gameplay
             }
             if(!host && TramaRefuge.AlphaBlocksInput?.Invoke()==true)return;
             int depth=GUI.depth;GUI.depth=-8500;
-            using(var ui=new ReadableUI())
+            using(var ui=new ReadableUI(navigation))
             {
                 if(!host && !menu)
-                {if(GUI.Button(new Rect(8,ui.Height-55,284,46),"H21–H24 · Actividades opcionales")){menu=true;scroll=Vector2.zero;}}
+                {
+                    DrawCard(new Rect(8,ui.Height-164,ui.Width-16,96));
+                    if(GUI.Button(new Rect(8,ui.Height-55,284,46),"H21–H24 · Actividades opcionales")){menu=true;scroll=Vector2.zero;}
+                }
                 else if(host && (!initialized || !session.Player))GUILayout.Label("Preparando equipo temporal…");
                 else if(host && session.InCombat && !session.Paused && !writeError)
+                {
+                    DrawCard(new Rect(8,ui.Height-196,ui.Width-16,96));
                     GUI.Label(new Rect(10,ui.Height-64,ui.Width-20,58),recipe.Title+" · "+trial.ProgressValue+"/"+H21Ids.Required(recipe.Id)+" · Esc: ayuda/retorno");
+                }
                 else
                 {
                     ReadableUI.Backdrop(new Rect(8,8,ui.Width-16,ui.Height-16));GUILayout.BeginArea(new Rect(22,16,ui.Width-44,ui.Height-32));scroll=GUILayout.BeginScrollView(scroll);
@@ -281,11 +285,7 @@ namespace NoSpark.H21Gameplay
         void RefugePanel()
         {
             ReadableUI.Title("Actividades opcionales · H21–H24");GUILayout.Label("No son necesarias para terminar la campaña. Préstamos aislados; sin remaches ni poder permanente.");
-            if(DrawPresentationCard!=null)
-            {
-                Rect card=GUILayoutUtility.GetRect(100,96,GUILayout.ExpandWidth(true));
-                foreach(Action<Rect,H21PresentationSnapshot> draw in DrawPresentationCard.GetInvocationList())try{draw(card,current);}catch(Exception e){Debug.LogException(e);}
-            }
+            if(DrawPresentationCard!=null)DrawCard(GUILayoutUtility.GetRect(240,96,GUILayout.ExpandWidth(true)));
             foreach(var r in H21Catalog.Recipes)if(ReadableUI.Button((r.Id==selected?"› ":"")+r.Title+(owner.Save.profile.H21Completed(r.Id)?" · registrado":"")))selected=r.Id;
             var selectedRecipe=H21Catalog.Find(selected);
             if(selectedRecipe!=null)
@@ -308,6 +308,7 @@ namespace NoSpark.H21Gameplay
         void ActivityPanel()
         {
             ReadableUI.Title(recipe.Title);GUILayout.Label("Semilla "+recipe.Seed+" · "+recipe.Equipment);GUILayout.Label(recipe.Principle);GUILayout.Label(status);
+            if(DrawPresentationCard!=null)DrawCard(GUILayoutUtility.GetRect(240,96,GUILayout.ExpandWidth(true)));
             if(recipe.Research)
             {
                 GUILayout.Label("Dos combates finitos y una cámara conocida. El préstamo se devuelve al salir.");
@@ -323,6 +324,12 @@ namespace NoSpark.H21Gameplay
             if(session.Phase==TrialPhase.Defeated)GUILayout.Label("Derrota: reanuda el último punto seguro o retira el ensayo; ningún pago nuevo.");
             if(ReadableUI.Button(committed?"Regresar al refugio":trial.AllowsArcCheckpoint && session.InCombat?"Guardar combate y volver al refugio":"Volver al último punto seguro y devolver préstamo")){Suspend();return;}
             if(!committed && ReadableUI.Button("Retirar esta actividad sin recompensa"))Withdraw();
+        }
+        void DrawCard(Rect area)
+        {
+            var listeners=DrawPresentationCard;
+            if(listeners!=null)foreach(Action<Rect,H21PresentationSnapshot> draw in listeners.GetInvocationList())
+                try{draw(area,current);}catch(Exception exception){Debug.LogException(exception);}
         }
     }
 }

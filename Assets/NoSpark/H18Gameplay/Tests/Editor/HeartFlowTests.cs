@@ -108,7 +108,11 @@ namespace NoSpark.H18Gameplay.Tests
                     yield return new WaitForFixedUpdate();
                     yield return null;
                     Assert.AreEqual(TrialPhase.Cleared,s.Phase);Assert.IsFalse(owner.Save.profile.quietudDefeated);Assert.AreEqual(18,owner.Save.run.session.room);Assert.IsFalse(cues.Contains("quietud_defeated"));
-                    Assert.IsTrue(owner.State.ResolveOffer(false));File.WriteAllBytes(temp.Path,valid);Assert.IsTrue(owner.Continue(),owner.Message);
+                    Assert.IsTrue(owner.NeedsEncounterReceipt);Assert.IsFalse(owner.State.OfferPending);
+                    Assert.IsFalse(owner.Continue(),"H25 requires a persisted receipt before continuation");
+                    File.WriteAllBytes(temp.Path,valid);Assert.IsTrue(owner.RetryEncounterCommit(),owner.Message);
+                    int money=owner.State.Money;Assert.IsFalse(owner.RetryEncounterCommit());Assert.AreEqual(money,owner.State.Money);
+                    Assert.IsTrue(owner.State.ResolveOffer(false));Assert.IsTrue(owner.Continue(),owner.Message);
                     Assert.IsTrue(owner.Save.profile.quietudDefeated);Assert.AreEqual(1,cues.Count(c=>c=="quietud_defeated"));
                     Assert.IsTrue(owner.ReturnToRefuge());yield return null;Assert.IsTrue(owner.UseStore(temp.Store));Assert.IsTrue(refuge.RequestResume());Assert.IsTrue(owner.Continue());
                     Assert.AreEqual(1,cues.Count(c=>c=="quietud_defeated"));

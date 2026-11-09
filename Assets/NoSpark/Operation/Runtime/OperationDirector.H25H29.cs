@@ -48,7 +48,7 @@ namespace NoSpark.Operation
 
     public sealed partial class OperationDirector
     {
-        bool lastWriteFailed;
+        bool lastWriteFailed,lastWriteSucceeded;
         // H28: a failed receipt write must not silently skip a cleared encounter.
         public bool NeedsEncounterReceipt
         {
@@ -71,12 +71,14 @@ namespace NoSpark.Operation
         public const int CampaignContractVersion=1;
         public event Action<CampaignGameplaySnapshot> CampaignSnapshotChanged;
         public event Action<CampaignGameplayCue> CampaignCueCommitted;
+        // Reserved slots in this director's existing HUD/panel; no parallel UI owner.
+        public event Action<Rect> PresentationSlot;
         public CampaignGameplaySnapshot GetCampaignSnapshot()
         {
             var profile=Save?.profile;
             int restored=profile==null?0:(profile.foundryRestored?1:0) |
                 (profile.reservoirRestored?2:0) | (profile.archiveRestored?4:0) | (profile.viveroRestored?8:0);
-            string saveStatus=loadError?"unavailable":lastWriteFailed?"write_failed":"no_error_reported";
+            string saveStatus=loadError?"unavailable":lastWriteFailed?"write_failed":lastWriteSucceeded?"saved":"no_error_reported";
             if(s==null || !s.Player || journey==null || profile==null)
                 return new CampaignGameplaySnapshot("","","unknown","Sesión aún no disponible.","",-1,0,0,restored,false,false,false,false,saveStatus);
             if(hub)
@@ -101,7 +103,7 @@ namespace NoSpark.Operation
                 default:phase="unknown";break;
             }
             string district=ActiveOperation==CampaignOperation.Heart && s.RoomIndex>=16?"corazon":
-                s.RoomIndex<8?"vivero":ActiveOperation==CampaignOperation.Vivero?"vivero":
+                s.RoomIndex<8?(ActiveOperation==CampaignOperation.Vivero?"fundicion":"vivero"):ActiveOperation==CampaignOperation.Vivero?"vivero":
                 ActiveOperation==CampaignOperation.Reservoir?"embalse":
                 ActiveOperation==CampaignOperation.Archive?"archivo":ActiveOperation==CampaignOperation.Heart?"corazon":"fundicion";
             string description=objective==null?"":s.ObjectiveStatus;
@@ -117,13 +119,23 @@ namespace NoSpark.Operation
             var next=GetCampaignSnapshot();
             if(next.Same(lastCampaignSnapshot))return;
             lastCampaignSnapshot=next;
-            CampaignSnapshotChanged?.Invoke(next);
+            var listeners=CampaignSnapshotChanged;
+            if(listeners!=null)foreach(Action<CampaignGameplaySnapshot> listener in listeners.GetInvocationList())
+                try{listener(next);}catch(Exception exception){Debug.LogException(exception);}
         }
         // H27: transient cues are emitted only after a persisted fact; no audio is played here.
         void EmitCampaignCue(string id,string key)
         {
             if(string.IsNullOrEmpty(id) || string.IsNullOrEmpty(key) || !publishedCampaignCues.Add(key))return;
-            CampaignCueCommitted?.Invoke(new CampaignGameplayCue(id,key));
+            var cue=new CampaignGameplayCue(id,key);var listeners=CampaignCueCommitted;
+            if(listeners!=null)foreach(Action<CampaignGameplayCue> listener in listeners.GetInvocationList())
+                try{listener(cue);}catch(Exception exception){Debug.LogException(exception);}
+        }
+        void DrawPresentationSlot(Rect area)
+        {
+            var listeners=PresentationSlot;
+            if(listeners!=null)foreach(Action<Rect> listener in listeners.GetInvocationList())
+                try{listener(area);}catch(Exception exception){Debug.LogException(exception);}
         }
         // H28: preferences share the campaign writer; failure restores both runtime and disk-facing state.
         bool SaveOptionChanges(float scale,bool flashes,float damage,float tempo)

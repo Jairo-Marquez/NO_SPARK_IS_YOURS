@@ -12,6 +12,11 @@ namespace NoSpark.Operation.Tests
     {
         [Serializable] public class Envelope {public int schema;public string payload,sha256;}
         [Serializable] public class Disk {public int modelSchema;public string profileJson,runJson;public float textScale,damageHelp,enemyTempo;public bool reduceFlashes;}
+        // Schema 1 predates H21: serializing today's OperationSave would add an
+        // inline empty h21Attempt through JsonUtility rather than historical data.
+        [Serializable] public class Legacy {public int schema=1;public CampaignProfile profile;public RunSave run;public float textScale,damageHelp,enemyTempo;public bool reduceFlashes;}
+        static string LegacyPayload(OperationSave source)=>JsonUtility.ToJson(new Legacy{profile=source.profile,run=source.run,
+            textScale=source.textScale,damageHelp=source.damageHelp,enemyTempo=source.enemyTempo,reduceFlashes=source.reduceFlashes});
         string directory,path;
         [SetUp] public void Setup(){directory=Path.Combine(Path.GetTempPath(),"NoSpark-hotfix-"+Guid.NewGuid().ToString("N"));Directory.CreateDirectory(directory);path=Path.Combine(directory,"save.json");}
         [TearDown] public void Cleanup(){if(Directory.Exists(directory))Directory.Delete(directory,true);}
@@ -74,10 +79,27 @@ namespace NoSpark.Operation.Tests
             string payload="{\"schema\":1,\"profile\":"+JsonUtility.ToJson(new CampaignProfile{id="legacy-profile"})+",\"run\":null,\"textScale\":1,\"damageHelp\":1,\"enemyTempo\":1,\"reduceFlashes\":true}";
             var save=OperationSaveStore.Decode(EnvelopeFor(payload,1));Assert.IsNull(save.run);Assert.AreEqual("legacy-profile",save.profile.id);
             var store=new OperationSaveStore(path);string old=EnvelopeFor(payload,1);File.WriteAllText(path,old);store.Write(save);Assert.AreEqual(old,File.ReadAllText(path+".bak"));Assert.IsNull(store.Read(out _).run);
-            var invalid=new OperationSave{run=new RunSave()};Assert.Throws<InvalidDataException>(()=>OperationSaveStore.Decode(EnvelopeFor(JsonUtility.ToJson(invalid),1)));
+            var invalid=new OperationSave{run=new RunSave()};Assert.Throws<InvalidDataException>(()=>OperationSaveStore.Decode(EnvelopeFor(LegacyPayload(invalid),1)));
         }
         [Test] public void LegacyValidActiveExpeditionIsPreserved()
-        {var source=Active();var decoded=OperationSaveStore.Decode(EnvelopeFor(JsonUtility.ToJson(source),1));Assert.AreEqual(source.run.id,decoded.run.id);Assert.AreEqual(source.run.economy.money,decoded.run.economy.money);Assert.IsNull(decoded.run.refundBefore);}
+        {var source=Active();var decoded=OperationSaveStore.Decode(EnvelopeFor(LegacyPayload(source),1));Assert.AreEqual(source.run.id,decoded.run.id);Assert.AreEqual(source.run.economy.money,decoded.run.economy.money);Assert.IsNull(decoded.run.refundBefore);Assert.IsNull(decoded.h21Attempt);}
+        [TestCase("")] [TestCase(",\"h21Attempt\":null")]
+        public void LegacyAbsentOrNullActivityDoesNotCreateALoan(string activity)
+        {
+            string payload="{\"schema\":1,\"profile\":"+JsonUtility.ToJson(new CampaignProfile{id="legacy-no-loan"})+
+                ",\"run\":null,\"textScale\":1,\"damageHelp\":1,\"enemyTempo\":1,\"reduceFlashes\":true"+activity+"}";
+            var loaded=OperationSaveStore.Decode(EnvelopeFor(payload,1));Assert.IsNull(loaded.h21Attempt);Assert.IsNull(loaded.run);
+            var store=new OperationSaveStore(path);store.Write(loaded);Assert.IsNull(store.Read(out _).h21Attempt);
+        }
+        [TestCase("{}")] [TestCase("{\"id\":\"activity.future\"}")]
+        public void LegacyPresentUnknownActivityCannotBeDiscarded(string activity)
+        {
+            string payload="{\"schema\":1,\"profile\":"+JsonUtility.ToJson(new CampaignProfile{id="legacy-unknown-loan"})+
+                ",\"run\":null,\"h21Attempt\":"+activity+",\"textScale\":1,\"damageHelp\":1,\"enemyTempo\":1,\"reduceFlashes\":true}";
+            string encoded=EnvelopeFor(payload,1);File.WriteAllText(path,encoded);var store=new OperationSaveStore(path);
+            Assert.Throws<NotSupportedException>(()=>store.Read(out _));Assert.Throws<NotSupportedException>(()=>store.Write(new OperationSave()));
+            Assert.AreEqual(encoded,File.ReadAllText(path));Assert.IsFalse(File.Exists(path+".bak"));
+        }
         [Test] public void ActiveToProfileTransitionDoesNotResurrectAnExpedition()
         {var store=new OperationSaveStore(path);var save=Active();store.Write(save);save.profile.foundryRestored=true;save.run=null;store.Write(save);var loaded=store.Read(out _);Assert.IsNull(loaded.run);Assert.IsTrue(loaded.profile.foundryRestored);Assert.IsNotNull(OperationSaveStore.Decode(File.ReadAllText(path+".bak")).run);}
         [Test] public void CorruptIncomingRunDoesNotReplaceEitherExistingDocument()

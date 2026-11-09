@@ -619,6 +619,10 @@ namespace NoSpark.Operation
                 else if(save==null || save.run==null || !run.StartsWith("{",StringComparison.Ordinal))throw new InvalidDataException("Expedición legada inválida.");
                 if(save!=null && save.run!=null && string.IsNullOrEmpty(save.run.refundAfter))save.run.refundBefore=null;
                 else if(save!=null && save.run!=null && Member(run,"refundBefore")=="null")save.run.refundBefore=null;
+                // Legacy saves predate H21. JsonUtility materializes inline reference fields
+                // even when absent/null; only the actual top-level member proves absence.
+                string activity=Member(e.payload,"h21Attempt");
+                if(save!=null && (activity==null || activity=="null"))save.h21Attempt=null;
             }
             else
             {

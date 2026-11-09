@@ -11,6 +11,7 @@ namespace NoSpark.Operation
         // H19: isolated QA uses the same writer; null keeps the published profile path.
         public static Func<OperationSaveStore> StoreOverride;
         StageASession s;OperationJourney journey;OperationSaveStore store;
+        readonly ReadableUI.Navigation navigation=new ReadableUI.Navigation();
         public event Action<string> H21ClueCommitted;
         public Func<string,string,bool> H21CompletionProof {private get;set;}
         string pendingH21Protocol;
@@ -272,7 +273,7 @@ namespace NoSpark.Operation
             try{next=replacementStore.Read(out _);}
             catch(Exception ex) when(ex is InvalidDataException || ex is IOException || ex is ArgumentException || ex is NotSupportedException || ex is UnauthorizedAccessException)
             {Message="No se pudo abrir el nuevo almacén; se conserva el anterior. "+ex.Message;return false;}
-            store=replacementStore;Save=next;loadError=false;restorationNotice=null;return true;
+            store=replacementStore;Save=next;loadError=false;lastWriteFailed=lastWriteSucceeded=false;restorationNotice=null;return true;
         }
         public void StartOperation(){TryStartOperation();}
         public bool TryStartOperation(bool beginExploration=false)=>BeginOperation(CampaignOperation.Foundry,beginExploration,default);
@@ -487,6 +488,7 @@ namespace NoSpark.Operation
         }
         void Update()
         {
+            navigation.Poll(s?s.Input?.Asset:null,s && s.isActiveAndEnabled && Overlay && !(WorldAttached && hub) && !H08Exploring && !ReservoirExploring);
             int clue=H21VisibleClue;
             if(clue>=0 && s.Input.InteractPressed && Vector2.Distance(s.Player.Position,RoomLayout.Relay)<1.2f)DiscoverH21Clue(clue);
             if(!IsFoundry || HasAdvancedContract || !s || !s.Player || Overlay || s.Paused || s.PanelOpen || s.RoomIndex!=15 || s.Phase!=TrialPhase.Cleared || State.OfferPending)return;
@@ -546,7 +548,7 @@ namespace NoSpark.Operation
         bool Write()
         {
             if(loadError)return false;
-            try{store.Write(Save);lastWriteFailed=false;return true;}
+            try{store.Write(Save);lastWriteFailed=false;lastWriteSucceeded=true;return true;}
             catch(Exception ex) when(ex is InvalidDataException || ex is IOException || ex is ArgumentException || ex is InvalidOperationException || ex is NotSupportedException || ex is UnauthorizedAccessException)
             {lastWriteFailed=true;Message="No se pudo guardar; conserva la sesión abierta. "+ex.Message;return false;}
         }
@@ -786,10 +788,11 @@ namespace NoSpark.Operation
         {
             if(!s || !s.Player || (WorldAttached && hub) || H08Exploring || ReservoirExploring)return;
             int depth=GUI.depth;GUI.depth=-2000;
-            using(var ui=new ReadableUI())
+            using(var ui=new ReadableUI(s.isActiveAndEnabled && Overlay?navigation:null))
             {
                 if(!Overlay)
                 {
+                    if(!s.Paused && !s.PanelOpen)DrawPresentationSlot(new Rect(12,ui.Height-196,ui.Width-24,96));
                     GUI.Label(new Rect(12,104,ui.Width-24,48),$"{(IsHeart && District==2?"CORAZÓN":IsVivero?(District==0?"FUNDICIÓN":"VIVERO"):District==0?"VIVERO":IsArchive?"ARCHIVO":IsReservoir?"EMBALSE":"FUNDICIÓN")} · remaches {State.Money} · {s.Donation.Law}/{s.Donation.Layout} · revisión {(s.Donation.RevisionUsed?"gastada":"disponible")}");
                     if(HasAdvancedContract)GUI.Label(new Rect(12,152,ui.Width-24,34),ContractTitle+" · "+H21ContractProgress+"/"+H21Ids.Required(ActiveContract));
                     if(!s.InCombat && GUI.Button(new Rect(ui.Width-270,112,258,48),"Decisiones / guardar"))Overlay=true;
@@ -804,6 +807,7 @@ namespace NoSpark.Operation
                     ReadableUI.Backdrop(new Rect(8,8,ui.Width-16,ui.Height-16));
                     GUILayout.BeginArea(new Rect(20,16,ui.Width-40,ui.Height-32));scroll=GUILayout.BeginScrollView(scroll);
                     ReadableUI.Title(hub?"REFUGIO · NO SPARK IS YOURS":IsHeart?"INTERRUMPIR QUIETUD · pausa segura":IsVivero?"ABRIR EL VIVERO · pausa segura":IsArchive?"RECUPERAR EL ARCHIVO · pausa segura":IsReservoir?"DEVOLVER EL AGUA · pausa segura":"ENCENDER LA FUNDICIÓN · pausa segura");
+                    if(PresentationSlot!=null)DrawPresentationSlot(GUILayoutUtility.GetRect(240,96,GUILayout.ExpandWidth(true)));
                     GUILayout.Label(Message);
                     if(HasAdvancedContract && !hub)GUILayout.Label(ContractTitle+" · "+H21ContractProgress+"/"+H21Ids.Required(ActiveContract));
                     if(hub)DrawHub();
