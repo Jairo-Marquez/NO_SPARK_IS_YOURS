@@ -16,6 +16,8 @@ namespace NoSpark.H17Gameplay
     public sealed class AlphaApplication : MonoBehaviour
     {
         AlphaTitleSave title;
+        CinematicTitleView cinematic; CinematicTitleAudio cinematicAudio;
+        public string MenuError=>error;
         readonly AlphaArt art=new AlphaArt();
         OperationDirector owner;StageASession session;TramaRefuge refuge;
         bool loading,open,ownsPause,activate,sessionEnabled,attached,releasePending;int focus,button;Vector2 scroll;
@@ -43,8 +45,11 @@ namespace NoSpark.H17Gameplay
                 title=new AlphaTitleSave(StoreOverride?.Invoke()??new OperationSaveStore(Path.Combine(Application.persistentDataPath,"NoSpark","operation-v1.json")));
                 if(title.Ready)ReadPreferences(title.Save);
                 open=true;
+                cinematicAudio=gameObject.AddComponent<CinematicTitleAudio>();
+                cinematic=new CinematicTitleView(this,title,cinematicAudio);
                 var camera=new GameObject("H17 · Cámara de portada").AddComponent<Camera>();
                 camera.clearFlags=CameraClearFlags.SolidColor;camera.backgroundColor=new Color(.025f,.04f,.055f);
+                if(!FindAnyObjectByType<AudioListener>())camera.gameObject.AddComponent<AudioListener>();
             }
             else
             {
@@ -56,6 +61,7 @@ namespace NoSpark.H17Gameplay
         {scale=save.textScale;damage=save.damageHelp;tempo=save.enemyTempo;flashes=save.reduceFlashes;ReadableUI.TextScale=scale;ReadableUI.ReduceFlashes=flashes;}
         void Update()
         {
+            if(!owner && cinematic!=null){cinematic.HandleInput();return;}
             // Activation belongs to this input frame, including disabled choices.
             activate=false;
             var k=Keyboard.current;var pad=Gamepad.current;
@@ -104,6 +110,13 @@ namespace NoSpark.H17Gameplay
             {
                 if(owner && owner.InRefuge){GUI.depth=-4500;using(var hint=new ReadableUI())GUI.Label(new Rect(8,45,hint.Width-16,44),"F10 · opciones y salida de la alfa");}
                 return;
+            }
+            if(!owner && cinematic!=null)
+            {
+                int oldDepth=GUI.depth;GUI.depth=-9000;
+                cinematic.Draw();
+                if(Event.current.isMouse || Event.current.isKey)Event.current.Use();
+                GUI.depth=oldDepth;return;
             }
             int depth=GUI.depth;GUI.depth=-9000;
             using(var ui=new ReadableUI())
