@@ -188,13 +188,29 @@ namespace NoSpark.H20Gameplay.Tests
         }
         [UnityTest,Category("H20Render")] public IEnumerator NativeTitleFocusDecoratesTheActuallyFocusedControl()
         {
-            yield return Load(AlphaState.StartScene);yield return Wait(()=>A && A.Ready && O && V,"title bound");int start=Time.frameCount;
-            yield return Wait(()=>V.FocusFrame>=start,"native alpha focus; requires Game View repaint");Assert.IsTrue(A.MenuOpen);
+            string focused=null;
+            Action<Rect,bool,int,string> observe=(rect,enabled,ordinal,control)=>
+            {if(ordinal==1 && enabled && rect.width>0 && control=="alpha-1")focused=control;};
+            ReadableUI.ButtonObserved+=observe;
+            try
+            {
+                yield return Load(AlphaState.StartScene);yield return Wait(()=>A && A.Ready && O && V,"title bound");int start=Time.frameCount;
+                yield return Wait(()=>V.FocusFrame>=start && focused=="alpha-1","native alpha focus; requires Game View repaint");Assert.IsTrue(A.MenuOpen);
+            }
+            finally{ReadableUI.ButtonObserved-=observe;}
         }
         [UnityTest,Category("H20Render")] public IEnumerator CorruptTitleProfileKeepsItsRealEntryButtonDisabled()
         {
-            File.Delete(data.Path+".bak");File.WriteAllText(data.Path,"{interrupted");yield return Load(AlphaState.StartScene);yield return Wait(()=>A && A.Ready && O && V,"corrupt title bound");int start=Time.frameCount;
-            yield return Wait(()=>V.DisabledFrame>=start,"native disabled entry; requires Game View repaint");Assert.IsFalse(A.EnterCampaign());Assert.AreEqual("{interrupted",File.ReadAllText(data.Path));
+            bool entryDisabled=false;
+            Action<Rect,bool,int,string> observe=(rect,enabled,ordinal,control)=>
+            {if(ordinal==1 && rect.width>0 && !enabled)entryDisabled=true;};
+            ReadableUI.ButtonObserved+=observe;
+            try
+            {
+                File.Delete(data.Path+".bak");File.WriteAllText(data.Path,"{interrupted");yield return Load(AlphaState.StartScene);yield return Wait(()=>A && A.Ready && O && V,"corrupt title bound");int start=Time.frameCount;
+                yield return Wait(()=>V.DisabledFrame>=start && entryDisabled,"native disabled entry; requires Game View repaint");Assert.IsFalse(A.EnterCampaign());Assert.AreEqual("{interrupted",File.ReadAllText(data.Path));
+            }
+            finally{ReadableUI.ButtonObserved-=observe;}
         }
     }
 }

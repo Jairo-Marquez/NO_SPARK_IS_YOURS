@@ -43,11 +43,16 @@ namespace NoSpark.StageA
         {
             int ordinal=buttonOrdinal++;
             bool clicked=GUILayout.Button(label,GUILayout.MinHeight(48));
+            if(Event.current.type==EventType.Repaint)ObserveButton(GUILayoutUtility.GetLastRect(),GUI.enabled,ordinal);
+            return clicked;
+        }
+        // Fixed-rect menus publish from the same real IMGUI repaint as layout buttons.
+        public static void ObserveButton(Rect rect,bool enabled,int ordinal)
+        {
             var listeners=ButtonObserved;
             if(Event.current.type==EventType.Repaint && listeners!=null)
                 foreach(Delegate listener in listeners.GetInvocationList())
-                    try{((Action<Rect,bool,int,string>)listener)(GUILayoutUtility.GetLastRect(),GUI.enabled,ordinal,GUI.GetNameOfFocusedControl());}catch(Exception){ }
-            return clicked;
+                    try{((Action<Rect,bool,int,string>)listener)(rect,enabled,ordinal,GUI.GetNameOfFocusedControl());}catch(Exception){ }
         }
         public static void Title(string label) {var s=new GUIStyle(GUI.skin.label){fontSize=Mathf.RoundToInt(27*TextScale),fontStyle=FontStyle.Bold};GUILayout.Label(label,s);}
         public void Dispose(){buttonOrdinal=previousOrdinal;GUI.matrix=matrix;GUI.skin=previous;}

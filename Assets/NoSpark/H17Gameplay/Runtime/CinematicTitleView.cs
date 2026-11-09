@@ -140,7 +140,12 @@ namespace NoSpark.H17Gameplay
             buttonStyle.normal.textColor=enabled?new Color(.97f,.89f,.75f):new Color(.48f,.51f,.56f);
             GUI.Label(new Rect(rect.x+44,rect.y+14,rect.width-70,60),prefix+label,buttonStyle);
             buttonStyle.normal.textColor=old;
-            bool click=enabled && GUI.Button(rect,GUIContent.none,transparent);
+            bool previous=GUI.enabled;GUI.enabled=previous && enabled;
+            GUI.SetNextControlName("alpha-"+index);
+            bool click=GUI.Button(rect,GUIContent.none,transparent);
+            if(highlighted && Event.current.type==EventType.Repaint)GUI.FocusControl("alpha-"+index);
+            ReadableUI.ObserveButton(rect,GUI.enabled,index);
+            GUI.enabled=previous;
             bool key=activate && highlighted && Event.current.type==EventType.Repaint;
             if((click || key) && enabled && Time.unscaledTime-lastActivation>.19f)
             {

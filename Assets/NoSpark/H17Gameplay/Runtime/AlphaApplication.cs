@@ -38,9 +38,25 @@ namespace NoSpark.H17Gameplay
         }
         IEnumerator Start()
         {
-            if(SceneManager.GetActiveScene().path==AlphaState.CampaignScene)yield return null;
-            owner=FindAnyObjectByType<OperationDirector>();session=FindAnyObjectByType<StageASession>();refuge=FindAnyObjectByType<TramaRefuge>();
-            if(!owner)
+            if(gameObject.scene.path==AlphaState.CampaignScene)
+            {
+                // H21 may suspend the campaign before this coroutine resumes. The scene,
+                // not an active-only global lookup, determines which application to start.
+                do
+                {
+                    foreach(var root in gameObject.scene.GetRootGameObjects())
+                        foreach(var candidate in root.GetComponentsInChildren<StageASession>(true))
+                        {
+                            var director=candidate.GetComponent<OperationDirector>();
+                            if(!director)continue;
+                            session=candidate;owner=director;refuge=candidate.GetComponent<TramaRefuge>();break;
+                        }
+                    if(!owner || !session.Player || session.Input==null)yield return null;
+                }while(!owner || !session.Player || session.Input==null);
+                attached=true;TramaRefuge.AlphaHeader=Header;
+                TramaRefuge.AlphaBlocksInput=()=>open || Time.frameCount==releaseFrame;
+            }
+            else
             {
                 title=new AlphaTitleSave(StoreOverride?.Invoke()??new OperationSaveStore(Path.Combine(Application.persistentDataPath,"NoSpark","operation-v1.json")));
                 if(title.Ready)ReadPreferences(title.Save);
@@ -48,13 +64,9 @@ namespace NoSpark.H17Gameplay
                 cinematicAudio=gameObject.AddComponent<CinematicTitleAudio>();
                 cinematic=new CinematicTitleView(this,title,cinematicAudio);
                 var camera=new GameObject("H17 · Cámara de portada").AddComponent<Camera>();
+                camera.transform.SetParent(transform,false);
                 camera.clearFlags=CameraClearFlags.SolidColor;camera.backgroundColor=new Color(.025f,.04f,.055f);
                 if(!FindAnyObjectByType<AudioListener>())camera.gameObject.AddComponent<AudioListener>();
-            }
-            else
-            {
-                attached=true;TramaRefuge.AlphaHeader=Header;
-                TramaRefuge.AlphaBlocksInput=()=>open || Time.frameCount==releaseFrame;
             }
         }
         void ReadPreferences(OperationSave save)

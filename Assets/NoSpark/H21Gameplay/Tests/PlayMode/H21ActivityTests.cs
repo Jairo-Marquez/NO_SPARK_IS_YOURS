@@ -49,7 +49,13 @@ namespace NoSpark.H21Gameplay.Tests
             yield return Until(()=>{h=Object.FindAnyObjectByType<H21Experience>();original=Object.FindAnyObjectByType<StageASession>();if(!h || !h.IsBound || !original)return false;d=original.GetComponent<OperationDirector>();refuge=original.GetComponent<TramaRefuge>();return d && refuge && refuge.Active;},"campaign and H21 bound");
         }
         IEnumerator Begin(string id)
-        {Assert.IsTrue(h.TryBegin(id));yield return Until(()=>h.ActivityReady && d.Save.h21Attempt!=null,"safe start");Assert.IsTrue(h.GetSnapshot().loanActive);Assert.IsFalse(original.gameObject.activeSelf);Assert.AreEqual(1,Object.FindObjectsByType<AudioListener>(FindObjectsSortMode.None).Count(x=>x.enabled));}
+        {
+            Assert.IsTrue(h.TryBegin(id));yield return Until(()=>h.ActivityReady && d.Save.h21Attempt!=null,"safe start");
+            Assert.IsTrue(h.GetSnapshot().loanActive);Assert.IsFalse(original.gameObject.activeSelf);
+            var listeners=Object.FindObjectsByType<AudioListener>(FindObjectsSortMode.None).Where(x=>x.enabled).ToArray();
+            Assert.AreEqual(1,listeners.Length,string.Join("; ",listeners.Select(x=>x.name+" in "+x.gameObject.scene.path)));
+            Assert.AreSame(h.ActivitySession.GameCamera.GetComponent<AudioListener>(),listeners[0]);
+        }
         static void At(StageASession s,Vector2 p){s.Player.GetComponent<Rigidbody2D>().position=p;Physics2D.SyncTransforms();}
         static void ClearEnemies(StageASession s){foreach(var actor in s.Enemies.ToArray())if(actor.Alive)actor.Damage(99999);}
         static HitInfo Needle(StageASession s)=>new HitInfo(s.NextExecution(),Team.Player,HitSource.Needle,8);
@@ -72,9 +78,51 @@ namespace NoSpark.H21Gameplay.Tests
         }
         [UnityTest] public IEnumerator ViveroArcAndLoanLeaveSuspendedCampaignUnchanged()
         {
-            yield return Load(Ready(H19DemoFixtures.HeartCheckpoint(16,TrialPhase.Entry)));string before=JsonUtility.ToJson(d.Save.run);
-            yield return SolveResearch(H21Ids.Vivero);Assert.IsTrue(h.ConfirmReward());Assert.IsTrue(data.Store.Read(out _).profile.viveroResearch);
-            Assert.IsTrue(h.Suspend());Assert.AreEqual(before,JsonUtility.ToJson(d.Save.run));Assert.IsTrue(original.gameObject.activeSelf);Assert.IsFalse(h.GetSnapshot().loanActive);
+            // H25 supersedes H21's former coexistence rule. Use a real final safe point
+            // so the same suspended attempt can be resumed and completed before borrowing.
+            var model=Ready(H19DemoFixtures.HeartCheckpoint(19,TrialPhase.Cleared));
+            model.run.economy.reserve=new[]{new PieceSnapshot{role=(int)PieceRole.Shape,value=(int)ShapeKind.Dardo,real=true}};
+            Assert.IsTrue(model.Validate());Assert.Greater(model.run.economy.money,0);
+            yield return Load(model);
+            string before=JsonUtility.ToJson(d.Save.run),saveBefore=JsonUtility.ToJson(d.Save);
+            string idleEconomy=JsonUtility.ToJson(d.State.Capture());
+            byte[] bytes=File.ReadAllBytes(data.Path);
+            byte[] backup=File.Exists(data.Path+".bak")?File.ReadAllBytes(data.Path+".bak"):null;
+            for(int request=0;request<3;request++)
+            {
+                Assert.IsFalse(d.H21Available(H21Ids.Vivero));Assert.IsFalse(h.TryBegin(H21Ids.Vivero));
+                yield return null; // Include deferred initialization/presentation effects.
+                Assert.AreEqual(before,JsonUtility.ToJson(d.Save.run));
+                Assert.AreEqual(saveBefore,JsonUtility.ToJson(d.Save));
+                Assert.AreEqual(idleEconomy,JsonUtility.ToJson(d.State.Capture()));
+                CollectionAssert.AreEqual(bytes,File.ReadAllBytes(data.Path));
+                Assert.AreEqual(backup!=null,File.Exists(data.Path+".bak"));
+                if(backup!=null)CollectionAssert.AreEqual(backup,File.ReadAllBytes(data.Path+".bak"));
+                Assert.IsNull(d.Save.h21Attempt);Assert.IsNull(h.ActivitySession);Assert.IsFalse(h.ActivityReady);
+                Assert.IsFalse(h.GetSnapshot().loanActive);Assert.IsTrue(original.gameObject.activeSelf);
+                Assert.AreEqual(1,Object.FindObjectsByType<StageASession>(FindObjectsInactive.Include,FindObjectsSortMode.None).Length);
+                var listeners=Object.FindObjectsByType<AudioListener>(FindObjectsSortMode.None).Where(x=>x.enabled).ToArray();
+                Assert.AreEqual(1,listeners.Length);Assert.AreSame(original.GameCamera.GetComponent<AudioListener>(),listeners[0]);
+            }
+            Assert.IsTrue(refuge.RequestResume(),d.Message);
+            Assert.AreEqual(19,original.RoomIndex);Assert.AreEqual(TrialPhase.Cleared,original.Phase);
+            Assert.AreEqual(before,JsonUtility.ToJson(d.Save.run));
+            Assert.AreEqual(JsonUtility.ToJson(model.run.economy),JsonUtility.ToJson(d.State.Capture()));
+            Assert.IsFalse(h.TryBegin(H21Ids.Vivero));CollectionAssert.AreEqual(bytes,File.ReadAllBytes(data.Path));
+            Assert.IsTrue(d.Continue(),d.Message);At(original,RoomLayout.Exit);
+            Assert.IsTrue(original.journey.TryRoomInteraction(original));
+            Assert.IsTrue(d.ChooseEnding(EndingChoice.Circulation),d.Message);
+            yield return Until(()=>d.InRefuge && refuge.Active,"completed campaign returns to refuge");
+            Assert.IsNull(d.Save.run);Assert.IsNull(data.Store.Read(out _).run);Assert.IsTrue(d.H21Available(H21Ids.Vivero));
+            string completedEconomy=JsonUtility.ToJson(d.State.Capture());
+            yield return SolveResearch(H21Ids.Vivero);
+            Assert.IsTrue(h.ConfirmReward());Assert.IsTrue(data.Store.Read(out _).profile.viveroResearch);
+            Assert.IsFalse(h.ConfirmReward());
+            Assert.AreEqual(1,data.Store.Read(out _).profile.h21.completed.Count(id=>id==H21Ids.Vivero));
+            Assert.AreEqual(completedEconomy,JsonUtility.ToJson(d.State.Capture()));Assert.IsNull(d.Save.run);
+            Assert.IsTrue(h.Suspend());yield return null;
+            Assert.IsTrue(original.gameObject.activeSelf);Assert.IsFalse(h.GetSnapshot().loanActive);Assert.IsNull(d.Save.h21Attempt);
+            Assert.AreEqual(1,Object.FindObjectsByType<StageASession>(FindObjectsInactive.Include,FindObjectsSortMode.None).Length);
         }
         [UnityTest] public IEnumerator FoundryFourRealPulsesAllowTheResearchCommit()
         {yield return Load(Ready());yield return SolveResearch(H21Ids.Foundry);Assert.IsTrue(h.ConfirmReward());Assert.IsTrue(data.Store.Read(out _).profile.foundryResearch);}
@@ -157,6 +205,15 @@ namespace NoSpark.H21Gameplay.Tests
             var cues=new List<string>();h.SnapshotChanged+=snapshot=>{if(!string.IsNullOrEmpty(snapshot.AudioCueId))cues.Add(snapshot.AudioCueId);};
             yield return Begin(H21Ids.Vivero);Assert.IsEmpty(cues);Assert.IsEmpty(h.GetSnapshot().AudioCueId);
             Assert.IsTrue(h.Suspend());Assert.IsFalse(h.GetSnapshot().loanActive);
+            // Repeated loans restore the same campaign camera; no title camera survives.
+            for(int i=0;i<3;i++)
+            {
+                yield return Begin(H21Ids.Vivero);Assert.IsTrue(h.Suspend());yield return null;
+                var listeners=Object.FindObjectsByType<AudioListener>(FindObjectsSortMode.None).Where(x=>x.enabled).ToArray();
+                Assert.AreEqual(1,listeners.Length);Assert.AreSame(original.GameCamera.GetComponent<AudioListener>(),listeners[0]);
+                var app=Object.FindAnyObjectByType<AlphaApplication>();Assert.IsTrue(app.Ready);Assert.IsFalse(app.MenuOpen);
+                Assert.IsEmpty(Object.FindObjectsByType<CinematicTitleAudio>(FindObjectsSortMode.None));
+            }
         }
         [UnityTest] public IEnumerator ConductorReportsOnlyActuallyDamagedDistinctVictims()
         {
@@ -190,7 +247,8 @@ namespace NoSpark.H21Gameplay.Tests
             yield return Load(Ready());yield return Begin(H21Ids.Rhythms);Assert.IsTrue(h.ConfirmRoom());var s=h.ActivitySession;
             ClearEnemies(s);yield return new WaitForFixedUpdate();Assert.IsTrue(s.InCombat);
             Assert.IsTrue(AbilityCaster.Cast(s,0));yield return new WaitForFixedUpdate();Assert.IsTrue(s.InCombat);
-            Assert.IsTrue(AbilityCaster.Cast(s,1));yield return Until(()=>s.Phase==TrialPhase.Cleared,"both channel casts");
+            // Combat resolves in FixedUpdate; the presentation snapshot follows in LateUpdate.
+            Assert.IsTrue(AbilityCaster.Cast(s,1));yield return Until(()=>s.Phase==TrialPhase.Cleared && h.GetSnapshot().progress==1,"both channel casts and published progress");
             Assert.AreEqual(1,h.GetSnapshot().progress);Assert.IsFalse(h.ConfirmReward());
         }
         [UnityTest] public IEnumerator ProtocolsCannotEnterBeforeQuietudOrStack()
