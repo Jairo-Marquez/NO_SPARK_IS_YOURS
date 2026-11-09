@@ -1,0 +1,44 @@
+{
+  "entries": [
+    {
+      "id": "h28.suspended",
+      "resource": "NoSpark/H28Presentation/suspended",
+      "state": "PREPARADO_PUENTE_H24"
+    },
+    {
+      "id": "h28.resumable",
+      "resource": "NoSpark/H28Presentation/resumable",
+      "state": "PREPARADO_PUENTE_H24"
+    },
+    {
+      "id": "h28.recovered",
+      "resource": "NoSpark/H28Presentation/recovered",
+      "state": "PREPARADO_PUENTE_H24"
+    },
+    {
+      "id": "h28.confirmed",
+      "resource": "NoSpark/H28Presentation/confirmed",
+      "state": "PREPARADO_PUENTE_H24"
+    },
+    {
+      "id": "h28.return_allowed",
+      "resource": "NoSpark/H28Presentation/return_allowed",
+      "state": "PREPARADO_PUENTE_H24"
+    },
+    {
+      "id": "h28.return_pending",
+      "resource": "NoSpark/H28Presentation/return_pending",
+      "state": "PREPARADO_PUENTE_H24"
+    },
+    {
+      "id": "h28.save_error",
+      "resource": "NoSpark/H28Presentation/save_error",
+      "state": "PREPARADO_PUENTE_H24"
+    },
+    {
+      "id": "h28.no_data",
+      "resource": "NoSpark/H28Presentation/no_data",
+      "state": "PREPARADO_PUENTE_H24"
+    }
+  ]
+}

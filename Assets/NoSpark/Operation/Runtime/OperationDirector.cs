@@ -31,6 +31,8 @@ namespace NoSpark.Operation
         public bool H21Available(string id)
         {
             if(!hub || !CanUseCampaign || !H21Ids.Supported(id))return false;
+            // H25: a suspended campaign and an H21 activity cannot own gameplay simultaneously.
+            if(Save.run!=null && !H21Ids.Advanced(id))return false;
             if(H21Ids.Advanced(id))return CanEnterAdvancedContract(id);
             if(H21Ids.Advanced(Save.run?.contractId) || H21Ids.Protocol(Save.run?.h21Protocol))return false;
             if(id==H21Ids.Vivero || id==H21Ids.Vivero2)return Save.profile.viveroClue;
@@ -67,7 +69,12 @@ namespace NoSpark.Operation
                 if(id==H21Ids.Vivero)profile.viveroResearch=true;if(id==H21Ids.Foundry)profile.foundryResearch=true;
             }
             Save.h21Attempt=null;
-            if(Write()){first=!already;return true;}
+            if(Write())
+            {
+                first=!already;
+                if(first)EmitCampaignCue("activity.confirmed","activity:"+profile.id+":"+id);
+                return true;
+            }
             Save.h21Attempt=attempt;profile.h21.completed=records;profile.viveroResearch=v;profile.foundryResearch=f;return false;
         }
         public int H21VisibleClue
@@ -259,7 +266,14 @@ namespace NoSpark.Operation
             if(Write())return true;Save.profile.worldSeen=old;Save.profile.worldVersion=version;return false;
         }
         public bool UseStore(OperationSaveStore replacementStore)
-        {if(!hub || replacementStore==null)return false;store=replacementStore;Save=store.Read(out _);loadError=false;restorationNotice=null;return true;}
+        {
+            if(!hub || replacementStore==null)return false;
+            OperationSave next;
+            try{next=replacementStore.Read(out _);}
+            catch(Exception ex) when(ex is InvalidDataException || ex is IOException || ex is ArgumentException || ex is NotSupportedException || ex is UnauthorizedAccessException)
+            {Message="No se pudo abrir el nuevo almacén; se conserva el anterior. "+ex.Message;return false;}
+            store=replacementStore;Save=next;loadError=false;restorationNotice=null;return true;
+        }
         public void StartOperation(){TryStartOperation();}
         public bool TryStartOperation(bool beginExploration=false)=>BeginOperation(CampaignOperation.Foundry,beginExploration,default);
         public bool TryStartHeart()=>HeartAvailable && BeginOperation(CampaignOperation.Heart,false,default);
@@ -274,7 +288,8 @@ namespace NoSpark.Operation
         }
         bool BeginOperation(CampaignOperation operation,bool beginExploration,LivingRoute route)
         {
-            if(loadError || !hub || H21Ids.Advanced(Save.run?.contractId) || beginExploration && !H08Enabled)return false;
+            if(loadError || !hub || s==null || journey==null || s.Player==null || Save.h21Attempt!=null ||
+                H21Ids.Advanced(Save.run?.contractId) || beginExploration && !H08Enabled)return false;
             if(RequireReplacementConfirmation && Save.run!=null && !ReferenceEquals(Save.run,authorizedReplacement))
             {Message="Confirma el reemplazo del intento suspendido antes de iniciar otro.";return false;}
             var previousOperation=journey.Operation;
@@ -284,6 +299,14 @@ namespace NoSpark.Operation
             var previousArchive=ArchiveState;var previousGarden=Garden;
             var previousApproach=Approach;
             var previousPosition=s.Player.Position;
+            var previousRun=Save.run;
+            var previousRunId=runId;
+            var previousRunShell=runShell;
+            var previousRestoration=restoration;
+            var previousProtocol=H21Protocol;
+            var previousCures=H21Cures;
+            var previousContract=ActiveContract;
+            var previousProof=contractProof;
             starting=true;journey.Operation=operation;journey.RoutePlan=route;
             try
             {
@@ -296,6 +319,8 @@ namespace NoSpark.Operation
             {
                 journey.Operation=previousOperation;journey.RoutePlan=previousRoute;
                 State=previousState;Water=previousWater;ArchiveState=previousArchive;Garden=previousGarden;Approach=previousApproach;
+                Save.run=previousRun;runId=previousRunId;runShell=previousRunShell;restoration=previousRestoration;
+                H21Protocol=previousProtocol;H21Cures=previousCures;ActiveContract=previousContract;contractProof=previousProof;
                 H08Exploring=false;hub=true;Overlay=true;
                 s.Player.Teleport(previousPosition);
                 if(WorldAttached)s.RoomRoot.gameObject.SetActive(false);
@@ -316,7 +341,11 @@ namespace NoSpark.Operation
                 (s.RoomIndex!=ReservoirBossRoom || s.Phase!=TrialPhase.Cleared) || s.Player.Dodging ||
                 !Water.TryApply(action,s.Phase,State.OfferPending,out var next))return false;
             var previous=Water;Water=next;
-            if(SaveSafe())return true;
+            if(SaveSafe())
+            {
+                EmitCampaignCue("hydraulic.confirmed","water:"+runId+":"+action);
+                return true;
+            }
             Water=previous;return false;
         }
 
@@ -380,6 +409,10 @@ namespace NoSpark.Operation
             bool archiveRoom=IsArchive && District==1;
             int archiveMask=archiveRoom && s.RoomIndex!=ArchiveProgress.BossRoom?journey.Archive.CompletedMask:0;
             if(archiveRoom && !ArchiveState.CanCommit(s.RoomIndex,archiveMask))return;
+            if(!CampaignInventory.TryRestore(State.Capture(),true,out var beforeState,Save.profile.archiveRestored))return;
+            beforeState.RefundBefore=State.RefundBefore;beforeState.RefundAfter=State.RefundAfter;
+            var beforeArchive=ArchiveState;var beforeRoute=journey.RoutePlan;int beforeProof=contractProof;
+            float beforeHealth=s.Player.Integrity.Value;
             if(!State.PayAndOffer(local))return;
             RecordAdvancedContractResolution();
             if(archiveRoom)ArchiveState=ArchiveState.Commit(s.RoomIndex,archiveMask);
@@ -391,7 +424,15 @@ namespace NoSpark.Operation
             }
             if(local==7 && HasRunRelic(SupportRelic.Stitch))s.Player.Integrity.Heal(10);
             Overlay=true;scroll=Vector2.zero;replacement=-1;
-            Message="Encuentro resuelto: compara y elige una opción. No hay pago por enemigos individuales.";if(SaveSafe())EncounterCommitted?.Invoke(ActiveOperation,s.RoomIndex);
+            if(!SaveSafe())
+            {
+                State=beforeState;ArchiveState=beforeArchive;journey.RoutePlan=beforeRoute;contractProof=beforeProof;
+                s.Player.ConfigureIntegrity(s.Player.Integrity.Maximum,beforeHealth,s.Player.Integrity.Protection);
+                return;
+            }
+            Message="Encuentro resuelto: compara y elige una opción. No hay pago por enemigos individuales.";
+            EncounterCommitted?.Invoke(ActiveOperation,s.RoomIndex);
+            EmitCampaignCue("encounter.confirmed","encounter:"+runId+":"+s.RoomIndex);
         }
         public bool Apply()
         {
@@ -407,6 +448,8 @@ namespace NoSpark.Operation
         bool Locked(int channel)=>channel==0 && RequiredContractLaw.HasValue || s.Donation.Active && s.Donation.SourceChannel==channel;
         public bool Continue()
         {
+            if(NeedsEncounterReceipt)
+            {Message="El encuentro todavía no tiene registro persistido. Reintenta confirmar el resultado antes de avanzar.";return false;}
             if(HasAdvancedContract && !CanContinueAdvancedContract())return false;
             if(CustodianContract)return ContinueCustodian();
             if(IsHeart && s.RoomIndex>=16)
@@ -461,14 +504,28 @@ namespace NoSpark.Operation
             {
                 CommitDefeat();Overlay=true;
             }
+            PublishCampaignSnapshot();
         }
         bool CommitDefeat()
         {
             if(resultCommitted)return true;
-            if(!defeatWriteAttempted){State.End();Save.run=null;H08Exploring=false;Approach=FoundryApproach.Unset;defeatWriteAttempted=true;}
+            var oldRun=Save.run;
+            var oldState=State;
+            var oldExploring=H08Exploring;
+            var oldApproach=Approach;
+            // Do not destroy the in-memory attempt until the writer confirms the loss.
+            Save.run=null;
             resultCommitted=Write();
-            if(resultCommitted)Message="Derrota: se pierden los remaches del intento. Se conservan los hitos permanentes.";
-            return resultCommitted;
+            defeatWriteAttempted=true; // No frame-by-frame retry; ReturnToRefuge can retry explicitly.
+            if(!resultCommitted)
+            {
+                Save.run=oldRun;State=oldState;H08Exploring=oldExploring;Approach=oldApproach;
+                return false;
+            }
+            State.End();H08Exploring=false;Approach=FoundryApproach.Unset;
+            Message="Derrota: se pierden los remaches del intento. Se conservan los hitos permanentes.";
+            EmitCampaignCue("defeat.confirmed","defeat:"+runId);
+            return true;
         }
         public bool SaveSafe()
         {
@@ -489,8 +546,9 @@ namespace NoSpark.Operation
         bool Write()
         {
             if(loadError)return false;
-            try{store.Write(Save);return true;}
-            catch(Exception ex) when(ex is InvalidDataException || ex is IOException || ex is ArgumentException || ex is InvalidOperationException || ex is NotSupportedException || ex is UnauthorizedAccessException){Message="No se pudo guardar; conserva la sesión abierta. "+ex.Message;return false;}
+            try{store.Write(Save);lastWriteFailed=false;return true;}
+            catch(Exception ex) when(ex is InvalidDataException || ex is IOException || ex is ArgumentException || ex is InvalidOperationException || ex is NotSupportedException || ex is UnauthorizedAccessException)
+            {lastWriteFailed=true;Message="No se pudo guardar; conserva la sesión abierta. "+ex.Message;return false;}
         }
         public bool Resume()
         {
@@ -507,6 +565,11 @@ namespace NoSpark.Operation
             if(run!=null && run.h08Exploration && run.foundryApproach!=FoundryApproach.Unset && !FoundryApproachEnabled)
             {Message="Abre la escena H10 para reanudar el cruce guardado de Fundición.";return false;}
             if(loadError || run==null || !Save.Validate() || !CampaignInventory.TryRestore(run.economy,(run.livingRoute.Active || run.operation==CampaignOperation.Archive || run.operation==CampaignOperation.Vivero || run.operation==CampaignOperation.Heart) && Save.profile.reservoirRestored,out var economy,Save.profile.archiveRestored))return false;
+            var oldOperation=journey.Operation;var oldRoute=journey.RoutePlan;
+            var oldState=State;var oldWater=Water;var oldArchive=ArchiveState;var oldGarden=Garden;
+            var oldRunId=runId;var oldRunShell=runShell;var oldRestoration=restoration;
+            var oldProtocol=H21Protocol;var oldCures=H21Cures;var oldContract=ActiveContract;var oldProof=contractProof;
+            var oldApproach=Approach;var oldExploring=H08Exploring;var oldQuietud=quietudCue;
             restoring=true;
             try
             {
@@ -515,7 +578,16 @@ namespace NoSpark.Operation
                 ActiveContract=run.contractId;contractProof=run.contractProof;
                 State=economy;quietudCue=run.operation==CampaignOperation.Heart && run.session.room==19 && run.session.phase==(int)TrialPhase.Cleared;runId=run.id;runShell=run.shell;restoration=(bool[])run.restoration.Clone();
                 State.RefundBefore=run.refundBefore;State.RefundAfter=run.refundAfter;
-                if(!s.RestoreSafeCheckpoint(run.session))return false;
+                if(!s.RestoreSafeCheckpoint(run.session))
+                {
+                    journey.Operation=oldOperation;journey.RoutePlan=oldRoute;
+                    State=oldState;Water=oldWater;ArchiveState=oldArchive;Garden=oldGarden;
+                    runId=oldRunId;runShell=oldRunShell;restoration=oldRestoration;
+                    H21Protocol=oldProtocol;H21Cures=oldCures;ActiveContract=oldContract;contractProof=oldProof;
+                    Approach=oldApproach;H08Exploring=oldExploring;quietudCue=oldQuietud;
+                    Message="No se pudo restaurar el punto seguro. Se conserva el intento guardado.";
+                    return false;
+                }
                 ConfigureShell();
                 resultCommitted=false;defeatWriteAttempted=false;
                 Approach=run.foundryApproach;H08Exploring=run.h08Exploration;hub=false;Overlay=true;Message="Expedición restaurada en pausa segura. Ofertas, rutas, tienda y cesión conservadas.";return true;
@@ -526,7 +598,7 @@ namespace NoSpark.Operation
         {
             if(!IsFoundry || HasAdvancedContract || s.RoomIndex!=15 || s.Phase!=TrialPhase.Cleared || State.OfferPending || index<0 || index>=3 || restoration[index])return false;
             restoration[index]=true;
-            if(SaveSafe())return true;
+            if(SaveSafe()){EmitCampaignCue("mechanism.confirmed","valve:"+runId+":"+index);return true;}
             restoration[index]=false;return false;
         }
         public bool CompleteOperation()
@@ -539,7 +611,8 @@ namespace NoSpark.Operation
             if(!Write()){Save.profile.foundryRestored=previousMilestone;Save.run=previousRun;return false;}
             if(!previousMilestone)restorationNotice=CampaignOperation.Foundry;
             s.Donation.Recover(s.Channels);s.ResetPreview();State.End();Approach=FoundryApproach.Unset;resultCommitted=true;
-            hub=true;Overlay=true;Message="Fundición restaurada. Custodia, Ritmo, Lanza y Brasa disponibles para próximos intentos.";if(!previousMilestone)RestorationCommitted?.Invoke(CampaignOperation.Foundry);return true;
+            hub=true;Overlay=true;Message="Fundición restaurada. Custodia, Ritmo, Lanza y Brasa disponibles para próximos intentos.";if(!previousMilestone)RestorationCommitted?.Invoke(CampaignOperation.Foundry);
+            EmitCampaignCue("restoration.confirmed","restoration:"+runId+":foundry");return true;
         }
         public bool CompleteReservoir()
         {
@@ -554,6 +627,7 @@ namespace NoSpark.Operation
             Message="Embalse restaurado. Agua en la canaleta. Acumuladora y Resina disponibles.";
             if(RoutePlan.Active)Message+=" Semilla y Retorno se ofrecen en próximas salidas del Embalse.";
             if(!previousMilestone)RestorationCommitted?.Invoke(CampaignOperation.Reservoir);
+            EmitCampaignCue("restoration.confirmed","restoration:"+runId+":reservoir");
             return true;
         }
 
@@ -564,7 +638,11 @@ namespace NoSpark.Operation
         {
             if(!GardenStation || Garden.depotReleased || !journey.Vivero.AtDepot(s))return false;
             var old=Garden;Garden=new ViveroProgress{depotReleased=true};
-            if(SaveSafe()){DepotCommitted?.Invoke();Message="Depósito liberado. Confirma el regreso en la salida; el distrito todavía no está restaurado.";return true;}
+            if(SaveSafe())
+            {
+                DepotCommitted?.Invoke();EmitCampaignCue("depot.confirmed","depot:"+runId);
+                Message="Depósito liberado. Confirma el regreso en la salida; el distrito todavía no está restaurado.";return true;
+            }
             Garden=old;s.Notify(Message);return false;
         }
         public bool CompleteVivero()
@@ -578,6 +656,7 @@ namespace NoSpark.Operation
             if(!previous)restorationNotice=CampaignOperation.Vivero;
             Message="Vivero restaurado. Jardín, Cercanía, Satélites e Impulso disponibles para próximas ofertas.";
             if(!previous)RestorationCommitted?.Invoke(CampaignOperation.Vivero);
+            EmitCampaignCue("restoration.confirmed","restoration:"+runId+":vivero");
             return true;
         }
 
@@ -595,7 +674,9 @@ namespace NoSpark.Operation
             if(hubVictory)State.End();
             if(victory){s.Donation.Recover(s.Channels);s.ResetPreview();State.End();hub=true;Overlay=true;resultCommitted=true;}
             Message="Quietud interrumpida · "+(choice==EndingChoice.Circulation?"circulación":"conservación")+" confirmada. Todas las piezas permanecen disponibles.";
-            EndingCommitted?.Invoke(choice);return true;
+            EndingCommitted?.Invoke(choice);
+            EmitCampaignCue("ending.confirmed","ending:"+Save.profile.id+":"+choice);
+            return true;
         }
 
         public bool ArchiveRecordStationsAvailable=>IsArchive && !HasAdvancedContract && !hub && !Overlay && !s.Paused && !s.PanelOpen &&
@@ -626,6 +707,7 @@ namespace NoSpark.Operation
             ArchiveState=default;hub=true;Overlay=true;resultCommitted=true;
             Message="Archivo recuperado. El registro y el proyector están disponibles en el refugio.";
             if(!previous)RestorationCommitted?.Invoke(CampaignOperation.Archive);
+            EmitCampaignCue("restoration.confirmed","restoration:"+runId+":archive");
             return true;
         }
 
@@ -687,7 +769,18 @@ namespace NoSpark.Operation
             return true;
         }
 
-        void Result(bool ok){Message=ok?"Decisión aplicada.":"Sin cambios: revisa saldo, destino, casilla cedida o exclusión de reliquias.";if(ok){Apply();SaveSafe();}}
+        // H28: every UI economy mutation is committed together with its safe checkpoint.
+        // The previous inventory and its workshop refund receipt survive a failed write.
+        bool Result(Func<bool> action)
+        {
+            if(hub || loadError || action==null || !CampaignInventory.TryRestore(State.Capture(),true,out var previous,Save.profile.archiveRestored))return false;
+            previous.RefundBefore=State.RefundBefore;previous.RefundAfter=State.RefundAfter;
+            if(!action()){Message="Sin cambios: revisa saldo, destino, casilla cedida o exclusión de reliquias.";return false;}
+            if(Apply() && SaveSafe()){Message="Decisión aplicada y guardada.";return true;}
+            State=previous;Apply(); // Keep the current run playable; never claim a failed purchase.
+            if(!lastWriteFailed)Message="No se pudo confirmar la decisión en un punto seguro. No se aplicó.";
+            return false;
+        }
         void OnApplicationQuit(){SaveSafe();}
         void OnGUI()
         {
@@ -721,6 +814,8 @@ namespace NoSpark.Operation
                         bool reservoirArena=IsReservoir && s.RoomIndex>=8;
                         bool standard=reservoirArena && s.RoomIndex<ReservoirBossRoom;
                         GUILayout.Label(IsHeart && s.RoomIndex>=16?$"Corazón · sala {s.RoomIndex-15}/4 · {State.Money} remaches":reservoirArena?$"Embalse suspendido · {State.Money} remaches":$"{(IsVivero?(District==0?"Fundición de barro":"Vivero de cobre"):District==0?"Vivero de cobre":IsArchive?"Archivo de Ecos":"Fundición de barro")} · principal {Mathf.Min(7,s.RoomIndex%8+1)}/7 + guardián · {State.Money} remaches");
+                        if(NeedsEncounterReceipt && ReadableUI.Button("Reintentar confirmar el encuentro (sin duplicar pago)"))
+                            if(!RetryEncounterCommit())Message="No se confirmó el resultado. El intento permanece en esta sala.";
                         if(State.OfferPending)DrawReward();
                         DrawBuild();if(s.Phase==TrialPhase.Workshop)DrawShop();
                         if(HasAdvancedContract && s.Phase==TrialPhase.Cleared && s.RoomIndex==journey.RoomCount-1)
@@ -783,7 +878,7 @@ namespace NoSpark.Operation
             for(int i=0;i<shells.Length;i++)
             {
                 GUI.enabled=Save.profile.CanUse(i) && !loadError;
-                if(ReadableUI.Button((Save.profile.shell==i?"[SELECCIONADA] ":"")+shells[i])){Save.profile.Select(i);Write();}
+                if(ReadableUI.Button((Save.profile.shell==i?"[SELECCIONADA] ":"")+shells[i])){SelectWorldShell(i);}
             }
             GUI.enabled=!loadError;
             if(Save.run!=null)
@@ -804,10 +899,10 @@ namespace NoSpark.Operation
         }
         void DrawOptions()
         {
-            if(ReadableUI.Button("Texto normal / grande / máximo")){ReadableUI.TextScale=ReadableUI.TextScale>=1.5f?1:ReadableUI.TextScale+.25f;Save.textScale=ReadableUI.TextScale;Write();}
-            if(ReadableUI.Button($"Ayuda daño recibido: {Save.damageHelp*100:0}% · cambiar")){Save.damageHelp=Save.damageHelp==1?.75f:Save.damageHelp==.75f?.5f:Save.damageHelp==.5f?.25f:1;Write();}
-            if(ReadableUI.Button($"Velocidad de ataques nuevos: {Save.enemyTempo*100:0}% · cambiar")){Save.enemyTempo=Save.enemyTempo==1?.9f:Save.enemyTempo==.9f?.8f:1;Write();}
-            if(ReadableUI.Button(ReadableUI.ReduceFlashes?"Destellos reducidos · cambiar":"Destellos normales · cambiar")){ReadableUI.ReduceFlashes=!ReadableUI.ReduceFlashes;Save.reduceFlashes=ReadableUI.ReduceFlashes;Write();}
+            if(ReadableUI.Button("Texto normal / grande / máximo")){SaveOptionChanges(ReadableUI.TextScale>=1.5f?1:ReadableUI.TextScale+.25f,ReadableUI.ReduceFlashes,Save.damageHelp,Save.enemyTempo);}
+            if(ReadableUI.Button($"Ayuda daño recibido: {Save.damageHelp*100:0}% · cambiar")){SaveOptionChanges(ReadableUI.TextScale,ReadableUI.ReduceFlashes,Save.damageHelp==1?.75f:Save.damageHelp==.75f?.5f:Save.damageHelp==.5f?.25f:1,Save.enemyTempo);}
+            if(ReadableUI.Button($"Velocidad de ataques nuevos: {Save.enemyTempo*100:0}% · cambiar")){SaveOptionChanges(ReadableUI.TextScale,ReadableUI.ReduceFlashes,Save.damageHelp,Save.enemyTempo==1?.9f:Save.enemyTempo==.9f?.8f:1);}
+            if(ReadableUI.Button(ReadableUI.ReduceFlashes?"Destellos reducidos · cambiar":"Destellos normales · cambiar")){SaveOptionChanges(ReadableUI.TextScale,!ReadableUI.ReduceFlashes,Save.damageHelp,Save.enemyTempo);}
             GUILayout.Label("Controles: WASD mover · ratón apuntar · clic izquierdo aguja · espacio esquivar · clic derecho canal A · Q canal B · E interactuar/salir · F confirmar cesión · Tab bastidor · Esc pausa. Las decisiones detienen el tiempo; se hacen con botones, sin arrastrar. No hay sacudida de cámara. Reasignación completa y navegación con mando pendientes.");
         }
         bool TryRestoreWorkshopRefund(out BetaState previous)
@@ -828,10 +923,10 @@ namespace NoSpark.Operation
         {
             ReadableUI.Title(State.EntryOffer?"EFECTO ADICIONAL INICIAL":State.RelicOffer?"ELIGE UNA RELIQUIA":"ELIGE UNA PIEZA");
             if(State.RelicOffer && ActiveContract==H21Ids.Common)GUILayout.Label("Piezas comunes · no se pueden adquirir reliquias.");
-            else if(State.RelicOffer){var choices=State.RelicChoices();for(int i=0;i<choices.Length;i++)if(ReadableUI.Button("Obtener → ranura "+(targetRelic+1)+" · "+BetaState.RelicText(choices[i])))Result(TakeOfferedRelic(i,targetRelic));}
-            else{var choices=CurrentPieceOffer();for(int i=0;i<choices.Length;i++)if(ReadableUI.Button("Obtener → reserva · "+DescribePiece(choices[i])))Result(TakeCurrentPiece(i,replacement));}
-            if(ReadableUI.Button(State.EntryOffer?"Omitir efecto adicional (sin remaches)":"Rechazar la oferta completa · +8 remaches"))Result(State.ResolveOffer(false));
-            if(!State.EntryOffer && ReadableUI.Button("Reciclar una opción de la oferta · +"+(State.RelicOffer?10:6)))Result(State.ResolveOffer(true));
+            else if(State.RelicOffer){var choices=State.RelicChoices();for(int i=0;i<choices.Length;i++)if(ReadableUI.Button("Obtener → ranura "+(targetRelic+1)+" · "+BetaState.RelicText(choices[i])))Result(()=>TakeOfferedRelic(i,targetRelic));}
+            else{var choices=CurrentPieceOffer();for(int i=0;i<choices.Length;i++)if(ReadableUI.Button("Obtener → reserva · "+DescribePiece(choices[i])))Result(()=>TakeCurrentPiece(i,replacement));}
+            if(ReadableUI.Button(State.EntryOffer?"Omitir efecto adicional (sin remaches)":"Rechazar la oferta completa · +8 remaches"))Result(()=>State.ResolveOffer(false));
+            if(!State.EntryOffer && ReadableUI.Button("Reciclar una opción de la oferta · +"+(State.RelicOffer?10:6)))Result(()=>State.ResolveOffer(true));
         }
         void DrawBuild()
         {
@@ -842,7 +937,7 @@ namespace NoSpark.Operation
             {
                 GUILayout.Label($"Canal {(c==0?"A":"B")} · {State.Equipped[c*3].Name} + {State.Equipped[c*3+1].Name} + {(c==0 && RequiredContractLaw.HasValue?RequiredContractLaw.Value.ToString():State.Equipped[c*3+2].Name)}"+(Locked(c)?" · EFECTO CEDIDO PROTEGIDO":""));
                 for(int role=0;role<3;role++)
-                {int index=c*3+role;GUI.enabled=State.Equipped[index].Real && !(role==2 && Locked(c));if(ReadableUI.Button("Reciclar "+State.Equipped[index].Name+" · +6"))Result(State.RecycleEquipped(index,Locked(c)));GUI.enabled=true;}
+                {int index=c*3+role;GUI.enabled=State.Equipped[index].Real && !(role==2 && Locked(c));if(ReadableUI.Button("Reciclar "+State.Equipped[index].Name+" · +6"))Result(()=>State.RecycleEquipped(index,Locked(c)));GUI.enabled=true;}
             }
             for(int i=0;i<State.Reserve.Count;i++)
             {
@@ -850,17 +945,17 @@ namespace NoSpark.Operation
                 for(int c=0;c<2;c++)
                 {
                     GUI.enabled=!(p.Role==PieceRole.Effect && Locked(c));
-                    if(ReadableUI.Button($"Equipar {(c==0?"A":"B")}: {State.Equipped[c*3+(int)p.Role].Name} → {p.Name}")){Result(State.Equip(i,c,Locked(c)));GUI.enabled=true;return;}
+                    if(ReadableUI.Button($"Equipar {(c==0?"A":"B")}: {State.Equipped[c*3+(int)p.Role].Name} → {p.Name}")){Result(()=>State.Equip(i,c,Locked(c)));GUI.enabled=true;return;}
                     GUI.enabled=true;
                 }
-                if(ReadableUI.Button("Reciclar reserva · +6")){Result(State.RecycleReserve(i));replacement=-1;return;}
+                if(ReadableUI.Button("Reciclar reserva · +6")){Result(()=>State.RecycleReserve(i));replacement=-1;return;}
                 if(ReadableUI.Button((replacement==i?"[DESTINO] ":"")+"Reemplazar esta reserva si está llena (recicla anterior +6)"))replacement=i;
             }
             for(int i=0;i<3;i++)
             {
                 GUILayout.Label("RELIQUIA "+(i+1)+": "+(State.Relics[i].HasValue?BetaState.RelicText(State.Relics[i].Value):"vacía"));
                 if(ReadableUI.Button(targetRelic==i?"[DESTINO seleccionado]":"Elegir esta ranura como destino"))targetRelic=i;
-                GUI.enabled=State.Relics[i].HasValue;if(ReadableUI.Button("Reciclar reliquia · +10"))Result(State.RecycleRelic(i));GUI.enabled=true;
+                GUI.enabled=State.Relics[i].HasValue;if(ReadableUI.Button("Reciclar reliquia · +10"))Result(()=>State.RecycleRelic(i));GUI.enabled=true;
             }
         }
         void DrawShop()
@@ -869,14 +964,14 @@ namespace NoSpark.Operation
             for(int i=0;i<4;i++)
             {
                 GUI.enabled=!State.Sold[i] && State.Money>=30 && (ContractReserveLimit==6 || State.Reserve.Count<ContractReserveLimit);
-                if(ReadableUI.Button("Comprar · 30 · "+BetaState.Describe(State.ShopPiece(i)))){State.BeginPurchase();bool ok=State.BuyPiece(i,replacement);State.EndPurchase(ok);Result(ok);}
+                if(ReadableUI.Button("Comprar · 30 · "+BetaState.Describe(State.ShopPiece(i)))){int choice=i;Result(()=>{State.BeginPurchase();bool ok=State.BuyPiece(choice,replacement);State.EndPurchase(ok);return ok;});}
             }
             GUI.enabled=ActiveContract!=H21Ids.Common && !State.Sold[4] && State.Money>=55;
-            if(ReadableUI.Button("Comprar · 55 · "+BetaState.RelicText(State.ShopRelic)))Result(BuyWorkshopRelic(targetRelic));
+            if(ReadableUI.Button("Comprar · 55 · "+BetaState.RelicText(State.ShopRelic)))Result(()=>BuyWorkshopRelic(targetRelic));
             GUI.enabled=H21CanBuyHeal;
             if(ReadableUI.Button(H21Protocol==H21Ids.Precision?"Curar 30 integridad · 25 · Precisión: "+H21Cures+"/1 en la expedición":"Curar 30 integridad · 25 · una vez por distrito"))BuyWorkshopHeal();
-            GUI.enabled=State.Money>=15;if(ReadableUI.Button("Renovar cuatro piezas y reliquia · 15 (no repone cura)"))Result(State.Renew());GUI.enabled=true;
-            if(State.Has(SupportRelic.TrialChamber) && ReadableUI.Button("Cámara de ensayo · devolver última compra intacta")){if(TryRestoreWorkshopRefund(out var previous)){State=previous;Result(true);}else Message="La compra ya fue modificada o no hay una compra retornable. No se devuelven cura ni renovación.";}
+            GUI.enabled=State.Money>=15;if(ReadableUI.Button("Renovar cuatro piezas y reliquia · 15 (no repone cura)"))Result(()=>State.Renew());GUI.enabled=true;
+            if(State.Has(SupportRelic.TrialChamber) && ReadableUI.Button("Cámara de ensayo · devolver última compra intacta")){Result(()=>{if(!TryRestoreWorkshopRefund(out var previous))return false;State=previous;return true;});}
             GUILayout.Label("Al continuar se abre el bastidor para conservar, recuperar o ceder Chispa / cambiar trazado. La revisión solo se consume al confirmar un cambio.");
         }
         void DrawRoutes(float width)
@@ -890,9 +985,9 @@ namespace NoSpark.Operation
                 GUI.enabled=State.Route(local)<0;
                 if(ReadableUI.Button(State.Route(local)==r?"[RUTA CONFIRMADA]":"Elegir esta ruta y cerrar la otra"))
                 {
-                    bool chosen = ChooseOperationRoute(local, r);
-                    if (!HasAdvancedContract) Result(chosen);
-                    else if (chosen) Message = "Ruta confirmada. La alternativa permanece cerrada.";
+                    int routeChoice=r;
+                    if(!HasAdvancedContract)Result(()=>State.ChooseRoute(local,routeChoice));
+                    else if(ChooseOperationRoute(local,routeChoice))Message="Ruta confirmada. La alternativa permanece cerrada.";
                 }
                 GUI.enabled=true;
             }

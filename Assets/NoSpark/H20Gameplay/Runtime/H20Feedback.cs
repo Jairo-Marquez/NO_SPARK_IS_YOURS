@@ -16,18 +16,50 @@ namespace NoSpark.H20Gameplay
         readonly HashSet<H19ActorView> held=new HashSet<H19ActorView>();
         GameObject markerRoot;SpriteRenderer depot,service;
         Transform gardenTarget;
+        bool sceneTransitioning;
         static readonly string[] GutterIds={"ui_continue","ui_mission_locked","ui_workshop","ui_save_ok","ui_save_error"};
         Func<string,Sprite> loader;
         public Func<string,Sprite> Loader {get=>loader;set{loader=value;sprites.Clear();}}
         public int FocusFrame {get;private set;}=-1;
         public int DisabledFrame {get;private set;}=-1;
         public void Bind(H20SessionObserver observer){source=observer;}
-        void OnEnable(){ReadableUI.ButtonObserved+=Button;}
+        void OnEnable()
+        {
+            ReadableUI.ButtonObserved+=Button;
+            SceneManager.activeSceneChanged+=ActiveSceneChanged;
+            SceneManager.sceneUnloaded+=SceneUnloaded;
+            sceneTransitioning=false;
+            sceneTransitioning=!CanCreateMarkers();
+        }
         void OnDisable()
         {
             ReadableUI.ButtonObserved-=Button;
+            SceneManager.activeSceneChanged-=ActiveSceneChanged;
+            SceneManager.sceneUnloaded-=SceneUnloaded;
             foreach(var view in held)if(view)view.SetWarningActive(false);held.Clear();FocusFrame=DisabledFrame=-1;
             if(markerRoot){markerRoot.SetActive(false);Destroy(markerRoot);}markerRoot=null;depot=service=null;
+        }
+        bool CanCreateMarkers()
+        {
+            var destination=gameObject.scene;
+            var active=SceneManager.GetActiveScene();
+            return destination.IsValid() && destination.isLoaded && active.IsValid() && active.isLoaded &&
+                destination.handle==active.handle && !sceneTransitioning;
+        }
+        void ActiveSceneChanged(Scene previous,Scene next)
+        {
+            if(previous.handle==gameObject.scene.handle)
+            {
+                sceneTransitioning=true;
+                if(markerRoot)markerRoot.SetActive(false);
+            }
+            if(next.handle==gameObject.scene.handle)sceneTransitioning=false;
+        }
+        void SceneUnloaded(Scene scene)
+        {
+            if(scene.handle!=gameObject.scene.handle)return;
+            sceneTransitioning=true;
+            if(markerRoot)markerRoot.SetActive(false);
         }
         public Sprite Sprite(string id)
         {
@@ -38,7 +70,7 @@ namespace NoSpark.H20Gameplay
         void LateUpdate()
         {
             foreach(var view in held)if(view)view.SetWarningActive(false);held.Clear();
-            if(!source || !source.isActiveAndEnabled || !source.Session){if(markerRoot)markerRoot.SetActive(false);return;}
+            if(!CanCreateMarkers() || !source || !source.isActiveAndEnabled || !source.Session){if(markerRoot)markerRoot.SetActive(false);return;}
             if(markerRoot)markerRoot.SetActive(true);
             Markers();
             foreach(var actor in source.Session.Enemies)
@@ -50,8 +82,16 @@ namespace NoSpark.H20Gameplay
         }
         SpriteRenderer Marker(string id)
         {
+            if(!CanCreateMarkers())return null;
             var sprite=Sprite(id);if(!sprite)return null;
-            if(!markerRoot){markerRoot=new GameObject("H20 · marcadores estáticos sin física");SceneManager.MoveGameObjectToScene(markerRoot,gameObject.scene);}
+            if(!markerRoot)
+            {
+                var destination=gameObject.scene;
+                if(!destination.IsValid() || !destination.isLoaded || destination.handle!=SceneManager.GetActiveScene().handle)return null;
+                markerRoot=new GameObject("H20 · marcadores estáticos sin física");
+                if(!markerRoot || markerRoot.scene.handle!=destination.handle)
+                {if(markerRoot)Destroy(markerRoot);markerRoot=null;return null;}
+            }
             var go=new GameObject(id);go.transform.SetParent(markerRoot.transform,false);var renderer=go.AddComponent<SpriteRenderer>();renderer.sprite=sprite;renderer.sortingOrder=8;
             float side=Mathf.Max(sprite.bounds.size.x,sprite.bounds.size.y);if(side>0)go.transform.localScale=Vector3.one/side;
             return renderer;

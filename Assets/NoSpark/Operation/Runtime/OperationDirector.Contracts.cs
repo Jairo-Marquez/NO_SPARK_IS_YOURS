@@ -216,6 +216,7 @@ namespace NoSpark.Operation
             }
             EndAdvancedContract(first ? "◆ Emblema cosmético · " + ContractTitle : "Reto repetido. El emblema ya estaba registrado.");
             AdvancedContractCommitted?.Invoke(id, first);
+            if(first)EmitCampaignCue("contract.confirmed","contract:"+Save.profile.id+":"+id);
             return true;
         }
 

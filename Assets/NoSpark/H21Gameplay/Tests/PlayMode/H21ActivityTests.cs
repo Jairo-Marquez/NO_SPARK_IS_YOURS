@@ -268,8 +268,19 @@ namespace NoSpark.H21Gameplay.Tests
             Assert.IsTrue(d.Continue());
             At(original, RoomLayout.Exit);
             Assert.IsTrue(original.TryAdvanceAtExit());
-            ClearEnemies(original);
+            if(original.Objective!=null && original.Objective.Kind!=EncounterKind.Combat)
+            {
+                foreach(var point in original.ObjectiveDefinition.interactions)
+                {At(original,point);Assert.IsTrue(original.TryInteractObjective());}
+                Assert.AreEqual(3,original.Objective.Count);
+                At(original,RoomLayout.Exit);
+                bool advanced=original.TryAdvanceAtExit();
+                Assert.IsFalse(advanced,$"The contract offer should hold the cleared room. phase={original.Phase}; overlay={d.Overlay}; paused={original.Paused}; panel={original.PanelOpen}; extracted={original.Objective.Extracted}");
+                Assert.AreEqual(TrialPhase.Cleared,original.Phase,$"Extraction did not commit. overlay={d.Overlay}; paused={original.Paused}; panel={original.PanelOpen}; ready={original.Objective.Ready}; extracted={original.Objective.Extracted}");
+            }
+            else ClearEnemies(original);
             yield return Until(() => original.Phase == TrialPhase.Cleared, "segunda oferta");
+            Assert.IsTrue(d.State.OfferPending);
             Assert.IsFalse(d.TakeCurrentPiece(0));
             Assert.AreEqual(2, d.State.Reserve.Count);
             Assert.IsTrue(d.State.RecycleReserve(0));

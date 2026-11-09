@@ -38,8 +38,9 @@ namespace NoSpark.H21Gameplay
         }
         void Bind(StageASession s)
         {
-            if(owner){owner.H21ClueCommitted-=Clue;owner.AdvancedContractCommitted-=AdvancedCompleted;}
+            if(owner){owner.H21ClueCommitted-=Clue;owner.AdvancedContractCommitted-=AdvancedCompleted;owner.CampaignSnapshotChanged-=CampaignChanged;}
             original=s;owner=s.GetComponent<OperationDirector>();owner.UseFullReservoirItinerary=true;owner.H21CompletionProof=Proof;owner.H21ClueCommitted+=Clue;owner.AdvancedContractCommitted+=AdvancedCompleted;
+            owner.CampaignSnapshotChanged+=CampaignChanged;
             InstallBlock();
         }
         void InstallBlock()
@@ -47,10 +48,13 @@ namespace NoSpark.H21Gameplay
             if(ourBlock!=null && ReferenceEquals(TramaRefuge.H18BlocksInput,ourBlock))return;
             priorBlock=TramaRefuge.H18BlocksInput;ourBlock=()=>menu || priorBlock?.Invoke()==true;TramaRefuge.H18BlocksInput=ourBlock;
         }
-        void OnEnable(){if(owner){owner.H21ClueCommitted-=Clue;owner.AdvancedContractCommitted-=AdvancedCompleted;owner.H21ClueCommitted+=Clue;owner.AdvancedContractCommitted+=AdvancedCompleted;owner.H21CompletionProof=Proof;InstallBlock();}}
+        void OnEnable(){if(owner){owner.H21ClueCommitted-=Clue;owner.AdvancedContractCommitted-=AdvancedCompleted;owner.H21ClueCommitted+=Clue;owner.AdvancedContractCommitted+=AdvancedCompleted;
+            owner.CampaignSnapshotChanged-=CampaignChanged;owner.CampaignSnapshotChanged+=CampaignChanged;
+            owner.H21CompletionProof=Proof;InstallBlock();}}
         void OnDisable()
         {
-            if(owner){owner.H21ClueCommitted-=Clue;owner.AdvancedContractCommitted-=AdvancedCompleted;owner.H21CompletionProof=null;}
+            if(owner){owner.H21ClueCommitted-=Clue;owner.AdvancedContractCommitted-=AdvancedCompleted;
+            owner.CampaignSnapshotChanged-=CampaignChanged;owner.H21CompletionProof=null;}
             if(ReferenceEquals(TramaRefuge.H18BlocksInput,ourBlock))TramaRefuge.H18BlocksInput=priorBlock;
             CloseHost();if(clueMarker)Destroy(clueMarker);clueMarker=null;menu=false;current=H21PresentationSnapshot.Empty;
         }
@@ -63,7 +67,9 @@ namespace NoSpark.H21Gameplay
         public bool TryBegin(string id)
         {
             var next=H21Catalog.Find(id);
-            if(!isActiveAndEnabled || !IsBound || host || next==null || !owner.H21Available(id) || owner.Save.h21Attempt!=null && owner.Save.h21Attempt.id!=id)
+            if(!isActiveAndEnabled || !IsBound || host || next==null ||
+                owner.Save.run!=null && !H21Ids.Advanced(id) || !owner.H21Available(id) ||
+                owner.Save.h21Attempt!=null && owner.Save.h21Attempt.id!=id)
             {status="Actividad no disponible o hay otra investigación/contrato suspendido.";return false;}
             if(H21Ids.Advanced(id))
             {
@@ -204,6 +210,14 @@ namespace NoSpark.H21Gameplay
             }
             bool precision=!owner.InRefuge && H21Ids.Protocol(owner.H21Protocol);
             if(precision)return new H21PresentationSnapshot("protocol",owner.H21Protocol,"fundicion",original.Phase==TrialPhase.Defeated?"failed":original.InCombat?"combat":original.CanEdit?"intro":"return",H21Catalog.Find(owner.H21Protocol)?.Principle??"",owner.H21Protocol==H21Ids.Precision?owner.H21Cures:0,owner.H21Protocol==H21Ids.Precision?1:0,"none",false,false,ReadableUI.ReduceFlashes,owner.Save.profile.quietudDefeated);
+            // H26: the normal campaign publishes objective truth, not a generic "none" card.
+            if(!owner.InRefuge)
+            {
+                var fact=owner.GetCampaignSnapshot();
+                return new H21PresentationSnapshot("operation","",fact.districtId,
+                    fact.phaseId,fact.objective,fact.progress,fact.required,"none",false,false,
+                    ReadableUI.ReduceFlashes,owner.Save.profile.quietudDefeated);
+            }
             var r=H21Catalog.Find(selected);bool available=r!=null && (H21Ids.Protocol(r.Id)?owner.H21CanStartFree:owner.H21Available(r.Id));
             return new H21PresentationSnapshot(owner.InRefuge?"refuge":"none",owner.InRefuge?selected:"",owner.InRefuge?r?.District??"":"",available?"available":"locked",owner.InRefuge?r?.Blocked??r?.Principle??"":"",0,r!=null?H21Ids.Required(r.Id):0,"none",r!=null && owner.Save.profile.H21Completed(r.Id),false,ReadableUI.ReduceFlashes,owner.Save.profile.quietudDefeated);
         }
@@ -213,6 +227,10 @@ namespace NoSpark.H21Gameplay
             Publish(new H21PresentationSnapshot("contract",id,item.District,"completed",item.Principle,
                 H21Ids.Required(id),H21Ids.Required(id),"none",true,false,ReadableUI.ReduceFlashes,owner.Save.profile.quietudDefeated),
                 first?"h21.contract.complete":"");
+        }
+        void CampaignChanged(CampaignGameplaySnapshot state)
+        {
+            if(isActiveAndEnabled && IsBound && !host)Publish(IdleSnapshot());
         }
         void Publish(H21PresentationSnapshot next,string cue="")
         {

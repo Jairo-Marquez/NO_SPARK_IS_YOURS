@@ -1,0 +1,44 @@
+{
+  "entries": [
+    {
+      "id": "h26.objective",
+      "resource": "NoSpark/H26Presentation/objective",
+      "state": "PREPARADO_PUENTE_H24"
+    },
+    {
+      "id": "h26.progress",
+      "resource": "NoSpark/H26Presentation/progress",
+      "state": "PREPARADO_PUENTE_H24"
+    },
+    {
+      "id": "h26.blocked",
+      "resource": "NoSpark/H26Presentation/blocked",
+      "state": "PREPARADO_PUENTE_H24"
+    },
+    {
+      "id": "h26.hint",
+      "resource": "NoSpark/H26Presentation/hint",
+      "state": "PREPARADO_PUENTE_H24"
+    },
+    {
+      "id": "h26.exit",
+      "resource": "NoSpark/H26Presentation/exit",
+      "state": "PREPARADO_PUENTE_H24"
+    },
+    {
+      "id": "h26.loan",
+      "resource": "NoSpark/H26Presentation/loan",
+      "state": "PREPARADO_PUENTE_H24"
+    },
+    {
+      "id": "h26.suspended",
+      "resource": "NoSpark/H26Presentation/suspended",
+      "state": "PREPARADO_PUENTE_H24"
+    },
+    {
+      "id": "h26.unknown",
+      "resource": "NoSpark/H26Presentation/unknown",
+      "state": "PREPARADO_PUENTE_H24"
+    }
+  ]
+}
