@@ -1,0 +1,325 @@
+fileFormatVersion: 2
+guid: 7b6c5effe4fd8f3418b91c8c30214ee2
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 7465572589723729980
+    second: viv-cabecera-arquitectura_0
+  - first:
+      213: -7794123675163293479
+    second: viv-cabecera-arquitectura_1
+  - first:
+      213: -7755607240822756200
+    second: viv-cabecera-arquitectura_2
+  - first:
+      213: -1616443100772164518
+    second: viv-cabecera-arquitectura_3
+  - first:
+      213: -8557696915556791403
+    second: viv-cabecera-arquitectura_4
+  - first:
+      213: -8561189626497937856
+    second: viv-cabecera-arquitectura_5
+  - first:
+      213: 7663322534816076954
+    second: viv-cabecera-arquitectura_6
+  - first:
+      213: 44438342956915594
+    second: viv-cabecera-arquitectura_7
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 1
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 32
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: viv-cabecera-arquitectura_0
+      rect:
+        serializedVersion: 2
+        x: 7
+        y: 79
+        width: 142
+        height: 482
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c30406f47ba0b9760800000000000000
+      internalID: 7465572589723729980
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: viv-cabecera-arquitectura_1
+      rect:
+        serializedVersion: 2
+        x: 167
+        y: 523
+        width: 810
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9d80e6effc5b5d390800000000000000
+      internalID: -7794123675163293479
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: viv-cabecera-arquitectura_2
+      rect:
+        serializedVersion: 2
+        x: 195
+        y: 393
+        width: 296
+        height: 130
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 89cef413e4c8e5490800000000000000
+      internalID: -7755607240822756200
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: viv-cabecera-arquitectura_3
+      rect:
+        serializedVersion: 2
+        x: 669
+        y: 383
+        width: 290
+        height: 140
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a5c18da609d3199e0800000000000000
+      internalID: -1616443100772164518
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: viv-cabecera-arquitectura_4
+      rect:
+        serializedVersion: 2
+        x: 1003
+        y: 69
+        width: 142
+        height: 492
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 59b08c4fef3fc3980800000000000000
+      internalID: -8557696915556791403
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: viv-cabecera-arquitectura_5
+      rect:
+        serializedVersion: 2
+        x: 223
+        y: 122
+        width: 226
+        height: 20
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 04ec4d1d46b803980800000000000000
+      internalID: -8561189626497937856
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: viv-cabecera-arquitectura_6
+      rect:
+        serializedVersion: 2
+        x: 707
+        y: 126
+        width: 222
+        height: 26
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a9455fe4e37995a60800000000000000
+      internalID: 7663322534816076954
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: viv-cabecera-arquitectura_7
+      rect:
+        serializedVersion: 2
+        x: 167
+        y: 107
+        width: 810
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a8b9a5eff60ed9000800000000000000
+      internalID: 44438342956915594
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 5e97eb03825dee720800000000000000
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      viv-cabecera-arquitectura_0: 7465572589723729980
+      viv-cabecera-arquitectura_1: -7794123675163293479
+      viv-cabecera-arquitectura_2: -7755607240822756200
+      viv-cabecera-arquitectura_3: -1616443100772164518
+      viv-cabecera-arquitectura_4: -8557696915556791403
+      viv-cabecera-arquitectura_5: -8561189626497937856
+      viv-cabecera-arquitectura_6: 7663322534816076954
+      viv-cabecera-arquitectura_7: 44438342956915594
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

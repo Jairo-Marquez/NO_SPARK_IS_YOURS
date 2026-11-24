@@ -1,5 +1,0 @@
-{
-  "name": "NoSpark.H12Gameplay",
-  "references": ["NoSpark.Core", "NoSpark.Operation"],
-  "autoReferenced": true
-}

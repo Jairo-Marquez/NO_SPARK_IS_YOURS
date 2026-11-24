@@ -1,0 +1,10 @@
+{
+  "name": "NoSpark.Renacimiento.Runtime",
+  "references": [
+    "NoSpark.Renacimiento.Domain",
+    "NoSpark.Renacimiento.Persistence",
+    "Unity.InputSystem"
+  ],
+  "autoReferenced": false,
+  "noEngineReferences": false
+}

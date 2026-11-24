@@ -1,5 +1,7 @@
 # Run, test & build — unity-cli command reference
 
+> Alcance del proyecto: leer primero [unity-cli](../SKILL.md). Esta receta es condicional; no concede permisos de instalación, edición, suites generales o Git/VCS. Si Git está prohibido, tampoco usar wrappers ni funciones que lo consulten indirectamente.
+
 Part of the **`unity-cli`** skill. See that skill's `SKILL.md` for CLI install, global flags,
 environment variables, exit codes, and common workflows. All global flags (`--format json`,
 `--non-interactive`, `--yes`, `--proxy`, …) apply to every command below.
@@ -159,9 +161,9 @@ It deliberately does **not** pass `-quit`: `-runTests` quits the editor itself o
 `unity test` is not only a CI step. A whole-suite run after every edit is slow, and a suite only grows, so pick the cheapest run that can still fail for the change you made:
 
 1. **EditMode before PlayMode.** An EditMode run needs no Play Mode session. Start there, and use `--mode PlayMode` only for behavior that needs frames, physics or a running scene.
-2. **Narrow the run while you iterate.** `--filter` runs the tests you name, `--affected --since <ref>` runs the test assemblies the change can reach, and `--rerun-failed` runs only the failures a report holds. `--affected` needs the NUnit report of an earlier full run as its inventory, so seed it with one full run before its first use. It runs the whole suite when the change edits a test file, so name those tests with `--filter` instead.
-3. **Run the full suite on the final code before you hand the work back,** once for each mode the project has tests in. Selection is an approximation, so the full run is the proof. A green `--rerun-failed` run is not.
-4. **Never re-run a suite on code that has not changed.** The last run's report already holds the answer, so read it. Exit `8` means the tests ran and failed: fix the cause, then use `--rerun-failed`. Repeat a run only when it never produced a verdict (exit `6`) and the cause is gone.
+2. **Narrow the run while you iterate.** When Git is prohibited, use an explicit test filter or read an existing report; do not use `--affected`, `--affected-compare` or `watch test` (they consult Git), and do not seed a full inventory outside the authorized scope. `--filter` runs the tests you name, `--affected --since <ref>` runs the test assemblies the change can reach, and `--rerun-failed` runs only the failures a report holds. `--affected` needs the NUnit report of an earlier full run as its inventory, so seed it with one full run before its first use. It runs the whole suite when the change edits a test file, so name those tests with `--filter` instead.
+3. **Use a broader/full regression gate only within the task authorization and with a documented reason.** Selection is an approximation, so report the untested modes and the limits of a green `--rerun-failed` result. A filtered task never authorizes a full suite on its own.
+4. **Never re-run a suite on code that has not changed.** The last run's report already holds the answer, so read it. Exit `8` means the tests ran and failed: fix the cause, then use `--rerun-failed`. Repeat an unchanged run only when it never produced a verdict and its infrastructure cause has been resolved; distinguish failure, readiness timeout and command timeout using the CLI error code.
 
 Keep each report where the next run expects it:
 

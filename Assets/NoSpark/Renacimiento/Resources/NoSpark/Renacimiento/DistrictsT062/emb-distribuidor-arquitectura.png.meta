@@ -1,0 +1,403 @@
+fileFormatVersion: 2
+guid: 12cf4d3acddfa864c832c29cb1a940b1
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -8609243498297017214
+    second: emb-distribuidor-arquitectura_0
+  - first:
+      213: -1235303787742496507
+    second: emb-distribuidor-arquitectura_1
+  - first:
+      213: 5910197968365069745
+    second: emb-distribuidor-arquitectura_2
+  - first:
+      213: 911983694146957551
+    second: emb-distribuidor-arquitectura_3
+  - first:
+      213: -3446915038817775712
+    second: emb-distribuidor-arquitectura_4
+  - first:
+      213: -1233299986250558320
+    second: emb-distribuidor-arquitectura_5
+  - first:
+      213: 9150481603978500646
+    second: emb-distribuidor-arquitectura_6
+  - first:
+      213: 3148863810806271448
+    second: emb-distribuidor-arquitectura_7
+  - first:
+      213: -8008659830299933200
+    second: emb-distribuidor-arquitectura_8
+  - first:
+      213: -3474848780047971051
+    second: emb-distribuidor-arquitectura_9
+  - first:
+      213: -5314226289258864581
+    second: emb-distribuidor-arquitectura_10
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 1
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 32
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: emb-distribuidor-arquitectura_0
+      rect:
+        serializedVersion: 2
+        x: 7
+        y: 79
+        width: 142
+        height: 482
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 28c3a2be6a2d58880800000000000000
+      internalID: -8609243498297017214
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: emb-distribuidor-arquitectura_1
+      rect:
+        serializedVersion: 2
+        x: 167
+        y: 523
+        width: 810
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 509f9edffb15bdee0800000000000000
+      internalID: -1235303787742496507
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: emb-distribuidor-arquitectura_2
+      rect:
+        serializedVersion: 2
+        x: 178
+        y: 369
+        width: 217
+        height: 154
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1b5a2a81dbd350250800000000000000
+      internalID: 5910197968365069745
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: emb-distribuidor-arquitectura_3
+      rect:
+        serializedVersion: 2
+        x: 453
+        y: 499
+        width: 242
+        height: 24
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fe0f392865408ac00800000000000000
+      internalID: 911983694146957551
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: emb-distribuidor-arquitectura_4
+      rect:
+        serializedVersion: 2
+        x: 779
+        y: 371
+        width: 195
+        height: 152
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0af8054e8091a20d0800000000000000
+      internalID: -3446915038817775712
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: emb-distribuidor-arquitectura_5
+      rect:
+        serializedVersion: 2
+        x: 1003
+        y: 69
+        width: 142
+        height: 492
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0949a02623072eee0800000000000000
+      internalID: -1233299986250558320
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: emb-distribuidor-arquitectura_6
+      rect:
+        serializedVersion: 2
+        x: 178
+        y: 120
+        width: 97
+        height: 147
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 62a92e8998a0dfe70800000000000000
+      internalID: 9150481603978500646
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: emb-distribuidor-arquitectura_7
+      rect:
+        serializedVersion: 2
+        x: 299
+        y: 116
+        width: 202
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8ddc039d3f203bb20800000000000000
+      internalID: 3148863810806271448
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: emb-distribuidor-arquitectura_8
+      rect:
+        serializedVersion: 2
+        x: 649
+        y: 116
+        width: 202
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0f54808e0568bd090800000000000000
+      internalID: -8008659830299933200
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: emb-distribuidor-arquitectura_9
+      rect:
+        serializedVersion: 2
+        x: 877
+        y: 120
+        width: 97
+        height: 147
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 51d8a01f17bd6cfc0800000000000000
+      internalID: -3474848780047971051
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: emb-distribuidor-arquitectura_10
+      rect:
+        serializedVersion: 2
+        x: 167
+        y: 107
+        width: 810
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b30eeac88531046b0800000000000000
+      internalID: -5314226289258864581
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 5e97eb03825dee720800000000000000
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      emb-distribuidor-arquitectura_0: -8609243498297017214
+      emb-distribuidor-arquitectura_1: -1235303787742496507
+      emb-distribuidor-arquitectura_10: -5314226289258864581
+      emb-distribuidor-arquitectura_2: 5910197968365069745
+      emb-distribuidor-arquitectura_3: 911983694146957551
+      emb-distribuidor-arquitectura_4: -3446915038817775712
+      emb-distribuidor-arquitectura_5: -1233299986250558320
+      emb-distribuidor-arquitectura_6: 9150481603978500646
+      emb-distribuidor-arquitectura_7: 3148863810806271448
+      emb-distribuidor-arquitectura_8: -8008659830299933200
+      emb-distribuidor-arquitectura_9: -3474848780047971051
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

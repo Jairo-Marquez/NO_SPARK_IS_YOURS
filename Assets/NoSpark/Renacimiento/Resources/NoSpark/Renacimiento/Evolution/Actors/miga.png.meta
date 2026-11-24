@@ -1,0 +1,5317 @@
+fileFormatVersion: 2
+guid: 4593270e415176345a6a616222068cc3
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -4297125780498072627
+    second: miga_0
+  - first:
+      213: 6159738884530584359
+    second: miga_1
+  - first:
+      213: -7809452465293820174
+    second: miga_2
+  - first:
+      213: -4133570551183055236
+    second: miga_3
+  - first:
+      213: -4796492984025694350
+    second: miga_4
+  - first:
+      213: -771882840191120282
+    second: miga_5
+  - first:
+      213: -3818239093687068965
+    second: miga_6
+  - first:
+      213: 7682992523870093521
+    second: miga_7
+  - first:
+      213: 9036939638146728191
+    second: miga_8
+  - first:
+      213: 7198776030461701858
+    second: miga_9
+  - first:
+      213: -8530162049409179569
+    second: miga_10
+  - first:
+      213: -4338732156154408036
+    second: miga_11
+  - first:
+      213: 4939013738103668499
+    second: miga_12
+  - first:
+      213: -5158336595557624542
+    second: miga_13
+  - first:
+      213: 3699861455716685272
+    second: miga_14
+  - first:
+      213: 5400084190769140937
+    second: miga_15
+  - first:
+      213: -7761602213826760652
+    second: miga_16
+  - first:
+      213: -1913283208500709798
+    second: miga_17
+  - first:
+      213: -8122576132049402979
+    second: miga_18
+  - first:
+      213: 310022871476127811
+    second: miga_19
+  - first:
+      213: -3335468009231497695
+    second: miga_20
+  - first:
+      213: 2600390351233265222
+    second: miga_21
+  - first:
+      213: 3811787163716169367
+    second: miga_22
+  - first:
+      213: 5512382729863855377
+    second: miga_23
+  - first:
+      213: 6922781390587587249
+    second: miga_24
+  - first:
+      213: -6932710062925990090
+    second: miga_25
+  - first:
+      213: -1692890068135453565
+    second: miga_26
+  - first:
+      213: -1690575462920574562
+    second: miga_27
+  - first:
+      213: -7557143623541931157
+    second: miga_28
+  - first:
+      213: 6584914032739589350
+    second: miga_29
+  - first:
+      213: 1507796768638311404
+    second: miga_30
+  - first:
+      213: 576194119243848928
+    second: miga_31
+  - first:
+      213: -1791189228204636255
+    second: miga_32
+  - first:
+      213: -791759762849231140
+    second: miga_33
+  - first:
+      213: 3638855068160862196
+    second: miga_34
+  - first:
+      213: -3388332090780984274
+    second: miga_35
+  - first:
+      213: -3126893469880899798
+    second: miga_36
+  - first:
+      213: -5488605705650987011
+    second: miga_37
+  - first:
+      213: 6753703880513880427
+    second: miga_38
+  - first:
+      213: 4955419775011028947
+    second: miga_39
+  - first:
+      213: -2068175811945893961
+    second: miga_40
+  - first:
+      213: 6792900386161812612
+    second: miga_41
+  - first:
+      213: 2381170461464322608
+    second: miga_42
+  - first:
+      213: 1362196050590545395
+    second: miga_43
+  - first:
+      213: 577027474971198337
+    second: miga_44
+  - first:
+      213: 1863096423168760953
+    second: miga_45
+  - first:
+      213: -4839822813869857293
+    second: miga_46
+  - first:
+      213: -1683445128653915830
+    second: miga_47
+  - first:
+      213: -2341321415288784017
+    second: miga_48
+  - first:
+      213: -5173149228277926964
+    second: miga_49
+  - first:
+      213: 6458185803599382975
+    second: miga_50
+  - first:
+      213: -766768963755971332
+    second: miga_51
+  - first:
+      213: 6690104393438251608
+    second: miga_52
+  - first:
+      213: 4152451703088400752
+    second: miga_53
+  - first:
+      213: 6904488144482691817
+    second: miga_54
+  - first:
+      213: 5045378503166912559
+    second: miga_55
+  - first:
+      213: 7293287018918005651
+    second: miga_56
+  - first:
+      213: -1592211023808792091
+    second: miga_57
+  - first:
+      213: -4597439473318233812
+    second: miga_58
+  - first:
+      213: -8706445528867131256
+    second: miga_59
+  - first:
+      213: 6344823896910062222
+    second: miga_60
+  - first:
+      213: 8268183812468362112
+    second: miga_61
+  - first:
+      213: -808744962387434971
+    second: miga_62
+  - first:
+      213: 182283467414135469
+    second: miga_63
+  - first:
+      213: -8420789452895794640
+    second: miga_64
+  - first:
+      213: -8869037743624059147
+    second: miga_65
+  - first:
+      213: -6815942800939205510
+    second: miga_66
+  - first:
+      213: 8685985981266756113
+    second: miga_67
+  - first:
+      213: -7463279256566896976
+    second: miga_68
+  - first:
+      213: -6629226400778041975
+    second: miga_69
+  - first:
+      213: -6487278899556565403
+    second: miga_70
+  - first:
+      213: 1103512049407813262
+    second: miga_71
+  - first:
+      213: -8862167859035784042
+    second: miga_72
+  - first:
+      213: -8560336454121738317
+    second: miga_73
+  - first:
+      213: 9132990483599388340
+    second: miga_74
+  - first:
+      213: -7287812971966763816
+    second: miga_75
+  - first:
+      213: -7423470931496871123
+    second: miga_76
+  - first:
+      213: 1104866229105085999
+    second: miga_77
+  - first:
+      213: 5174055585633173805
+    second: miga_78
+  - first:
+      213: 2498274585911831525
+    second: miga_79
+  - first:
+      213: 2699517645031014659
+    second: miga_80
+  - first:
+      213: 6829695017325659672
+    second: miga_81
+  - first:
+      213: 3948414800043437913
+    second: miga_82
+  - first:
+      213: -6792600763518945146
+    second: miga_83
+  - first:
+      213: 5040183270762842351
+    second: miga_84
+  - first:
+      213: -8262247757425415695
+    second: miga_85
+  - first:
+      213: 229962152921090532
+    second: miga_86
+  - first:
+      213: -4473230240901509741
+    second: miga_87
+  - first:
+      213: -7422718844071729085
+    second: miga_88
+  - first:
+      213: 8217325286253841772
+    second: miga_89
+  - first:
+      213: -690097788708688981
+    second: miga_90
+  - first:
+      213: 3768819710536433466
+    second: miga_91
+  - first:
+      213: -6782180866001319470
+    second: miga_92
+  - first:
+      213: -5959370473338517430
+    second: miga_93
+  - first:
+      213: -105448358812507523
+    second: miga_94
+  - first:
+      213: -3394917636407865581
+    second: miga_95
+  - first:
+      213: 8413389637557075228
+    second: miga_96
+  - first:
+      213: 8503135132139781284
+    second: miga_97
+  - first:
+      213: -6305916204877848195
+    second: miga_98
+  - first:
+      213: 8793101610342410961
+    second: miga_99
+  - first:
+      213: -6639615681853136072
+    second: miga_100
+  - first:
+      213: -5494449389452090042
+    second: miga_101
+  - first:
+      213: -7576433556819334353
+    second: miga_102
+  - first:
+      213: 776900954342279248
+    second: miga_103
+  - first:
+      213: 372976286129134746
+    second: miga_104
+  - first:
+      213: -6118121799524060787
+    second: miga_105
+  - first:
+      213: 1350056764691659522
+    second: miga_106
+  - first:
+      213: -8786389154753268006
+    second: miga_107
+  - first:
+      213: 7874838066388802015
+    second: miga_108
+  - first:
+      213: 3971971511875870845
+    second: miga_109
+  - first:
+      213: 5510276922564995214
+    second: miga_110
+  - first:
+      213: 2324642371825856618
+    second: miga_111
+  - first:
+      213: -1060642077246414964
+    second: miga_112
+  - first:
+      213: 1722380351806993926
+    second: miga_113
+  - first:
+      213: 3715401347347451471
+    second: miga_114
+  - first:
+      213: 8261604491348095020
+    second: miga_115
+  - first:
+      213: -210285388687204248
+    second: miga_116
+  - first:
+      213: -7580682249620885641
+    second: miga_117
+  - first:
+      213: 3750724665859758750
+    second: miga_118
+  - first:
+      213: 9128452229005136912
+    second: miga_119
+  - first:
+      213: -1740934239994862596
+    second: miga_120
+  - first:
+      213: -8770424035094112795
+    second: miga_121
+  - first:
+      213: 835091834012033295
+    second: miga_122
+  - first:
+      213: 323402119108415571
+    second: miga_123
+  - first:
+      213: -684041297812525535
+    second: miga_124
+  - first:
+      213: -4888882102266727751
+    second: miga_125
+  - first:
+      213: -5841773198232154406
+    second: miga_126
+  - first:
+      213: 2064169784905862138
+    second: miga_127
+  - first:
+      213: -4918990286359974373
+    second: miga_128
+  - first:
+      213: 9112981666813666889
+    second: miga_129
+  - first:
+      213: 1732247964273018724
+    second: miga_130
+  - first:
+      213: 295137810066992436
+    second: miga_131
+  - first:
+      213: 4281552209113591153
+    second: miga_132
+  - first:
+      213: 8743157337407683964
+    second: miga_133
+  - first:
+      213: -8419331315434360697
+    second: miga_134
+  - first:
+      213: 8640148685298407338
+    second: miga_135
+  - first:
+      213: -136267605099783353
+    second: miga_136
+  - first:
+      213: 1824398147895199822
+    second: miga_137
+  - first:
+      213: 5640043217838090191
+    second: miga_138
+  - first:
+      213: -8472813334457593087
+    second: miga_139
+  - first:
+      213: 4835371706910803807
+    second: miga_140
+  - first:
+      213: 592195863923310764
+    second: miga_141
+  - first:
+      213: 2807193551803418929
+    second: miga_142
+  - first:
+      213: 1514837621105473305
+    second: miga_143
+  - first:
+      213: 6779590545135361063
+    second: miga_144
+  - first:
+      213: -6073469221485987445
+    second: miga_145
+  - first:
+      213: 4189746452882915887
+    second: miga_146
+  - first:
+      213: 3345546121316522471
+    second: miga_147
+  - first:
+      213: 3468027866966017880
+    second: miga_148
+  - first:
+      213: -6806853953655764633
+    second: miga_149
+  - first:
+      213: 5983910708103581544
+    second: miga_150
+  - first:
+      213: -7495956051115422339
+    second: miga_151
+  - first:
+      213: -9195334776537260166
+    second: miga_152
+  - first:
+      213: 7373220756488748664
+    second: miga_153
+  - first:
+      213: 396776203409850576
+    second: miga_154
+  - first:
+      213: 610320670897679696
+    second: miga_155
+  - first:
+      213: 4423911528918235242
+    second: miga_156
+  - first:
+      213: 1087341687627959682
+    second: miga_157
+  - first:
+      213: -3092686583912012918
+    second: miga_158
+  - first:
+      213: 2909258617374945100
+    second: miga_159
+  - first:
+      213: 1404833730969045018
+    second: miga_160
+  - first:
+      213: -9154637600859253499
+    second: miga_161
+  - first:
+      213: 3975219998825111542
+    second: miga_162
+  - first:
+      213: -5537751621367763973
+    second: miga_163
+  - first:
+      213: -3439794697452370756
+    second: miga_164
+  - first:
+      213: 4588687254445759746
+    second: miga_165
+  - first:
+      213: 8965089738490890166
+    second: miga_166
+  - first:
+      213: -6432068053220326519
+    second: miga_167
+  - first:
+      213: 8605914132548688895
+    second: miga_168
+  - first:
+      213: -5692004345202904827
+    second: miga_169
+  - first:
+      213: 981400153583967446
+    second: miga_170
+  - first:
+      213: -7268472764827125616
+    second: miga_171
+  - first:
+      213: 5868919888423941365
+    second: miga_172
+  - first:
+      213: 8925693064993191813
+    second: miga_173
+  - first:
+      213: 593789636728529250
+    second: miga_174
+  - first:
+      213: 4269466369276880399
+    second: miga_175
+  - first:
+      213: -8299141618432570919
+    second: miga_176
+  - first:
+      213: -2491966196828844001
+    second: miga_177
+  - first:
+      213: -2144969952503016031
+    second: miga_178
+  - first:
+      213: 2442538092215579427
+    second: miga_179
+  - first:
+      213: 3916622260570612545
+    second: miga_180
+  - first:
+      213: -1645564986339734053
+    second: miga_181
+  - first:
+      213: 101689491063165914
+    second: miga_182
+  - first:
+      213: -4315798566284174227
+    second: miga_183
+  - first:
+      213: -7163019465413512114
+    second: miga_184
+  - first:
+      213: -5931509634530650693
+    second: miga_185
+  - first:
+      213: -6168614452389009415
+    second: miga_186
+  - first:
+      213: 1099427686929255571
+    second: miga_187
+  - first:
+      213: 6552267883477343177
+    second: miga_188
+  - first:
+      213: 6854962315913015288
+    second: miga_189
+  - first:
+      213: 7649294542139151846
+    second: miga_190
+  - first:
+      213: 163891276212088438
+    second: miga_191
+  - first:
+      213: 7930094181444049519
+    second: miga_192
+  - first:
+      213: 4406599030085699108
+    second: miga_193
+  - first:
+      213: -1058169748959981843
+    second: miga_194
+  - first:
+      213: -1976286680382082225
+    second: miga_195
+  - first:
+      213: -8211418598341332810
+    second: miga_196
+  - first:
+      213: 9008573009288654526
+    second: miga_197
+  - first:
+      213: -6897599468083835346
+    second: miga_198
+  - first:
+      213: 1944259037555001228
+    second: miga_199
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 0
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: miga_0
+      rect:
+        serializedVersion: 2
+        x: 9
+        y: 457
+        width: 42
+        height: 46
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dcb3d3aaeda8d54c0800000000000000
+      internalID: -4297125780498072627
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: miga_1
+      rect:
+        serializedVersion: 2
+        x: 73
+        y: 457
+        width: 42
+        height: 46
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 72b3b9931e9cb7550800000000000000
+      internalID: 6159738884530584359
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: miga_2
+      rect:
+        serializedVersion: 2
+        x: 137
+        y: 455
+        width: 42
+        height: 50
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2fefcdbeb504f9390800000000000000
+      internalID: -7809452465293820174
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: miga_3
+      rect:
+        serializedVersion: 2
+        x: 201
+        y: 457
+        width: 42
+        height: 46
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c76e7bafb7b92a6c0800000000000000
+      internalID: -4133570551183055236
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: miga_4
+      rect:
+        serializedVersion: 2
+        x: 265
+        y: 455
+        width: 42
+        height: 50
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 27fbe7f3b0f6f6db0800000000000000
+      internalID: -4796492984025694350
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: miga_5
+      rect:
+        serializedVersion: 2
+        x: 329
+        y: 457
+        width: 49
+        height: 46
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 66c403e75a8b945f0800000000000000
+      internalID: -771882840191120282
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: miga_6
+      rect:
+        serializedVersion: 2
+        x: 393
+        y: 457
+        width: 49
+        height: 46
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bd6d54136c3e20bc0800000000000000
+      internalID: -3818239093687068965
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: miga_7
+      rect:
+        serializedVersion: 2
+        x: 457
+        y: 457
+        width: 49
+        height: 46
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1d042458ef87f9a60800000000000000
+      internalID: 7682992523870093521
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: miga_8
+      rect:
+        serializedVersion: 2
+        x: 521
+        y: 457
+        width: 51
+        height: 46
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ff0026c98b8a96d70800000000000000
+      internalID: 9036939638146728191
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: miga_9
+      rect:
+        serializedVersion: 2
+        x: 585
+        y: 457
+        width: 49
+        height: 46
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2ee2441b8a037e360800000000000000
+      internalID: 7198776030461701858
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: miga_10
+      rect:
+        serializedVersion: 2
+        x: 656
+        y: 457
+        width: 42
+        height: 46
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f40a2709fc6ce9980800000000000000
+      internalID: -8530162049409179569
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: miga_11
+      rect:
+        serializedVersion: 2
+        x: 713
+        y: 457
+        width: 42
+        height: 46
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c931ad0771ab9c3c0800000000000000
+      internalID: -4338732156154408036
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: miga_12
+      rect:
+        serializedVersion: 2
+        x: 777
+        y: 457
+        width: 40
+        height: 23
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 31f7178a3d6ea8440800000000000000
+      internalID: 4939013738103668499
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: miga_13
+      rect:
+        serializedVersion: 2
+        x: 786
+        y: 479
+        width: 29
+        height: 27
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 225d3e54238e968b0800000000000000
+      internalID: -5158336595557624542
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: miga_14
+      rect:
+        serializedVersion: 2
+        x: 841
+        y: 457
+        width: 40
+        height: 46
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8d5172a246c885330800000000000000
+      internalID: 3699861455716685272
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: miga_15
+      rect:
+        serializedVersion: 2
+        x: 902
+        y: 457
+        width: 42
+        height: 42
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9c45ffbe5f3f0fa40800000000000000
+      internalID: 5400084190769140937
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: miga_16
+      rect:
+        serializedVersion: 2
+        x: 969
+        y: 457
+        width: 42
+        height: 46
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 43078f4c8ef394490800000000000000
+      internalID: -7761602213826760652
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: miga_17
+      rect:
+        serializedVersion: 2
+        x: 1033
+        y: 457
+        width: 42
+        height: 43
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a5678921f07a275e0800000000000000
+      internalID: -1913283208500709798
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: miga_18
+      rect:
+        serializedVersion: 2
+        x: 1097
+        y: 457
+        width: 42
+        height: 46
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d93012c0b00d64f80800000000000000
+      internalID: -8122576132049402979
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: miga_19
+      rect:
+        serializedVersion: 2
+        x: 1161
+        y: 457
+        width: 42
+        height: 46
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 348c496b82c6d4400800000000000000
+      internalID: 310022871476127811
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: miga_20
+      rect:
+        serializedVersion: 2
+        x: 1225
+        y: 458
+        width: 42
+        height: 46
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 126c316848906b1d0800000000000000
+      internalID: -3335468009231497695
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: miga_21
+      rect:
+        serializedVersion: 2
+        x: 1289
+        y: 457
+        width: 42
+        height: 46
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 64eac9a3f31761420800000000000000
+      internalID: 2600390351233265222
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: miga_22
+      rect:
+        serializedVersion: 2
+        x: 1353
+        y: 457
+        width: 42
+        height: 46
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 79e22bcca3036e430800000000000000
+      internalID: 3811787163716169367
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: miga_23
+      rect:
+        serializedVersion: 2
+        x: 1417
+        y: 457
+        width: 42
+        height: 46
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 11d788f03eaef7c40800000000000000
+      internalID: 5512382729863855377
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: miga_24
+      rect:
+        serializedVersion: 2
+        x: 1481
+        y: 457
+        width: 42
+        height: 46
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1ba68ab0ff8a21060800000000000000
+      internalID: 6922781390587587249
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: miga_25
+      rect:
+        serializedVersion: 2
+        x: 7
+        y: 393
+        width: 44
+        height: 46
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6373588cde01acf90800000000000000
+      internalID: -6932710062925990090
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: miga_26
+      rect:
+        serializedVersion: 2
+        x: 71
+        y: 393
+        width: 44
+        height: 46
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 38cdffcc375a188e0800000000000000
+      internalID: -1692890068135453565
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: miga_27
+      rect:
+        serializedVersion: 2
+        x: 135
+        y: 391
+        width: 44
+        height: 50
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e99a0a2d29ed988e0800000000000000
+      internalID: -1690575462920574562
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: miga_28
+      rect:
+        serializedVersion: 2
+        x: 199
+        y: 393
+        width: 44
+        height: 46
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b63cc22f9e1af1790800000000000000
+      internalID: -7557143623541931157
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: miga_29
+      rect:
+        serializedVersion: 2
+        x: 263
+        y: 391
+        width: 44
+        height: 50
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6ec9de5ac60526b50800000000000000
+      internalID: 6584914032739589350
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: miga_30
+      rect:
+        serializedVersion: 2
+        x: 327
+        y: 393
+        width: 51
+        height: 46
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ceb1b242c25cce410800000000000000
+      internalID: 1507796768638311404
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: miga_31
+      rect:
+        serializedVersion: 2
+        x: 391
+        y: 393
+        width: 51
+        height: 46
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0ecd237af7d0ff700800000000000000
+      internalID: 576194119243848928
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: miga_32
+      rect:
+        serializedVersion: 2
+        x: 455
+        y: 393
+        width: 51
+        height: 46
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1a74b5713ea6427e0800000000000000
+      internalID: -1791189228204636255
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: miga_33
+      rect:
+        serializedVersion: 2
+        x: 519
+        y: 393
+        width: 53
+        height: 46
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cde8cebc0ba1305f0800000000000000
+      internalID: -791759762849231140
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: miga_34
+      rect:
+        serializedVersion: 2
+        x: 583
+        y: 393
+        width: 51
+        height: 46
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4f7abdea76fcf7230800000000000000
+      internalID: 3638855068160862196
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: miga_35
+      rect:
+        serializedVersion: 2
+        x: 654
+        y: 393
+        width: 44
+        height: 46
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e2c51f36ae93af0d0800000000000000
+      internalID: -3388332090780984274
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: miga_36
+      rect:
+        serializedVersion: 2
+        x: 711
+        y: 393
+        width: 44
+        height: 46
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a27a245c4fa0b94d0800000000000000
+      internalID: -3126893469880899798
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: miga_37
+      rect:
+        serializedVersion: 2
+        x: 775
+        y: 393
+        width: 42
+        height: 23
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dff9d7ac03e84d3b0800000000000000
+      internalID: -5488605705650987011
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: miga_38
+      rect:
+        serializedVersion: 2
+        x: 790
+        y: 415
+        width: 29
+        height: 27
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b61053c85e9f9bd50800000000000000
+      internalID: 6753703880513880427
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: miga_39
+      rect:
+        serializedVersion: 2
+        x: 839
+        y: 393
+        width: 44
+        height: 46
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3df7a7ac70035c440800000000000000
+      internalID: 4955419775011028947
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: miga_40
+      rect:
+        serializedVersion: 2
+        x: 900
+        y: 393
+        width: 44
+        height: 42
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7bfe8e38e0d5c43e0800000000000000
+      internalID: -2068175811945893961
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: miga_41
+      rect:
+        serializedVersion: 2
+        x: 967
+        y: 393
+        width: 44
+        height: 46
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 484e9cf29ea354e50800000000000000
+      internalID: 6792900386161812612
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: miga_42
+      rect:
+        serializedVersion: 2
+        x: 1031
+        y: 393
+        width: 44
+        height: 43
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 032eb313bed9b0120800000000000000
+      internalID: 2381170461464322608
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: miga_43
+      rect:
+        serializedVersion: 2
+        x: 1095
+        y: 393
+        width: 44
+        height: 46
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3f5b3ed371e77e210800000000000000
+      internalID: 1362196050590545395
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: miga_44
+      rect:
+        serializedVersion: 2
+        x: 1159
+        y: 393
+        width: 44
+        height: 46
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1838c476e63020800800000000000000
+      internalID: 577027474971198337
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: miga_45
+      rect:
+        serializedVersion: 2
+        x: 1223
+        y: 394
+        width: 44
+        height: 46
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 97c5645635c0bd910800000000000000
+      internalID: 1863096423168760953
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: miga_46
+      rect:
+        serializedVersion: 2
+        x: 1287
+        y: 393
+        width: 44
+        height: 46
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3f5a4731bce75dcb0800000000000000
+      internalID: -4839822813869857293
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: miga_47
+      rect:
+        serializedVersion: 2
+        x: 1351
+        y: 393
+        width: 44
+        height: 46
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a49b8b3239333a8e0800000000000000
+      internalID: -1683445128653915830
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: miga_48
+      rect:
+        serializedVersion: 2
+        x: 1415
+        y: 393
+        width: 44
+        height: 46
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f6b72b0e394f18fd0800000000000000
+      internalID: -2341321415288784017
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: miga_49
+      rect:
+        serializedVersion: 2
+        x: 1479
+        y: 393
+        width: 44
+        height: 46
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cc378667f284538b0800000000000000
+      internalID: -5173149228277926964
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: miga_50
+      rect:
+        serializedVersion: 2
+        x: 7
+        y: 329
+        width: 46
+        height: 46
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fb9030d75c510a950800000000000000
+      internalID: 6458185803599382975
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: miga_51
+      rect:
+        serializedVersion: 2
+        x: 71
+        y: 329
+        width: 46
+        height: 46
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cfce782a0b3eb55f0800000000000000
+      internalID: -766768963755971332
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: miga_52
+      rect:
+        serializedVersion: 2
+        x: 135
+        y: 327
+        width: 46
+        height: 50
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 85aca29008608dc50800000000000000
+      internalID: 6690104393438251608
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: miga_53
+      rect:
+        serializedVersion: 2
+        x: 199
+        y: 329
+        width: 46
+        height: 46
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 079cc85c2d870a930800000000000000
+      internalID: 4152451703088400752
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: miga_54
+      rect:
+        serializedVersion: 2
+        x: 263
+        y: 327
+        width: 46
+        height: 50
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9ea69c7c26ba1df50800000000000000
+      internalID: 6904488144482691817
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: miga_55
+      rect:
+        serializedVersion: 2
+        x: 327
+        y: 329
+        width: 51
+        height: 46
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f28e7ae5409c40640800000000000000
+      internalID: 5045378503166912559
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: miga_56
+      rect:
+        serializedVersion: 2
+        x: 391
+        y: 329
+        width: 51
+        height: 46
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 39b4397f6e5f63560800000000000000
+      internalID: 7293287018918005651
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: miga_57
+      rect:
+        serializedVersion: 2
+        x: 455
+        y: 329
+        width: 51
+        height: 46
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5e97a6e728457e9e0800000000000000
+      internalID: -1592211023808792091
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: miga_58
+      rect:
+        serializedVersion: 2
+        x: 519
+        y: 329
+        width: 53
+        height: 46
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c29f184482d9230c0800000000000000
+      internalID: -4597439473318233812
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: miga_59
+      rect:
+        serializedVersion: 2
+        x: 583
+        y: 329
+        width: 51
+        height: 46
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 88036939bed7c2780800000000000000
+      internalID: -8706445528867131256
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: miga_60
+      rect:
+        serializedVersion: 2
+        x: 654
+        y: 329
+        width: 46
+        height: 46
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e82ebb9c7b75d0850800000000000000
+      internalID: 6344823896910062222
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: miga_61
+      rect:
+        serializedVersion: 2
+        x: 711
+        y: 329
+        width: 46
+        height: 46
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 08bcfc7ee5d7eb270800000000000000
+      internalID: 8268183812468362112
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: miga_62
+      rect:
+        serializedVersion: 2
+        x: 775
+        y: 329
+        width: 42
+        height: 23
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 522a20bddb2c6c4f0800000000000000
+      internalID: -808744962387434971
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: miga_63
+      rect:
+        serializedVersion: 2
+        x: 791
+        y: 351
+        width: 30
+        height: 27
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: da265ab09d9978200800000000000000
+      internalID: 182283467414135469
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: miga_64
+      rect:
+        serializedVersion: 2
+        x: 839
+        y: 329
+        width: 46
+        height: 46
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 03a4acb9b98532b80800000000000000
+      internalID: -8420789452895794640
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: miga_65
+      rect:
+        serializedVersion: 2
+        x: 900
+        y: 329
+        width: 46
+        height: 42
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5f681cf8929dae480800000000000000
+      internalID: -8869037743624059147
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: miga_66
+      rect:
+        serializedVersion: 2
+        x: 967
+        y: 329
+        width: 46
+        height: 46
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a7c33ac8228e861a0800000000000000
+      internalID: -6815942800939205510
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: miga_67
+      rect:
+        serializedVersion: 2
+        x: 1031
+        y: 329
+        width: 46
+        height: 43
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1128d69ca32da8870800000000000000
+      internalID: 8685985981266756113
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: miga_68
+      rect:
+        serializedVersion: 2
+        x: 1095
+        y: 329
+        width: 46
+        height: 46
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0b6e9ccee0b1d6890800000000000000
+      internalID: -7463279256566896976
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: miga_69
+      rect:
+        serializedVersion: 2
+        x: 1159
+        y: 329
+        width: 46
+        height: 46
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 985cbfd26b14004a0800000000000000
+      internalID: -6629226400778041975
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: miga_70
+      rect:
+        serializedVersion: 2
+        x: 1223
+        y: 330
+        width: 46
+        height: 46
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 56e3b01463e88f5a0800000000000000
+      internalID: -6487278899556565403
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: miga_71
+      rect:
+        serializedVersion: 2
+        x: 1287
+        y: 329
+        width: 46
+        height: 46
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e86e05ebc56705f00800000000000000
+      internalID: 1103512049407813262
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: miga_72
+      rect:
+        serializedVersion: 2
+        x: 1351
+        y: 329
+        width: 46
+        height: 46
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 69cb9463941430580800000000000000
+      internalID: -8862167859035784042
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: miga_73
+      rect:
+        serializedVersion: 2
+        x: 1415
+        y: 329
+        width: 46
+        height: 46
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3bf2f3e7953933980800000000000000
+      internalID: -8560336454121738317
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: miga_74
+      rect:
+        serializedVersion: 2
+        x: 1479
+        y: 329
+        width: 46
+        height: 46
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4bee6f7c476eebe70800000000000000
+      internalID: 9132990483599388340
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: miga_75
+      rect:
+        serializedVersion: 2
+        x: 7
+        y: 265
+        width: 44
+        height: 46
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8dcef68e6bc7cda90800000000000000
+      internalID: -7287812971966763816
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: miga_76
+      rect:
+        serializedVersion: 2
+        x: 71
+        y: 265
+        width: 44
+        height: 46
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d2bd0bfd4888af890800000000000000
+      internalID: -7423470931496871123
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: miga_77
+      rect:
+        serializedVersion: 2
+        x: 135
+        y: 263
+        width: 44
+        height: 50
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f2e42264bf5455f00800000000000000
+      internalID: 1104866229105085999
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: miga_78
+      rect:
+        serializedVersion: 2
+        x: 199
+        y: 265
+        width: 44
+        height: 46
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d218acd4420fdc740800000000000000
+      internalID: 5174055585633173805
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: miga_79
+      rect:
+        serializedVersion: 2
+        x: 263
+        y: 263
+        width: 44
+        height: 50
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5eb29acdf77aba220800000000000000
+      internalID: 2498274585911831525
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: miga_80
+      rect:
+        serializedVersion: 2
+        x: 327
+        y: 265
+        width: 51
+        height: 46
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 30109f8defc967520800000000000000
+      internalID: 2699517645031014659
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: miga_81
+      rect:
+        serializedVersion: 2
+        x: 391
+        y: 265
+        width: 51
+        height: 46
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 81683f7de63f7ce50800000000000000
+      internalID: 6829695017325659672
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: miga_82
+      rect:
+        serializedVersion: 2
+        x: 455
+        y: 265
+        width: 51
+        height: 46
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 95feb7e47569bc630800000000000000
+      internalID: 3948414800043437913
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: miga_83
+      rect:
+        serializedVersion: 2
+        x: 519
+        y: 265
+        width: 53
+        height: 46
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 688f7652895dbb1a0800000000000000
+      internalID: -6792600763518945146
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: miga_84
+      rect:
+        serializedVersion: 2
+        x: 583
+        y: 265
+        width: 51
+        height: 46
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fe88fa01bf352f540800000000000000
+      internalID: 5040183270762842351
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: miga_85
+      rect:
+        serializedVersion: 2
+        x: 654
+        y: 265
+        width: 44
+        height: 46
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1f9e36c9079965d80800000000000000
+      internalID: -8262247757425415695
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: miga_86
+      rect:
+        serializedVersion: 2
+        x: 711
+        y: 265
+        width: 44
+        height: 46
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4e945a41c5df03300800000000000000
+      internalID: 229962152921090532
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: miga_87
+      rect:
+        serializedVersion: 2
+        x: 775
+        y: 265
+        width: 42
+        height: 23
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 39dc78ccbc4ebe1c0800000000000000
+      internalID: -4473230240901509741
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: miga_88
+      rect:
+        serializedVersion: 2
+        x: 790
+        y: 287
+        width: 29
+        height: 27
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 348a18fd9843df890800000000000000
+      internalID: -7422718844071729085
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: miga_89
+      rect:
+        serializedVersion: 2
+        x: 839
+        y: 265
+        width: 44
+        height: 46
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c6dcef28fcdc90270800000000000000
+      internalID: 8217325286253841772
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: miga_90
+      rect:
+        serializedVersion: 2
+        x: 900
+        y: 265
+        width: 44
+        height: 42
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bab6cbba7b74c66f0800000000000000
+      internalID: -690097788708688981
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: miga_91
+      rect:
+        serializedVersion: 2
+        x: 967
+        y: 265
+        width: 44
+        height: 46
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a3fb3050f898d4430800000000000000
+      internalID: 3768819710536433466
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: miga_92
+      rect:
+        serializedVersion: 2
+        x: 1031
+        y: 265
+        width: 44
+        height: 43
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2d94a879f6ad0e1a0800000000000000
+      internalID: -6782180866001319470
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: miga_93
+      rect:
+        serializedVersion: 2
+        x: 1095
+        y: 265
+        width: 44
+        height: 46
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a48c4bbe0201c4da0800000000000000
+      internalID: -5959370473338517430
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: miga_94
+      rect:
+        serializedVersion: 2
+        x: 1159
+        y: 265
+        width: 44
+        height: 46
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d7225deb64f598ef0800000000000000
+      internalID: -105448358812507523
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: miga_95
+      rect:
+        serializedVersion: 2
+        x: 1223
+        y: 266
+        width: 44
+        height: 46
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 31f43309564d2e0d0800000000000000
+      internalID: -3394917636407865581
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: miga_96
+      rect:
+        serializedVersion: 2
+        x: 1287
+        y: 265
+        width: 44
+        height: 46
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c1dba8f9c4d52c470800000000000000
+      internalID: 8413389637557075228
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: miga_97
+      rect:
+        serializedVersion: 2
+        x: 1351
+        y: 265
+        width: 44
+        height: 46
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4acf554e954310670800000000000000
+      internalID: 8503135132139781284
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: miga_98
+      rect:
+        serializedVersion: 2
+        x: 1415
+        y: 265
+        width: 44
+        height: 46
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d7160e03f92ec78a0800000000000000
+      internalID: -6305916204877848195
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: miga_99
+      rect:
+        serializedVersion: 2
+        x: 1479
+        y: 265
+        width: 44
+        height: 46
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1daef56a35f570a70800000000000000
+      internalID: 8793101610342410961
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: miga_100
+      rect:
+        serializedVersion: 2
+        x: 9
+        y: 201
+        width: 42
+        height: 46
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 833e70e27b85bd3a0800000000000000
+      internalID: -6639615681853136072
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: miga_101
+      rect:
+        serializedVersion: 2
+        x: 73
+        y: 201
+        width: 42
+        height: 46
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 645a851246bcfb3b0800000000000000
+      internalID: -5494449389452090042
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: miga_102
+      rect:
+        serializedVersion: 2
+        x: 137
+        y: 199
+        width: 42
+        height: 50
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f2b2f6d52d91bd690800000000000000
+      internalID: -7576433556819334353
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: miga_103
+      rect:
+        serializedVersion: 2
+        x: 201
+        y: 201
+        width: 42
+        height: 46
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 058cb314d4b18ca00800000000000000
+      internalID: 776900954342279248
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: miga_104
+      rect:
+        serializedVersion: 2
+        x: 265
+        y: 199
+        width: 42
+        height: 50
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a9c1f54c4f31d2500800000000000000
+      internalID: 372976286129134746
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: miga_105
+      rect:
+        serializedVersion: 2
+        x: 329
+        y: 201
+        width: 49
+        height: 46
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d817bc673a0181ba0800000000000000
+      internalID: -6118121799524060787
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: miga_106
+      rect:
+        serializedVersion: 2
+        x: 393
+        y: 201
+        width: 49
+        height: 46
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 20b3f0e797d5cb210800000000000000
+      internalID: 1350056764691659522
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: miga_107
+      rect:
+        serializedVersion: 2
+        x: 457
+        y: 201
+        width: 49
+        height: 46
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ad63694bd99701680800000000000000
+      internalID: -8786389154753268006
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: miga_108
+      rect:
+        serializedVersion: 2
+        x: 521
+        y: 201
+        width: 51
+        height: 46
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fd914daaf7b094d60800000000000000
+      internalID: 7874838066388802015
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: miga_109
+      rect:
+        serializedVersion: 2
+        x: 585
+        y: 201
+        width: 49
+        height: 46
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d70255fab074f1730800000000000000
+      internalID: 3971971511875870845
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: miga_110
+      rect:
+        serializedVersion: 2
+        x: 656
+        y: 201
+        width: 42
+        height: 46
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e88e4879aaf687c40800000000000000
+      internalID: 5510276922564995214
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: miga_111
+      rect:
+        serializedVersion: 2
+        x: 713
+        y: 201
+        width: 42
+        height: 46
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a607082bbe9c24020800000000000000
+      internalID: 2324642371825856618
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: miga_112
+      rect:
+        serializedVersion: 2
+        x: 777
+        y: 201
+        width: 40
+        height: 23
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c8f15e776a7d741f0800000000000000
+      internalID: -1060642077246414964
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: miga_113
+      rect:
+        serializedVersion: 2
+        x: 786
+        y: 223
+        width: 29
+        height: 27
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 606719dedcf17e710800000000000000
+      internalID: 1722380351806993926
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: miga_114
+      rect:
+        serializedVersion: 2
+        x: 841
+        y: 201
+        width: 40
+        height: 46
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f4e07a227d1cf8330800000000000000
+      internalID: 3715401347347451471
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: miga_115
+      rect:
+        serializedVersion: 2
+        x: 902
+        y: 201
+        width: 42
+        height: 42
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c203395538d17a270800000000000000
+      internalID: 8261604491348095020
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: miga_116
+      rect:
+        serializedVersion: 2
+        x: 969
+        y: 201
+        width: 42
+        height: 46
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 86028d99d8ae41df0800000000000000
+      internalID: -210285388687204248
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: miga_117
+      rect:
+        serializedVersion: 2
+        x: 1033
+        y: 201
+        width: 42
+        height: 43
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 77fec3c78a10cc690800000000000000
+      internalID: -7580682249620885641
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: miga_118
+      rect:
+        serializedVersion: 2
+        x: 1097
+        y: 201
+        width: 42
+        height: 46
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e9addde16304d0430800000000000000
+      internalID: 3750724665859758750
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: miga_119
+      rect:
+        serializedVersion: 2
+        x: 1161
+        y: 201
+        width: 42
+        height: 46
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 01459fa00f6ceae70800000000000000
+      internalID: 9128452229005136912
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: miga_120
+      rect:
+        serializedVersion: 2
+        x: 1225
+        y: 202
+        width: 42
+        height: 46
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cf3aac75885f6d7e0800000000000000
+      internalID: -1740934239994862596
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: miga_121
+      rect:
+        serializedVersion: 2
+        x: 1289
+        y: 201
+        width: 42
+        height: 46
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5e5daaacec1394680800000000000000
+      internalID: -8770424035094112795
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: miga_122
+      rect:
+        serializedVersion: 2
+        x: 1353
+        y: 201
+        width: 42
+        height: 46
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f01ed193997d69b00800000000000000
+      internalID: 835091834012033295
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: miga_123
+      rect:
+        serializedVersion: 2
+        x: 1417
+        y: 201
+        width: 42
+        height: 46
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 350d01d8384fc7400800000000000000
+      internalID: 323402119108415571
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: miga_124
+      rect:
+        serializedVersion: 2
+        x: 1481
+        y: 201
+        width: 42
+        height: 46
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 12eef28501cc186f0800000000000000
+      internalID: -684041297812525535
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: miga_125
+      rect:
+        serializedVersion: 2
+        x: 11
+        y: 137
+        width: 40
+        height: 46
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9b270a161a3372cb0800000000000000
+      internalID: -4888882102266727751
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: miga_126
+      rect:
+        serializedVersion: 2
+        x: 75
+        y: 137
+        width: 40
+        height: 46
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ade89fc2a3addeea0800000000000000
+      internalID: -5841773198232154406
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: miga_127
+      rect:
+        serializedVersion: 2
+        x: 139
+        y: 135
+        width: 40
+        height: 50
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: afb8861ab7765ac10800000000000000
+      internalID: 2064169784905862138
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: miga_128
+      rect:
+        serializedVersion: 2
+        x: 203
+        y: 137
+        width: 40
+        height: 46
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b1eaaef756c3cbbb0800000000000000
+      internalID: -4918990286359974373
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: miga_129
+      rect:
+        serializedVersion: 2
+        x: 267
+        y: 135
+        width: 40
+        height: 50
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 94663171b80d77e70800000000000000
+      internalID: 9112981666813666889
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: miga_130
+      rect:
+        serializedVersion: 2
+        x: 331
+        y: 137
+        width: 47
+        height: 46
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 467036d785e2a0810800000000000000
+      internalID: 1732247964273018724
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: miga_131
+      rect:
+        serializedVersion: 2
+        x: 395
+        y: 137
+        width: 47
+        height: 46
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 43d64d8464a881400800000000000000
+      internalID: 295137810066992436
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: miga_132
+      rect:
+        serializedVersion: 2
+        x: 459
+        y: 137
+        width: 47
+        height: 46
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 17d218fac012b6b30800000000000000
+      internalID: 4281552209113591153
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: miga_133
+      rect:
+        serializedVersion: 2
+        x: 523
+        y: 137
+        width: 49
+        height: 46
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c7df88f664fe55970800000000000000
+      internalID: 8743157337407683964
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: miga_134
+      rect:
+        serializedVersion: 2
+        x: 587
+        y: 137
+        width: 47
+        height: 46
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7807631b6c6882b80800000000000000
+      internalID: -8419331315434360697
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: miga_135
+      rect:
+        serializedVersion: 2
+        x: 658
+        y: 137
+        width: 40
+        height: 46
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: aa715c9a379f7e770800000000000000
+      internalID: 8640148685298407338
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: miga_136
+      rect:
+        serializedVersion: 2
+        x: 715
+        y: 137
+        width: 40
+        height: 46
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 74b52abc551eb1ef0800000000000000
+      internalID: -136267605099783353
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: miga_137
+      rect:
+        serializedVersion: 2
+        x: 779
+        y: 137
+        width: 38
+        height: 23
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e488c2e0370915910800000000000000
+      internalID: 1824398147895199822
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: miga_138
+      rect:
+        serializedVersion: 2
+        x: 782
+        y: 159
+        width: 29
+        height: 27
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fc72715ac65754e40800000000000000
+      internalID: 5640043217838090191
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: miga_139
+      rect:
+        serializedVersion: 2
+        x: 843
+        y: 137
+        width: 38
+        height: 46
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1035677c9258a6a80800000000000000
+      internalID: -8472813334457593087
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: miga_140
+      rect:
+        serializedVersion: 2
+        x: 904
+        y: 137
+        width: 40
+        height: 42
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f578463d2f0ba1340800000000000000
+      internalID: 4835371706910803807
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: miga_141
+      rect:
+        serializedVersion: 2
+        x: 971
+        y: 137
+        width: 40
+        height: 46
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ca0ca9a2007e73800800000000000000
+      internalID: 592195863923310764
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: miga_142
+      rect:
+        serializedVersion: 2
+        x: 1035
+        y: 137
+        width: 40
+        height: 43
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 139820789a725f620800000000000000
+      internalID: 2807193551803418929
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: miga_143
+      rect:
+        serializedVersion: 2
+        x: 1099
+        y: 137
+        width: 40
+        height: 46
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 917b36a5ac8c50510800000000000000
+      internalID: 1514837621105473305
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: miga_144
+      rect:
+        serializedVersion: 2
+        x: 1163
+        y: 137
+        width: 40
+        height: 46
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 72cd3655ea1f51e50800000000000000
+      internalID: 6779590545135361063
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: miga_145
+      rect:
+        serializedVersion: 2
+        x: 1227
+        y: 138
+        width: 40
+        height: 46
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b893f03fbe3b6bba0800000000000000
+      internalID: -6073469221485987445
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: miga_146
+      rect:
+        serializedVersion: 2
+        x: 1291
+        y: 137
+        width: 40
+        height: 46
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f220a0f5338f42a30800000000000000
+      internalID: 4189746452882915887
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: miga_147
+      rect:
+        serializedVersion: 2
+        x: 1355
+        y: 137
+        width: 40
+        height: 46
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7e9d1ccc874cd6e20800000000000000
+      internalID: 3345546121316522471
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: miga_148
+      rect:
+        serializedVersion: 2
+        x: 1419
+        y: 137
+        width: 40
+        height: 46
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8574aa978f8e02030800000000000000
+      internalID: 3468027866966017880
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: miga_149
+      rect:
+        serializedVersion: 2
+        x: 1483
+        y: 137
+        width: 40
+        height: 46
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7698266b4623981a0800000000000000
+      internalID: -6806853953655764633
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: miga_150
+      rect:
+        serializedVersion: 2
+        x: 11
+        y: 73
+        width: 40
+        height: 46
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 86f8b2cb51f1b0350800000000000000
+      internalID: 5983910708103581544
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: miga_151
+      rect:
+        serializedVersion: 2
+        x: 75
+        y: 73
+        width: 40
+        height: 46
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d7d4351dfa309f790800000000000000
+      internalID: -7495956051115422339
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: miga_152
+      rect:
+        serializedVersion: 2
+        x: 139
+        y: 71
+        width: 40
+        height: 50
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a7f53bd5dbb936080800000000000000
+      internalID: -9195334776537260166
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: miga_153
+      rect:
+        serializedVersion: 2
+        x: 203
+        y: 73
+        width: 40
+        height: 46
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 87e7c098631f25660800000000000000
+      internalID: 7373220756488748664
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: miga_154
+      rect:
+        serializedVersion: 2
+        x: 267
+        y: 71
+        width: 40
+        height: 50
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0d08293dad1a18500800000000000000
+      internalID: 396776203409850576
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: miga_155
+      rect:
+        serializedVersion: 2
+        x: 331
+        y: 73
+        width: 47
+        height: 46
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 05d2fe3aa6b487800800000000000000
+      internalID: 610320670897679696
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: miga_156
+      rect:
+        serializedVersion: 2
+        x: 396
+        y: 73
+        width: 46
+        height: 46
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a683deeb814e46d30800000000000000
+      internalID: 4423911528918235242
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: miga_157
+      rect:
+        serializedVersion: 2
+        x: 459
+        y: 73
+        width: 47
+        height: 46
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 28dc9800183071f00800000000000000
+      internalID: 1087341687627959682
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: miga_158
+      rect:
+        serializedVersion: 2
+        x: 523
+        y: 73
+        width: 49
+        height: 46
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a83ee4c00f19415d0800000000000000
+      internalID: -3092686583912012918
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: miga_159
+      rect:
+        serializedVersion: 2
+        x: 587
+        y: 73
+        width: 47
+        height: 46
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c4fa0607c43cf5820800000000000000
+      internalID: 2909258617374945100
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: miga_160
+      rect:
+        serializedVersion: 2
+        x: 658
+        y: 73
+        width: 40
+        height: 46
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a1885eec5d8fe7310800000000000000
+      internalID: 1404833730969045018
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: miga_161
+      rect:
+        serializedVersion: 2
+        x: 715
+        y: 73
+        width: 40
+        height: 46
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5059959fa9134f080800000000000000
+      internalID: -9154637600859253499
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: miga_162
+      rect:
+        serializedVersion: 2
+        x: 779
+        y: 95
+        width: 31
+        height: 27
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6ffdffdf681da2730800000000000000
+      internalID: 3975219998825111542
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: miga_163
+      rect:
+        serializedVersion: 2
+        x: 780
+        y: 73
+        width: 37
+        height: 23
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bfbe70a9d34f523b0800000000000000
+      internalID: -5537751621367763973
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: miga_164
+      rect:
+        serializedVersion: 2
+        x: 843
+        y: 73
+        width: 38
+        height: 46
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cb4441e82f46340d0800000000000000
+      internalID: -3439794697452370756
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: miga_165
+      rect:
+        serializedVersion: 2
+        x: 904
+        y: 73
+        width: 40
+        height: 42
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 20d1a9afeba4eaf30800000000000000
+      internalID: 4588687254445759746
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: miga_166
+      rect:
+        serializedVersion: 2
+        x: 971
+        y: 73
+        width: 40
+        height: 46
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6b7cf3a3e956a6c70800000000000000
+      internalID: 8965089738490890166
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: miga_167
+      rect:
+        serializedVersion: 2
+        x: 1035
+        y: 73
+        width: 40
+        height: 43
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9830aa42f24bcb6a0800000000000000
+      internalID: -6432068053220326519
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: miga_168
+      rect:
+        serializedVersion: 2
+        x: 1099
+        y: 73
+        width: 40
+        height: 46
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ffb1416be495e6770800000000000000
+      internalID: 8605914132548688895
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: miga_169
+      rect:
+        serializedVersion: 2
+        x: 1163
+        y: 73
+        width: 40
+        height: 46
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5017330a430f101b0800000000000000
+      internalID: -5692004345202904827
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: miga_170
+      rect:
+        serializedVersion: 2
+        x: 1227
+        y: 74
+        width: 40
+        height: 46
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6dcd2e07d32ae9d00800000000000000
+      internalID: 981400153583967446
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: miga_171
+      rect:
+        serializedVersion: 2
+        x: 1291
+        y: 73
+        width: 40
+        height: 46
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 098b0e8c782312b90800000000000000
+      internalID: -7268472764827125616
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: miga_172
+      rect:
+        serializedVersion: 2
+        x: 1355
+        y: 73
+        width: 40
+        height: 46
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5f4fbbc2b87927150800000000000000
+      internalID: 5868919888423941365
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: miga_173
+      rect:
+        serializedVersion: 2
+        x: 1419
+        y: 73
+        width: 40
+        height: 46
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 58736116d8e6edb70800000000000000
+      internalID: 8925693064993191813
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: miga_174
+      rect:
+        serializedVersion: 2
+        x: 1483
+        y: 73
+        width: 40
+        height: 46
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 261238057809d3800800000000000000
+      internalID: 593789636728529250
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: miga_175
+      rect:
+        serializedVersion: 2
+        x: 11
+        y: 9
+        width: 40
+        height: 46
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f06a931da01304b30800000000000000
+      internalID: 4269466369276880399
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: miga_176
+      rect:
+        serializedVersion: 2
+        x: 75
+        y: 9
+        width: 40
+        height: 46
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9d98aa43ba683dc80800000000000000
+      internalID: -8299141618432570919
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: miga_177
+      rect:
+        serializedVersion: 2
+        x: 139
+        y: 7
+        width: 40
+        height: 50
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f105cbd62f1ca6dd0800000000000000
+      internalID: -2491966196828844001
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: miga_178
+      rect:
+        serializedVersion: 2
+        x: 203
+        y: 9
+        width: 40
+        height: 46
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1a5db2751398b32e0800000000000000
+      internalID: -2144969952503016031
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: miga_179
+      rect:
+        serializedVersion: 2
+        x: 267
+        y: 7
+        width: 40
+        height: 50
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 323bed82473a5e120800000000000000
+      internalID: 2442538092215579427
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: miga_180
+      rect:
+        serializedVersion: 2
+        x: 331
+        y: 9
+        width: 47
+        height: 46
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 143e2b0e133aa5630800000000000000
+      internalID: 3916622260570612545
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: miga_181
+      rect:
+        serializedVersion: 2
+        x: 395
+        y: 9
+        width: 47
+        height: 46
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bdd466e0d57c929e0800000000000000
+      internalID: -1645564986339734053
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: miga_182
+      rect:
+        serializedVersion: 2
+        x: 459
+        y: 9
+        width: 47
+        height: 46
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ad3d538ad06496100800000000000000
+      internalID: 101689491063165914
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: miga_183
+      rect:
+        serializedVersion: 2
+        x: 523
+        y: 9
+        width: 49
+        height: 46
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d6cdd7ee1143b14c0800000000000000
+      internalID: -4315798566284174227
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: miga_184
+      rect:
+        serializedVersion: 2
+        x: 587
+        y: 9
+        width: 47
+        height: 46
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e44b1dc5fb7d79c90800000000000000
+      internalID: -7163019465413512114
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: miga_185
+      rect:
+        serializedVersion: 2
+        x: 658
+        y: 9
+        width: 40
+        height: 46
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bb55ef3f96b0fada0800000000000000
+      internalID: -5931509634530650693
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: miga_186
+      rect:
+        serializedVersion: 2
+        x: 715
+        y: 9
+        width: 40
+        height: 46
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9f7230996dda46aa0800000000000000
+      internalID: -6168614452389009415
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: miga_187
+      rect:
+        serializedVersion: 2
+        x: 779
+        y: 9
+        width: 38
+        height: 23
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 39cc5aff7a3f14f00800000000000000
+      internalID: 1099427686929255571
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: miga_188
+      rect:
+        serializedVersion: 2
+        x: 782
+        y: 31
+        width: 29
+        height: 27
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9cb1ed3bce45eea50800000000000000
+      internalID: 6552267883477343177
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: miga_189
+      rect:
+        serializedVersion: 2
+        x: 843
+        y: 9
+        width: 38
+        height: 46
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8ff2fac38e7b12f50800000000000000
+      internalID: 6854962315913015288
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: miga_190
+      rect:
+        serializedVersion: 2
+        x: 904
+        y: 9
+        width: 40
+        height: 42
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6e5d98ebbd0c72a60800000000000000
+      internalID: 7649294542139151846
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: miga_191
+      rect:
+        serializedVersion: 2
+        x: 971
+        y: 9
+        width: 40
+        height: 46
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 67e28645f32464200800000000000000
+      internalID: 163891276212088438
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: miga_192
+      rect:
+        serializedVersion: 2
+        x: 1035
+        y: 9
+        width: 40
+        height: 43
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f6a5d5084aa5d0e60800000000000000
+      internalID: 7930094181444049519
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: miga_193
+      rect:
+        serializedVersion: 2
+        x: 1099
+        y: 9
+        width: 40
+        height: 46
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 426c6df7872672d30800000000000000
+      internalID: 4406599030085699108
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: miga_194
+      rect:
+        serializedVersion: 2
+        x: 1163
+        y: 9
+        width: 40
+        height: 46
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dee0d214830a051f0800000000000000
+      internalID: -1058169748959981843
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: miga_195
+      rect:
+        serializedVersion: 2
+        x: 1227
+        y: 10
+        width: 40
+        height: 46
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f437d792cb1d294e0800000000000000
+      internalID: -1976286680382082225
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: miga_196
+      rect:
+        serializedVersion: 2
+        x: 1291
+        y: 9
+        width: 40
+        height: 46
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6b034df6a4e2b0e80800000000000000
+      internalID: -8211418598341332810
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: miga_197
+      rect:
+        serializedVersion: 2
+        x: 1355
+        y: 9
+        width: 40
+        height: 46
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ebe62d72c61e40d70800000000000000
+      internalID: 9008573009288654526
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: miga_198
+      rect:
+        serializedVersion: 2
+        x: 1419
+        y: 9
+        width: 40
+        height: 46
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e2e80fd24ddc640a0800000000000000
+      internalID: -6897599468083835346
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: miga_199
+      rect:
+        serializedVersion: 2
+        x: 1483
+        y: 9
+        width: 40
+        height: 46
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c870fc42b456bfa10800000000000000
+      internalID: 1944259037555001228
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      miga_0: -4297125780498072627
+      miga_1: 6159738884530584359
+      miga_10: -8530162049409179569
+      miga_100: -6639615681853136072
+      miga_101: -5494449389452090042
+      miga_102: -7576433556819334353
+      miga_103: 776900954342279248
+      miga_104: 372976286129134746
+      miga_105: -6118121799524060787
+      miga_106: 1350056764691659522
+      miga_107: -8786389154753268006
+      miga_108: 7874838066388802015
+      miga_109: 3971971511875870845
+      miga_11: -4338732156154408036
+      miga_110: 5510276922564995214
+      miga_111: 2324642371825856618
+      miga_112: -1060642077246414964
+      miga_113: 1722380351806993926
+      miga_114: 3715401347347451471
+      miga_115: 8261604491348095020
+      miga_116: -210285388687204248
+      miga_117: -7580682249620885641
+      miga_118: 3750724665859758750
+      miga_119: 9128452229005136912
+      miga_12: 4939013738103668499
+      miga_120: -1740934239994862596
+      miga_121: -8770424035094112795
+      miga_122: 835091834012033295
+      miga_123: 323402119108415571
+      miga_124: -684041297812525535
+      miga_125: -4888882102266727751
+      miga_126: -5841773198232154406
+      miga_127: 2064169784905862138
+      miga_128: -4918990286359974373
+      miga_129: 9112981666813666889
+      miga_13: -5158336595557624542
+      miga_130: 1732247964273018724
+      miga_131: 295137810066992436
+      miga_132: 4281552209113591153
+      miga_133: 8743157337407683964
+      miga_134: -8419331315434360697
+      miga_135: 8640148685298407338
+      miga_136: -136267605099783353
+      miga_137: 1824398147895199822
+      miga_138: 5640043217838090191
+      miga_139: -8472813334457593087
+      miga_14: 3699861455716685272
+      miga_140: 4835371706910803807
+      miga_141: 592195863923310764
+      miga_142: 2807193551803418929
+      miga_143: 1514837621105473305
+      miga_144: 6779590545135361063
+      miga_145: -6073469221485987445
+      miga_146: 4189746452882915887
+      miga_147: 3345546121316522471
+      miga_148: 3468027866966017880
+      miga_149: -6806853953655764633
+      miga_15: 5400084190769140937
+      miga_150: 5983910708103581544
+      miga_151: -7495956051115422339
+      miga_152: -9195334776537260166
+      miga_153: 7373220756488748664
+      miga_154: 396776203409850576
+      miga_155: 610320670897679696
+      miga_156: 4423911528918235242
+      miga_157: 1087341687627959682
+      miga_158: -3092686583912012918
+      miga_159: 2909258617374945100
+      miga_16: -7761602213826760652
+      miga_160: 1404833730969045018
+      miga_161: -9154637600859253499
+      miga_162: 3975219998825111542
+      miga_163: -5537751621367763973
+      miga_164: -3439794697452370756
+      miga_165: 4588687254445759746
+      miga_166: 8965089738490890166
+      miga_167: -6432068053220326519
+      miga_168: 8605914132548688895
+      miga_169: -5692004345202904827
+      miga_17: -1913283208500709798
+      miga_170: 981400153583967446
+      miga_171: -7268472764827125616
+      miga_172: 5868919888423941365
+      miga_173: 8925693064993191813
+      miga_174: 593789636728529250
+      miga_175: 4269466369276880399
+      miga_176: -8299141618432570919
+      miga_177: -2491966196828844001
+      miga_178: -2144969952503016031
+      miga_179: 2442538092215579427
+      miga_18: -8122576132049402979
+      miga_180: 3916622260570612545
+      miga_181: -1645564986339734053
+      miga_182: 101689491063165914
+      miga_183: -4315798566284174227
+      miga_184: -7163019465413512114
+      miga_185: -5931509634530650693
+      miga_186: -6168614452389009415
+      miga_187: 1099427686929255571
+      miga_188: 6552267883477343177
+      miga_189: 6854962315913015288
+      miga_19: 310022871476127811
+      miga_190: 7649294542139151846
+      miga_191: 163891276212088438
+      miga_192: 7930094181444049519
+      miga_193: 4406599030085699108
+      miga_194: -1058169748959981843
+      miga_195: -1976286680382082225
+      miga_196: -8211418598341332810
+      miga_197: 9008573009288654526
+      miga_198: -6897599468083835346
+      miga_199: 1944259037555001228
+      miga_2: -7809452465293820174
+      miga_20: -3335468009231497695
+      miga_21: 2600390351233265222
+      miga_22: 3811787163716169367
+      miga_23: 5512382729863855377
+      miga_24: 6922781390587587249
+      miga_25: -6932710062925990090
+      miga_26: -1692890068135453565
+      miga_27: -1690575462920574562
+      miga_28: -7557143623541931157
+      miga_29: 6584914032739589350
+      miga_3: -4133570551183055236
+      miga_30: 1507796768638311404
+      miga_31: 576194119243848928
+      miga_32: -1791189228204636255
+      miga_33: -791759762849231140
+      miga_34: 3638855068160862196
+      miga_35: -3388332090780984274
+      miga_36: -3126893469880899798
+      miga_37: -5488605705650987011
+      miga_38: 6753703880513880427
+      miga_39: 4955419775011028947
+      miga_4: -4796492984025694350
+      miga_40: -2068175811945893961
+      miga_41: 6792900386161812612
+      miga_42: 2381170461464322608
+      miga_43: 1362196050590545395
+      miga_44: 577027474971198337
+      miga_45: 1863096423168760953
+      miga_46: -4839822813869857293
+      miga_47: -1683445128653915830
+      miga_48: -2341321415288784017
+      miga_49: -5173149228277926964
+      miga_5: -771882840191120282
+      miga_50: 6458185803599382975
+      miga_51: -766768963755971332
+      miga_52: 6690104393438251608
+      miga_53: 4152451703088400752
+      miga_54: 6904488144482691817
+      miga_55: 5045378503166912559
+      miga_56: 7293287018918005651
+      miga_57: -1592211023808792091
+      miga_58: -4597439473318233812
+      miga_59: -8706445528867131256
+      miga_6: -3818239093687068965
+      miga_60: 6344823896910062222
+      miga_61: 8268183812468362112
+      miga_62: -808744962387434971
+      miga_63: 182283467414135469
+      miga_64: -8420789452895794640
+      miga_65: -8869037743624059147
+      miga_66: -6815942800939205510
+      miga_67: 8685985981266756113
+      miga_68: -7463279256566896976
+      miga_69: -6629226400778041975
+      miga_7: 7682992523870093521
+      miga_70: -6487278899556565403
+      miga_71: 1103512049407813262
+      miga_72: -8862167859035784042
+      miga_73: -8560336454121738317
+      miga_74: 9132990483599388340
+      miga_75: -7287812971966763816
+      miga_76: -7423470931496871123
+      miga_77: 1104866229105085999
+      miga_78: 5174055585633173805
+      miga_79: 2498274585911831525
+      miga_8: 9036939638146728191
+      miga_80: 2699517645031014659
+      miga_81: 6829695017325659672
+      miga_82: 3948414800043437913
+      miga_83: -6792600763518945146
+      miga_84: 5040183270762842351
+      miga_85: -8262247757425415695
+      miga_86: 229962152921090532
+      miga_87: -4473230240901509741
+      miga_88: -7422718844071729085
+      miga_89: 8217325286253841772
+      miga_9: 7198776030461701858
+      miga_90: -690097788708688981
+      miga_91: 3768819710536433466
+      miga_92: -6782180866001319470
+      miga_93: -5959370473338517430
+      miga_94: -105448358812507523
+      miga_95: -3394917636407865581
+      miga_96: 8413389637557075228
+      miga_97: 8503135132139781284
+      miga_98: -6305916204877848195
+      miga_99: 8793101610342410961
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

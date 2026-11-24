@@ -1,1 +1,0 @@
-{"name":"NoSpark.ViveroBeta.Tests","references":["NoSpark.Core","NoSpark.ViveroBeta","Unity.InputSystem"],"includePlatforms":["Editor"],"optionalUnityReferences":["TestAssemblies"],"autoReferenced":false}

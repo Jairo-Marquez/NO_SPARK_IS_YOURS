@@ -1,5 +1,7 @@
 # Projects, releases & templates — unity-cli command reference
 
+> Alcance del proyecto: leer primero [unity-cli](../SKILL.md). Esta receta es condicional; no concede permisos de instalación, edición, suites generales o Git/VCS. Si Git está prohibido, tampoco usar wrappers ni funciones que lo consulten indirectamente.
+
 Part of the **`unity-cli`** skill. See that skill's `SKILL.md` for CLI install, global flags,
 environment variables, exit codes, and common workflows. All global flags (`--format json`,
 `--non-interactive`, `--yes`, `--proxy`, …) apply to every command below.
@@ -176,7 +178,7 @@ unity projects create MyGame \
   --git-namespace my-org \
   --git-repo my-game \
   --git-visibility private \
-  --git-default-branch main \
+  --git-default-branch development \
   --git-token-from-stdin
 ```
 

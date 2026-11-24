@@ -1,0 +1,377 @@
+fileFormatVersion: 2
+guid: 06b2174d866f8794c9356c68bffa0d62
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 385762710708405506
+    second: fun-presion-arquitectura_0
+  - first:
+      213: -8118461745082575788
+    second: fun-presion-arquitectura_1
+  - first:
+      213: -3269004952785520563
+    second: fun-presion-arquitectura_2
+  - first:
+      213: -8274490511087347073
+    second: fun-presion-arquitectura_3
+  - first:
+      213: -1915458565911206353
+    second: fun-presion-arquitectura_4
+  - first:
+      213: -8672973148496109651
+    second: fun-presion-arquitectura_5
+  - first:
+      213: 1724277085229041699
+    second: fun-presion-arquitectura_6
+  - first:
+      213: 4515664635257848425
+    second: fun-presion-arquitectura_7
+  - first:
+      213: 8184113529274908413
+    second: fun-presion-arquitectura_8
+  - first:
+      213: 2267140392046429795
+    second: fun-presion-arquitectura_9
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 1
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 32
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: fun-presion-arquitectura_0
+      rect:
+        serializedVersion: 2
+        x: 7
+        y: 79
+        width: 142
+        height: 482
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 205cd5b34218a5500800000000000000
+      internalID: 385762710708405506
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fun-presion-arquitectura_1
+      rect:
+        serializedVersion: 2
+        x: 167
+        y: 523
+        width: 810
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 45451c96e0e655f80800000000000000
+      internalID: -8118461745082575788
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fun-presion-arquitectura_2
+      rect:
+        serializedVersion: 2
+        x: 211
+        y: 483
+        width: 470
+        height: 40
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d48f93cb05922a2d0800000000000000
+      internalID: -3269004952785520563
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fun-presion-arquitectura_3
+      rect:
+        serializedVersion: 2
+        x: 699
+        y: 469
+        width: 240
+        height: 54
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f7a5c4568ba1b2d80800000000000000
+      internalID: -8274490511087347073
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fun-presion-arquitectura_4
+      rect:
+        serializedVersion: 2
+        x: 1003
+        y: 69
+        width: 142
+        height: 492
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f2622e4359cea65e0800000000000000
+      internalID: -1915458565911206353
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fun-presion-arquitectura_5
+      rect:
+        serializedVersion: 2
+        x: 199
+        y: 383
+        width: 12
+        height: 132
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: daf53617fd863a780800000000000000
+      internalID: -8672973148496109651
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fun-presion-arquitectura_6
+      rect:
+        serializedVersion: 2
+        x: 243
+        y: 119
+        width: 156
+        height: 24
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3284c679fdcdde710800000000000000
+      internalID: 1724277085229041699
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fun-presion-arquitectura_7
+      rect:
+        serializedVersion: 2
+        x: 769
+        y: 121
+        width: 144
+        height: 22
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 962865d8f0ddaae30800000000000000
+      internalID: 4515664635257848425
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fun-presion-arquitectura_8
+      rect:
+        serializedVersion: 2
+        x: 941
+        y: 131
+        width: 12
+        height: 128
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dfe36e1c4efc39170800000000000000
+      internalID: 8184113529274908413
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fun-presion-arquitectura_9
+      rect:
+        serializedVersion: 2
+        x: 167
+        y: 107
+        width: 810
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3660edbbc20867f10800000000000000
+      internalID: 2267140392046429795
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 5e97eb03825dee720800000000000000
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      fun-presion-arquitectura_0: 385762710708405506
+      fun-presion-arquitectura_1: -8118461745082575788
+      fun-presion-arquitectura_2: -3269004952785520563
+      fun-presion-arquitectura_3: -8274490511087347073
+      fun-presion-arquitectura_4: -1915458565911206353
+      fun-presion-arquitectura_5: -8672973148496109651
+      fun-presion-arquitectura_6: 1724277085229041699
+      fun-presion-arquitectura_7: 4515664635257848425
+      fun-presion-arquitectura_8: 8184113529274908413
+      fun-presion-arquitectura_9: 2267140392046429795
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

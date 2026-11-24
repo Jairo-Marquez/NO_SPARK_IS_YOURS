@@ -1,5 +1,0 @@
-<linker>
-  <assembly fullname="NoSpark.H08Content" ignoreIfMissing="1">
-    <type fullname="NoSpark.H08Content.H08ViveroBuilder" preserve="all" />
-  </assembly>
-</linker>

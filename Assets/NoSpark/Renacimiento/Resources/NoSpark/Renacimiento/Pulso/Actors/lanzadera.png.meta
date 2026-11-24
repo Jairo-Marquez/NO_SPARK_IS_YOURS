@@ -1,0 +1,1261 @@
+fileFormatVersion: 2
+guid: 7b4932e24c93cb740853b6296112f074
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 3307112582735273325
+    second: lanzadera_0
+  - first:
+      213: -1092244534407415126
+    second: lanzadera_1
+  - first:
+      213: -8400675437722380530
+    second: lanzadera_2
+  - first:
+      213: -8661065702359852525
+    second: lanzadera_3
+  - first:
+      213: 7857546515547877598
+    second: lanzadera_4
+  - first:
+      213: 8647581868771137071
+    second: lanzadera_5
+  - first:
+      213: -617488128630686179
+    second: lanzadera_6
+  - first:
+      213: -520087268870771156
+    second: lanzadera_7
+  - first:
+      213: 5454876087852320435
+    second: lanzadera_8
+  - first:
+      213: -8907492201085076686
+    second: lanzadera_9
+  - first:
+      213: -4339083727203077478
+    second: lanzadera_10
+  - first:
+      213: 7716380531910548818
+    second: lanzadera_11
+  - first:
+      213: 6430620833856524301
+    second: lanzadera_12
+  - first:
+      213: -3261172137347254920
+    second: lanzadera_13
+  - first:
+      213: -5734354186040914344
+    second: lanzadera_14
+  - first:
+      213: -4507348970184178179
+    second: lanzadera_15
+  - first:
+      213: -7180239714812307320
+    second: lanzadera_16
+  - first:
+      213: -3701147261552812687
+    second: lanzadera_17
+  - first:
+      213: -8912394854023543174
+    second: lanzadera_18
+  - first:
+      213: -3480695464293350183
+    second: lanzadera_19
+  - first:
+      213: 5964768797531399174
+    second: lanzadera_20
+  - first:
+      213: 425402124327969113
+    second: lanzadera_21
+  - first:
+      213: -1570269688036480215
+    second: lanzadera_22
+  - first:
+      213: -2667066805994575799
+    second: lanzadera_23
+  - first:
+      213: 6435258673928061658
+    second: lanzadera_24
+  - first:
+      213: -4798759184368586307
+    second: lanzadera_25
+  - first:
+      213: 2198482443889111470
+    second: lanzadera_26
+  - first:
+      213: 1029654107584201319
+    second: lanzadera_27
+  - first:
+      213: 7186170318273861799
+    second: lanzadera_28
+  - first:
+      213: -7630738847486287722
+    second: lanzadera_29
+  - first:
+      213: -514190518900745323
+    second: lanzadera_30
+  - first:
+      213: -5708748159043187791
+    second: lanzadera_31
+  - first:
+      213: 6827858837150724182
+    second: lanzadera_32
+  - first:
+      213: -5666191500591096515
+    second: lanzadera_33
+  - first:
+      213: -679626018169646955
+    second: lanzadera_34
+  - first:
+      213: 1781708296067195593
+    second: lanzadera_35
+  - first:
+      213: 589617525847426499
+    second: lanzadera_36
+  - first:
+      213: 6388678831302141988
+    second: lanzadera_37
+  - first:
+      213: 2946987337810675521
+    second: lanzadera_38
+  - first:
+      213: 680968736359755466
+    second: lanzadera_39
+  - first:
+      213: -2119621654688632287
+    second: lanzadera_40
+  - first:
+      213: -8144279356673168888
+    second: lanzadera_41
+  - first:
+      213: -2028117487782826094
+    second: lanzadera_42
+  - first:
+      213: -522499086024241836
+    second: lanzadera_43
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 0
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: lanzadera_0
+      rect:
+        serializedVersion: 2
+        x: 11
+        y: 201
+        width: 47
+        height: 42
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d6d19264f5935ed20800000000000000
+      internalID: 3307112582735273325
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: lanzadera_1
+      rect:
+        serializedVersion: 2
+        x: 75
+        y: 199
+        width: 47
+        height: 44
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: aaab8c6026197d0f0800000000000000
+      internalID: -1092244534407415126
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: lanzadera_2
+      rect:
+        serializedVersion: 2
+        x: 139
+        y: 201
+        width: 47
+        height: 42
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e075535b23eca6b80800000000000000
+      internalID: -8400675437722380530
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: lanzadera_3
+      rect:
+        serializedVersion: 2
+        x: 203
+        y: 199
+        width: 47
+        height: 44
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 31a958ac1a6bdc780800000000000000
+      internalID: -8661065702359852525
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: lanzadera_4
+      rect:
+        serializedVersion: 2
+        x: 267
+        y: 201
+        width: 47
+        height: 42
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ed0f651ccec9b0d60800000000000000
+      internalID: 7857546515547877598
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: lanzadera_5
+      rect:
+        serializedVersion: 2
+        x: 331
+        y: 199
+        width: 47
+        height: 44
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f26563e84e1620870800000000000000
+      internalID: 8647581868771137071
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: lanzadera_6
+      rect:
+        serializedVersion: 2
+        x: 395
+        y: 201
+        width: 47
+        height: 42
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d1e72ff81dd3e67f0800000000000000
+      internalID: -617488128630686179
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: lanzadera_7
+      rect:
+        serializedVersion: 2
+        x: 459
+        y: 199
+        width: 47
+        height: 44
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c2e21ce626748c8f0800000000000000
+      internalID: -520087268870771156
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: lanzadera_8
+      rect:
+        serializedVersion: 2
+        x: 523
+        y: 201
+        width: 47
+        height: 42
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3b6c53696ec93bb40800000000000000
+      internalID: 5454876087852320435
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: lanzadera_9
+      rect:
+        serializedVersion: 2
+        x: 587
+        y: 199
+        width: 47
+        height: 44
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 23bf2ca790b326480800000000000000
+      internalID: -8907492201085076686
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: lanzadera_10
+      rect:
+        serializedVersion: 2
+        x: 651
+        y: 201
+        width: 47
+        height: 42
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a92f16de65a78c3c0800000000000000
+      internalID: -4339083727203077478
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: lanzadera_11
+      rect:
+        serializedVersion: 2
+        x: 11
+        y: 137
+        width: 47
+        height: 42
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 25d944ce537161b60800000000000000
+      internalID: 7716380531910548818
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: lanzadera_12
+      rect:
+        serializedVersion: 2
+        x: 75
+        y: 135
+        width: 47
+        height: 44
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d009e37d3972e3950800000000000000
+      internalID: 6430620833856524301
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: lanzadera_13
+      rect:
+        serializedVersion: 2
+        x: 139
+        y: 137
+        width: 47
+        height: 42
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 875f302383dfdb2d0800000000000000
+      internalID: -3261172137347254920
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: lanzadera_14
+      rect:
+        serializedVersion: 2
+        x: 203
+        y: 135
+        width: 47
+        height: 44
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 85ec1ccef3b7b60b0800000000000000
+      internalID: -5734354186040914344
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: lanzadera_15
+      rect:
+        serializedVersion: 2
+        x: 267
+        y: 137
+        width: 47
+        height: 42
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: df503791efda271c0800000000000000
+      internalID: -4507348970184178179
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: lanzadera_16
+      rect:
+        serializedVersion: 2
+        x: 331
+        y: 135
+        width: 47
+        height: 44
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 888d57c950aaa5c90800000000000000
+      internalID: -7180239714812307320
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: lanzadera_17
+      rect:
+        serializedVersion: 2
+        x: 395
+        y: 137
+        width: 47
+        height: 42
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 17d1cb5dc22e2acc0800000000000000
+      internalID: -3701147261552812687
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: lanzadera_18
+      rect:
+        serializedVersion: 2
+        x: 459
+        y: 135
+        width: 47
+        height: 44
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a7648e3a910d05480800000000000000
+      internalID: -8912394854023543174
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: lanzadera_19
+      rect:
+        serializedVersion: 2
+        x: 523
+        y: 137
+        width: 47
+        height: 42
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9d44b7faae512bfc0800000000000000
+      internalID: -3480695464293350183
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: lanzadera_20
+      rect:
+        serializedVersion: 2
+        x: 587
+        y: 135
+        width: 47
+        height: 44
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 60461306e9d17c250800000000000000
+      internalID: 5964768797531399174
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: lanzadera_21
+      rect:
+        serializedVersion: 2
+        x: 651
+        y: 137
+        width: 47
+        height: 42
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 951e34b6af457e500800000000000000
+      internalID: 425402124327969113
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: lanzadera_22
+      rect:
+        serializedVersion: 2
+        x: 11
+        y: 73
+        width: 47
+        height: 42
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 92ba503d908453ae0800000000000000
+      internalID: -1570269688036480215
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: lanzadera_23
+      rect:
+        serializedVersion: 2
+        x: 75
+        y: 71
+        width: 47
+        height: 44
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9482574eedcacfad0800000000000000
+      internalID: -2667066805994575799
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: lanzadera_24
+      rect:
+        serializedVersion: 2
+        x: 139
+        y: 73
+        width: 47
+        height: 42
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ad2cb312ba1ae4950800000000000000
+      internalID: 6435258673928061658
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: lanzadera_25
+      rect:
+        serializedVersion: 2
+        x: 203
+        y: 71
+        width: 47
+        height: 44
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: db1311d52f1676db0800000000000000
+      internalID: -4798759184368586307
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: lanzadera_26
+      rect:
+        serializedVersion: 2
+        x: 267
+        y: 73
+        width: 47
+        height: 42
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ea171f87224928e10800000000000000
+      internalID: 2198482443889111470
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: lanzadera_27
+      rect:
+        serializedVersion: 2
+        x: 331
+        y: 71
+        width: 47
+        height: 44
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 762041c94f01a4e00800000000000000
+      internalID: 1029654107584201319
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: lanzadera_28
+      rect:
+        serializedVersion: 2
+        x: 395
+        y: 73
+        width: 47
+        height: 42
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7a85b2c94d76ab360800000000000000
+      internalID: 7186170318273861799
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: lanzadera_29
+      rect:
+        serializedVersion: 2
+        x: 459
+        y: 71
+        width: 47
+        height: 44
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6906ec5927b2a1690800000000000000
+      internalID: -7630738847486287722
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: lanzadera_30
+      rect:
+        serializedVersion: 2
+        x: 523
+        y: 73
+        width: 47
+        height: 42
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 59b1c06827a3dd8f0800000000000000
+      internalID: -514190518900745323
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: lanzadera_31
+      rect:
+        serializedVersion: 2
+        x: 587
+        y: 71
+        width: 47
+        height: 44
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1bbc01cabc376c0b0800000000000000
+      internalID: -5708748159043187791
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: lanzadera_32
+      rect:
+        serializedVersion: 2
+        x: 651
+        y: 73
+        width: 47
+        height: 42
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 65071e4df6d61ce50800000000000000
+      internalID: 6827858837150724182
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: lanzadera_33
+      rect:
+        serializedVersion: 2
+        x: 11
+        y: 9
+        width: 47
+        height: 42
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d3d1ee9d9d4ad51b0800000000000000
+      internalID: -5666191500591096515
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: lanzadera_34
+      rect:
+        serializedVersion: 2
+        x: 75
+        y: 7
+        width: 47
+        height: 44
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 59092eebcbb7196f0800000000000000
+      internalID: -679626018169646955
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: lanzadera_35
+      rect:
+        serializedVersion: 2
+        x: 139
+        y: 9
+        width: 47
+        height: 42
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9c2a3706146e9b810800000000000000
+      internalID: 1781708296067195593
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: lanzadera_36
+      rect:
+        serializedVersion: 2
+        x: 203
+        y: 7
+        width: 47
+        height: 44
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3c50b7d040ebe2800800000000000000
+      internalID: 589617525847426499
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: lanzadera_37
+      rect:
+        serializedVersion: 2
+        x: 267
+        y: 9
+        width: 47
+        height: 42
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 42862d36c8529a850800000000000000
+      internalID: 6388678831302141988
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: lanzadera_38
+      rect:
+        serializedVersion: 2
+        x: 331
+        y: 7
+        width: 47
+        height: 44
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 14787c3be5dc5e820800000000000000
+      internalID: 2946987337810675521
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: lanzadera_39
+      rect:
+        serializedVersion: 2
+        x: 395
+        y: 9
+        width: 47
+        height: 42
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: aceaed13579437900800000000000000
+      internalID: 680968736359755466
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: lanzadera_40
+      rect:
+        serializedVersion: 2
+        x: 459
+        y: 7
+        width: 47
+        height: 44
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 122fe06d5579592e0800000000000000
+      internalID: -2119621654688632287
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: lanzadera_41
+      rect:
+        serializedVersion: 2
+        x: 523
+        y: 9
+        width: 47
+        height: 42
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 80ae2f94315b9fe80800000000000000
+      internalID: -8144279356673168888
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: lanzadera_42
+      rect:
+        serializedVersion: 2
+        x: 587
+        y: 7
+        width: 47
+        height: 44
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 29f62f9e3edaad3e0800000000000000
+      internalID: -2028117487782826094
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: lanzadera_43
+      rect:
+        serializedVersion: 2
+        x: 651
+        y: 9
+        width: 47
+        height: 42
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 45d0f0e79d5bfb8f0800000000000000
+      internalID: -522499086024241836
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      lanzadera_0: 3307112582735273325
+      lanzadera_1: -1092244534407415126
+      lanzadera_10: -4339083727203077478
+      lanzadera_11: 7716380531910548818
+      lanzadera_12: 6430620833856524301
+      lanzadera_13: -3261172137347254920
+      lanzadera_14: -5734354186040914344
+      lanzadera_15: -4507348970184178179
+      lanzadera_16: -7180239714812307320
+      lanzadera_17: -3701147261552812687
+      lanzadera_18: -8912394854023543174
+      lanzadera_19: -3480695464293350183
+      lanzadera_2: -8400675437722380530
+      lanzadera_20: 5964768797531399174
+      lanzadera_21: 425402124327969113
+      lanzadera_22: -1570269688036480215
+      lanzadera_23: -2667066805994575799
+      lanzadera_24: 6435258673928061658
+      lanzadera_25: -4798759184368586307
+      lanzadera_26: 2198482443889111470
+      lanzadera_27: 1029654107584201319
+      lanzadera_28: 7186170318273861799
+      lanzadera_29: -7630738847486287722
+      lanzadera_3: -8661065702359852525
+      lanzadera_30: -514190518900745323
+      lanzadera_31: -5708748159043187791
+      lanzadera_32: 6827858837150724182
+      lanzadera_33: -5666191500591096515
+      lanzadera_34: -679626018169646955
+      lanzadera_35: 1781708296067195593
+      lanzadera_36: 589617525847426499
+      lanzadera_37: 6388678831302141988
+      lanzadera_38: 2946987337810675521
+      lanzadera_39: 680968736359755466
+      lanzadera_4: 7857546515547877598
+      lanzadera_40: -2119621654688632287
+      lanzadera_41: -8144279356673168888
+      lanzadera_42: -2028117487782826094
+      lanzadera_43: -522499086024241836
+      lanzadera_5: 8647581868771137071
+      lanzadera_6: -617488128630686179
+      lanzadera_7: -520087268870771156
+      lanzadera_8: 5454876087852320435
+      lanzadera_9: -8907492201085076686
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

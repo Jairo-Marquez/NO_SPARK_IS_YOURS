@@ -943,7 +943,7 @@ Set shell-local defaults so you stop repeating flags. Every setting is per-sessi
 # unity> unset format                  # clear one setting (format | verbose | banner | project | org)
 ```
 
-`UNITY_PROJECT_PATH` and `UNITY_CLOUD_ORG` are also honored as environment variables; [SKILL.md](../SKILL.md#environment-variables) lists the commands that read `UNITY_PROJECT_PATH`.
+`UNITY_PROJECT_PATH` and `UNITY_CLOUD_ORG` are also honored as environment variables; [SKILL.md](cli-runtime-reference.md#environment-variables) lists the commands that read `UNITY_PROJECT_PATH`.
 
 #### Machine/agent mode — `--protocol ndjson`
 

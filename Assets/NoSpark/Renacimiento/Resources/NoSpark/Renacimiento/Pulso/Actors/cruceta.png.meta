@@ -1,0 +1,1261 @@
+fileFormatVersion: 2
+guid: 62929a76882013c4d9b14a0260ffeb98
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 1787996649914871199
+    second: cruceta_0
+  - first:
+      213: 656040365075172631
+    second: cruceta_1
+  - first:
+      213: -7709951484571447063
+    second: cruceta_2
+  - first:
+      213: -4845363198188474746
+    second: cruceta_3
+  - first:
+      213: 2277294299656576691
+    second: cruceta_4
+  - first:
+      213: 6211518518353943009
+    second: cruceta_5
+  - first:
+      213: -144971015280629981
+    second: cruceta_6
+  - first:
+      213: -3909540928100351333
+    second: cruceta_7
+  - first:
+      213: 612118949104690253
+    second: cruceta_8
+  - first:
+      213: 777041812619158541
+    second: cruceta_9
+  - first:
+      213: -8676317387534160917
+    second: cruceta_10
+  - first:
+      213: -769558272217339106
+    second: cruceta_11
+  - first:
+      213: 6057316344924508660
+    second: cruceta_12
+  - first:
+      213: -6687532922850655713
+    second: cruceta_13
+  - first:
+      213: 8661883211462972715
+    second: cruceta_14
+  - first:
+      213: -6093147472747506682
+    second: cruceta_15
+  - first:
+      213: -4815971303261802931
+    second: cruceta_16
+  - first:
+      213: 1493031916404485040
+    second: cruceta_17
+  - first:
+      213: -2333226494157550420
+    second: cruceta_18
+  - first:
+      213: 134433886495956753
+    second: cruceta_19
+  - first:
+      213: -4451840509715391515
+    second: cruceta_20
+  - first:
+      213: -1948876880116273215
+    second: cruceta_21
+  - first:
+      213: -2239152605190234238
+    second: cruceta_22
+  - first:
+      213: 6153771622006049531
+    second: cruceta_23
+  - first:
+      213: -4550529264689018989
+    second: cruceta_24
+  - first:
+      213: 3488818390729699445
+    second: cruceta_25
+  - first:
+      213: -3049977627943813792
+    second: cruceta_26
+  - first:
+      213: -4903468977757279703
+    second: cruceta_27
+  - first:
+      213: -402300272976347934
+    second: cruceta_28
+  - first:
+      213: -8369616844448440053
+    second: cruceta_29
+  - first:
+      213: 2536949055308688536
+    second: cruceta_30
+  - first:
+      213: -4948036811432223006
+    second: cruceta_31
+  - first:
+      213: -1891934171939298423
+    second: cruceta_32
+  - first:
+      213: 7815225814235500072
+    second: cruceta_33
+  - first:
+      213: -2696912768648280708
+    second: cruceta_34
+  - first:
+      213: -2102053287744155487
+    second: cruceta_35
+  - first:
+      213: 4912286536973611815
+    second: cruceta_36
+  - first:
+      213: -3204350368950390702
+    second: cruceta_37
+  - first:
+      213: 8937513761786264671
+    second: cruceta_38
+  - first:
+      213: -9026097871288482611
+    second: cruceta_39
+  - first:
+      213: 4076860290485102435
+    second: cruceta_40
+  - first:
+      213: -7450672649976489491
+    second: cruceta_41
+  - first:
+      213: 8477819150684662168
+    second: cruceta_42
+  - first:
+      213: 3198017904379120879
+    second: cruceta_43
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 0
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: cruceta_0
+      rect:
+        serializedVersion: 2
+        x: 13
+        y: 202
+        width: 38
+        height: 41
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f9da3c9da7d30d810800000000000000
+      internalID: 1787996649914871199
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: cruceta_1
+      rect:
+        serializedVersion: 2
+        x: 77
+        y: 202
+        width: 38
+        height: 41
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 71d8f967c39ba1900800000000000000
+      internalID: 656040365075172631
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: cruceta_2
+      rect:
+        serializedVersion: 2
+        x: 141
+        y: 202
+        width: 38
+        height: 41
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9e09f9e49ffb00590800000000000000
+      internalID: -7709951484571447063
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: cruceta_3
+      rect:
+        serializedVersion: 2
+        x: 205
+        y: 202
+        width: 38
+        height: 41
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 68ea934d7dfc1ccb0800000000000000
+      internalID: -4845363198188474746
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: cruceta_4
+      rect:
+        serializedVersion: 2
+        x: 269
+        y: 202
+        width: 38
+        height: 41
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3be5d0499139a9f10800000000000000
+      internalID: 2277294299656576691
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: cruceta_5
+      rect:
+        serializedVersion: 2
+        x: 333
+        y: 202
+        width: 38
+        height: 41
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1e95f32be2fb33650800000000000000
+      internalID: 6211518518353943009
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: cruceta_6
+      rect:
+        serializedVersion: 2
+        x: 397
+        y: 202
+        width: 38
+        height: 41
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 327687331a5fcfdf0800000000000000
+      internalID: -144971015280629981
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: cruceta_7
+      rect:
+        serializedVersion: 2
+        x: 461
+        y: 202
+        width: 38
+        height: 41
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b924ab15d358eb9c0800000000000000
+      internalID: -3909540928100351333
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: cruceta_8
+      rect:
+        serializedVersion: 2
+        x: 525
+        y: 202
+        width: 38
+        height: 41
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d44aba9e0feae7800800000000000000
+      internalID: 612118949104690253
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: cruceta_9
+      rect:
+        serializedVersion: 2
+        x: 589
+        y: 202
+        width: 38
+        height: 41
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d046ac0696b98ca00800000000000000
+      internalID: 777041812619158541
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: cruceta_10
+      rect:
+        serializedVersion: 2
+        x: 653
+        y: 202
+        width: 38
+        height: 41
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: beb2b7d1e47879780800000000000000
+      internalID: -8676317387534160917
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: cruceta_11
+      rect:
+        serializedVersion: 2
+        x: 13
+        y: 138
+        width: 38
+        height: 41
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e1ba58624daf155f0800000000000000
+      internalID: -769558272217339106
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: cruceta_12
+      rect:
+        serializedVersion: 2
+        x: 77
+        y: 138
+        width: 38
+        height: 41
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4f194676f19ef0450800000000000000
+      internalID: 6057316344924508660
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: cruceta_13
+      rect:
+        serializedVersion: 2
+        x: 141
+        y: 138
+        width: 38
+        height: 41
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f12c1cd1d3c1133a0800000000000000
+      internalID: -6687532922850655713
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: cruceta_14
+      rect:
+        serializedVersion: 2
+        x: 205
+        y: 138
+        width: 38
+        height: 41
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b259b2163e0353870800000000000000
+      internalID: 8661883211462972715
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: cruceta_15
+      rect:
+        serializedVersion: 2
+        x: 269
+        y: 138
+        width: 38
+        height: 41
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 604d0da08aac07ba0800000000000000
+      internalID: -6093147472747506682
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: cruceta_16
+      rect:
+        serializedVersion: 2
+        x: 333
+        y: 138
+        width: 38
+        height: 41
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d4eea94ad9b3a2db0800000000000000
+      internalID: -4815971303261802931
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: cruceta_17
+      rect:
+        serializedVersion: 2
+        x: 397
+        y: 138
+        width: 38
+        height: 41
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0bb2c971e9058b410800000000000000
+      internalID: 1493031916404485040
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: cruceta_18
+      rect:
+        serializedVersion: 2
+        x: 461
+        y: 138
+        width: 38
+        height: 41
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cac85339dd6be9fd0800000000000000
+      internalID: -2333226494157550420
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: cruceta_19
+      rect:
+        serializedVersion: 2
+        x: 525
+        y: 138
+        width: 38
+        height: 41
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 11fdd5258ea9dd100800000000000000
+      internalID: 134433886495956753
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: cruceta_20
+      rect:
+        serializedVersion: 2
+        x: 589
+        y: 138
+        width: 38
+        height: 41
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5eb58bda4a2e732c0800000000000000
+      internalID: -4451840509715391515
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: cruceta_21
+      rect:
+        serializedVersion: 2
+        x: 653
+        y: 138
+        width: 38
+        height: 41
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1cfa2b99dc234f4e0800000000000000
+      internalID: -1948876880116273215
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: cruceta_22
+      rect:
+        serializedVersion: 2
+        x: 13
+        y: 74
+        width: 38
+        height: 41
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 28fdeb1b19eece0e0800000000000000
+      internalID: -2239152605190234238
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: cruceta_23
+      rect:
+        serializedVersion: 2
+        x: 77
+        y: 74
+        width: 38
+        height: 41
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bfacc86afa6966550800000000000000
+      internalID: 6153771622006049531
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: cruceta_24
+      rect:
+        serializedVersion: 2
+        x: 141
+        y: 74
+        width: 38
+        height: 41
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 39701365eb549d0c0800000000000000
+      internalID: -4550529264689018989
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: cruceta_25
+      rect:
+        serializedVersion: 2
+        x: 205
+        y: 74
+        width: 38
+        height: 41
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5703b4187d5ca6030800000000000000
+      internalID: 3488818390729699445
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: cruceta_26
+      rect:
+        serializedVersion: 2
+        x: 269
+        y: 74
+        width: 38
+        height: 41
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 06d3581c18d4ca5d0800000000000000
+      internalID: -3049977627943813792
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: cruceta_27
+      rect:
+        serializedVersion: 2
+        x: 333
+        y: 74
+        width: 38
+        height: 41
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 92a21a5c1f063fbb0800000000000000
+      internalID: -4903468977757279703
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: cruceta_28
+      rect:
+        serializedVersion: 2
+        x: 397
+        y: 74
+        width: 38
+        height: 41
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2ecb330880eba6af0800000000000000
+      internalID: -402300272976347934
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: cruceta_29
+      rect:
+        serializedVersion: 2
+        x: 461
+        y: 74
+        width: 38
+        height: 41
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b016688f2d529db80800000000000000
+      internalID: -8369616844448440053
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: cruceta_30
+      rect:
+        serializedVersion: 2
+        x: 525
+        y: 74
+        width: 38
+        height: 41
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 89cefe679bd053320800000000000000
+      internalID: 2536949055308688536
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: cruceta_31
+      rect:
+        serializedVersion: 2
+        x: 589
+        y: 74
+        width: 38
+        height: 41
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2ee960f5cba055bb0800000000000000
+      internalID: -4948036811432223006
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: cruceta_32
+      rect:
+        serializedVersion: 2
+        x: 653
+        y: 74
+        width: 38
+        height: 41
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 983a22ff4ef7eb5e0800000000000000
+      internalID: -1891934171939298423
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: cruceta_33
+      rect:
+        serializedVersion: 2
+        x: 13
+        y: 10
+        width: 38
+        height: 41
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 82e48f0a872457c60800000000000000
+      internalID: 7815225814235500072
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: cruceta_34
+      rect:
+        serializedVersion: 2
+        x: 77
+        y: 10
+        width: 38
+        height: 41
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c7501823024a29ad0800000000000000
+      internalID: -2696912768648280708
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: cruceta_35
+      rect:
+        serializedVersion: 2
+        x: 141
+        y: 10
+        width: 38
+        height: 41
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1a051150ca104d2e0800000000000000
+      internalID: -2102053287744155487
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: cruceta_36
+      rect:
+        serializedVersion: 2
+        x: 205
+        y: 10
+        width: 38
+        height: 41
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 723fe373492fb2440800000000000000
+      internalID: 4912286536973611815
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: cruceta_37
+      rect:
+        serializedVersion: 2
+        x: 269
+        y: 10
+        width: 38
+        height: 41
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 250f1da115cd783d0800000000000000
+      internalID: -3204350368950390702
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: cruceta_38
+      rect:
+        serializedVersion: 2
+        x: 333
+        y: 10
+        width: 38
+        height: 41
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f5c7f62d96d680c70800000000000000
+      internalID: 8937513761786264671
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: cruceta_39
+      rect:
+        serializedVersion: 2
+        x: 397
+        y: 10
+        width: 38
+        height: 41
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dc4c0f1fecbdcb280800000000000000
+      internalID: -9026097871288482611
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: cruceta_40
+      rect:
+        serializedVersion: 2
+        x: 461
+        y: 10
+        width: 38
+        height: 41
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 367a24585dae39830800000000000000
+      internalID: 4076860290485102435
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: cruceta_41
+      rect:
+        serializedVersion: 2
+        x: 525
+        y: 10
+        width: 38
+        height: 41
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: de9de6043b4e99890800000000000000
+      internalID: -7450672649976489491
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: cruceta_42
+      rect:
+        serializedVersion: 2
+        x: 589
+        y: 10
+        width: 38
+        height: 41
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8992092a99347a570800000000000000
+      internalID: 8477819150684662168
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: cruceta_43
+      rect:
+        serializedVersion: 2
+        x: 653
+        y: 10
+        width: 38
+        height: 41
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fec4bd71754a16c20800000000000000
+      internalID: 3198017904379120879
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      cruceta_0: 1787996649914871199
+      cruceta_1: 656040365075172631
+      cruceta_10: -8676317387534160917
+      cruceta_11: -769558272217339106
+      cruceta_12: 6057316344924508660
+      cruceta_13: -6687532922850655713
+      cruceta_14: 8661883211462972715
+      cruceta_15: -6093147472747506682
+      cruceta_16: -4815971303261802931
+      cruceta_17: 1493031916404485040
+      cruceta_18: -2333226494157550420
+      cruceta_19: 134433886495956753
+      cruceta_2: -7709951484571447063
+      cruceta_20: -4451840509715391515
+      cruceta_21: -1948876880116273215
+      cruceta_22: -2239152605190234238
+      cruceta_23: 6153771622006049531
+      cruceta_24: -4550529264689018989
+      cruceta_25: 3488818390729699445
+      cruceta_26: -3049977627943813792
+      cruceta_27: -4903468977757279703
+      cruceta_28: -402300272976347934
+      cruceta_29: -8369616844448440053
+      cruceta_3: -4845363198188474746
+      cruceta_30: 2536949055308688536
+      cruceta_31: -4948036811432223006
+      cruceta_32: -1891934171939298423
+      cruceta_33: 7815225814235500072
+      cruceta_34: -2696912768648280708
+      cruceta_35: -2102053287744155487
+      cruceta_36: 4912286536973611815
+      cruceta_37: -3204350368950390702
+      cruceta_38: 8937513761786264671
+      cruceta_39: -9026097871288482611
+      cruceta_4: 2277294299656576691
+      cruceta_40: 4076860290485102435
+      cruceta_41: -7450672649976489491
+      cruceta_42: 8477819150684662168
+      cruceta_43: 3198017904379120879
+      cruceta_5: 6211518518353943009
+      cruceta_6: -144971015280629981
+      cruceta_7: -3909540928100351333
+      cruceta_8: 612118949104690253
+      cruceta_9: 777041812619158541
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

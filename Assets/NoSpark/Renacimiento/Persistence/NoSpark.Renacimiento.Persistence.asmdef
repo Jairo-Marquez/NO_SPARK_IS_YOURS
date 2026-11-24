@@ -1,0 +1,8 @@
+{
+  "name": "NoSpark.Renacimiento.Persistence",
+  "references": [
+    "NoSpark.Renacimiento.Domain"
+  ],
+  "autoReferenced": false,
+  "noEngineReferences": true
+}

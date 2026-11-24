@@ -107,3 +107,9 @@ InitTestScene*.unity*
 
 # Auto-generated cache in Assets folder
 /[Aa]ssets/[Ss]ceneDependencyCache*
+
+# Historical snapshot kept locally outside version control.
+/Packages.zip
+
+# Output of the manual Unity CI workflow.
+/artifacts/editmode/

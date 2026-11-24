@@ -1,7 +1,0 @@
-{
-  "name": "NoSpark.H13Gameplay.Tests",
-  "references": ["NoSpark.H13Gameplay", "NoSpark.Core", "NoSpark.Operation", "NoSpark.ViveroBeta", "NoSpark.World"],
-  "includePlatforms": ["Editor"],
-  "optionalUnityReferences": ["TestAssemblies"],
-  "autoReferenced": false
-}

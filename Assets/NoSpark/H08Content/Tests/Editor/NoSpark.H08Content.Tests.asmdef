@@ -1,8 +1,0 @@
-{
-  "name": "NoSpark.H08Content.Tests",
-  "rootNamespace": "NoSpark.H08Content.Tests",
-  "references": ["NoSpark.H08Content", "NoSpark.Core", "NoSpark.World", "NoSpark.Operation"],
-  "includePlatforms": ["Editor"],
-  "optionalUnityReferences": ["TestAssemblies"],
-  "autoReferenced": false
-}

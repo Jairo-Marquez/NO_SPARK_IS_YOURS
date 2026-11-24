@@ -1,0 +1,17 @@
+{
+  "name": "NoSpark.Renacimiento.Tests",
+  "references": [
+    "NoSpark.Renacimiento.Domain",
+    "NoSpark.Renacimiento.Persistence",
+    "NoSpark.Renacimiento.Runtime",
+    "Unity.InputSystem"
+  ],
+  "autoReferenced": false,
+  "noEngineReferences": false,
+  "includePlatforms": [
+    "Editor"
+  ],
+  "optionalUnityReferences": [
+    "TestAssemblies"
+  ]
+}

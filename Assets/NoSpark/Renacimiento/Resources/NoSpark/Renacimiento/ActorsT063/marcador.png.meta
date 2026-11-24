@@ -1,0 +1,1339 @@
+fileFormatVersion: 2
+guid: 8d2bad32bfbc96b47b84268069217a7a
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -6655666263219211853
+    second: marcador_0
+  - first:
+      213: -7613591730265488986
+    second: marcador_1
+  - first:
+      213: 120906771781612762
+    second: marcador_2
+  - first:
+      213: 7566450524016388507
+    second: marcador_3
+  - first:
+      213: 3135868513042638580
+    second: marcador_4
+  - first:
+      213: -7006135347145381467
+    second: marcador_5
+  - first:
+      213: -7688217762503395141
+    second: marcador_6
+  - first:
+      213: -3380972534807809685
+    second: marcador_7
+  - first:
+      213: 4547676456677478351
+    second: marcador_8
+  - first:
+      213: -8580256148294080402
+    second: marcador_9
+  - first:
+      213: 7394018165120720703
+    second: marcador_10
+  - first:
+      213: 5155193889775754528
+    second: marcador_11
+  - first:
+      213: 1262694074682972687
+    second: marcador_12
+  - first:
+      213: 7793433817509755201
+    second: marcador_13
+  - first:
+      213: 6879253198450834044
+    second: marcador_14
+  - first:
+      213: -7774928084623179058
+    second: marcador_15
+  - first:
+      213: -462844039937734634
+    second: marcador_16
+  - first:
+      213: 2041470949303746820
+    second: marcador_17
+  - first:
+      213: -7742768081599927524
+    second: marcador_18
+  - first:
+      213: 5097372088496163743
+    second: marcador_19
+  - first:
+      213: 2917506496216040787
+    second: marcador_20
+  - first:
+      213: -639309641024263960
+    second: marcador_21
+  - first:
+      213: -6801151181544630290
+    second: marcador_22
+  - first:
+      213: 7695255240189268424
+    second: marcador_23
+  - first:
+      213: -5441928356191114328
+    second: marcador_24
+  - first:
+      213: 8929352633623181857
+    second: marcador_25
+  - first:
+      213: 5054217527673509359
+    second: marcador_26
+  - first:
+      213: -5320592856517538019
+    second: marcador_27
+  - first:
+      213: 477168150216832970
+    second: marcador_28
+  - first:
+      213: 7785150017082578035
+    second: marcador_29
+  - first:
+      213: -3264622767989559741
+    second: marcador_30
+  - first:
+      213: -182600656617257950
+    second: marcador_31
+  - first:
+      213: 4067355221518904189
+    second: marcador_32
+  - first:
+      213: -9135230178752684079
+    second: marcador_33
+  - first:
+      213: 9103519796573628414
+    second: marcador_34
+  - first:
+      213: -2540471626403186492
+    second: marcador_35
+  - first:
+      213: 7427277649912354891
+    second: marcador_36
+  - first:
+      213: 1364138932028039197
+    second: marcador_37
+  - first:
+      213: -8796839521933631663
+    second: marcador_38
+  - first:
+      213: 5884136222835144497
+    second: marcador_39
+  - first:
+      213: 6069992049438910527
+    second: marcador_40
+  - first:
+      213: 3519533666979964507
+    second: marcador_41
+  - first:
+      213: -8151371249090445907
+    second: marcador_42
+  - first:
+      213: -5110091871203703253
+    second: marcador_43
+  - first:
+      213: 694714353678775075
+    second: marcador_44
+  - first:
+      213: -8175112918916657197
+    second: marcador_45
+  - first:
+      213: -1916260748599098310
+    second: marcador_46
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 1
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 32
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: marcador_0
+      rect:
+        serializedVersion: 2
+        x: 14
+        y: 205
+        width: 36
+        height: 40
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3b1744dfbc252a3a0800000000000000
+      internalID: -6655666263219211853
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: marcador_1
+      rect:
+        serializedVersion: 2
+        x: 75
+        y: 205
+        width: 42
+        height: 40
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6a18cace8a6175690800000000000000
+      internalID: -7613591730265488986
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: marcador_2
+      rect:
+        serializedVersion: 2
+        x: 142
+        y: 205
+        width: 36
+        height: 40
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ad47bfe711c8da100800000000000000
+      internalID: 120906771781612762
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: marcador_3
+      rect:
+        serializedVersion: 2
+        x: 206
+        y: 205
+        width: 36
+        height: 40
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b99a09ea9ae610960800000000000000
+      internalID: 7566450524016388507
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: marcador_4
+      rect:
+        serializedVersion: 2
+        x: 270
+        y: 205
+        width: 36
+        height: 40
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4f62d3e4cc7d48b20800000000000000
+      internalID: 3135868513042638580
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: marcador_5
+      rect:
+        serializedVersion: 2
+        x: 331
+        y: 234
+        width: 8
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5a96719950535ce90800000000000000
+      internalID: -7006135347145381467
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: marcador_6
+      rect:
+        serializedVersion: 2
+        x: 334
+        y: 205
+        width: 39
+        height: 40
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bb8f22ecda6fd4590800000000000000
+      internalID: -7688217762503395141
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: marcador_7
+      rect:
+        serializedVersion: 2
+        x: 398
+        y: 205
+        width: 36
+        height: 40
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b61bd6b846f5411d0800000000000000
+      internalID: -3380972534807809685
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: marcador_8
+      rect:
+        serializedVersion: 2
+        x: 526
+        y: 205
+        width: 36
+        height: 40
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fcf0ba984a79c1f30800000000000000
+      internalID: 4547676456677478351
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: marcador_9
+      rect:
+        serializedVersion: 2
+        x: 590
+        y: 205
+        width: 36
+        height: 40
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e68e1174e7ecce880800000000000000
+      internalID: -8580256148294080402
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: marcador_10
+      rect:
+        serializedVersion: 2
+        x: 654
+        y: 205
+        width: 36
+        height: 40
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f3f5ec29854dc9660800000000000000
+      internalID: 7394018165120720703
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: marcador_11
+      rect:
+        serializedVersion: 2
+        x: 459
+        y: 205
+        width: 42
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 02d1954878dea8740800000000000000
+      internalID: 5155193889775754528
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: marcador_12
+      rect:
+        serializedVersion: 2
+        x: 14
+        y: 141
+        width: 37
+        height: 40
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f0a1875229df58110800000000000000
+      internalID: 1262694074682972687
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: marcador_13
+      rect:
+        serializedVersion: 2
+        x: 75
+        y: 141
+        width: 42
+        height: 40
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1497f2104c6d72c60800000000000000
+      internalID: 7793433817509755201
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: marcador_14
+      rect:
+        serializedVersion: 2
+        x: 142
+        y: 141
+        width: 37
+        height: 40
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c7ab1ad0654087f50800000000000000
+      internalID: 6879253198450834044
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: marcador_15
+      rect:
+        serializedVersion: 2
+        x: 206
+        y: 141
+        width: 37
+        height: 40
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ec2c3d1b918e91490800000000000000
+      internalID: -7774928084623179058
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: marcador_16
+      rect:
+        serializedVersion: 2
+        x: 270
+        y: 141
+        width: 37
+        height: 40
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 618ca154cc5a399f0800000000000000
+      internalID: -462844039937734634
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: marcador_17
+      rect:
+        serializedVersion: 2
+        x: 331
+        y: 170
+        width: 8
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 40187802303c45c10800000000000000
+      internalID: 2041470949303746820
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: marcador_18
+      rect:
+        serializedVersion: 2
+        x: 334
+        y: 141
+        width: 39
+        height: 40
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c1be006e3792c8490800000000000000
+      internalID: -7742768081599927524
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: marcador_19
+      rect:
+        serializedVersion: 2
+        x: 398
+        y: 141
+        width: 37
+        height: 40
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f9b0ece48e08db640800000000000000
+      internalID: 5097372088496163743
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: marcador_20
+      rect:
+        serializedVersion: 2
+        x: 526
+        y: 141
+        width: 37
+        height: 40
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3550ad063b01d7820800000000000000
+      internalID: 2917506496216040787
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: marcador_21
+      rect:
+        serializedVersion: 2
+        x: 590
+        y: 141
+        width: 37
+        height: 40
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8e82449c447b027f0800000000000000
+      internalID: -639309641024263960
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: marcador_22
+      rect:
+        serializedVersion: 2
+        x: 654
+        y: 141
+        width: 37
+        height: 40
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ee7dd40d8057d91a0800000000000000
+      internalID: -6801151181544630290
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: marcador_23
+      rect:
+        serializedVersion: 2
+        x: 459
+        y: 141
+        width: 42
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8c1d177aed90bca60800000000000000
+      internalID: 7695255240189268424
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: marcador_24
+      rect:
+        serializedVersion: 2
+        x: 14
+        y: 77
+        width: 36
+        height: 40
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8ab6a1c1ef26a74b0800000000000000
+      internalID: -5441928356191114328
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: marcador_25
+      rect:
+        serializedVersion: 2
+        x: 75
+        y: 77
+        width: 42
+        height: 40
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 12afe4919ee6beb70800000000000000
+      internalID: 8929352633623181857
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: marcador_26
+      rect:
+        serializedVersion: 2
+        x: 142
+        y: 77
+        width: 36
+        height: 40
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fe558822010342640800000000000000
+      internalID: 5054217527673509359
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: marcador_27
+      rect:
+        serializedVersion: 2
+        x: 206
+        y: 77
+        width: 36
+        height: 40
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d1f8ac89cf47926b0800000000000000
+      internalID: -5320592856517538019
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: marcador_28
+      rect:
+        serializedVersion: 2
+        x: 270
+        y: 77
+        width: 36
+        height: 40
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ac7fdcb87ed3f9600800000000000000
+      internalID: 477168150216832970
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: marcador_29
+      rect:
+        serializedVersion: 2
+        x: 331
+        y: 106
+        width: 8
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 374555b61b86a0c60800000000000000
+      internalID: 7785150017082578035
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: marcador_30
+      rect:
+        serializedVersion: 2
+        x: 334
+        y: 77
+        width: 39
+        height: 40
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 34e6454a3eab1b2d0800000000000000
+      internalID: -3264622767989559741
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: marcador_31
+      rect:
+        serializedVersion: 2
+        x: 398
+        y: 77
+        width: 36
+        height: 40
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 22443969ba5477df0800000000000000
+      internalID: -182600656617257950
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: marcador_32
+      rect:
+        serializedVersion: 2
+        x: 526
+        y: 77
+        width: 36
+        height: 40
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d7be6f13606227830800000000000000
+      internalID: 4067355221518904189
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: marcador_33
+      rect:
+        serializedVersion: 2
+        x: 590
+        y: 77
+        width: 36
+        height: 40
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1df940e8d84293180800000000000000
+      internalID: -9135230178752684079
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: marcador_34
+      rect:
+        serializedVersion: 2
+        x: 654
+        y: 77
+        width: 36
+        height: 40
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ef7e180c503365e70800000000000000
+      internalID: 9103519796573628414
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: marcador_35
+      rect:
+        serializedVersion: 2
+        x: 459
+        y: 77
+        width: 42
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4c8774a048e6ebcd0800000000000000
+      internalID: -2540471626403186492
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: marcador_36
+      rect:
+        serializedVersion: 2
+        x: 13
+        y: 13
+        width: 37
+        height: 40
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b485933dbadf21760800000000000000
+      internalID: 7427277649912354891
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: marcador_37
+      rect:
+        serializedVersion: 2
+        x: 75
+        y: 13
+        width: 42
+        height: 40
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d10efc391256ee210800000000000000
+      internalID: 1364138932028039197
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: marcador_38
+      rect:
+        serializedVersion: 2
+        x: 141
+        y: 13
+        width: 37
+        height: 40
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 15f570dff095be580800000000000000
+      internalID: -8796839521933631663
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: marcador_39
+      rect:
+        serializedVersion: 2
+        x: 205
+        y: 13
+        width: 37
+        height: 40
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 137f81c18b6a8a150800000000000000
+      internalID: 5884136222835144497
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: marcador_40
+      rect:
+        serializedVersion: 2
+        x: 269
+        y: 13
+        width: 37
+        height: 40
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f386048db91fc3450800000000000000
+      internalID: 6069992049438910527
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: marcador_41
+      rect:
+        serializedVersion: 2
+        x: 331
+        y: 13
+        width: 42
+        height: 40
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b566e5b0935e7d030800000000000000
+      internalID: 3519533666979964507
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: marcador_42
+      rect:
+        serializedVersion: 2
+        x: 397
+        y: 13
+        width: 37
+        height: 40
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dadb1a9690380ee80800000000000000
+      internalID: -8151371249090445907
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: marcador_43
+      rect:
+        serializedVersion: 2
+        x: 459
+        y: 13
+        width: 42
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b26ca4f748e4519b0800000000000000
+      internalID: -5110091871203703253
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: marcador_44
+      rect:
+        serializedVersion: 2
+        x: 525
+        y: 13
+        width: 37
+        height: 40
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 323736f160f14a900800000000000000
+      internalID: 694714353678775075
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: marcador_45
+      rect:
+        serializedVersion: 2
+        x: 589
+        y: 13
+        width: 37
+        height: 40
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3df04452d1a2c8e80800000000000000
+      internalID: -8175112918916657197
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: marcador_46
+      rect:
+        serializedVersion: 2
+        x: 653
+        y: 13
+        width: 37
+        height: 40
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a340abe70031865e0800000000000000
+      internalID: -1916260748599098310
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 5e97eb03825dee720800000000000000
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      marcador_0: -6655666263219211853
+      marcador_1: -7613591730265488986
+      marcador_10: 7394018165120720703
+      marcador_11: 5155193889775754528
+      marcador_12: 1262694074682972687
+      marcador_13: 7793433817509755201
+      marcador_14: 6879253198450834044
+      marcador_15: -7774928084623179058
+      marcador_16: -462844039937734634
+      marcador_17: 2041470949303746820
+      marcador_18: -7742768081599927524
+      marcador_19: 5097372088496163743
+      marcador_2: 120906771781612762
+      marcador_20: 2917506496216040787
+      marcador_21: -639309641024263960
+      marcador_22: -6801151181544630290
+      marcador_23: 7695255240189268424
+      marcador_24: -5441928356191114328
+      marcador_25: 8929352633623181857
+      marcador_26: 5054217527673509359
+      marcador_27: -5320592856517538019
+      marcador_28: 477168150216832970
+      marcador_29: 7785150017082578035
+      marcador_3: 7566450524016388507
+      marcador_30: -3264622767989559741
+      marcador_31: -182600656617257950
+      marcador_32: 4067355221518904189
+      marcador_33: -9135230178752684079
+      marcador_34: 9103519796573628414
+      marcador_35: -2540471626403186492
+      marcador_36: 7427277649912354891
+      marcador_37: 1364138932028039197
+      marcador_38: -8796839521933631663
+      marcador_39: 5884136222835144497
+      marcador_4: 3135868513042638580
+      marcador_40: 6069992049438910527
+      marcador_41: 3519533666979964507
+      marcador_42: -8151371249090445907
+      marcador_43: -5110091871203703253
+      marcador_44: 694714353678775075
+      marcador_45: -8175112918916657197
+      marcador_46: -1916260748599098310
+      marcador_5: -7006135347145381467
+      marcador_6: -7688217762503395141
+      marcador_7: -3380972534807809685
+      marcador_8: 4547676456677478351
+      marcador_9: -8580256148294080402
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

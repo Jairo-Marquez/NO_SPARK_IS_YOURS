@@ -1,6 +1,0 @@
-{
-  "name": "NoSpark.H20Gameplay.PlayModeTests",
-  "references": ["NoSpark.H20Gameplay", "NoSpark.Core", "NoSpark.Operation", "NoSpark.World", "NoSpark.H17Gameplay", "NoSpark.H18Gameplay", "NoSpark.H19Gameplay", "NoSpark.H19Presentation", "NoSpark.H19Audio", "NoSpark.H18Audio", "NoSpark.ViveroBeta"],
-  "optionalUnityReferences": ["TestAssemblies"],
-  "autoReferenced": false
-}

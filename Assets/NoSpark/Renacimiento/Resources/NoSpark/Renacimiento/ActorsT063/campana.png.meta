@@ -1,0 +1,1261 @@
+fileFormatVersion: 2
+guid: 3eae7004c957c7b4e9d90e68aa89559e
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 115127168466244408
+    second: campana_0
+  - first:
+      213: -7187913293188860258
+    second: campana_1
+  - first:
+      213: 7520414161178399141
+    second: campana_2
+  - first:
+      213: -1593778421914259998
+    second: campana_3
+  - first:
+      213: 435381394524355960
+    second: campana_4
+  - first:
+      213: 7704344791978042665
+    second: campana_5
+  - first:
+      213: 8744799895865638190
+    second: campana_6
+  - first:
+      213: -2935822527874185447
+    second: campana_7
+  - first:
+      213: 8964619082014711837
+    second: campana_8
+  - first:
+      213: -9148461789503735317
+    second: campana_9
+  - first:
+      213: 6763899677026760428
+    second: campana_10
+  - first:
+      213: 9127781901941553939
+    second: campana_11
+  - first:
+      213: 5318851921883904584
+    second: campana_12
+  - first:
+      213: -4316142058732482637
+    second: campana_13
+  - first:
+      213: -3520170035892738100
+    second: campana_14
+  - first:
+      213: -5941067347952817883
+    second: campana_15
+  - first:
+      213: 8371439102084876491
+    second: campana_16
+  - first:
+      213: -4622952528282646354
+    second: campana_17
+  - first:
+      213: -5100427673439744409
+    second: campana_18
+  - first:
+      213: 873177121798921636
+    second: campana_19
+  - first:
+      213: 4913442554647392012
+    second: campana_20
+  - first:
+      213: -4679453414052882624
+    second: campana_21
+  - first:
+      213: -8561981271885067555
+    second: campana_22
+  - first:
+      213: 3021488970473519007
+    second: campana_23
+  - first:
+      213: -7282834478195651421
+    second: campana_24
+  - first:
+      213: -1251243174469120674
+    second: campana_25
+  - first:
+      213: 2286898397858553616
+    second: campana_26
+  - first:
+      213: -3284838115564749729
+    second: campana_27
+  - first:
+      213: 7192946833113415827
+    second: campana_28
+  - first:
+      213: -5787814083558596530
+    second: campana_29
+  - first:
+      213: -8292376343963923971
+    second: campana_30
+  - first:
+      213: 8393086367025303662
+    second: campana_31
+  - first:
+      213: -9012746986958196733
+    second: campana_32
+  - first:
+      213: 6527630707211013093
+    second: campana_33
+  - first:
+      213: -969558843098994454
+    second: campana_34
+  - first:
+      213: 2586867768013307087
+    second: campana_35
+  - first:
+      213: -9041808081260048490
+    second: campana_36
+  - first:
+      213: -4618296949980439082
+    second: campana_37
+  - first:
+      213: 3891734124322534043
+    second: campana_38
+  - first:
+      213: -2422559323930844879
+    second: campana_39
+  - first:
+      213: 6768871522227993161
+    second: campana_40
+  - first:
+      213: 4937755257426574222
+    second: campana_41
+  - first:
+      213: -8399946227369208426
+    second: campana_42
+  - first:
+      213: 916115537538252204
+    second: campana_43
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 1
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 32
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: campana_0
+      rect:
+        serializedVersion: 2
+        x: 14
+        y: 308
+        width: 68
+        height: 62
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8335d6cbc83099100800000000000000
+      internalID: 115127168466244408
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: campana_1
+      rect:
+        serializedVersion: 2
+        x: 110
+        y: 308
+        width: 68
+        height: 62
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e967b2b61f66f3c90800000000000000
+      internalID: -7187913293188860258
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: campana_2
+      rect:
+        serializedVersion: 2
+        x: 206
+        y: 308
+        width: 68
+        height: 62
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5a11bd0b5d0ed5860800000000000000
+      internalID: 7520414161178399141
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: campana_3
+      rect:
+        serializedVersion: 2
+        x: 302
+        y: 308
+        width: 68
+        height: 62
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2ed2e1f28f2c1e9e0800000000000000
+      internalID: -1593778421914259998
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: campana_4
+      rect:
+        serializedVersion: 2
+        x: 397
+        y: 308
+        width: 71
+        height: 62
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 87d30725219ca0600800000000000000
+      internalID: 435381394524355960
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: campana_5
+      rect:
+        serializedVersion: 2
+        x: 494
+        y: 308
+        width: 68
+        height: 62
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9256bf8d4c45bea60800000000000000
+      internalID: 7704344791978042665
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: campana_6
+      rect:
+        serializedVersion: 2
+        x: 590
+        y: 308
+        width: 68
+        height: 62
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e2db1f06c25cb5970800000000000000
+      internalID: 8744799895865638190
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: campana_7
+      rect:
+        serializedVersion: 2
+        x: 689
+        y: 308
+        width: 62
+        height: 23
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 917487e27fcd147d0800000000000000
+      internalID: -2935822527874185447
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: campana_8
+      rect:
+        serializedVersion: 2
+        x: 782
+        y: 308
+        width: 68
+        height: 62
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d10ec2afe89b86c70800000000000000
+      internalID: 8964619082014711837
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: campana_9
+      rect:
+        serializedVersion: 2
+        x: 878
+        y: 308
+        width: 68
+        height: 62
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: be9356b19722a0180800000000000000
+      internalID: -9148461789503735317
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: campana_10
+      rect:
+        serializedVersion: 2
+        x: 974
+        y: 308
+        width: 68
+        height: 62
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ce63f896be23edd50800000000000000
+      internalID: 6763899677026760428
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: campana_11
+      rect:
+        serializedVersion: 2
+        x: 14
+        y: 212
+        width: 68
+        height: 62
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 31b377c57456cae70800000000000000
+      internalID: 9127781901941553939
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: campana_12
+      rect:
+        serializedVersion: 2
+        x: 110
+        y: 212
+        width: 68
+        height: 62
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 84a3bc874ab50d940800000000000000
+      internalID: 5318851921883904584
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: campana_13
+      rect:
+        serializedVersion: 2
+        x: 206
+        y: 212
+        width: 68
+        height: 62
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3bf802d5aabf914c0800000000000000
+      internalID: -4316142058732482637
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: campana_14
+      rect:
+        serializedVersion: 2
+        x: 302
+        y: 212
+        width: 68
+        height: 62
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cc7a3a5c008d52fc0800000000000000
+      internalID: -3520170035892738100
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: campana_15
+      rect:
+        serializedVersion: 2
+        x: 397
+        y: 212
+        width: 71
+        height: 62
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 529a99269b61d8da0800000000000000
+      internalID: -5941067347952817883
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: campana_16
+      rect:
+        serializedVersion: 2
+        x: 494
+        y: 212
+        width: 68
+        height: 62
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bc8859272835d2470800000000000000
+      internalID: 8371439102084876491
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: campana_17
+      rect:
+        serializedVersion: 2
+        x: 590
+        y: 212
+        width: 68
+        height: 62
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ea808324b29f7dfb0800000000000000
+      internalID: -4622952528282646354
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: campana_18
+      rect:
+        serializedVersion: 2
+        x: 689
+        y: 212
+        width: 62
+        height: 23
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 76e4d02ed04a739b0800000000000000
+      internalID: -5100427673439744409
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: campana_19
+      rect:
+        serializedVersion: 2
+        x: 782
+        y: 212
+        width: 68
+        height: 62
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4ad92da47f52e1c00800000000000000
+      internalID: 873177121798921636
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: campana_20
+      rect:
+        serializedVersion: 2
+        x: 878
+        y: 212
+        width: 68
+        height: 62
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c0fab0e88fd003440800000000000000
+      internalID: 4913442554647392012
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: campana_21
+      rect:
+        serializedVersion: 2
+        x: 974
+        y: 212
+        width: 68
+        height: 62
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0479368a9ed3f0fb0800000000000000
+      internalID: -4679453414052882624
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: campana_22
+      rect:
+        serializedVersion: 2
+        x: 14
+        y: 116
+        width: 68
+        height: 62
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dda4eb3856bbd2980800000000000000
+      internalID: -8561981271885067555
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: campana_23
+      rect:
+        serializedVersion: 2
+        x: 110
+        y: 116
+        width: 68
+        height: 62
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f97b5d9c53c7ee920800000000000000
+      internalID: 3021488970473519007
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: campana_24
+      rect:
+        serializedVersion: 2
+        x: 206
+        y: 116
+        width: 68
+        height: 62
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3ac4e21d0ac2eea90800000000000000
+      internalID: -7282834478195651421
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: campana_25
+      rect:
+        serializedVersion: 2
+        x: 302
+        y: 116
+        width: 68
+        height: 62
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e5dc22256f0b2aee0800000000000000
+      internalID: -1251243174469120674
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: campana_26
+      rect:
+        serializedVersion: 2
+        x: 397
+        y: 116
+        width: 71
+        height: 62
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 01fd4c1f9f1bcbf10800000000000000
+      internalID: 2286898397858553616
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: campana_27
+      rect:
+        serializedVersion: 2
+        x: 494
+        y: 116
+        width: 68
+        height: 62
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f5c79114329e962d0800000000000000
+      internalID: -3284838115564749729
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: campana_28
+      rect:
+        serializedVersion: 2
+        x: 590
+        y: 116
+        width: 68
+        height: 62
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3900ffbe80b72d360800000000000000
+      internalID: 7192946833113415827
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: campana_29
+      rect:
+        serializedVersion: 2
+        x: 689
+        y: 116
+        width: 62
+        height: 23
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e40ac7391cd8dafa0800000000000000
+      internalID: -5787814083558596530
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: campana_30
+      rect:
+        serializedVersion: 2
+        x: 782
+        y: 116
+        width: 68
+        height: 62
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: df98d2a66af8bec80800000000000000
+      internalID: -8292376343963923971
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: campana_31
+      rect:
+        serializedVersion: 2
+        x: 878
+        y: 116
+        width: 68
+        height: 62
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e6097b3159b3a7470800000000000000
+      internalID: 8393086367025303662
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: campana_32
+      rect:
+        serializedVersion: 2
+        x: 974
+        y: 116
+        width: 68
+        height: 62
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 30072efed5a4ce280800000000000000
+      internalID: -9012746986958196733
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: campana_33
+      rect:
+        serializedVersion: 2
+        x: 14
+        y: 20
+        width: 68
+        height: 62
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5eb8e381b8dc69a50800000000000000
+      internalID: 6527630707211013093
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: campana_34
+      rect:
+        serializedVersion: 2
+        x: 110
+        y: 20
+        width: 68
+        height: 62
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ae8ee308e5f6b82f0800000000000000
+      internalID: -969558843098994454
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: campana_35
+      rect:
+        serializedVersion: 2
+        x: 206
+        y: 20
+        width: 68
+        height: 62
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fcc3759778666e320800000000000000
+      internalID: 2586867768013307087
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: campana_36
+      rect:
+        serializedVersion: 2
+        x: 302
+        y: 20
+        width: 68
+        height: 62
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 69f0d35a47b058280800000000000000
+      internalID: -9041808081260048490
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: campana_37
+      rect:
+        serializedVersion: 2
+        x: 397
+        y: 20
+        width: 71
+        height: 62
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6dd552d846388efb0800000000000000
+      internalID: -4618296949980439082
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: campana_38
+      rect:
+        serializedVersion: 2
+        x: 494
+        y: 20
+        width: 68
+        height: 62
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b92b2881197320630800000000000000
+      internalID: 3891734124322534043
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: campana_39
+      rect:
+        serializedVersion: 2
+        x: 590
+        y: 20
+        width: 68
+        height: 62
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 131aac15127516ed0800000000000000
+      internalID: -2422559323930844879
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: campana_40
+      rect:
+        serializedVersion: 2
+        x: 689
+        y: 20
+        width: 62
+        height: 23
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 94a38a459ccdfed50800000000000000
+      internalID: 6768871522227993161
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: campana_41
+      rect:
+        serializedVersion: 2
+        x: 782
+        y: 20
+        width: 68
+        height: 62
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e8b7abace3e668440800000000000000
+      internalID: 4937755257426574222
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: campana_42
+      rect:
+        serializedVersion: 2
+        x: 878
+        y: 20
+        width: 68
+        height: 62
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 695964939656d6b80800000000000000
+      internalID: -8399946227369208426
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: campana_43
+      rect:
+        serializedVersion: 2
+        x: 974
+        y: 20
+        width: 68
+        height: 62
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cadfe244a32b6bc00800000000000000
+      internalID: 916115537538252204
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 5e97eb03825dee720800000000000000
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      campana_0: 115127168466244408
+      campana_1: -7187913293188860258
+      campana_10: 6763899677026760428
+      campana_11: 9127781901941553939
+      campana_12: 5318851921883904584
+      campana_13: -4316142058732482637
+      campana_14: -3520170035892738100
+      campana_15: -5941067347952817883
+      campana_16: 8371439102084876491
+      campana_17: -4622952528282646354
+      campana_18: -5100427673439744409
+      campana_19: 873177121798921636
+      campana_2: 7520414161178399141
+      campana_20: 4913442554647392012
+      campana_21: -4679453414052882624
+      campana_22: -8561981271885067555
+      campana_23: 3021488970473519007
+      campana_24: -7282834478195651421
+      campana_25: -1251243174469120674
+      campana_26: 2286898397858553616
+      campana_27: -3284838115564749729
+      campana_28: 7192946833113415827
+      campana_29: -5787814083558596530
+      campana_3: -1593778421914259998
+      campana_30: -8292376343963923971
+      campana_31: 8393086367025303662
+      campana_32: -9012746986958196733
+      campana_33: 6527630707211013093
+      campana_34: -969558843098994454
+      campana_35: 2586867768013307087
+      campana_36: -9041808081260048490
+      campana_37: -4618296949980439082
+      campana_38: 3891734124322534043
+      campana_39: -2422559323930844879
+      campana_4: 435381394524355960
+      campana_40: 6768871522227993161
+      campana_41: 4937755257426574222
+      campana_42: -8399946227369208426
+      campana_43: 916115537538252204
+      campana_5: 7704344791978042665
+      campana_6: 8744799895865638190
+      campana_7: -2935822527874185447
+      campana_8: 8964619082014711837
+      campana_9: -9148461789503735317
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

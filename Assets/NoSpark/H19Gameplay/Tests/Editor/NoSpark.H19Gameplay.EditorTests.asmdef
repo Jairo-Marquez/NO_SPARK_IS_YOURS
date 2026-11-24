@@ -1,7 +1,0 @@
-{
-  "name": "NoSpark.H19Gameplay.EditorTests",
-  "references": ["NoSpark.H19Gameplay", "NoSpark.Core", "NoSpark.Operation", "NoSpark.H17Gameplay", "NoSpark.H18Gameplay", "NoSpark.ViveroBeta"],
-  "includePlatforms": ["Editor"],
-  "optionalUnityReferences": ["TestAssemblies"],
-  "autoReferenced": false
-}

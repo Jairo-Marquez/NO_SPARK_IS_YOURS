@@ -1,0 +1,11 @@
+# Contrato de intercambio de sprites
+
+Fuente editable nativa (.aseprite o .pxo si disponibles; .ai para vector) → PNG RGBA y atlas + JSON. Si no hay editor de cuadros, un JSON procedural propio sirve para probar intercambio, no autoría artística nativa. No convertir una ilustración en animación aprobada por empaquetarla.
+
+Declarar schema/version, asset_id, frame_id estable, dimensiones originales, rectángulo atlas, origen de coordenadas, recorte/desplazamiento, pivot normalizado, PPU, duración_ms, tags/rango/dirección, paleta RGBA y hash de fuente/exportación. Mantener retícula y nombres si existen consumidores; no reordenar IDs para mejorar packing. Preferir ensayo sin trim/rotación; si se usan, comprobar reconstrucción y offsets.
+
+Verificar CRC/decodificación PNG, RGBA/alfa, dimensiones y límites, rectángulos sin solape, transparencia de márgenes, rangos de tags y duración positiva. Comparar cada cuadro extraído con el exportado y probar un caso defectuoso. Registrar padding, filtrado y espacio de color; no decidir PPU/pivote solo por la imagen. El ejercicio F02 usa origen superior izquierdo; Unity Rect de R04 usa inferior izquierdo: yUnity = altoAtlas - y - altoCuadro. El ensayo no valida reimportación Unity.
+
+Importador Aseprite 5.0.3 instalado no significa editor Aseprite disponible. La exportación PNG permite una ruta neutral desde Pixelorama; no asumir que .pxo se importa directamente. Antes de integrar: registrar .meta/GUID y referencias/subassets existentes; conservar ruta y metadatos, inspeccionar importer y slicing mediante Editor autorizado, reimportar solo objetivo y comparar IDs/referencias. Detener ante deriva. No editar .meta manualmente ni borrar/recrear el recurso como atajo.
+
+Aseprite ofrece batch + sheet + data + list-tags; Pixelorama documenta --export, --spritesheet y --json tras el separador --, sin ejecución local acreditada. Consultar documentación de versión antes de construir invocación. El manual instalado del importador 5.0.3 declara Slices no soportadas y tags solo Forward; no prometer traslado de pivotes desde slices ni ping-pong automático. Sus valores por defecto (100 PPU, Animated Sprite, pivote Bottom) difieren del atlas R04; no adoptarlos sin revisar el consumidor. [Flujo comparado](D:/Unity/OperacionForja/F02/FLUJO_ARTE_2D.md).

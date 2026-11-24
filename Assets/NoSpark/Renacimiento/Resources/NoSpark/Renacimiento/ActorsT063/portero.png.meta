@@ -1,0 +1,1261 @@
+fileFormatVersion: 2
+guid: c735a9c69ff549142bc9088b220363e0
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -6924258831758300487
+    second: portero_0
+  - first:
+      213: -550545870705103218
+    second: portero_1
+  - first:
+      213: 4175680541154533015
+    second: portero_2
+  - first:
+      213: -7015509728901434846
+    second: portero_3
+  - first:
+      213: 1943983222210163914
+    second: portero_4
+  - first:
+      213: 3251977914607480662
+    second: portero_5
+  - first:
+      213: -3194725958751741475
+    second: portero_6
+  - first:
+      213: 4413068495559643206
+    second: portero_7
+  - first:
+      213: 2672604248450628103
+    second: portero_8
+  - first:
+      213: -8387962245365163856
+    second: portero_9
+  - first:
+      213: -2754126973410182065
+    second: portero_10
+  - first:
+      213: 2213015410068342673
+    second: portero_11
+  - first:
+      213: -6455009788967618944
+    second: portero_12
+  - first:
+      213: -7950457531638973734
+    second: portero_13
+  - first:
+      213: 7103945772224360058
+    second: portero_14
+  - first:
+      213: -5461384066584336371
+    second: portero_15
+  - first:
+      213: -2547313608992127776
+    second: portero_16
+  - first:
+      213: 67419066444016081
+    second: portero_17
+  - first:
+      213: 7885189210469520722
+    second: portero_18
+  - first:
+      213: -808027911891542796
+    second: portero_19
+  - first:
+      213: 2572293608677325535
+    second: portero_20
+  - first:
+      213: -6118201878196084698
+    second: portero_21
+  - first:
+      213: -5790058248462185624
+    second: portero_22
+  - first:
+      213: 5365696312201507921
+    second: portero_23
+  - first:
+      213: -6108838330780292129
+    second: portero_24
+  - first:
+      213: -5115958699528284648
+    second: portero_25
+  - first:
+      213: -3313450249927233514
+    second: portero_26
+  - first:
+      213: 768278794541149933
+    second: portero_27
+  - first:
+      213: 805618429829818592
+    second: portero_28
+  - first:
+      213: 5427876288293518038
+    second: portero_29
+  - first:
+      213: 8224394902038327111
+    second: portero_30
+  - first:
+      213: 1298845494776182172
+    second: portero_31
+  - first:
+      213: 630723636964577735
+    second: portero_32
+  - first:
+      213: -8020743288716152707
+    second: portero_33
+  - first:
+      213: 115424140845664416
+    second: portero_34
+  - first:
+      213: 6351733659450608592
+    second: portero_35
+  - first:
+      213: -6973413580038897344
+    second: portero_36
+  - first:
+      213: -7137368846416843036
+    second: portero_37
+  - first:
+      213: 5263140154005273157
+    second: portero_38
+  - first:
+      213: 3281803666496969735
+    second: portero_39
+  - first:
+      213: 3379407776942861808
+    second: portero_40
+  - first:
+      213: 2261734476685593278
+    second: portero_41
+  - first:
+      213: 4222638512667842536
+    second: portero_42
+  - first:
+      213: 4161128388999263644
+    second: portero_43
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 1
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 32
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: portero_0
+      rect:
+        serializedVersion: 2
+        x: 9
+        y: 205
+        width: 46
+        height: 35
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9ba6f20674718ef90800000000000000
+      internalID: -6924258831758300487
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: portero_1
+      rect:
+        serializedVersion: 2
+        x: 73
+        y: 205
+        width: 46
+        height: 35
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e8e601092711c58f0800000000000000
+      internalID: -550545870705103218
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: portero_2
+      rect:
+        serializedVersion: 2
+        x: 137
+        y: 205
+        width: 46
+        height: 35
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 79ed607145ff2f930800000000000000
+      internalID: 4175680541154533015
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: portero_3
+      rect:
+        serializedVersion: 2
+        x: 201
+        y: 205
+        width: 46
+        height: 35
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 22278824217e3ae90800000000000000
+      internalID: -7015509728901434846
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: portero_4
+      rect:
+        serializedVersion: 2
+        x: 263
+        y: 205
+        width: 50
+        height: 34
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ac4f721e07a6afa10800000000000000
+      internalID: 1943983222210163914
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: portero_5
+      rect:
+        serializedVersion: 2
+        x: 329
+        y: 205
+        width: 46
+        height: 37
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 65f28910fa8512d20800000000000000
+      internalID: 3251977914607480662
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: portero_6
+      rect:
+        serializedVersion: 2
+        x: 393
+        y: 205
+        width: 46
+        height: 38
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dd912e9baad0aa3d0800000000000000
+      internalID: -3194725958751741475
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: portero_7
+      rect:
+        serializedVersion: 2
+        x: 459
+        y: 205
+        width: 42
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 640dc4f4a6e5e3d30800000000000000
+      internalID: 4413068495559643206
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: portero_8
+      rect:
+        serializedVersion: 2
+        x: 521
+        y: 205
+        width: 46
+        height: 35
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 70a7916676ff61520800000000000000
+      internalID: 2672604248450628103
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: portero_9
+      rect:
+        serializedVersion: 2
+        x: 585
+        y: 205
+        width: 46
+        height: 35
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0b81f9777c8f79b80800000000000000
+      internalID: -8387962245365163856
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: portero_10
+      rect:
+        serializedVersion: 2
+        x: 649
+        y: 205
+        width: 46
+        height: 35
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f4c70931c1067c9d0800000000000000
+      internalID: -2754126973410182065
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: portero_11
+      rect:
+        serializedVersion: 2
+        x: 9
+        y: 141
+        width: 46
+        height: 35
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 197c6975ac536be10800000000000000
+      internalID: 2213015410068342673
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: portero_12
+      rect:
+        serializedVersion: 2
+        x: 73
+        y: 141
+        width: 46
+        height: 35
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0867aea0cc23b66a0800000000000000
+      internalID: -6455009788967618944
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: portero_13
+      rect:
+        serializedVersion: 2
+        x: 137
+        y: 141
+        width: 46
+        height: 35
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ada74d09ffc4aa190800000000000000
+      internalID: -7950457531638973734
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: portero_14
+      rect:
+        serializedVersion: 2
+        x: 201
+        y: 141
+        width: 46
+        height: 35
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a7e2211aa09469260800000000000000
+      internalID: 7103945772224360058
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: portero_15
+      rect:
+        serializedVersion: 2
+        x: 263
+        y: 141
+        width: 50
+        height: 34
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d08234980244534b0800000000000000
+      internalID: -5461384066584336371
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: portero_16
+      rect:
+        serializedVersion: 2
+        x: 329
+        y: 141
+        width: 46
+        height: 37
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0e48184d4cf16acd0800000000000000
+      internalID: -2547313608992127776
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: portero_17
+      rect:
+        serializedVersion: 2
+        x: 393
+        y: 141
+        width: 46
+        height: 38
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1d9eb72a8458fe000800000000000000
+      internalID: 67419066444016081
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: portero_18
+      rect:
+        serializedVersion: 2
+        x: 459
+        y: 141
+        width: 42
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 25557c43fc1dd6d60800000000000000
+      internalID: 7885189210469520722
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: portero_19
+      rect:
+        serializedVersion: 2
+        x: 521
+        y: 141
+        width: 46
+        height: 35
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4fc9a1f25ee49c4f0800000000000000
+      internalID: -808027911891542796
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: portero_20
+      rect:
+        serializedVersion: 2
+        x: 585
+        y: 141
+        width: 46
+        height: 35
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fda3833986f92b320800000000000000
+      internalID: 2572293608677325535
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: portero_21
+      rect:
+        serializedVersion: 2
+        x: 649
+        y: 141
+        width: 46
+        height: 35
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 620aef1bec7c71ba0800000000000000
+      internalID: -6118201878196084698
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: portero_22
+      rect:
+        serializedVersion: 2
+        x: 9
+        y: 77
+        width: 46
+        height: 35
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 86b479733b495afa0800000000000000
+      internalID: -5790058248462185624
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: portero_23
+      rect:
+        serializedVersion: 2
+        x: 73
+        y: 77
+        width: 46
+        height: 35
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 154f4650e58c67a40800000000000000
+      internalID: 5365696312201507921
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: portero_24
+      rect:
+        serializedVersion: 2
+        x: 137
+        y: 77
+        width: 46
+        height: 35
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fdbec8777eb093ba0800000000000000
+      internalID: -6108838330780292129
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: portero_25
+      rect:
+        serializedVersion: 2
+        x: 201
+        y: 77
+        width: 46
+        height: 35
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8161c051ba67009b0800000000000000
+      internalID: -5115958699528284648
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: portero_26
+      rect:
+        serializedVersion: 2
+        x: 263
+        y: 77
+        width: 50
+        height: 34
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 61078289d824402d0800000000000000
+      internalID: -3313450249927233514
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: portero_27
+      rect:
+        serializedVersion: 2
+        x: 329
+        y: 77
+        width: 46
+        height: 37
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dee271d3e7979aa00800000000000000
+      internalID: 768278794541149933
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: portero_28
+      rect:
+        serializedVersion: 2
+        x: 393
+        y: 77
+        width: 46
+        height: 38
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0e8a38e81b12e2b00800000000000000
+      internalID: 805618429829818592
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: portero_29
+      rect:
+        serializedVersion: 2
+        x: 459
+        y: 77
+        width: 42
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6da3080e9b0b35b40800000000000000
+      internalID: 5427876288293518038
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: portero_30
+      rect:
+        serializedVersion: 2
+        x: 521
+        y: 77
+        width: 46
+        height: 35
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 74f2784b69be22270800000000000000
+      internalID: 8224394902038327111
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: portero_31
+      rect:
+        serializedVersion: 2
+        x: 585
+        y: 77
+        width: 46
+        height: 35
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c95304e881d660210800000000000000
+      internalID: 1298845494776182172
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: portero_32
+      rect:
+        serializedVersion: 2
+        x: 649
+        y: 77
+        width: 46
+        height: 35
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7c157bc5ec7c0c800800000000000000
+      internalID: 630723636964577735
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: portero_33
+      rect:
+        serializedVersion: 2
+        x: 9
+        y: 13
+        width: 46
+        height: 35
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d70b971897890b090800000000000000
+      internalID: -8020743288716152707
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: portero_34
+      rect:
+        serializedVersion: 2
+        x: 73
+        y: 13
+        width: 46
+        height: 35
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0a84c9105a11a9100800000000000000
+      internalID: 115424140845664416
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: portero_35
+      rect:
+        serializedVersion: 2
+        x: 137
+        y: 13
+        width: 46
+        height: 35
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0db027f3c14e52850800000000000000
+      internalID: 6351733659450608592
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: portero_36
+      rect:
+        serializedVersion: 2
+        x: 201
+        y: 13
+        width: 46
+        height: 35
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 04185e1bb45793f90800000000000000
+      internalID: -6973413580038897344
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: portero_37
+      rect:
+        serializedVersion: 2
+        x: 263
+        y: 13
+        width: 50
+        height: 34
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4ee626e79d8f2fc90800000000000000
+      internalID: -7137368846416843036
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: portero_38
+      rect:
+        serializedVersion: 2
+        x: 329
+        y: 13
+        width: 46
+        height: 37
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 54a3492b51e6a0940800000000000000
+      internalID: 5263140154005273157
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: portero_39
+      rect:
+        serializedVersion: 2
+        x: 393
+        y: 13
+        width: 46
+        height: 38
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 70c50240c0f4b8d20800000000000000
+      internalID: 3281803666496969735
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: portero_40
+      rect:
+        serializedVersion: 2
+        x: 459
+        y: 13
+        width: 42
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0fd2fdfd77116ee20800000000000000
+      internalID: 3379407776942861808
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: portero_41
+      rect:
+        serializedVersion: 2
+        x: 521
+        y: 13
+        width: 46
+        height: 35
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: eba491bf58b436f10800000000000000
+      internalID: 2261734476685593278
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: portero_42
+      rect:
+        serializedVersion: 2
+        x: 585
+        y: 13
+        width: 46
+        height: 35
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8e75372da53d99a30800000000000000
+      internalID: 4222638512667842536
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: portero_43
+      rect:
+        serializedVersion: 2
+        x: 649
+        y: 13
+        width: 46
+        height: 35
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c953813293c4fb930800000000000000
+      internalID: 4161128388999263644
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 5e97eb03825dee720800000000000000
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      portero_0: -6924258831758300487
+      portero_1: -550545870705103218
+      portero_10: -2754126973410182065
+      portero_11: 2213015410068342673
+      portero_12: -6455009788967618944
+      portero_13: -7950457531638973734
+      portero_14: 7103945772224360058
+      portero_15: -5461384066584336371
+      portero_16: -2547313608992127776
+      portero_17: 67419066444016081
+      portero_18: 7885189210469520722
+      portero_19: -808027911891542796
+      portero_2: 4175680541154533015
+      portero_20: 2572293608677325535
+      portero_21: -6118201878196084698
+      portero_22: -5790058248462185624
+      portero_23: 5365696312201507921
+      portero_24: -6108838330780292129
+      portero_25: -5115958699528284648
+      portero_26: -3313450249927233514
+      portero_27: 768278794541149933
+      portero_28: 805618429829818592
+      portero_29: 5427876288293518038
+      portero_3: -7015509728901434846
+      portero_30: 8224394902038327111
+      portero_31: 1298845494776182172
+      portero_32: 630723636964577735
+      portero_33: -8020743288716152707
+      portero_34: 115424140845664416
+      portero_35: 6351733659450608592
+      portero_36: -6973413580038897344
+      portero_37: -7137368846416843036
+      portero_38: 5263140154005273157
+      portero_39: 3281803666496969735
+      portero_4: 1943983222210163914
+      portero_40: 3379407776942861808
+      portero_41: 2261734476685593278
+      portero_42: 4222638512667842536
+      portero_43: 4161128388999263644
+      portero_5: 3251977914607480662
+      portero_6: -3194725958751741475
+      portero_7: 4413068495559643206
+      portero_8: 2672604248450628103
+      portero_9: -8387962245365163856
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

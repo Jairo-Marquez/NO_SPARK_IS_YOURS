@@ -1,0 +1,1261 @@
+fileFormatVersion: 2
+guid: ff193b83b0d79454889dd72da5e829ab
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 5506209438208848671
+    second: cerrador_0
+  - first:
+      213: 1851009313291203523
+    second: cerrador_1
+  - first:
+      213: 6194993090748163464
+    second: cerrador_2
+  - first:
+      213: -7005482814003058436
+    second: cerrador_3
+  - first:
+      213: -6220734466768735080
+    second: cerrador_4
+  - first:
+      213: -4804453204140607184
+    second: cerrador_5
+  - first:
+      213: -5885749863225682971
+    second: cerrador_6
+  - first:
+      213: -7176508901090770225
+    second: cerrador_7
+  - first:
+      213: 3250737815045030689
+    second: cerrador_8
+  - first:
+      213: 7752554504371563502
+    second: cerrador_9
+  - first:
+      213: 3276294561376633403
+    second: cerrador_10
+  - first:
+      213: 3326795069104741548
+    second: cerrador_11
+  - first:
+      213: 2258978958446622653
+    second: cerrador_12
+  - first:
+      213: 5318148827226288231
+    second: cerrador_13
+  - first:
+      213: 6415017234499659060
+    second: cerrador_14
+  - first:
+      213: -99099383623795632
+    second: cerrador_15
+  - first:
+      213: -5116298231311980997
+    second: cerrador_16
+  - first:
+      213: -9024022117906028729
+    second: cerrador_17
+  - first:
+      213: -6086452536962644800
+    second: cerrador_18
+  - first:
+      213: 7730677939011653656
+    second: cerrador_19
+  - first:
+      213: -9108044995038648777
+    second: cerrador_20
+  - first:
+      213: 1024203759096817764
+    second: cerrador_21
+  - first:
+      213: 1689799191046425229
+    second: cerrador_22
+  - first:
+      213: -8905528747055792817
+    second: cerrador_23
+  - first:
+      213: 3538126118078774327
+    second: cerrador_24
+  - first:
+      213: -8265397002800592918
+    second: cerrador_25
+  - first:
+      213: -1663961626612083017
+    second: cerrador_26
+  - first:
+      213: 3493501709740586140
+    second: cerrador_27
+  - first:
+      213: -2525629152314364828
+    second: cerrador_28
+  - first:
+      213: 4631705333685867286
+    second: cerrador_29
+  - first:
+      213: -8488401892981758577
+    second: cerrador_30
+  - first:
+      213: 7646600373297839091
+    second: cerrador_31
+  - first:
+      213: 8713461140852061763
+    second: cerrador_32
+  - first:
+      213: 6008505792554211918
+    second: cerrador_33
+  - first:
+      213: -1381010837033916236
+    second: cerrador_34
+  - first:
+      213: -4579927911904777015
+    second: cerrador_35
+  - first:
+      213: -5599428569221703218
+    second: cerrador_36
+  - first:
+      213: -6239316652984155285
+    second: cerrador_37
+  - first:
+      213: 2753930348680861981
+    second: cerrador_38
+  - first:
+      213: -1458245221177915932
+    second: cerrador_39
+  - first:
+      213: 4493557006023162394
+    second: cerrador_40
+  - first:
+      213: 5148245780098242444
+    second: cerrador_41
+  - first:
+      213: 4895860040285446575
+    second: cerrador_42
+  - first:
+      213: -5327115629637065849
+    second: cerrador_43
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 0
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: cerrador_0
+      rect:
+        serializedVersion: 2
+        x: 13
+        y: 201
+        width: 41
+        height: 44
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f1377579f4cf96c40800000000000000
+      internalID: 5506209438208848671
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: cerrador_1
+      rect:
+        serializedVersion: 2
+        x: 77
+        y: 199
+        width: 41
+        height: 46
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3c379a2d92b10b910800000000000000
+      internalID: 1851009313291203523
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: cerrador_2
+      rect:
+        serializedVersion: 2
+        x: 141
+        y: 201
+        width: 41
+        height: 44
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8852b00c46909f550800000000000000
+      internalID: 6194993090748163464
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: cerrador_3
+      rect:
+        serializedVersion: 2
+        x: 205
+        y: 199
+        width: 41
+        height: 46
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cf86e3f4f7687ce90800000000000000
+      internalID: -7005482814003058436
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: cerrador_4
+      rect:
+        serializedVersion: 2
+        x: 269
+        y: 201
+        width: 41
+        height: 44
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 894783a16f28ba9a0800000000000000
+      internalID: -6220734466768735080
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: cerrador_5
+      rect:
+        serializedVersion: 2
+        x: 333
+        y: 199
+        width: 41
+        height: 46
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 03936331447235db0800000000000000
+      internalID: -4804453204140607184
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: cerrador_6
+      rect:
+        serializedVersion: 2
+        x: 397
+        y: 201
+        width: 41
+        height: 44
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5e311a5fead915ea0800000000000000
+      internalID: -5885749863225682971
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: cerrador_7
+      rect:
+        serializedVersion: 2
+        x: 461
+        y: 199
+        width: 41
+        height: 46
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fc24e0f5d2be76c90800000000000000
+      internalID: -7176508901090770225
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: cerrador_8
+      rect:
+        serializedVersion: 2
+        x: 525
+        y: 201
+        width: 41
+        height: 44
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 12340b3d1d0fc1d20800000000000000
+      internalID: 3250737815045030689
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: cerrador_9
+      rect:
+        serializedVersion: 2
+        x: 589
+        y: 199
+        width: 41
+        height: 46
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: eebebe63f3b969b60800000000000000
+      internalID: 7752554504371563502
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: cerrador_10
+      rect:
+        serializedVersion: 2
+        x: 653
+        y: 201
+        width: 41
+        height: 44
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b3206668b8cb77d20800000000000000
+      internalID: 3276294561376633403
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: cerrador_11
+      rect:
+        serializedVersion: 2
+        x: 13
+        y: 137
+        width: 41
+        height: 44
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cac528e3d762b2e20800000000000000
+      internalID: 3326795069104741548
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: cerrador_12
+      rect:
+        serializedVersion: 2
+        x: 77
+        y: 135
+        width: 41
+        height: 46
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: db7fa45e461895f10800000000000000
+      internalID: 2258978958446622653
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: cerrador_13
+      rect:
+        serializedVersion: 2
+        x: 141
+        y: 137
+        width: 41
+        height: 44
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 760bb7d7e2cddc940800000000000000
+      internalID: 5318148827226288231
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: cerrador_14
+      rect:
+        serializedVersion: 2
+        x: 205
+        y: 135
+        width: 41
+        height: 46
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4356c52cf28b60950800000000000000
+      internalID: 6415017234499659060
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: cerrador_15
+      rect:
+        serializedVersion: 2
+        x: 269
+        y: 137
+        width: 41
+        height: 44
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 05cb4a9b2adef9ef0800000000000000
+      internalID: -99099383623795632
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: cerrador_16
+      rect:
+        serializedVersion: 2
+        x: 333
+        y: 135
+        width: 41
+        height: 46
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b36a0bdadd14ff8b0800000000000000
+      internalID: -5116298231311980997
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: cerrador_17
+      rect:
+        serializedVersion: 2
+        x: 397
+        y: 137
+        width: 41
+        height: 44
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 74761f0f1bb34c280800000000000000
+      internalID: -9024022117906028729
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: cerrador_18
+      rect:
+        serializedVersion: 2
+        x: 461
+        y: 135
+        width: 41
+        height: 46
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0c401104aa3988ba0800000000000000
+      internalID: -6086452536962644800
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: cerrador_19
+      rect:
+        serializedVersion: 2
+        x: 525
+        y: 137
+        width: 41
+        height: 44
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8101dbb60a2e84b60800000000000000
+      internalID: 7730677939011653656
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: cerrador_20
+      rect:
+        serializedVersion: 2
+        x: 589
+        y: 135
+        width: 41
+        height: 46
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 73662706559b99180800000000000000
+      internalID: -9108044995038648777
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: cerrador_21
+      rect:
+        serializedVersion: 2
+        x: 653
+        y: 137
+        width: 41
+        height: 44
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 468e59674e3b63e00800000000000000
+      internalID: 1024203759096817764
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: cerrador_22
+      rect:
+        serializedVersion: 2
+        x: 13
+        y: 73
+        width: 41
+        height: 44
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d8a801c496f537710800000000000000
+      internalID: 1689799191046425229
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: cerrador_23
+      rect:
+        serializedVersion: 2
+        x: 77
+        y: 71
+        width: 41
+        height: 46
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f4db5beb9c4396480800000000000000
+      internalID: -8905528747055792817
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: cerrador_24
+      rect:
+        serializedVersion: 2
+        x: 141
+        y: 73
+        width: 41
+        height: 44
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 73cfd9665f2f91130800000000000000
+      internalID: 3538126118078774327
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: cerrador_25
+      rect:
+        serializedVersion: 2
+        x: 205
+        y: 71
+        width: 41
+        height: 46
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ae70e78c7396b4d80800000000000000
+      internalID: -8265397002800592918
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: cerrador_26
+      rect:
+        serializedVersion: 2
+        x: 269
+        y: 73
+        width: 41
+        height: 44
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7b6d7e577bb68e8e0800000000000000
+      internalID: -1663961626612083017
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: cerrador_27
+      rect:
+        serializedVersion: 2
+        x: 333
+        y: 71
+        width: 41
+        height: 46
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c94be4fab496b7030800000000000000
+      internalID: 3493501709740586140
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: cerrador_28
+      rect:
+        serializedVersion: 2
+        x: 397
+        y: 73
+        width: 41
+        height: 44
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 46c6ee5daa923fcd0800000000000000
+      internalID: -2525629152314364828
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: cerrador_29
+      rect:
+        serializedVersion: 2
+        x: 461
+        y: 71
+        width: 41
+        height: 46
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 613d0ae067f174040800000000000000
+      internalID: 4631705333685867286
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: cerrador_30
+      rect:
+        serializedVersion: 2
+        x: 525
+        y: 73
+        width: 41
+        height: 44
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f85a11aa373233a80800000000000000
+      internalID: -8488401892981758577
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: cerrador_31
+      rect:
+        serializedVersion: 2
+        x: 589
+        y: 71
+        width: 41
+        height: 46
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3fb79cda68e2e1a60800000000000000
+      internalID: 7646600373297839091
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: cerrador_32
+      rect:
+        serializedVersion: 2
+        x: 653
+        y: 73
+        width: 41
+        height: 44
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 34638a0edbe6ce870800000000000000
+      internalID: 8713461140852061763
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: cerrador_33
+      rect:
+        serializedVersion: 2
+        x: 13
+        y: 9
+        width: 41
+        height: 44
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e4a12141f20826350800000000000000
+      internalID: 6008505792554211918
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: cerrador_34
+      rect:
+        serializedVersion: 2
+        x: 77
+        y: 7
+        width: 41
+        height: 46
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4b8e0abe5f9a5dce0800000000000000
+      internalID: -1381010837033916236
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: cerrador_35
+      rect:
+        serializedVersion: 2
+        x: 141
+        y: 9
+        width: 41
+        height: 44
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9cce40264d3d070c0800000000000000
+      internalID: -4579927911904777015
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: cerrador_36
+      rect:
+        serializedVersion: 2
+        x: 205
+        y: 7
+        width: 41
+        height: 46
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ec9dd522265da42b0800000000000000
+      internalID: -5599428569221703218
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: cerrador_37
+      rect:
+        serializedVersion: 2
+        x: 269
+        y: 9
+        width: 41
+        height: 44
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b6343b9bf8e7969a0800000000000000
+      internalID: -6239316652984155285
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: cerrador_38
+      rect:
+        serializedVersion: 2
+        x: 333
+        y: 7
+        width: 41
+        height: 46
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d195a49af0de73620800000000000000
+      internalID: 2753930348680861981
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: cerrador_39
+      rect:
+        serializedVersion: 2
+        x: 397
+        y: 9
+        width: 41
+        height: 44
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4e5874c82b543cbe0800000000000000
+      internalID: -1458245221177915932
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: cerrador_40
+      rect:
+        serializedVersion: 2
+        x: 461
+        y: 7
+        width: 41
+        height: 46
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a1a7af10a425c5e30800000000000000
+      internalID: 4493557006023162394
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: cerrador_41
+      rect:
+        serializedVersion: 2
+        x: 525
+        y: 9
+        width: 41
+        height: 44
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c87d82ba24e327740800000000000000
+      internalID: 5148245780098242444
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: cerrador_42
+      rect:
+        serializedVersion: 2
+        x: 589
+        y: 7
+        width: 41
+        height: 46
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fa16e3b64c691f340800000000000000
+      internalID: 4895860040285446575
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: cerrador_43
+      rect:
+        serializedVersion: 2
+        x: 653
+        y: 9
+        width: 41
+        height: 44
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7832d022f884216b0800000000000000
+      internalID: -5327115629637065849
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      cerrador_0: 5506209438208848671
+      cerrador_1: 1851009313291203523
+      cerrador_10: 3276294561376633403
+      cerrador_11: 3326795069104741548
+      cerrador_12: 2258978958446622653
+      cerrador_13: 5318148827226288231
+      cerrador_14: 6415017234499659060
+      cerrador_15: -99099383623795632
+      cerrador_16: -5116298231311980997
+      cerrador_17: -9024022117906028729
+      cerrador_18: -6086452536962644800
+      cerrador_19: 7730677939011653656
+      cerrador_2: 6194993090748163464
+      cerrador_20: -9108044995038648777
+      cerrador_21: 1024203759096817764
+      cerrador_22: 1689799191046425229
+      cerrador_23: -8905528747055792817
+      cerrador_24: 3538126118078774327
+      cerrador_25: -8265397002800592918
+      cerrador_26: -1663961626612083017
+      cerrador_27: 3493501709740586140
+      cerrador_28: -2525629152314364828
+      cerrador_29: 4631705333685867286
+      cerrador_3: -7005482814003058436
+      cerrador_30: -8488401892981758577
+      cerrador_31: 7646600373297839091
+      cerrador_32: 8713461140852061763
+      cerrador_33: 6008505792554211918
+      cerrador_34: -1381010837033916236
+      cerrador_35: -4579927911904777015
+      cerrador_36: -5599428569221703218
+      cerrador_37: -6239316652984155285
+      cerrador_38: 2753930348680861981
+      cerrador_39: -1458245221177915932
+      cerrador_4: -6220734466768735080
+      cerrador_40: 4493557006023162394
+      cerrador_41: 5148245780098242444
+      cerrador_42: 4895860040285446575
+      cerrador_43: -5327115629637065849
+      cerrador_5: -4804453204140607184
+      cerrador_6: -5885749863225682971
+      cerrador_7: -7176508901090770225
+      cerrador_8: 3250737815045030689
+      cerrador_9: 7752554504371563502
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

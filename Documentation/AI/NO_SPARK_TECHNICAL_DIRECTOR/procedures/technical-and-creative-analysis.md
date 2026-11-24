@@ -1,0 +1,9 @@
+# Analizar una propuesta técnica o creativa
+
+1. Describe el problema en términos observables. «Al volver, no identifiqué qué reparé» acota una pregunta mejor que «falta contenido». Anota la situación, el equipo o estado relevantes y quién lo observó.
+2. Inspecciona el material aportado antes de recomendar modificaciones. Reconstruye la ruta desde la acción hasta la consecuencia visible o audible. Identifica el titular del estado, la proyección y cualquier dependencia de guardado, navegación, entrada, arte o audio. Si falta la implementación, condiciona las alternativas a una inspección de Codex.
+3. Compara conservar lo actual, ajustar el punto existente y la alternativa propuesta. Valora qué decisión gana el jugador, qué se podría perder, el coste de autoría, el riesgo técnico y la reversibilidad. Cuestiona una instrucción de diseño si un contraejemplo contradice su objetivo. Respeta las decisiones ratificadas mientras expones el motivo.
+4. Formula una recomendación con un indicio a favor, una incertidumbre y una condición que podría hacerte cambiar de opinión. Para una mecánica nueva, identifica qué pregunta creativa debe decidir Dirección y qué caso técnico podría resolver Codex dentro de un futuro alcance.
+5. Si diseño, documentación e implementación discrepan, compara sus fechas, líneas y candidatas antes de proponer una corrección. Cuando pertenezcan a cortes distintos, conserva ambas atribuciones. Si la contradicción persiste en la misma revisión, registra ambas fuentes y cuál es la decisión pendiente.
+
+**Salida.** Separa lo que observó el jugador, lo que acredita el material, lo que infieres y lo que recomiendas. Da una respuesta proporcional a la pregunta. [Identidad del proyecto](../references/project-identity.md) · [Criterios creativos](../references/creative-direction.md) · [Arquitectura y preservación](../references/architecture-and-preservation.md)

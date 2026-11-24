@@ -1,0 +1,5187 @@
+fileFormatVersion: 2
+guid: ebe8029c01c629640bcb54fffd316519
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 2496734407198996119
+    second: sira_0
+  - first:
+      213: 4969022778171674095
+    second: sira_1
+  - first:
+      213: 5100567029538050827
+    second: sira_2
+  - first:
+      213: 8531957042232289552
+    second: sira_3
+  - first:
+      213: -9145795264008418080
+    second: sira_4
+  - first:
+      213: 449158021865855234
+    second: sira_5
+  - first:
+      213: -7723123214476627809
+    second: sira_6
+  - first:
+      213: -531652114225168647
+    second: sira_7
+  - first:
+      213: 4304183834218306629
+    second: sira_8
+  - first:
+      213: -7417106594947569921
+    second: sira_9
+  - first:
+      213: -280406662905622576
+    second: sira_10
+  - first:
+      213: 6899212729124748648
+    second: sira_11
+  - first:
+      213: 1930115854320475957
+    second: sira_12
+  - first:
+      213: -1135742771624148582
+    second: sira_13
+  - first:
+      213: 2590594429675342589
+    second: sira_14
+  - first:
+      213: 3065601095779739313
+    second: sira_15
+  - first:
+      213: 3780230821512237325
+    second: sira_16
+  - first:
+      213: -4636627198970435037
+    second: sira_17
+  - first:
+      213: 3844396815099579514
+    second: sira_18
+  - first:
+      213: 6625435364157864682
+    second: sira_19
+  - first:
+      213: 1113707776630883425
+    second: sira_20
+  - first:
+      213: 8727585055330236773
+    second: sira_21
+  - first:
+      213: -7581539836470900
+    second: sira_22
+  - first:
+      213: 6586368877571054718
+    second: sira_23
+  - first:
+      213: -5506623322810618819
+    second: sira_24
+  - first:
+      213: 7085001234500840988
+    second: sira_25
+  - first:
+      213: 5369525965332011986
+    second: sira_26
+  - first:
+      213: -1280389133464214764
+    second: sira_27
+  - first:
+      213: 3764297284061833651
+    second: sira_28
+  - first:
+      213: 4731869836338529950
+    second: sira_29
+  - first:
+      213: 8605136500240284337
+    second: sira_30
+  - first:
+      213: -7837294845764432283
+    second: sira_31
+  - first:
+      213: -177019390018206296
+    second: sira_32
+  - first:
+      213: -3893338489441080474
+    second: sira_33
+  - first:
+      213: -6496046657844713344
+    second: sira_34
+  - first:
+      213: 2137715735714916752
+    second: sira_35
+  - first:
+      213: -1837919931433075848
+    second: sira_36
+  - first:
+      213: -5601948548477933323
+    second: sira_37
+  - first:
+      213: 2198144500990178683
+    second: sira_38
+  - first:
+      213: 1765249970424379821
+    second: sira_39
+  - first:
+      213: 3934900580726669933
+    second: sira_40
+  - first:
+      213: -1249141091561092081
+    second: sira_41
+  - first:
+      213: -3903331601541624941
+    second: sira_42
+  - first:
+      213: -7003411746873214844
+    second: sira_43
+  - first:
+      213: 3485639236931343280
+    second: sira_44
+  - first:
+      213: 210602770487209149
+    second: sira_45
+  - first:
+      213: -5684837160530042707
+    second: sira_46
+  - first:
+      213: -6042523044304493122
+    second: sira_47
+  - first:
+      213: -7478804168893369191
+    second: sira_48
+  - first:
+      213: 4804794059392551243
+    second: sira_49
+  - first:
+      213: -1336875279185069229
+    second: sira_50
+  - first:
+      213: 2390007459695879488
+    second: sira_51
+  - first:
+      213: 3711770131975374412
+    second: sira_52
+  - first:
+      213: 3811646701306292873
+    second: sira_53
+  - first:
+      213: -8227538149424151989
+    second: sira_54
+  - first:
+      213: -7922014233087010835
+    second: sira_55
+  - first:
+      213: 7849791812414003305
+    second: sira_56
+  - first:
+      213: 4170368337039976909
+    second: sira_57
+  - first:
+      213: 3202821804439691027
+    second: sira_58
+  - first:
+      213: 3182855607107726669
+    second: sira_59
+  - first:
+      213: 576758771579171702
+    second: sira_60
+  - first:
+      213: -2011716867062172273
+    second: sira_61
+  - first:
+      213: 1904746141704638904
+    second: sira_62
+  - first:
+      213: 3703796476775716681
+    second: sira_63
+  - first:
+      213: -6842912235599595842
+    second: sira_64
+  - first:
+      213: 3156606435368673979
+    second: sira_65
+  - first:
+      213: 9046754308605565216
+    second: sira_66
+  - first:
+      213: 4070153626367870637
+    second: sira_67
+  - first:
+      213: -3552257942004630361
+    second: sira_68
+  - first:
+      213: 7481271709138436592
+    second: sira_69
+  - first:
+      213: 3959427832513214777
+    second: sira_70
+  - first:
+      213: 7199065616385225120
+    second: sira_71
+  - first:
+      213: -7274760552316165677
+    second: sira_72
+  - first:
+      213: 3740098767667944532
+    second: sira_73
+  - first:
+      213: 1205989904895376319
+    second: sira_74
+  - first:
+      213: -3731676159658911955
+    second: sira_75
+  - first:
+      213: 6813158087670591754
+    second: sira_76
+  - first:
+      213: 318943805419606830
+    second: sira_77
+  - first:
+      213: -562430168689122752
+    second: sira_78
+  - first:
+      213: -2590251573875662406
+    second: sira_79
+  - first:
+      213: -3947638162836077275
+    second: sira_80
+  - first:
+      213: -5588101508934587570
+    second: sira_81
+  - first:
+      213: -6705870976651779998
+    second: sira_82
+  - first:
+      213: 8917465752855808599
+    second: sira_83
+  - first:
+      213: 4163437432950881526
+    second: sira_84
+  - first:
+      213: 2199547011288579382
+    second: sira_85
+  - first:
+      213: 8967046609705357663
+    second: sira_86
+  - first:
+      213: 2696408181943497598
+    second: sira_87
+  - first:
+      213: -285828789092370046
+    second: sira_88
+  - first:
+      213: 2476580294467317590
+    second: sira_89
+  - first:
+      213: -5671232482577775423
+    second: sira_90
+  - first:
+      213: 20319325454770969
+    second: sira_91
+  - first:
+      213: 503992695607556352
+    second: sira_92
+  - first:
+      213: 6778909133906488587
+    second: sira_93
+  - first:
+      213: -2897321237838116881
+    second: sira_94
+  - first:
+      213: -750908962774059121
+    second: sira_95
+  - first:
+      213: -4170008362670733756
+    second: sira_96
+  - first:
+      213: 1608749408742298470
+    second: sira_97
+  - first:
+      213: -3647945109668391113
+    second: sira_98
+  - first:
+      213: -5876707501123465199
+    second: sira_99
+  - first:
+      213: 7030337913452257112
+    second: sira_100
+  - first:
+      213: 7976316693687460437
+    second: sira_101
+  - first:
+      213: -2644801028352751725
+    second: sira_102
+  - first:
+      213: -6646743043313751937
+    second: sira_103
+  - first:
+      213: 3373893005338004144
+    second: sira_104
+  - first:
+      213: -1643916738802758531
+    second: sira_105
+  - first:
+      213: 6842395175919893676
+    second: sira_106
+  - first:
+      213: -6263459600467928716
+    second: sira_107
+  - first:
+      213: 7218980936977263773
+    second: sira_108
+  - first:
+      213: 6234121821187780382
+    second: sira_109
+  - first:
+      213: -8042551240092984753
+    second: sira_110
+  - first:
+      213: -8046911516733952764
+    second: sira_111
+  - first:
+      213: 7330544171222334192
+    second: sira_112
+  - first:
+      213: -1996929039068213837
+    second: sira_113
+  - first:
+      213: 2693452583869900185
+    second: sira_114
+  - first:
+      213: 2767097505147081647
+    second: sira_115
+  - first:
+      213: -4446276825220373056
+    second: sira_116
+  - first:
+      213: 3492665868475644129
+    second: sira_117
+  - first:
+      213: 8722294270925362384
+    second: sira_118
+  - first:
+      213: -6799983182719785387
+    second: sira_119
+  - first:
+      213: -2566715535235010863
+    second: sira_120
+  - first:
+      213: 8451528833086121569
+    second: sira_121
+  - first:
+      213: 4967074955229612995
+    second: sira_122
+  - first:
+      213: -4022255680745657420
+    second: sira_123
+  - first:
+      213: 5586545798915568923
+    second: sira_124
+  - first:
+      213: 9045388389628550539
+    second: sira_125
+  - first:
+      213: 3294573604327502104
+    second: sira_126
+  - first:
+      213: 6868687925132637430
+    second: sira_127
+  - first:
+      213: 631015093185462728
+    second: sira_128
+  - first:
+      213: 4935208514678120648
+    second: sira_129
+  - first:
+      213: -4094872316068190795
+    second: sira_130
+  - first:
+      213: -8458772323697072980
+    second: sira_131
+  - first:
+      213: 7140921017696509481
+    second: sira_132
+  - first:
+      213: -2301319044489401246
+    second: sira_133
+  - first:
+      213: 1280629398175191951
+    second: sira_134
+  - first:
+      213: 1913156769785382195
+    second: sira_135
+  - first:
+      213: 3145099650112717535
+    second: sira_136
+  - first:
+      213: 4975260358221922054
+    second: sira_137
+  - first:
+      213: 5321726111376460013
+    second: sira_138
+  - first:
+      213: 3101076524191487036
+    second: sira_139
+  - first:
+      213: 2192151163880303079
+    second: sira_140
+  - first:
+      213: -4913152967372516552
+    second: sira_141
+  - first:
+      213: 5296872081121787528
+    second: sira_142
+  - first:
+      213: 158116085355078479
+    second: sira_143
+  - first:
+      213: 4750355027333409054
+    second: sira_144
+  - first:
+      213: 7339380672033441334
+    second: sira_145
+  - first:
+      213: -4614195978298327332
+    second: sira_146
+  - first:
+      213: 7220625204405523391
+    second: sira_147
+  - first:
+      213: -5712856634431009325
+    second: sira_148
+  - first:
+      213: -241212183822193175
+    second: sira_149
+  - first:
+      213: -2425080115237889843
+    second: sira_150
+  - first:
+      213: -2512081630723989054
+    second: sira_151
+  - first:
+      213: -7551366657534980066
+    second: sira_152
+  - first:
+      213: 4942390121213594830
+    second: sira_153
+  - first:
+      213: -2168038412728053128
+    second: sira_154
+  - first:
+      213: -4199761498794436991
+    second: sira_155
+  - first:
+      213: -786292426837234029
+    second: sira_156
+  - first:
+      213: 6208473549490691244
+    second: sira_157
+  - first:
+      213: 5179484695350797939
+    second: sira_158
+  - first:
+      213: -3422223559236704956
+    second: sira_159
+  - first:
+      213: -66167629613069964
+    second: sira_160
+  - first:
+      213: 6146466484327230126
+    second: sira_161
+  - first:
+      213: -3838981570909797174
+    second: sira_162
+  - first:
+      213: 1889599622039074269
+    second: sira_163
+  - first:
+      213: -9017911314736109267
+    second: sira_164
+  - first:
+      213: 3865115557844689009
+    second: sira_165
+  - first:
+      213: -5532442723536871498
+    second: sira_166
+  - first:
+      213: -4774348204693816976
+    second: sira_167
+  - first:
+      213: -4772174371809915266
+    second: sira_168
+  - first:
+      213: -1798533980270368250
+    second: sira_169
+  - first:
+      213: 2422353073832235734
+    second: sira_170
+  - first:
+      213: -8481917028685707624
+    second: sira_171
+  - first:
+      213: -8411135923681227163
+    second: sira_172
+  - first:
+      213: -7522005451495388924
+    second: sira_173
+  - first:
+      213: 5689943296549335448
+    second: sira_174
+  - first:
+      213: 6183932469862964787
+    second: sira_175
+  - first:
+      213: 6016664421610114976
+    second: sira_176
+  - first:
+      213: -4408402594758645053
+    second: sira_177
+  - first:
+      213: 525626482826045103
+    second: sira_178
+  - first:
+      213: -7798392839117677409
+    second: sira_179
+  - first:
+      213: 6078229191178679713
+    second: sira_180
+  - first:
+      213: -333621982581141413
+    second: sira_181
+  - first:
+      213: -1562767662475737341
+    second: sira_182
+  - first:
+      213: -2761246173710338268
+    second: sira_183
+  - first:
+      213: 7393101350123749418
+    second: sira_184
+  - first:
+      213: 570792912592208486
+    second: sira_185
+  - first:
+      213: 3073587601084082905
+    second: sira_186
+  - first:
+      213: -7476473603354286234
+    second: sira_187
+  - first:
+      213: -2663545384659676524
+    second: sira_188
+  - first:
+      213: -2843772665833939349
+    second: sira_189
+  - first:
+      213: -5229253003932011305
+    second: sira_190
+  - first:
+      213: 873521925287422149
+    second: sira_191
+  - first:
+      213: 8807253565750454208
+    second: sira_192
+  - first:
+      213: -8256695597928546062
+    second: sira_193
+  - first:
+      213: 1138381385018089902
+    second: sira_194
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 1
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 32
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: sira_0
+      rect:
+        serializedVersion: 2
+        x: 76
+        y: 0
+        width: 553
+        height: 706
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 796779f07be26a220800000000000000
+      internalID: 2496734407198996119
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sira_1
+      rect:
+        serializedVersion: 2
+        x: 473
+        y: 681
+        width: 25
+        height: 27
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fed4fb5c3e385f440800000000000000
+      internalID: 4969022778171674095
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sira_2
+      rect:
+        serializedVersion: 2
+        x: 1110
+        y: 672
+        width: 54
+        height: 32
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b035fac70bad8c640800000000000000
+      internalID: 5100567029538050827
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sira_3
+      rect:
+        serializedVersion: 2
+        x: 1215
+        y: 675
+        width: 41
+        height: 35
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 019e525c9b9976670800000000000000
+      internalID: 8531957042232289552
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sira_4
+      rect:
+        serializedVersion: 2
+        x: 1255
+        y: 699
+        width: 13
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0ec0454f9ab931180800000000000000
+      internalID: -9145795264008418080
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sira_5
+      rect:
+        serializedVersion: 2
+        x: 1557
+        y: 17
+        width: 576
+        height: 690
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 209d45557dabb3600800000000000000
+      internalID: 449158021865855234
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sira_6
+      rect:
+        serializedVersion: 2
+        x: 487
+        y: 667
+        width: 11
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f903c84fa54f1d490800000000000000
+      internalID: -7723123214476627809
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sira_7
+      rect:
+        serializedVersion: 2
+        x: 1301
+        y: 618
+        width: 94
+        height: 68
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9fef58b08313f98f0800000000000000
+      internalID: -531652114225168647
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sira_8
+      rect:
+        serializedVersion: 2
+        x: 1979
+        y: 682
+        width: 7
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 54c9f8684688bbb30800000000000000
+      internalID: 4304183834218306629
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sira_9
+      rect:
+        serializedVersion: 2
+        x: 1985
+        y: 677
+        width: 9
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ff661f279d4211990800000000000000
+      internalID: -7417106594947569921
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sira_10
+      rect:
+        serializedVersion: 2
+        x: 497
+        y: 664
+        width: 7
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0df8bd030abcb1cf0800000000000000
+      internalID: -280406662905622576
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sira_11
+      rect:
+        serializedVersion: 2
+        x: 740
+        y: 655
+        width: 17
+        height: 20
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 86d755d6c6deebf50800000000000000
+      internalID: 6899212729124748648
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sira_12
+      rect:
+        serializedVersion: 2
+        x: 800
+        y: 0
+        width: 673
+        height: 678
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 53f1f10b42629ca10800000000000000
+      internalID: 1930115854320475957
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sira_13
+      rect:
+        serializedVersion: 2
+        x: 1162
+        y: 661
+        width: 12
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a91002577f70d30f0800000000000000
+      internalID: -1135742771624148582
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sira_14
+      rect:
+        serializedVersion: 2
+        x: 1271
+        y: 662
+        width: 7
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dfa87e188e3a3f320800000000000000
+      internalID: 2590594429675342589
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sira_15
+      rect:
+        serializedVersion: 2
+        x: 1285
+        y: 640
+        width: 19
+        height: 22
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1b6eff054f33b8a20800000000000000
+      internalID: 3065601095779739313
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sira_16
+      rect:
+        serializedVersion: 2
+        x: 1939
+        y: 659
+        width: 23
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d01583557e3167430800000000000000
+      internalID: 3780230821512237325
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sira_17
+      rect:
+        serializedVersion: 2
+        x: 1993
+        y: 659
+        width: 11
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 32ae371e02467afb0800000000000000
+      internalID: -4636627198970435037
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sira_18
+      rect:
+        serializedVersion: 2
+        x: 2003
+        y: 658
+        width: 7
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a7c47abe88a0a5530800000000000000
+      internalID: 3844396815099579514
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sira_19
+      rect:
+        serializedVersion: 2
+        x: 1969
+        y: 642
+        width: 9
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: aeab0f25c5642fb50800000000000000
+      internalID: 6625435364157864682
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sira_20
+      rect:
+        serializedVersion: 2
+        x: 2029
+        y: 610
+        width: 27
+        height: 35
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1648ca9725fa47f00800000000000000
+      internalID: 1113707776630883425
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sira_21
+      rect:
+        serializedVersion: 2
+        x: 1282
+        y: 630
+        width: 10
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 56977f9fd5c9e1970800000000000000
+      internalID: 8727585055330236773
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sira_22
+      rect:
+        serializedVersion: 2
+        x: 1291
+        y: 616
+        width: 9
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c89523331a015eff0800000000000000
+      internalID: -7581539836470900
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sira_23
+      rect:
+        serializedVersion: 2
+        x: 1293
+        y: 608
+        width: 22
+        height: 29
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e7c9f4b199b776b50800000000000000
+      internalID: 6586368877571054718
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sira_24
+      rect:
+        serializedVersion: 2
+        x: 545
+        y: 592
+        width: 24
+        height: 26
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d3cedf3634b8493b0800000000000000
+      internalID: -5506623322810618819
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sira_25
+      rect:
+        serializedVersion: 2
+        x: 1231
+        y: 618
+        width: 7
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c1e60a7b51bf25260800000000000000
+      internalID: 7085001234500840988
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sira_26
+      rect:
+        serializedVersion: 2
+        x: 1285
+        y: 608
+        width: 7
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2dbd9df9a63648a40800000000000000
+      internalID: 5369525965332011986
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sira_27
+      rect:
+        serializedVersion: 2
+        x: 571
+        y: 602
+        width: 7
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 413689dedd42b3ee0800000000000000
+      internalID: -1280389133464214764
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sira_28
+      rect:
+        serializedVersion: 2
+        x: 599
+        y: 490
+        width: 80
+        height: 123
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3b9297d8f687d3430800000000000000
+      internalID: 3764297284061833651
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sira_29
+      rect:
+        serializedVersion: 2
+        x: 1263
+        y: 585
+        width: 31
+        height: 25
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e96085eab8afaa140800000000000000
+      internalID: 4731869836338529950
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sira_30
+      rect:
+        serializedVersion: 2
+        x: 1287
+        y: 606
+        width: 7
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1baf1941e069b6770800000000000000
+      internalID: 8605136500240284337
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sira_31
+      rect:
+        serializedVersion: 2
+        x: 1317
+        y: 600
+        width: 34
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 56e063e8cd55c3390800000000000000
+      internalID: -7837294845764432283
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sira_32
+      rect:
+        serializedVersion: 2
+        x: 1520
+        y: 550
+        width: 38
+        height: 59
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8a5cb9b7dc91b8df0800000000000000
+      internalID: -177019390018206296
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sira_33
+      rect:
+        serializedVersion: 2
+        x: 1979
+        y: 561
+        width: 40
+        height: 46
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 66b228a854518f9c0800000000000000
+      internalID: -3893338489441080474
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sira_34
+      rect:
+        serializedVersion: 2
+        x: 625
+        y: 570
+        width: 10
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0886dc27bf769d5a0800000000000000
+      internalID: -6496046657844713344
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sira_35
+      rect:
+        serializedVersion: 2
+        x: 633
+        y: 574
+        width: 8
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 099ec02b221baad10800000000000000
+      internalID: 2137715735714916752
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sira_36
+      rect:
+        serializedVersion: 2
+        x: 802
+        y: 538
+        width: 38
+        height: 37
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 87b32516f856e76e0800000000000000
+      internalID: -1837919931433075848
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sira_37
+      rect:
+        serializedVersion: 2
+        x: 1299
+        y: 570
+        width: 39
+        height: 27
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5f825fdb971e142b0800000000000000
+      internalID: -5601948548477933323
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sira_38
+      rect:
+        serializedVersion: 2
+        x: 1339
+        y: 466
+        width: 136
+        height: 126
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b757f7207c0618e10800000000000000
+      internalID: 2198144500990178683
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sira_39
+      rect:
+        serializedVersion: 2
+        x: 1343
+        y: 561
+        width: 9
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: da9f9e2de7d6f7810800000000000000
+      internalID: 1765249970424379821
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sira_40
+      rect:
+        serializedVersion: 2
+        x: 2017
+        y: 562
+        width: 9
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d6201bcea339b9630800000000000000
+      internalID: 3934900580726669933
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sira_41
+      rect:
+        serializedVersion: 2
+        x: 2065
+        y: 562
+        width: 72
+        height: 30
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f0c4823abc82aaee0800000000000000
+      internalID: -1249141091561092081
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sira_42
+      rect:
+        serializedVersion: 2
+        x: 2067
+        y: 573
+        width: 7
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 39b0e81d69494d9c0800000000000000
+      internalID: -3903331601541624941
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sira_43
+      rect:
+        serializedVersion: 2
+        x: 63
+        y: 529
+        width: 19
+        height: 36
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 488f2d33f12eece90800000000000000
+      internalID: -7003411746873214844
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sira_44
+      rect:
+        serializedVersion: 2
+        x: 778
+        y: 476
+        width: 19
+        height: 53
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0b3d4741b6a7f5030800000000000000
+      internalID: 3485639236931343280
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sira_45
+      rect:
+        serializedVersion: 2
+        x: 2051
+        y: 546
+        width: 7
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dbc6a9b9a163ce200800000000000000
+      internalID: 210602770487209149
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sira_46
+      rect:
+        serializedVersion: 2
+        x: 2073
+        y: 490
+        width: 44
+        height: 75
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: da0aaa8d8b66b11b0800000000000000
+      internalID: -5684837160530042707
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sira_47
+      rect:
+        serializedVersion: 2
+        x: 72
+        y: 506
+        width: 8
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: eb56e1d4e45a42ca0800000000000000
+      internalID: -6042523044304493122
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sira_48
+      rect:
+        serializedVersion: 2
+        x: 26
+        y: 419
+        width: 62
+        height: 64
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 99476689b33f53890800000000000000
+      internalID: -7478804168893369191
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sira_49
+      rect:
+        serializedVersion: 2
+        x: 1347
+        y: 409
+        width: 52
+        height: 83
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b4900097dbe0ea240800000000000000
+      internalID: 4804794059392551243
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sira_50
+      rect:
+        serializedVersion: 2
+        x: 1349
+        y: 476
+        width: 8
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 35b3c234407727de0800000000000000
+      internalID: -1336875279185069229
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sira_51
+      rect:
+        serializedVersion: 2
+        x: 1492
+        y: 445
+        width: 23
+        height: 52
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 045e4bd2f130b2120800000000000000
+      internalID: 2390007459695879488
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sira_52
+      rect:
+        serializedVersion: 2
+        x: 88
+        y: 457
+        width: 12
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c460c4ce44bd28330800000000000000
+      internalID: 3711770131975374412
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sira_53
+      rect:
+        serializedVersion: 2
+        x: 98
+        y: 448
+        width: 16
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 98aa6a8da70b5e430800000000000000
+      internalID: 3811646701306292873
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sira_54
+      rect:
+        serializedVersion: 2
+        x: 1518
+        y: 441
+        width: 14
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b42499bf4a9e1dd80800000000000000
+      internalID: -8227538149424151989
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sira_55
+      rect:
+        serializedVersion: 2
+        x: 1534
+        y: 437
+        width: 30
+        height: 24
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: de79243170a5f0290800000000000000
+      internalID: -7922014233087010835
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sira_56
+      rect:
+        serializedVersion: 2
+        x: 2102
+        y: 391
+        width: 43
+        height: 68
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 968d4bb301010fc60800000000000000
+      internalID: 7849791812414003305
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sira_57
+      rect:
+        serializedVersion: 2
+        x: 96
+        y: 449
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dc9edcf28ef10e930800000000000000
+      internalID: 4170368337039976909
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sira_58
+      rect:
+        serializedVersion: 2
+        x: 1482
+        y: 436
+        width: 13
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 31fd08c3675b27c20800000000000000
+      internalID: 3202821804439691027
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sira_59
+      rect:
+        serializedVersion: 2
+        x: 46
+        y: 381
+        width: 21
+        height: 42
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d4d2409af46cb2c20800000000000000
+      internalID: 3182855607107726669
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sira_60
+      rect:
+        serializedVersion: 2
+        x: 643
+        y: 359
+        width: 60
+        height: 82
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 67331150c0f010800800000000000000
+      internalID: 576758771579171702
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sira_61
+      rect:
+        serializedVersion: 2
+        x: 756
+        y: 405
+        width: 19
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f85f81efa22f414e0800000000000000
+      internalID: -2011716867062172273
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sira_62
+      rect:
+        serializedVersion: 2
+        x: 774
+        y: 377
+        width: 30
+        height: 59
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8b1d99b26840f6a10800000000000000
+      internalID: 1904746141704638904
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sira_63
+      rect:
+        serializedVersion: 2
+        x: 796
+        y: 413
+        width: 6
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9475f86a547866330800000000000000
+      internalID: 3703796476775716681
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sira_64
+      rect:
+        serializedVersion: 2
+        x: 1365
+        y: 409
+        width: 14
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: eb679e7b3971901a0800000000000000
+      internalID: -6842912235599595842
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sira_65
+      rect:
+        serializedVersion: 2
+        x: 1450
+        y: 374
+        width: 51
+        height: 51
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bb2acdb14d48ecb20800000000000000
+      internalID: 3156606435368673979
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sira_66
+      rect:
+        serializedVersion: 2
+        x: 1490
+        y: 413
+        width: 9
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0295ba6ac178c8d70800000000000000
+      internalID: 9046754308605565216
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sira_67
+      rect:
+        serializedVersion: 2
+        x: 1500
+        y: 407
+        width: 17
+        height: 29
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: da6cce898271c7830800000000000000
+      internalID: 4070153626367870637
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sira_68
+      rect:
+        serializedVersion: 2
+        x: 1514
+        y: 407
+        width: 15
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7acf040f838d3bec0800000000000000
+      internalID: -3552257942004630361
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sira_69
+      rect:
+        serializedVersion: 2
+        x: 1526
+        y: 404
+        width: 9
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0f140636bf0d2d760800000000000000
+      internalID: 7481271709138436592
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sira_70
+      rect:
+        serializedVersion: 2
+        x: 1533
+        y: 329
+        width: 45
+        height: 91
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 939bebeb2a6b2f630800000000000000
+      internalID: 3959427832513214777
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sira_71
+      rect:
+        serializedVersion: 2
+        x: 2065
+        y: 417
+        width: 8
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0a1be5b290838e360800000000000000
+      internalID: 7199065616385225120
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sira_72
+      rect:
+        serializedVersion: 2
+        x: 35
+        y: 309
+        width: 30
+        height: 47
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3d1ab2d22dbda0b90800000000000000
+      internalID: -7274760552316165677
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sira_73
+      rect:
+        serializedVersion: 2
+        x: 47
+        y: 343
+        width: 24
+        height: 45
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 45c59b7630087e330800000000000000
+      internalID: 3740098767667944532
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sira_74
+      rect:
+        serializedVersion: 2
+        x: 54
+        y: 339
+        width: 9
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fbbfefbcd698cb010800000000000000
+      internalID: 1205989904895376319
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sira_75
+      rect:
+        serializedVersion: 2
+        x: 602
+        y: 309
+        width: 85
+        height: 48
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d279cb6dd4c663cc0800000000000000
+      internalID: -3731676159658911955
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sira_76
+      rect:
+        serializedVersion: 2
+        x: 603
+        y: 355
+        width: 64
+        height: 33
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a017f2ede233d8e50800000000000000
+      internalID: 6813158087670591754
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sira_77
+      rect:
+        serializedVersion: 2
+        x: 732
+        y: 353
+        width: 53
+        height: 51
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e23d85183bd1d6400800000000000000
+      internalID: 318943805419606830
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sira_78
+      rect:
+        serializedVersion: 2
+        x: 764
+        y: 323
+        width: 29
+        height: 29
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0426250ddb8d138f0800000000000000
+      internalID: -562430168689122752
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sira_79
+      rect:
+        serializedVersion: 2
+        x: 793
+        y: 345
+        width: 21
+        height: 21
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ab1ae34dae39d0cd0800000000000000
+      internalID: -2590251573875662406
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sira_80
+      rect:
+        serializedVersion: 2
+        x: 794
+        y: 361
+        width: 28
+        height: 26
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5254162a10c2739c0800000000000000
+      internalID: -3947638162836077275
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sira_81
+      rect:
+        serializedVersion: 2
+        x: 798
+        y: 359
+        width: 6
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e4b212fd8431372b0800000000000000
+      internalID: -5588101508934587570
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sira_82
+      rect:
+        serializedVersion: 2
+        x: 810
+        y: 343
+        width: 10
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 260a11f30e5ffe2a0800000000000000
+      internalID: -6705870976651779998
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sira_83
+      rect:
+        serializedVersion: 2
+        x: 837
+        y: 377
+        width: 7
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 75a8eaffad331cb70800000000000000
+      internalID: 8917465752855808599
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sira_84
+      rect:
+        serializedVersion: 2
+        x: 1355
+        y: 375
+        width: 42
+        height: 31
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6fcf993594087c930800000000000000
+      internalID: 4163437432950881526
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sira_85
+      rect:
+        serializedVersion: 2
+        x: 1363
+        y: 351
+        width: 16
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 63db0a26a5c568e10800000000000000
+      internalID: 2199547011288579382
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sira_86
+      rect:
+        serializedVersion: 2
+        x: 1369
+        y: 329
+        width: 58
+        height: 51
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f51dbdfc169517c70800000000000000
+      internalID: 8967046609705357663
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sira_87
+      rect:
+        serializedVersion: 2
+        x: 1378
+        y: 358
+        width: 9
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e73f23e84f09b6520800000000000000
+      internalID: 2696408181943497598
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sira_88
+      rect:
+        serializedVersion: 2
+        x: 1416
+        y: 319
+        width: 63
+        height: 36
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 289b19f0b38880cf0800000000000000
+      internalID: -285828789092370046
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sira_89
+      rect:
+        serializedVersion: 2
+        x: 1482
+        y: 382
+        width: 9
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 65fe47508a49e5220800000000000000
+      internalID: 2476580294467317590
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sira_90
+      rect:
+        serializedVersion: 2
+        x: 1488
+        y: 321
+        width: 42
+        height: 60
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1c48b45ca1cbb41b0800000000000000
+      internalID: -5671232482577775423
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sira_91
+      rect:
+        serializedVersion: 2
+        x: 2067
+        y: 355
+        width: 7
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 913aecf9150384000800000000000000
+      internalID: 20319325454770969
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sira_92
+      rect:
+        serializedVersion: 2
+        x: 2073
+        y: 355
+        width: 12
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0097417bfaa8ef600800000000000000
+      internalID: 503992695607556352
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sira_93
+      rect:
+        serializedVersion: 2
+        x: 2096
+        y: 351
+        width: 21
+        height: 50
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b0da52be0f5831e50800000000000000
+      internalID: 6778909133906488587
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sira_94
+      rect:
+        serializedVersion: 2
+        x: 2112
+        y: 371
+        width: 19
+        height: 32
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fe7c6725fa5aac7d0800000000000000
+      internalID: -2897321237838116881
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sira_95
+      rect:
+        serializedVersion: 2
+        x: 2130
+        y: 321
+        width: 25
+        height: 71
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f87f13fd64c3495f0800000000000000
+      internalID: -750908962774059121
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sira_96
+      rect:
+        serializedVersion: 2
+        x: 794
+        y: 325
+        width: 17
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4464a90ec772126c0800000000000000
+      internalID: -4170008362670733756
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sira_97
+      rect:
+        serializedVersion: 2
+        x: 810
+        y: 327
+        width: 6
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 66354b0501d635610800000000000000
+      internalID: 1608749408742298470
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sira_98
+      rect:
+        serializedVersion: 2
+        x: 1520
+        y: 335
+        width: 12
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 737971a1045ef5dc0800000000000000
+      internalID: -3647945109668391113
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sira_99
+      rect:
+        serializedVersion: 2
+        x: 2097
+        y: 309
+        width: 24
+        height: 34
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 11099a2f9adb17ea0800000000000000
+      internalID: -5876707501123465199
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sira_100
+      rect:
+        serializedVersion: 2
+        x: 2114
+        y: 313
+        width: 17
+        height: 24
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 85f584e7517c09160800000000000000
+      internalID: 7030337913452257112
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sira_101
+      rect:
+        serializedVersion: 2
+        x: 46
+        y: 270
+        width: 25
+        height: 40
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5526247c5c191be60800000000000000
+      internalID: 7976316693687460437
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sira_102
+      rect:
+        serializedVersion: 2
+        x: 70
+        y: 287
+        width: 40
+        height: 35
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 397427b3a77cb4bd0800000000000000
+      internalID: -2644801028352751725
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sira_103
+      rect:
+        serializedVersion: 2
+        x: 631
+        y: 293
+        width: 16
+        height: 23
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f782cf50b6602c3a0800000000000000
+      internalID: -6646743043313751937
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sira_104
+      rect:
+        serializedVersion: 2
+        x: 641
+        y: 272
+        width: 32
+        height: 36
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0bac85d00d972de20800000000000000
+      internalID: 3373893005338004144
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sira_105
+      rect:
+        serializedVersion: 2
+        x: 644
+        y: 297
+        width: 6
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d7cc7579f62af29e0800000000000000
+      internalID: -1643916738802758531
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sira_106
+      rect:
+        serializedVersion: 2
+        x: 647
+        y: 301
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cac3d81f82215fe50800000000000000
+      internalID: 6842395175919893676
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sira_107
+      rect:
+        serializedVersion: 2
+        x: 666
+        y: 293
+        width: 11
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4795919bda8b319a0800000000000000
+      internalID: -6263459600467928716
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sira_108
+      rect:
+        serializedVersion: 2
+        x: 1367
+        y: 305
+        width: 8
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d9ca8d41ae8fe2460800000000000000
+      internalID: 7218980936977263773
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sira_109
+      rect:
+        serializedVersion: 2
+        x: 1367
+        y: 276
+        width: 52
+        height: 44
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e1fa86e34cc048650800000000000000
+      internalID: 6234121821187780382
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sira_110
+      rect:
+        serializedVersion: 2
+        x: 1440
+        y: 273
+        width: 27
+        height: 45
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f4a5166224e136090800000000000000
+      internalID: -8042551240092984753
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sira_111
+      rect:
+        serializedVersion: 2
+        x: 1468
+        y: 271
+        width: 68
+        height: 36
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 40da2122c90a35090800000000000000
+      internalID: -8046911516733952764
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sira_112
+      rect:
+        serializedVersion: 2
+        x: 2100
+        y: 283
+        width: 43
+        height: 27
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0fa7408b5135bb560800000000000000
+      internalID: 7330544171222334192
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sira_113
+      rect:
+        serializedVersion: 2
+        x: 28
+        y: 238
+        width: 31
+        height: 54
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3bd4da08e9b7944e0800000000000000
+      internalID: -1996929039068213837
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sira_114
+      rect:
+        serializedVersion: 2
+        x: 72
+        y: 275
+        width: 10
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9956ce0cad0116520800000000000000
+      internalID: 2693452583869900185
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sira_115
+      rect:
+        serializedVersion: 2
+        x: 102
+        y: 280
+        width: 6
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fa3592d2584b66620800000000000000
+      internalID: 2767097505147081647
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sira_116
+      rect:
+        serializedVersion: 2
+        x: 615
+        y: 264
+        width: 14
+        height: 25
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0c520bbe8c6ab42c0800000000000000
+      internalID: -4446276825220373056
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sira_117
+      rect:
+        serializedVersion: 2
+        x: 621
+        y: 284
+        width: 8
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1e83f993a11787030800000000000000
+      internalID: 3492665868475644129
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sira_118
+      rect:
+        serializedVersion: 2
+        x: 643
+        y: 275
+        width: 6
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0d45eec3d60db0970800000000000000
+      internalID: 8722294270925362384
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sira_119
+      rect:
+        serializedVersion: 2
+        x: 649
+        y: 242
+        width: 30
+        height: 42
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5566b5bb25b91a1a0800000000000000
+      internalID: -6799983182719785387
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sira_120
+      rect:
+        serializedVersion: 2
+        x: 712
+        y: 128
+        width: 77
+        height: 171
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1de27dad1d1316cd0800000000000000
+      internalID: -2566715535235010863
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sira_121
+      rect:
+        serializedVersion: 2
+        x: 782
+        y: 264
+        width: 24
+        height: 36
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 166e11112bcd94570800000000000000
+      internalID: 8451528833086121569
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sira_122
+      rect:
+        serializedVersion: 2
+        x: 1372
+        y: 236
+        width: 47
+        height: 48
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3cb4337ea589ee440800000000000000
+      internalID: 4967074955229612995
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sira_123
+      rect:
+        serializedVersion: 2
+        x: 1456
+        y: 234
+        width: 43
+        height: 43
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4bbab59e4c31e28c0800000000000000
+      internalID: -4022255680745657420
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sira_124
+      rect:
+        serializedVersion: 2
+        x: 2067
+        y: 273
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b1530d92ec5678d40800000000000000
+      internalID: 5586545798915568923
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sira_125
+      rect:
+        serializedVersion: 2
+        x: 2082
+        y: 200
+        width: 85
+        height: 76
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b8d904bd0dca78d70800000000000000
+      internalID: 9045388389628550539
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sira_126
+      rect:
+        serializedVersion: 2
+        x: 2091
+        y: 281
+        width: 6
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 811b15cdc3da8bd20800000000000000
+      internalID: 3294573604327502104
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sira_127
+      rect:
+        serializedVersion: 2
+        x: 2094
+        y: 272
+        width: 19
+        height: 20
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6f4bb8aa64b725f50800000000000000
+      internalID: 6868687925132637430
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sira_128
+      rect:
+        serializedVersion: 2
+        x: 2112
+        y: 276
+        width: 11
+        height: 22
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8c1ca3d42e0d1c800800000000000000
+      internalID: 631015093185462728
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sira_129
+      rect:
+        serializedVersion: 2
+        x: 30
+        y: 260
+        width: 7
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8c06fd90ff16d7440800000000000000
+      internalID: 4935208514678120648
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sira_130
+      rect:
+        serializedVersion: 2
+        x: 84
+        y: 246
+        width: 14
+        height: 20
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5b5ac28f2571c27c0800000000000000
+      internalID: -4094872316068190795
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sira_131
+      rect:
+        serializedVersion: 2
+        x: 90
+        y: 260
+        width: 6
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ca4612a53676c9a80800000000000000
+      internalID: -8458772323697072980
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sira_132
+      rect:
+        serializedVersion: 2
+        x: 654
+        y: 182
+        width: 63
+        height: 84
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 92edbe4d4d5a91360800000000000000
+      internalID: 7140921017696509481
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sira_133
+      rect:
+        serializedVersion: 2
+        x: 732
+        y: 260
+        width: 7
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 26c2e5e95821010e0800000000000000
+      internalID: -2301319044489401246
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sira_134
+      rect:
+        serializedVersion: 2
+        x: 1351
+        y: 250
+        width: 22
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f83972f07a5b5c110800000000000000
+      internalID: 1280629398175191951
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sira_135
+      rect:
+        serializedVersion: 2
+        x: 1476
+        y: 212
+        width: 39
+        height: 48
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 33501be12f5ec8a10800000000000000
+      internalID: 1913156769785382195
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sira_136
+      rect:
+        serializedVersion: 2
+        x: 70
+        y: 243
+        width: 10
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fd28c24e773a5ab20800000000000000
+      internalID: 3145099650112717535
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sira_137
+      rect:
+        serializedVersion: 2
+        x: 78
+        y: 246
+        width: 7
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 60f76ec8fecab0540800000000000000
+      internalID: 4975260358221922054
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sira_138
+      rect:
+        serializedVersion: 2
+        x: 1362
+        y: 232
+        width: 23
+        height: 27
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: de8c38cd3b19ad940800000000000000
+      internalID: 5321726111376460013
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sira_139
+      rect:
+        serializedVersion: 2
+        x: 1422
+        y: 208
+        width: 44
+        height: 43
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c349cb52bac390b20800000000000000
+      internalID: 3101076524191487036
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sira_140
+      rect:
+        serializedVersion: 2
+        x: 2077
+        y: 244
+        width: 10
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7e96b097ed51c6e10800000000000000
+      internalID: 2192151163880303079
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sira_141
+      rect:
+        serializedVersion: 2
+        x: 32
+        y: 206
+        width: 19
+        height: 36
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 833da9c3869f0dbb0800000000000000
+      internalID: -4913152967372516552
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sira_142
+      rect:
+        serializedVersion: 2
+        x: 668
+        y: 216
+        width: 7
+        height: 28
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 88eb2fff715428940800000000000000
+      internalID: 5296872081121787528
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sira_143
+      rect:
+        serializedVersion: 2
+        x: 738
+        y: 224
+        width: 9
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f436ddcedbdb13200800000000000000
+      internalID: 158116085355078479
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sira_144
+      rect:
+        serializedVersion: 2
+        x: 1327
+        y: 226
+        width: 7
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e19e2399ab6ace140800000000000000
+      internalID: 4750355027333409054
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sira_145
+      rect:
+        serializedVersion: 2
+        x: 1374
+        y: 168
+        width: 53
+        height: 59
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 636cbe3e5d7bad560800000000000000
+      internalID: 7339380672033441334
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sira_146
+      rect:
+        serializedVersion: 2
+        x: 617
+        y: 182
+        width: 17
+        height: 35
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cdefd7d643517ffb0800000000000000
+      internalID: -4614195978298327332
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sira_147
+      rect:
+        serializedVersion: 2
+        x: 641
+        y: 208
+        width: 14
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fb3d2dced50d43460800000000000000
+      internalID: 7220625204405523391
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sira_148
+      rect:
+        serializedVersion: 2
+        x: 760
+        y: 184
+        width: 19
+        height: 33
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3dd8104b82bd7b0b0800000000000000
+      internalID: -5712856634431009325
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sira_149
+      rect:
+        serializedVersion: 2
+        x: 1341
+        y: 190
+        width: 38
+        height: 21
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9ed28cbfbca07acf0800000000000000
+      internalID: -241212183822193175
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sira_150
+      rect:
+        serializedVersion: 2
+        x: 2158
+        y: 200
+        width: 6
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dc8d16bdb72685ed0800000000000000
+      internalID: -2425080115237889843
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sira_151
+      rect:
+        serializedVersion: 2
+        x: 86
+        y: 200
+        width: 8
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2c1a9e1011b432dd0800000000000000
+      internalID: -2512081630723989054
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sira_152
+      rect:
+        serializedVersion: 2
+        x: 1376
+        y: 198
+        width: 6
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e1016e8a808243790800000000000000
+      internalID: -7551366657534980066
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sira_153
+      rect:
+        serializedVersion: 2
+        x: 38
+        y: 166
+        width: 33
+        height: 29
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ecc065c11a5e69440800000000000000
+      internalID: 4942390121213594830
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sira_154
+      rect:
+        serializedVersion: 2
+        x: 78
+        y: 174
+        width: 14
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 87251f5ec8499e1e0800000000000000
+      internalID: -2168038412728053128
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sira_155
+      rect:
+        serializedVersion: 2
+        x: 86
+        y: 166
+        width: 8
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 186defa0b2377b5c0800000000000000
+      internalID: -4199761498794436991
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sira_156
+      rect:
+        serializedVersion: 2
+        x: 93
+        y: 166
+        width: 7
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 39e69c824378615f0800000000000000
+      internalID: -786292426837234029
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sira_157
+      rect:
+        serializedVersion: 2
+        x: 99
+        y: 167
+        width: 13
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cac1dc2accde82650800000000000000
+      internalID: 6208473549490691244
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sira_158
+      rect:
+        serializedVersion: 2
+        x: 619
+        y: 160
+        width: 18
+        height: 21
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 376e4f963e931e740800000000000000
+      internalID: 5179484695350797939
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sira_159
+      rect:
+        serializedVersion: 2
+        x: 1357
+        y: 179
+        width: 10
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 44529b9fdc1d180d0800000000000000
+      internalID: -3422223559236704956
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sira_160
+      rect:
+        serializedVersion: 2
+        x: 1486
+        y: 156
+        width: 56
+        height: 37
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 479884534ece41ff0800000000000000
+      internalID: -66167629613069964
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sira_161
+      rect:
+        serializedVersion: 2
+        x: 1526
+        y: 174
+        width: 18
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: eaa2b2eb3b2ac4550800000000000000
+      internalID: 6146466484327230126
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sira_162
+      rect:
+        serializedVersion: 2
+        x: 1528
+        y: 134
+        width: 56
+        height: 61
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ac486aed99239bac0800000000000000
+      internalID: -3838981570909797174
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sira_163
+      rect:
+        serializedVersion: 2
+        x: 118
+        y: 150
+        width: 6
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dd5f95f38d4393a10800000000000000
+      internalID: 1889599622039074269
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sira_164
+      rect:
+        serializedVersion: 2
+        x: 641
+        y: 132
+        width: 12
+        height: 23
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d29ad2d2071f9d280800000000000000
+      internalID: -9017911314736109267
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sira_165
+      rect:
+        serializedVersion: 2
+        x: 658
+        y: 144
+        width: 23
+        height: 27
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1702b212f16a3a530800000000000000
+      internalID: 3865115557844689009
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sira_166
+      rect:
+        serializedVersion: 2
+        x: 660
+        y: 103
+        width: 25
+        height: 62
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6bfd363b7a0d833b0800000000000000
+      internalID: -5532442723536871498
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sira_167
+      rect:
+        serializedVersion: 2
+        x: 804
+        y: 144
+        width: 8
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 07973397a9b1ebdb0800000000000000
+      internalID: -4774348204693816976
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sira_168
+      rect:
+        serializedVersion: 2
+        x: 1561
+        y: 152
+        width: 7
+        height: 21
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e7e0c0261b4d5cdb0800000000000000
+      internalID: -4772174371809915266
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sira_169
+      rect:
+        serializedVersion: 2
+        x: 119
+        y: 127
+        width: 9
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 60ae38dbfd25a07e0800000000000000
+      internalID: -1798533980270368250
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sira_170
+      rect:
+        serializedVersion: 2
+        x: 151
+        y: 136
+        width: 9
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6d29856594ded9120800000000000000
+      internalID: 2422353073832235734
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sira_171
+      rect:
+        serializedVersion: 2
+        x: 810
+        y: 128
+        width: 12
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8960adac66d2a4a80800000000000000
+      internalID: -8481917028685707624
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sira_172
+      rect:
+        serializedVersion: 2
+        x: 1474
+        y: 120
+        width: 15
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 56e04770174a54b80800000000000000
+      internalID: -8411135923681227163
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sira_173
+      rect:
+        serializedVersion: 2
+        x: 84
+        y: 101
+        width: 28
+        height: 26
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 409c01925e77c9790800000000000000
+      internalID: -7522005451495388924
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sira_174
+      rect:
+        serializedVersion: 2
+        x: 125
+        y: 114
+        width: 11
+        height: 20
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 89130f6184db6fe40800000000000000
+      internalID: 5689943296549335448
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sira_175
+      rect:
+        serializedVersion: 2
+        x: 776
+        y: 79
+        width: 44
+        height: 45
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 33e9f2541ddb1d550800000000000000
+      internalID: 6183932469862964787
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sira_176
+      rect:
+        serializedVersion: 2
+        x: 814
+        y: 123
+        width: 6
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0af4dcee96c7f7350800000000000000
+      internalID: 6016664421610114976
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sira_177
+      rect:
+        serializedVersion: 2
+        x: 1496
+        y: 95
+        width: 50
+        height: 30
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3ca2080623532d2c0800000000000000
+      internalID: -4408402594758645053
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sira_178
+      rect:
+        serializedVersion: 2
+        x: 143
+        y: 103
+        width: 9
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fa6626150866b4700800000000000000
+      internalID: 525626482826045103
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sira_179
+      rect:
+        serializedVersion: 2
+        x: 153
+        y: 97
+        width: 7
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f9cd07dc70b86c390800000000000000
+      internalID: -7798392839117677409
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sira_180
+      rect:
+        serializedVersion: 2
+        x: 141
+        y: 77
+        width: 15
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1a57d9bde353a5450800000000000000
+      internalID: 6078229191178679713
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sira_181
+      rect:
+        serializedVersion: 2
+        x: 635
+        y: 94
+        width: 10
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b505dfe039cbe5bf0800000000000000
+      internalID: -333621982581141413
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sira_182
+      rect:
+        serializedVersion: 2
+        x: 104
+        y: 79
+        width: 6
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3078aa3471fef4ae0800000000000000
+      internalID: -1562767662475737341
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sira_183
+      rect:
+        serializedVersion: 2
+        x: 111
+        y: 67
+        width: 19
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 427b6961c351ea9d0800000000000000
+      internalID: -2761246173710338268
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sira_184
+      rect:
+        serializedVersion: 2
+        x: 151
+        y: 79
+        width: 9
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a204692f182999660800000000000000
+      internalID: 7393101350123749418
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sira_185
+      rect:
+        serializedVersion: 2
+        x: 167
+        y: 61
+        width: 25
+        height: 27
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6628e5b312ddbe700800000000000000
+      internalID: 570792912592208486
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sira_186
+      rect:
+        serializedVersion: 2
+        x: 1343
+        y: 71
+        width: 10
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9da69ac73a397aa20800000000000000
+      internalID: 3073587601084082905
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sira_187
+      rect:
+        serializedVersion: 2
+        x: 1357
+        y: 79
+        width: 6
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 667ab7baeda3e3890800000000000000
+      internalID: -7476473603354286234
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sira_188
+      rect:
+        serializedVersion: 2
+        x: 127
+        y: 47
+        width: 13
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4929a30b59f290bd0800000000000000
+      internalID: -2663545384659676524
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sira_189
+      rect:
+        serializedVersion: 2
+        x: 812
+        y: 55
+        width: 9
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b6e900fc3d3e888d0800000000000000
+      internalID: -2843772665833939349
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sira_190
+      rect:
+        serializedVersion: 2
+        x: 1309
+        y: 62
+        width: 9
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7d4fcf34916fd67b0800000000000000
+      internalID: -5229253003932011305
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sira_191
+      rect:
+        serializedVersion: 2
+        x: 812
+        y: 53
+        width: 6
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5c8a54c109f5f1c00800000000000000
+      internalID: 873521925287422149
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sira_192
+      rect:
+        serializedVersion: 2
+        x: 817
+        y: 53
+        width: 7
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0c729598476a93a70800000000000000
+      internalID: 8807253565750454208
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sira_193
+      rect:
+        serializedVersion: 2
+        x: 1605
+        y: 26
+        width: 21
+        height: 27
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2f000fa79135a6d80800000000000000
+      internalID: -8256695597928546062
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sira_194
+      rect:
+        serializedVersion: 2
+        x: 1359
+        y: 31
+        width: 8
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ea1abe896d75ccf00800000000000000
+      internalID: 1138381385018089902
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 5e97eb03825dee720800000000000000
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      sira_0: 2496734407198996119
+      sira_1: 4969022778171674095
+      sira_10: -280406662905622576
+      sira_100: 7030337913452257112
+      sira_101: 7976316693687460437
+      sira_102: -2644801028352751725
+      sira_103: -6646743043313751937
+      sira_104: 3373893005338004144
+      sira_105: -1643916738802758531
+      sira_106: 6842395175919893676
+      sira_107: -6263459600467928716
+      sira_108: 7218980936977263773
+      sira_109: 6234121821187780382
+      sira_11: 6899212729124748648
+      sira_110: -8042551240092984753
+      sira_111: -8046911516733952764
+      sira_112: 7330544171222334192
+      sira_113: -1996929039068213837
+      sira_114: 2693452583869900185
+      sira_115: 2767097505147081647
+      sira_116: -4446276825220373056
+      sira_117: 3492665868475644129
+      sira_118: 8722294270925362384
+      sira_119: -6799983182719785387
+      sira_12: 1930115854320475957
+      sira_120: -2566715535235010863
+      sira_121: 8451528833086121569
+      sira_122: 4967074955229612995
+      sira_123: -4022255680745657420
+      sira_124: 5586545798915568923
+      sira_125: 9045388389628550539
+      sira_126: 3294573604327502104
+      sira_127: 6868687925132637430
+      sira_128: 631015093185462728
+      sira_129: 4935208514678120648
+      sira_13: -1135742771624148582
+      sira_130: -4094872316068190795
+      sira_131: -8458772323697072980
+      sira_132: 7140921017696509481
+      sira_133: -2301319044489401246
+      sira_134: 1280629398175191951
+      sira_135: 1913156769785382195
+      sira_136: 3145099650112717535
+      sira_137: 4975260358221922054
+      sira_138: 5321726111376460013
+      sira_139: 3101076524191487036
+      sira_14: 2590594429675342589
+      sira_140: 2192151163880303079
+      sira_141: -4913152967372516552
+      sira_142: 5296872081121787528
+      sira_143: 158116085355078479
+      sira_144: 4750355027333409054
+      sira_145: 7339380672033441334
+      sira_146: -4614195978298327332
+      sira_147: 7220625204405523391
+      sira_148: -5712856634431009325
+      sira_149: -241212183822193175
+      sira_15: 3065601095779739313
+      sira_150: -2425080115237889843
+      sira_151: -2512081630723989054
+      sira_152: -7551366657534980066
+      sira_153: 4942390121213594830
+      sira_154: -2168038412728053128
+      sira_155: -4199761498794436991
+      sira_156: -786292426837234029
+      sira_157: 6208473549490691244
+      sira_158: 5179484695350797939
+      sira_159: -3422223559236704956
+      sira_16: 3780230821512237325
+      sira_160: -66167629613069964
+      sira_161: 6146466484327230126
+      sira_162: -3838981570909797174
+      sira_163: 1889599622039074269
+      sira_164: -9017911314736109267
+      sira_165: 3865115557844689009
+      sira_166: -5532442723536871498
+      sira_167: -4774348204693816976
+      sira_168: -4772174371809915266
+      sira_169: -1798533980270368250
+      sira_17: -4636627198970435037
+      sira_170: 2422353073832235734
+      sira_171: -8481917028685707624
+      sira_172: -8411135923681227163
+      sira_173: -7522005451495388924
+      sira_174: 5689943296549335448
+      sira_175: 6183932469862964787
+      sira_176: 6016664421610114976
+      sira_177: -4408402594758645053
+      sira_178: 525626482826045103
+      sira_179: -7798392839117677409
+      sira_18: 3844396815099579514
+      sira_180: 6078229191178679713
+      sira_181: -333621982581141413
+      sira_182: -1562767662475737341
+      sira_183: -2761246173710338268
+      sira_184: 7393101350123749418
+      sira_185: 570792912592208486
+      sira_186: 3073587601084082905
+      sira_187: -7476473603354286234
+      sira_188: -2663545384659676524
+      sira_189: -2843772665833939349
+      sira_19: 6625435364157864682
+      sira_190: -5229253003932011305
+      sira_191: 873521925287422149
+      sira_192: 8807253565750454208
+      sira_193: -8256695597928546062
+      sira_194: 1138381385018089902
+      sira_2: 5100567029538050827
+      sira_20: 1113707776630883425
+      sira_21: 8727585055330236773
+      sira_22: -7581539836470900
+      sira_23: 6586368877571054718
+      sira_24: -5506623322810618819
+      sira_25: 7085001234500840988
+      sira_26: 5369525965332011986
+      sira_27: -1280389133464214764
+      sira_28: 3764297284061833651
+      sira_29: 4731869836338529950
+      sira_3: 8531957042232289552
+      sira_30: 8605136500240284337
+      sira_31: -7837294845764432283
+      sira_32: -177019390018206296
+      sira_33: -3893338489441080474
+      sira_34: -6496046657844713344
+      sira_35: 2137715735714916752
+      sira_36: -1837919931433075848
+      sira_37: -5601948548477933323
+      sira_38: 2198144500990178683
+      sira_39: 1765249970424379821
+      sira_4: -9145795264008418080
+      sira_40: 3934900580726669933
+      sira_41: -1249141091561092081
+      sira_42: -3903331601541624941
+      sira_43: -7003411746873214844
+      sira_44: 3485639236931343280
+      sira_45: 210602770487209149
+      sira_46: -5684837160530042707
+      sira_47: -6042523044304493122
+      sira_48: -7478804168893369191
+      sira_49: 4804794059392551243
+      sira_5: 449158021865855234
+      sira_50: -1336875279185069229
+      sira_51: 2390007459695879488
+      sira_52: 3711770131975374412
+      sira_53: 3811646701306292873
+      sira_54: -8227538149424151989
+      sira_55: -7922014233087010835
+      sira_56: 7849791812414003305
+      sira_57: 4170368337039976909
+      sira_58: 3202821804439691027
+      sira_59: 3182855607107726669
+      sira_6: -7723123214476627809
+      sira_60: 576758771579171702
+      sira_61: -2011716867062172273
+      sira_62: 1904746141704638904
+      sira_63: 3703796476775716681
+      sira_64: -6842912235599595842
+      sira_65: 3156606435368673979
+      sira_66: 9046754308605565216
+      sira_67: 4070153626367870637
+      sira_68: -3552257942004630361
+      sira_69: 7481271709138436592
+      sira_7: -531652114225168647
+      sira_70: 3959427832513214777
+      sira_71: 7199065616385225120
+      sira_72: -7274760552316165677
+      sira_73: 3740098767667944532
+      sira_74: 1205989904895376319
+      sira_75: -3731676159658911955
+      sira_76: 6813158087670591754
+      sira_77: 318943805419606830
+      sira_78: -562430168689122752
+      sira_79: -2590251573875662406
+      sira_8: 4304183834218306629
+      sira_80: -3947638162836077275
+      sira_81: -5588101508934587570
+      sira_82: -6705870976651779998
+      sira_83: 8917465752855808599
+      sira_84: 4163437432950881526
+      sira_85: 2199547011288579382
+      sira_86: 8967046609705357663
+      sira_87: 2696408181943497598
+      sira_88: -285828789092370046
+      sira_89: 2476580294467317590
+      sira_9: -7417106594947569921
+      sira_90: -5671232482577775423
+      sira_91: 20319325454770969
+      sira_92: 503992695607556352
+      sira_93: 6778909133906488587
+      sira_94: -2897321237838116881
+      sira_95: -750908962774059121
+      sira_96: -4170008362670733756
+      sira_97: 1608749408742298470
+      sira_98: -3647945109668391113
+      sira_99: -5876707501123465199
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

@@ -1,1 +1,0 @@
-{"name":"NoSpark.H08Expedition.Tests","references":["NoSpark.H08Expedition","NoSpark.Core","NoSpark.Operation","NoSpark.World","NoSpark.ViveroBeta","Unity.InputSystem"],"includePlatforms":["Editor"],"optionalUnityReferences":["TestAssemblies"],"autoReferenced":false}

@@ -1,9 +1,0 @@
-{
-  "name": "NoSpark.H28Presentation",
-  "references": [
-    "NoSpark.H21Gameplay",
-    "NoSpark.H21Presentation",
-    "NoSpark.Operation"
-  ],
-  "autoReferenced": true
-}

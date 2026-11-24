@@ -1,5 +1,0 @@
-{
-  "name": "NoSpark.H10Gameplay",
-  "references": ["NoSpark.Core", "NoSpark.Operation", "NoSpark.World", "NoSpark.H08Expedition", "NoSpark.H09Integration"],
-  "autoReferenced": true
-}

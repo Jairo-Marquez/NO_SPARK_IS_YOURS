@@ -1,0 +1,1261 @@
+fileFormatVersion: 2
+guid: 640a69bfd026f76459b33eb10ff907f5
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -6284887366490654313
+    second: guardavia_0
+  - first:
+      213: -2361879017042216345
+    second: guardavia_1
+  - first:
+      213: -4732610747070976614
+    second: guardavia_2
+  - first:
+      213: -6841916497134725068
+    second: guardavia_3
+  - first:
+      213: -51434390258972198
+    second: guardavia_4
+  - first:
+      213: -8296311080293917798
+    second: guardavia_5
+  - first:
+      213: -6016187415781771495
+    second: guardavia_6
+  - first:
+      213: -1328257221927475947
+    second: guardavia_7
+  - first:
+      213: 5135505954095192631
+    second: guardavia_8
+  - first:
+      213: 3851685782754335867
+    second: guardavia_9
+  - first:
+      213: 6994685541073760073
+    second: guardavia_10
+  - first:
+      213: 2369115491077075608
+    second: guardavia_11
+  - first:
+      213: -8241410359686842604
+    second: guardavia_12
+  - first:
+      213: 7058075601595959339
+    second: guardavia_13
+  - first:
+      213: -3444617736884923687
+    second: guardavia_14
+  - first:
+      213: 3370189524689561316
+    second: guardavia_15
+  - first:
+      213: 3983841224083451998
+    second: guardavia_16
+  - first:
+      213: -446754185146482566
+    second: guardavia_17
+  - first:
+      213: 3163938811747757081
+    second: guardavia_18
+  - first:
+      213: 8219412814793187044
+    second: guardavia_19
+  - first:
+      213: -3570226950590482454
+    second: guardavia_20
+  - first:
+      213: 1644344908302153866
+    second: guardavia_21
+  - first:
+      213: -1148558251207667299
+    second: guardavia_22
+  - first:
+      213: -1759606376443918640
+    second: guardavia_23
+  - first:
+      213: 6609390236470839473
+    second: guardavia_24
+  - first:
+      213: 9037021251706832085
+    second: guardavia_25
+  - first:
+      213: -1041328470677962302
+    second: guardavia_26
+  - first:
+      213: -2008021232519634993
+    second: guardavia_27
+  - first:
+      213: -7649815524481510017
+    second: guardavia_28
+  - first:
+      213: 247428358247749643
+    second: guardavia_29
+  - first:
+      213: -8816389210639728681
+    second: guardavia_30
+  - first:
+      213: -3332987197634767748
+    second: guardavia_31
+  - first:
+      213: -6885118293748700569
+    second: guardavia_32
+  - first:
+      213: -8293777655186254834
+    second: guardavia_33
+  - first:
+      213: -6442768319895558015
+    second: guardavia_34
+  - first:
+      213: 8159814305588859080
+    second: guardavia_35
+  - first:
+      213: 5213778368848059039
+    second: guardavia_36
+  - first:
+      213: -2322362453718505833
+    second: guardavia_37
+  - first:
+      213: 8184262757764091852
+    second: guardavia_38
+  - first:
+      213: 3927965724025920509
+    second: guardavia_39
+  - first:
+      213: 1102124233747173995
+    second: guardavia_40
+  - first:
+      213: -2451624660380459706
+    second: guardavia_41
+  - first:
+      213: 3962382621342555909
+    second: guardavia_42
+  - first:
+      213: 7221954817880783466
+    second: guardavia_43
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 0
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: guardavia_0
+      rect:
+        serializedVersion: 2
+        x: 15
+        y: 202
+        width: 44
+        height: 40
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 799fbfa2d3897c8a0800000000000000
+      internalID: -6284887366490654313
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: guardavia_1
+      rect:
+        serializedVersion: 2
+        x: 79
+        y: 202
+        width: 44
+        height: 40
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 76affba3c8be83fd0800000000000000
+      internalID: -2361879017042216345
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: guardavia_2
+      rect:
+        serializedVersion: 2
+        x: 143
+        y: 202
+        width: 44
+        height: 40
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a9d63a89993625eb0800000000000000
+      internalID: -4732610747070976614
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: guardavia_3
+      rect:
+        serializedVersion: 2
+        x: 207
+        y: 202
+        width: 44
+        height: 40
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 43856652231ac01a0800000000000000
+      internalID: -6841916497134725068
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: guardavia_4
+      rect:
+        serializedVersion: 2
+        x: 271
+        y: 202
+        width: 44
+        height: 40
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ad9006fc1b4494ff0800000000000000
+      internalID: -51434390258972198
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: guardavia_5
+      rect:
+        serializedVersion: 2
+        x: 335
+        y: 202
+        width: 44
+        height: 40
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a9b91f837059ddc80800000000000000
+      internalID: -8296311080293917798
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: guardavia_6
+      rect:
+        serializedVersion: 2
+        x: 399
+        y: 202
+        width: 44
+        height: 40
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 917f624ab65328ca0800000000000000
+      internalID: -6016187415781771495
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: guardavia_7
+      rect:
+        serializedVersion: 2
+        x: 463
+        y: 202
+        width: 44
+        height: 40
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5156aa41815119de0800000000000000
+      internalID: -1328257221927475947
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: guardavia_8
+      rect:
+        serializedVersion: 2
+        x: 527
+        y: 202
+        width: 44
+        height: 40
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 73a5fb7c47bf44740800000000000000
+      internalID: 5135505954095192631
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: guardavia_9
+      rect:
+        serializedVersion: 2
+        x: 591
+        y: 202
+        width: 44
+        height: 40
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b7c9e73ffcfe37530800000000000000
+      internalID: 3851685782754335867
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: guardavia_10
+      rect:
+        serializedVersion: 2
+        x: 655
+        y: 202
+        width: 44
+        height: 40
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 94f234fa07d121160800000000000000
+      internalID: 6994685541073760073
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: guardavia_11
+      rect:
+        serializedVersion: 2
+        x: 15
+        y: 138
+        width: 44
+        height: 40
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 892368dacf9c0e020800000000000000
+      internalID: 2369115491077075608
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: guardavia_12
+      rect:
+        serializedVersion: 2
+        x: 79
+        y: 138
+        width: 44
+        height: 40
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 41734a651f0a0ad80800000000000000
+      internalID: -8241410359686842604
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: guardavia_13
+      rect:
+        serializedVersion: 2
+        x: 143
+        y: 138
+        width: 44
+        height: 40
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b288af64d5253f160800000000000000
+      internalID: 7058075601595959339
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: guardavia_14
+      rect:
+        serializedVersion: 2
+        x: 207
+        y: 138
+        width: 44
+        height: 40
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9d2d6fd2b624230d0800000000000000
+      internalID: -3444617736884923687
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: guardavia_15
+      rect:
+        serializedVersion: 2
+        x: 271
+        y: 138
+        width: 44
+        height: 40
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4e62dd4448155ce20800000000000000
+      internalID: 3370189524689561316
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: guardavia_16
+      rect:
+        serializedVersion: 2
+        x: 335
+        y: 138
+        width: 44
+        height: 40
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e503d0b6c72794730800000000000000
+      internalID: 3983841224083451998
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: guardavia_17
+      rect:
+        serializedVersion: 2
+        x: 399
+        y: 138
+        width: 44
+        height: 40
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a70cc648f6fccc9f0800000000000000
+      internalID: -446754185146482566
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: guardavia_18
+      rect:
+        serializedVersion: 2
+        x: 463
+        y: 138
+        width: 44
+        height: 40
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 91ceb45069198eb20800000000000000
+      internalID: 3163938811747757081
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: guardavia_19
+      rect:
+        serializedVersion: 2
+        x: 527
+        y: 138
+        width: 44
+        height: 40
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4ee9a002868311270800000000000000
+      internalID: 8219412814793187044
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: guardavia_20
+      rect:
+        serializedVersion: 2
+        x: 591
+        y: 138
+        width: 44
+        height: 40
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ae7378a1181047ec0800000000000000
+      internalID: -3570226950590482454
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: guardavia_21
+      rect:
+        serializedVersion: 2
+        x: 655
+        y: 138
+        width: 44
+        height: 40
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a8872936bf2e1d610800000000000000
+      internalID: 1644344908302153866
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: guardavia_22
+      rect:
+        serializedVersion: 2
+        x: 15
+        y: 74
+        width: 44
+        height: 40
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d915ce81b508f00f0800000000000000
+      internalID: -1148558251207667299
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: guardavia_23
+      rect:
+        serializedVersion: 2
+        x: 79
+        y: 74
+        width: 44
+        height: 40
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0d64c8bc25f9497e0800000000000000
+      internalID: -1759606376443918640
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: guardavia_24
+      rect:
+        serializedVersion: 2
+        x: 143
+        y: 74
+        width: 44
+        height: 40
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1b887cae66549bb50800000000000000
+      internalID: 6609390236470839473
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: guardavia_25
+      rect:
+        serializedVersion: 2
+        x: 207
+        y: 74
+        width: 44
+        height: 40
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5d444afb2f2f96d70800000000000000
+      internalID: 9037021251706832085
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: guardavia_26
+      rect:
+        serializedVersion: 2
+        x: 271
+        y: 74
+        width: 44
+        height: 40
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2c14dbae5457c81f0800000000000000
+      internalID: -1041328470677962302
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: guardavia_27
+      rect:
+        serializedVersion: 2
+        x: 335
+        y: 74
+        width: 44
+        height: 40
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fcf9936f3531224e0800000000000000
+      internalID: -2008021232519634993
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: guardavia_28
+      rect:
+        serializedVersion: 2
+        x: 399
+        y: 74
+        width: 44
+        height: 40
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f75d20a9f4566d590800000000000000
+      internalID: -7649815524481510017
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: guardavia_29
+      rect:
+        serializedVersion: 2
+        x: 463
+        y: 74
+        width: 44
+        height: 40
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b0817b8e7ca0f6300800000000000000
+      internalID: 247428358247749643
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: guardavia_30
+      rect:
+        serializedVersion: 2
+        x: 527
+        y: 74
+        width: 44
+        height: 40
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7df7b3269b4e5a580800000000000000
+      internalID: -8816389210639728681
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: guardavia_31
+      rect:
+        serializedVersion: 2
+        x: 591
+        y: 74
+        width: 44
+        height: 40
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c741e0c7dc9deb1d0800000000000000
+      internalID: -3332987197634767748
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: guardavia_32
+      rect:
+        serializedVersion: 2
+        x: 655
+        y: 74
+        width: 44
+        height: 40
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 76aa09804652370a0800000000000000
+      internalID: -6885118293748700569
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: guardavia_33
+      rect:
+        serializedVersion: 2
+        x: 15
+        y: 10
+        width: 44
+        height: 40
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e041d883a2596ec80800000000000000
+      internalID: -8293777655186254834
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: guardavia_34
+      rect:
+        serializedVersion: 2
+        x: 79
+        y: 10
+        width: 44
+        height: 40
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1882c7a2950b696a0800000000000000
+      internalID: -6442768319895558015
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: guardavia_35
+      rect:
+        serializedVersion: 2
+        x: 143
+        y: 10
+        width: 44
+        height: 40
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8c056cdd0eb7d3170800000000000000
+      internalID: 8159814305588859080
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: guardavia_36
+      rect:
+        serializedVersion: 2
+        x: 207
+        y: 10
+        width: 44
+        height: 40
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f9addcc7dcf0b5840800000000000000
+      internalID: 5213778368848059039
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: guardavia_37
+      rect:
+        serializedVersion: 2
+        x: 271
+        y: 10
+        width: 44
+        height: 40
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 796676a17af45cfd0800000000000000
+      internalID: -2322362453718505833
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: guardavia_38
+      rect:
+        serializedVersion: 2
+        x: 335
+        y: 10
+        width: 44
+        height: 40
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ccfccf8bd97549170800000000000000
+      internalID: 8184262757764091852
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: guardavia_39
+      rect:
+        serializedVersion: 2
+        x: 399
+        y: 10
+        width: 44
+        height: 40
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dfb9976c300f28630800000000000000
+      internalID: 3927965724025920509
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: guardavia_40
+      rect:
+        serializedVersion: 2
+        x: 463
+        y: 10
+        width: 44
+        height: 40
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b6299dab6288b4f00800000000000000
+      internalID: 1102124233747173995
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: guardavia_41
+      rect:
+        serializedVersion: 2
+        x: 527
+        y: 10
+        width: 44
+        height: 40
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 64d5f635c541afdd0800000000000000
+      internalID: -2451624660380459706
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: guardavia_42
+      rect:
+        serializedVersion: 2
+        x: 591
+        y: 10
+        width: 44
+        height: 40
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 50fdd4120063df630800000000000000
+      internalID: 3962382621342555909
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: guardavia_43
+      rect:
+        serializedVersion: 2
+        x: 655
+        y: 10
+        width: 44
+        height: 40
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a6a74bfa4a9893460800000000000000
+      internalID: 7221954817880783466
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      guardavia_0: -6284887366490654313
+      guardavia_1: -2361879017042216345
+      guardavia_10: 6994685541073760073
+      guardavia_11: 2369115491077075608
+      guardavia_12: -8241410359686842604
+      guardavia_13: 7058075601595959339
+      guardavia_14: -3444617736884923687
+      guardavia_15: 3370189524689561316
+      guardavia_16: 3983841224083451998
+      guardavia_17: -446754185146482566
+      guardavia_18: 3163938811747757081
+      guardavia_19: 8219412814793187044
+      guardavia_2: -4732610747070976614
+      guardavia_20: -3570226950590482454
+      guardavia_21: 1644344908302153866
+      guardavia_22: -1148558251207667299
+      guardavia_23: -1759606376443918640
+      guardavia_24: 6609390236470839473
+      guardavia_25: 9037021251706832085
+      guardavia_26: -1041328470677962302
+      guardavia_27: -2008021232519634993
+      guardavia_28: -7649815524481510017
+      guardavia_29: 247428358247749643
+      guardavia_3: -6841916497134725068
+      guardavia_30: -8816389210639728681
+      guardavia_31: -3332987197634767748
+      guardavia_32: -6885118293748700569
+      guardavia_33: -8293777655186254834
+      guardavia_34: -6442768319895558015
+      guardavia_35: 8159814305588859080
+      guardavia_36: 5213778368848059039
+      guardavia_37: -2322362453718505833
+      guardavia_38: 8184262757764091852
+      guardavia_39: 3927965724025920509
+      guardavia_4: -51434390258972198
+      guardavia_40: 1102124233747173995
+      guardavia_41: -2451624660380459706
+      guardavia_42: 3962382621342555909
+      guardavia_43: 7221954817880783466
+      guardavia_5: -8296311080293917798
+      guardavia_6: -6016187415781771495
+      guardavia_7: -1328257221927475947
+      guardavia_8: 5135505954095192631
+      guardavia_9: 3851685782754335867
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

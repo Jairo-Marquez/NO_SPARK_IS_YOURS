@@ -1,9 +1,0 @@
-{
-  "name": "NoSpark.World",
-  "references": [
-    "NoSpark.Core",
-    "NoSpark.Operation",
-    "NoSpark.ViveroBeta"
-  ],
-  "autoReferenced": true
-}

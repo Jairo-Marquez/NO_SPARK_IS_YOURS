@@ -1,0 +1,12 @@
+{
+  "name": "NoSpark.Renacimiento.Editor",
+  "references": [
+    "NoSpark.Renacimiento.Domain",
+    "NoSpark.Renacimiento.Runtime"
+  ],
+  "autoReferenced": false,
+  "noEngineReferences": false,
+  "includePlatforms": [
+    "Editor"
+  ]
+}

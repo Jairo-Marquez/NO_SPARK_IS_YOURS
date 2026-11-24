@@ -1,0 +1,140 @@
+using System;
+using System.Collections;
+using System.Collections.Generic;
+using System.IO;
+using NUnit.Framework;
+using UnityEditor;
+using UnityEditor.SceneManagement;
+using UnityEngine;
+using UnityEngine.TestTools;
+using NoSpark.Renacimiento.Unity;
+using NoSpark.Renacimiento.Persistence;
+namespace NoSpark.Renacimiento.Tests
+{
+    public sealed class ActorIntegratedTests:ReviewTestScope
+    {
+        [UnityTest] public IEnumerator CompleteThrown()=>Run(NeedleKind.Thrown);
+        [UnityTest] public IEnumerator CompleteClose()=>Run(NeedleKind.Close);
+        static IEnumerator Run(NeedleKind kind){
+            bool oldActor=ActorReview.Selected;SessionState.SetBool(ActorReview.Key,true);bool oldDistrict=DistrictReview.Selected;SessionState.SetBool(DistrictReview.Key,true);bool oldPatio=SessionState.GetBool(PatioReview.Key,false);SessionState.SetBool(PatioReview.Key,true);bool oldExpansion=SessionState.GetBool(ExpansionReview.Key,false);bool oldTrama=SessionState.GetBool(TramaReview.Key,false);bool previous=SessionState.GetBool("NoSpark.Vinculo.V07",false);R01Host h=null;
+            string output="D:/Unity/OperacionTrama/T06_3/evidencias/integrated-"+kind+"-"+Guid.NewGuid().ToString("N");Directory.CreateDirectory(output);
+            string profile=Path.Combine(FixtureRepository.AllowedRoot,"v07-integrated-"+Guid.NewGuid().ToString("N"));
+            // Normal initial V07 campaign only, no unlocked service/cleared enemy/health fixture.
+            using(var repo=new FixtureRepository(profile))repo.Commit(new SaveData{Content=WorldGraph.ExpansionContent},0);
+            try{
+                SessionState.SetBool("NoSpark.Vinculo.V07",true);SessionState.SetBool(TramaReview.Key,true);SessionState.SetBool(ExpansionReview.Key,true);EditorSceneManager.OpenScene(R01Host.ScenePath,OpenSceneMode.Single);R01Host.FixtureOverride=profile;
+                yield return new EnterPlayMode(false);h=UnityEngine.Object.FindAnyObjectByType<R01Host>();Assert.IsTrue(h&&h.Ready,h?h.Error:"No host");h.enabled=false;h.Session.SetPaused(false);
+                var d=new Driver(h,output);var s=h.Session;Assert.IsTrue(s.FoundryCampaign);Assert.IsTrue(s.Select(kind,PulseForm.Original));
+                d.Move(GameSession.TesaPosition+new V(-.7f,0));Assert.IsTrue(s.Interact());d.Capture("00-tesa");d.Door(StableIds.Encounter);d.Fight();d.Wait(2.1f);
+                d.Move(new V(4.5f,1));d.Move(s.ServicePosition);Assert.IsTrue(s.Interact());d.Door(StableIds.Beyond);d.Door(WorldGraph.Regulator);
+                d.Move(new V(-3.7f,3.6f));d.Move(new V(-2.7f,1.25f));d.Work("Fuelle");d.Wait(.2f);d.Move(new V(.15f,1.25f));d.Recover();d.Wait(.4f);
+                d.Move(VinculoMechanism.LatchPosition);Assert.IsTrue(s.Interact());d.Move(VinculoMechanism.ClosurePosition);Assert.IsTrue(s.Interact());
+                d.Move(new V(.1f,2.85f));d.Move(new V(-2,2.85f));d.Wait(2.1f);d.Move(new V(-2.7f,1.25f));d.Work("Fuelle");d.Wait(1.8f);Assert.IsTrue(s.State.AirRestored);d.Wait(.4f);
+                d.Move(new V(-3.7f,3.7f));d.Move(new V(-6,3.7f));d.Door(StableIds.Beyond);d.Door(WorldGraph.FoundryEntry);d.Capture("01-entrada");
+                foreach(string room in new[]{WorldGraph.FoundryStore,WorldGraph.FoundryPressure,WorldGraph.FoundryOvens,WorldGraph.FoundryRegulation,WorldGraph.FoundryMain}){
+                    d.Door(room);d.Fight();d.Capture("02-"+room);d.Wait(2.1f);
+                    if(room==WorldGraph.FoundryOvens||room==WorldGraph.FoundryRegulation||room==WorldGraph.FoundryMain){
+                        if(room==WorldGraph.FoundryRegulation){d.Move(s.Combat.CartPosition+new V(-1.4f,0));d.Work("Carro");d.Wait(2.6f);Assert.Greater(s.Combat.Cart.Position,.8f);d.Recover();}
+                        d.Move(s.Combat.BellowsPosition+new V(-.5f,0));d.Work("Fuelle");d.Wait(1.8f);d.Wait(.4f);Assert.IsTrue(s.State.Valid());
+                    }
+                }
+                Assert.IsTrue(s.State.HeatRestored);d.Door(StableIds.Bank);Assert.IsTrue(s.State.TesaSupportRestored);d.Move(GameSession.TesaPosition+new V(-.7f,0));Assert.IsTrue(s.Interact());d.Capture("03-tesa-cuenco");
+                
+                // The expansion follows the complete V07 journey, no pre-unlocked save or state mutation.
+                d.Door(WorldGraph.FoundryMain);d.Door(WorldGraph.FoundryRegulation);d.Door(WorldGraph.FoundryEntry);d.Door(WorldGraph.Delivery);
+                d.Move(GameSession.JunPosition+new V(-.7f,0));Assert.IsTrue(s.Interact());d.Capture("04-jun-seco");
+                yield return CaptureSettled(h,output,"04-jun-seco-gameview");
+                d.Door(WorldGraph.Beds);d.Fight();d.Wait(2.1f);d.Move(new V(-7,-4.5f));Assert.IsTrue(s.Interact());Assert.IsTrue(WorldGraph.Has(s.State.Restorations,WorldGraph.SecretPath));
+                d.Door(WorldGraph.Head);d.Fight();d.Wait(2.1f);d.Move(GameSession.ExpansionLatch);Assert.IsTrue(s.Interact());Assert.IsFalse(s.State.WaterRestored||s.State.Irrigated);d.Capture("05-cabecera-seca");
+                d.Door(WorldGraph.Rim);d.Capture("06-cornisa");d.Door(WorldGraph.Gates);d.Fight();d.Wait(2.1f);
+                d.Move(GameSession.ExpansionControl);Assert.IsTrue(s.Interact());d.Move(GameSession.ExpansionLatch);Assert.IsTrue(s.Interact());d.Wait(1.1f);Assert.IsFalse(s.ExpansionBarrierClosed);d.Capture("07-compuerta-abierta");
+                d.Door(WorldGraph.Spillway);d.Fight();d.Wait(2.1f);d.Capture("07b-aliviadero");d.Door(WorldGraph.Gates);d.Door(WorldGraph.Gallery);d.Fight();d.Wait(2.1f);d.Move(new V(-7,-4.5f));Assert.IsTrue(s.Interact());Assert.IsTrue(WorldGraph.Has(s.State.Restorations,WorldGraph.Memory));
+                d.Door(WorldGraph.Bridge);d.Fight();d.Wait(2.1f);d.Move(GameSession.ExpansionControl);Assert.IsTrue(s.Interact());
+                d.Move(s.Combat.CartPosition+new V(-1.4f,0));d.Work("Carro");d.Wait(2.6f);Assert.Greater(s.Combat.Cart.Position,.8f);d.Recover();d.Wait(.4f);
+                d.Move(GameSession.ExpansionLatch);Assert.IsTrue(s.Interact());d.Wait(1.1f);Assert.IsFalse(s.ExpansionBarrierClosed);d.Capture("08-pasarela");
+                d.Door(WorldGraph.Pump);d.Capture("09-bomba-antes");d.Fight();d.Wait(2.1f);Assert.IsFalse(s.State.WaterRestored);d.Capture("09-bomba-resuelta");
+                d.Door(WorldGraph.Distributor);d.Move(s.Combat.BellowsPosition+new V(-.5f,0));d.Work("Fuelle");d.Wait(2.2f);Assert.IsTrue(s.State.WaterRestored);Assert.IsFalse(s.State.Irrigated);
+                d.Move(new V(-7,-4.5f));Assert.IsTrue(s.Interact());Assert.IsTrue(WorldGraph.Has(s.State.Restorations,WorldGraph.WaterPost));d.Capture("10-agua-distribuida");
+                d.Door(WorldGraph.Head);Assert.IsFalse(s.State.Irrigated);d.Capture("11-regreso-antes-riego");
+                d.Move(s.Combat.BellowsPosition+new V(-.5f,0));d.Work("Fuelle");d.Wait(2.2f);Assert.IsTrue(s.State.Irrigated);d.Capture("11-riego-confirmado");
+                yield return CaptureSettled(h,output,"11-riego-gameview");
+                d.Door(WorldGraph.Delivery);d.Move(GameSession.JunPosition+new V(-.7f,0));Assert.IsTrue(s.Interact());d.Capture("12-jun-trabaja");
+                d.Door(WorldGraph.Head);d.Door(WorldGraph.Distributor);d.Door(StableIds.Bank);Assert.IsTrue(s.RouteCompleted);d.Capture("13-patio-consecuencia");
+                yield return CaptureSettled(h,output,"13-patio-gameview");
+
+                long revision=s.State.Revision;d.Save();h.ReleaseForReview();yield return new ExitPlayMode();ReopenEnvironmentAfterPlay();
+                using(var repo=new FixtureRepository(profile))using(var reopen=new GameSession(new TestPhysics(),repo,expansion:true)){Assert.AreEqual(revision,reopen.State.Revision);Assert.IsTrue(reopen.RouteCompleted&&reopen.State.Valid());}
+                using(var lease=new FileStream(Path.Combine(profile,"writer.lock"),FileMode.Open,FileAccess.ReadWrite,FileShare.None)){}
+                File.WriteAllText(output+"/reopen.json","{\"passed\":true,\"checksumViaRepository\":true,\"writerReleased\":true,\"human\":false}");
+            }finally{if(h)h.ReleaseForReview();R01Host.FixtureOverride=null;SessionState.SetBool("NoSpark.Vinculo.V07",previous);SessionState.SetBool(TramaReview.Key,oldTrama);SessionState.SetBool(ExpansionReview.Key,oldExpansion);SessionState.SetBool(PatioReview.Key,oldPatio);SessionState.SetBool(DistrictReview.Key,oldDistrict);SessionState.SetBool(ActorReview.Key,oldActor);}
+        }
+        static IEnumerator CaptureSettled(R01Host h,string output,string name){
+            Assert.IsFalse(h.Session.Paused,"Gameplay was paused before the controlled capture");
+            long tickBefore=h.Session.Tick;string stateBefore=JsonUtility.ToJson(h.Session.State);
+            Time.timeScale=0;h.Input.Map.Disable();h.Session.SetPaused(false);yield return null;h.Presentation.Tick(1);
+            yield return DistrictPresentationTests.Capture(h,output,name);
+            bool pausedByFocus=h.Session.Paused;
+            h.enabled=false;h.Input.Map.Enable();h.Session.SetPaused(false);Time.timeScale=1;
+            Assert.AreEqual(tickBefore,h.Session.Tick,"Capture must not advance gameplay");Assert.AreEqual(stateBefore,JsonUtility.ToJson(h.Session.State),"Capture must not change progress");
+            File.WriteAllText(output+"/"+name+"-focus.json",JsonUtility.ToJson(new CaptureFocus{tick=tickBefore,pausedByFocus=pausedByFocus},true));
+            foreach(var file in Directory.GetFiles(output,name+"*.json")){string raw=File.ReadAllText(file);File.WriteAllText(file,raw.Replace("synthetic state;","integrated ordinary FrameInput route from new synthetic campaign;"));}
+        }
+        [Serializable] sealed class CaptureFocus {public long tick;public bool pausedByFocus;public string source="Controlled GameView focus/resolution change only. Domain ticks and snapshot unchanged. Gameplay steps independently assert not paused and advancing tick.";}
+        sealed class Driver {
+            readonly R01Host h;readonly string output;readonly UnityPhysics physics;readonly HashSet<string> signals=new HashSet<string>();readonly HashSet<string> poses=new HashSet<string>();int ticks;float simulated;GameSession S=>h.Session;CombatWorld W=>S.Combat;
+            public Driver(R01Host h,string output){this.h=h;this.output=output;Transform cart=null;foreach(var t in h.GetComponentsInChildren<SolidTag>())if(t.name=="Carro")cart=t.transform;physics=new UnityPhysics(cart);}
+            void Step(FrameInput f){Assert.IsFalse(S.Paused,"Unexpected gameplay pause outside controlled capture");long previous=S.Tick;S.Step(.02f,f);Assert.Greater(S.Tick,previous,"Gameplay tick did not advance");long tickAfter=S.Tick;h.SendMessage("Paint");h.Presentation.Tick(0);Assert.AreEqual(tickAfter,S.Tick);ticks++;simulated+=.02f;Assert.IsFalse(S.Defeated,"Defeated in "+S.State.Temporary.Space+" output="+output);
+                foreach(var e in W.Enemies){string pose=e.Role+"-phase"+e.AttackState+"-pattern"+(e.PatternStep%2);if(e.Alive&&poses.Add(pose)&&e.Role!=EnemyRole.Standard)Capture("pose-"+pose);}
+                string space=S.State.Temporary.Space;if(space==StableIds.Encounter||space==WorldGraph.FoundryMain||space==WorldGraph.Pump){
+                    if(W.Enemies.Exists(e=>e.Alive&&e.AttackState==1)&&signals.Add(space+"-aviso"))Capture("signal-aviso-"+space);
+                    if(W.Projectiles.Exists(p=>p.Active)&&signals.Add(space+"-proyectil"))Capture("signal-proyectil-"+space);
+                }
+            }
+            public void Wait(float seconds){for(int i=0;i<Mathf.CeilToInt(seconds/.02f);i++)Step(default);}
+            bool Clear(V a,V b)=>!physics.SolidEntry(a,b,W.Player.Radius+.025f).HasValue;
+            // Search the real Collider2D projections; paths only produce ordinary movement input.
+            V Next(V goal){
+                V p=W.Player.Position;if(Clear(p,goal))return goal;
+                float cell=.5f;int nx=W.Room!=null?51:37,ny=W.Room!=null?27:17;float left=-(nx-1)*cell/2,bottom=-(ny-1)*cell/2;
+                int start=Mathf.Clamp(Mathf.RoundToInt((p.x-left)/cell),0,nx-1)+nx*Mathf.Clamp(Mathf.RoundToInt((p.y-bottom)/cell),0,ny-1),end=Mathf.Clamp(Mathf.RoundToInt((goal.x-left)/cell),0,nx-1)+nx*Mathf.Clamp(Mathf.RoundToInt((goal.y-bottom)/cell),0,ny-1);
+                Func<int,V> point=i=>new V(left+i%nx*cell,bottom+i/nx*cell);var prev=new int[nx*ny];for(int i=0;i<prev.Length;i++)prev[i]=-1;var q=new Queue<int>();q.Enqueue(start);prev[start]=start;
+                while(q.Count>0&&prev[end]<0){int a=q.Dequeue();foreach(int offset in new[]{-1,1,-nx,nx}){int b=a+offset;if(b<0||b>=prev.Length||offset==-1&&a%nx==0||offset==1&&a%nx==nx-1||prev[b]>=0)continue;if(!Clear(point(a),point(b)))continue;prev[b]=a;q.Enqueue(b);}}
+                if(prev[end]<0)return p;int n=end;while(prev[n]!=start&&n!=start)n=prev[n];return point(n);
+            }
+            public void Move(V goal){int budget=3000;V waypoint=goal;while(V.Distance(W.Player.Position,goal)>.13f&&budget-->0){if(budget%8==0||V.Distance(W.Player.Position,waypoint)<.13f)waypoint=Next(goal);Step(new FrameInput{Move=(waypoint-W.Player.Position).normalized,Aim=V.right});}Assert.Greater(budget,0,"Blocked move "+goal.x+","+goal.y+" at "+W.Player.Position.x+","+W.Player.Position.y+" in "+S.State.Temporary.Space);}
+            public void Door(string destination){Wait(.3f);var edge=Array.Find(S.Connections,e=>e.From==S.State.Temporary.Space&&e.To==destination);Assert.IsNotNull(edge);Move(edge.Door);Assert.IsTrue(S.Interact(),"Door "+destination);h.SendMessage("Rebuild");}
+            public void Work(string id){V pos=W.ReceiverPosition(W.Receiver(id));h.SelectContextReceiver(pos-W.Player.Position,pos,true);Assert.AreEqual(id,h.Selected);Step(h.RouteContextual(default,true));Wait(.3f);Assert.AreSame(W.Receiver(id),W.Heart.Host);Step(h.RouteContextual(default,true));}
+            public void Recover(){Step(new FrameInput{Recover=true});Wait(.3f);}
+            public void Fight(){
+                int budget=15000;V waypoint=W.Player.Position;float update=0;
+                while(!W.Completed&&budget-->0){Combatant target=null;float best=float.MaxValue;foreach(var e in W.Enemies)if(e.Alive){float score=V.Distance(W.Player.Position,e.Position)+(e.Role==EnemyRole.FurnaceBell?30:0);if(score<best){target=e;best=score;}}
+                    V delta=target.Position-W.Player.Position;float range=W.Needle.Kind==NeedleKind.Close?1.05f:3;
+                    V goal=target.Position-delta.normalized*range;
+                    if(target.Role==EnemyRole.Porter||(target.Role==EnemyRole.FurnaceBell||target.Role==EnemyRole.WaterPump)){V side=V.Perpendicular(target.Aim);if(V.Dot(side,W.Player.Position-target.Position)<0)side=-side;goal=target.Position+side*range;}
+                    else if(!physics.Visible(W.Player.Position,target.Position)){
+                        float score=float.MaxValue;for(int i=0;i<16;i++){V candidate=target.Position+V.Rotate(V.right,i*22.5f)*range;
+                            if(!Clear(candidate,candidate+new V(.001f,0))||!physics.Visible(candidate,target.Position))continue;
+                            float distance=V.Distance(candidate,W.Player.Position);if(distance<score){score=distance;goal=candidate;}
+                        }
+                    }
+                    bool danger=false;foreach(var e in W.Enemies)if(e.Alive&&e.AttackState==1){
+                        if(e.Role==EnemyRole.Marker&&V.Distance(W.Player.Position,e.AttackPoint)<1.7f){goal=W.Player.Position+(W.Player.Position-e.AttackPoint).normalized*2;if(V.Distance(W.Player.Position,goal)<.1f)goal=W.Player.Position+new V(0,2);danger=true;}
+                        else if(e.Role!=EnemyRole.Marker&&V.Distance(W.Player.Position,e.Position)<(e.Shooter?8:3))danger=true;
+                    }
+                    if(update<=0){waypoint=Next(goal);update=.16f;}update-=.02f;
+                    V move=V.Distance(W.Player.Position,goal)>.15f?(waypoint-W.Player.Position).normalized:V.zero;
+                    Step(new FrameInput{Move=move,Aim=delta,Fire=true,Dodge=danger});
+                }
+                if(!W.Completed){Capture("timeout-"+S.State.Temporary.Space);string actors="";foreach(var e in W.Enemies)actors+=e.Id+" hp="+e.Health+" pos="+e.Position.x+","+e.Position.y+"; ";File.WriteAllText(output+"/timeout.txt","player="+W.Player.Position.x+","+W.Player.Position.y+" "+actors);}
+                Assert.IsTrue(W.Completed,"Fight timeout "+S.State.Temporary.Space);Wait(.1f);
+            }
+            public void Capture(string name){
+                h.SendMessage("Paint");h.Presentation.Tick(0);var rt=new RenderTexture(1350,689,24);var old=RenderTexture.active;var target=h.View.targetTexture;var t=new Texture2D(1350,689,TextureFormat.RGB24,false);
+                try{h.View.targetTexture=rt;h.View.Render();RenderTexture.active=rt;t.ReadPixels(new Rect(0,0,1350,689),0,0);t.Apply();File.WriteAllBytes(output+"/"+name+".png",t.EncodeToPNG());}
+                finally{h.View.targetTexture=target;RenderTexture.active=old;rt.Release();UnityEngine.Object.DestroyImmediate(rt);UnityEngine.Object.DestroyImmediate(t);}
+            }
+            public void Save(){File.WriteAllLines(output+"/observed-phases.txt",poses);SaveRoute();}
+            void SaveRoute()=>File.WriteAllText(output+"/route.json","{\"passed\":true,\"ticks\":"+ticks+",\"simulatedSeconds\":"+simulated.ToString(System.Globalization.CultureInfo.InvariantCulture)+",\"signalCaptures\":"+signals.Count+",\"human\":false,\"mode\":\"FrameInput, one GameSession, real UnityPhysics, no teleport, damage API or progress writes; Camera.Render excludes OnGUI\"}");
+        }
+    }
+}

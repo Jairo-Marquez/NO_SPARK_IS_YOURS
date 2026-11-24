@@ -1,6 +1,0 @@
-{
-  "name": "NoSpark.H08Content",
-  "rootNamespace": "NoSpark.H08Content",
-  "references": ["NoSpark.Core"],
-  "autoReferenced": true
-}

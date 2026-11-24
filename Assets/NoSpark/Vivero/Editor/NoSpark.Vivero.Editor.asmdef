@@ -1,6 +1,0 @@
-{
-  "name": "NoSpark.Vivero.Editor",
-  "rootNamespace": "NoSpark.Vivero.Editor",
-  "references": ["NoSpark.Core", "NoSpark.Vivero", "Unity.InputSystem"],
-  "includePlatforms": ["Editor"]
-}

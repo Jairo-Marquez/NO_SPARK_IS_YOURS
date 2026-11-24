@@ -1,8 +1,0 @@
-{
-  "name": "NoSpark.Vivero.Tests",
-  "rootNamespace": "NoSpark.Vivero.Tests",
-  "references": ["NoSpark.Core", "NoSpark.Vivero", "NoSpark.StageB", "Unity.InputSystem", "UnityEngine.UI"],
-  "includePlatforms": ["Editor"],
-  "optionalUnityReferences": ["TestAssemblies"],
-  "autoReferenced": false
-}

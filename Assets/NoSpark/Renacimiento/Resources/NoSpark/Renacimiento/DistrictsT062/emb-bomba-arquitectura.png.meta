@@ -1,0 +1,351 @@
+fileFormatVersion: 2
+guid: 23933e48c0f22b2499c3a2f3448156a3
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 3106105725419622570
+    second: emb-bomba-arquitectura_0
+  - first:
+      213: 1187027016569386692
+    second: emb-bomba-arquitectura_1
+  - first:
+      213: 1705453555543854241
+    second: emb-bomba-arquitectura_2
+  - first:
+      213: -4670041855848507981
+    second: emb-bomba-arquitectura_3
+  - first:
+      213: 4286502743430816216
+    second: emb-bomba-arquitectura_4
+  - first:
+      213: -3454222737123867914
+    second: emb-bomba-arquitectura_5
+  - first:
+      213: 7298413517556413730
+    second: emb-bomba-arquitectura_6
+  - first:
+      213: -4187176613549503674
+    second: emb-bomba-arquitectura_7
+  - first:
+      213: -4053129986430881256
+    second: emb-bomba-arquitectura_8
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 1
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 32
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: emb-bomba-arquitectura_0
+      rect:
+        serializedVersion: 2
+        x: 7
+        y: 427
+        width: 810
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: aa0917e43ba1b1b20800000000000000
+      internalID: 3106105725419622570
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: emb-bomba-arquitectura_1
+      rect:
+        serializedVersion: 2
+        x: 18
+        y: 273
+        width: 231
+        height: 154
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4c6f86d48ca297010800000000000000
+      internalID: 1187027016569386692
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: emb-bomba-arquitectura_2
+      rect:
+        serializedVersion: 2
+        x: 163
+        y: 363
+        width: 506
+        height: 64
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1ac4e1f09fcfaa710800000000000000
+      internalID: 1705453555543854241
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: emb-bomba-arquitectura_3
+      rect:
+        serializedVersion: 2
+        x: 589
+        y: 275
+        width: 225
+        height: 152
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3b591ffccada03fb0800000000000000
+      internalID: -4670041855848507981
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: emb-bomba-arquitectura_4
+      rect:
+        serializedVersion: 2
+        x: 18
+        y: 24
+        width: 97
+        height: 147
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8d16ee6c887bc7b30800000000000000
+      internalID: 4286502743430816216
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: emb-bomba-arquitectura_5
+      rect:
+        serializedVersion: 2
+        x: 139
+        y: 20
+        width: 202
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6f287aac8b22010d0800000000000000
+      internalID: -3454222737123867914
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: emb-bomba-arquitectura_6
+      rect:
+        serializedVersion: 2
+        x: 489
+        y: 20
+        width: 202
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 225fbd1fc6c294560800000000000000
+      internalID: 7298413517556413730
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: emb-bomba-arquitectura_7
+      rect:
+        serializedVersion: 2
+        x: 717
+        y: 24
+        width: 97
+        height: 147
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 64b0f89fd0924e5c0800000000000000
+      internalID: -4187176613549503674
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: emb-bomba-arquitectura_8
+      rect:
+        serializedVersion: 2
+        x: 7
+        y: 11
+        width: 810
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 812bd4270c360c7c0800000000000000
+      internalID: -4053129986430881256
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 5e97eb03825dee720800000000000000
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      emb-bomba-arquitectura_0: 3106105725419622570
+      emb-bomba-arquitectura_1: 1187027016569386692
+      emb-bomba-arquitectura_2: 1705453555543854241
+      emb-bomba-arquitectura_3: -4670041855848507981
+      emb-bomba-arquitectura_4: 4286502743430816216
+      emb-bomba-arquitectura_5: -3454222737123867914
+      emb-bomba-arquitectura_6: 7298413517556413730
+      emb-bomba-arquitectura_7: -4187176613549503674
+      emb-bomba-arquitectura_8: -4053129986430881256
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

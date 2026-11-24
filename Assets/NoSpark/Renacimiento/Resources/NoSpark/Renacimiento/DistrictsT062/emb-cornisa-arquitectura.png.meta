@@ -1,0 +1,377 @@
+fileFormatVersion: 2
+guid: cf19db172de8d89499401350b1ce4b14
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 1698726472796576016
+    second: emb-cornisa-arquitectura_0
+  - first:
+      213: 4826448547980309453
+    second: emb-cornisa-arquitectura_1
+  - first:
+      213: 9214280899723234009
+    second: emb-cornisa-arquitectura_2
+  - first:
+      213: 3399516210368363485
+    second: emb-cornisa-arquitectura_3
+  - first:
+      213: 3210020181781031247
+    second: emb-cornisa-arquitectura_4
+  - first:
+      213: 6732903055327908358
+    second: emb-cornisa-arquitectura_5
+  - first:
+      213: 1153624019582940832
+    second: emb-cornisa-arquitectura_6
+  - first:
+      213: 222101465101048263
+    second: emb-cornisa-arquitectura_7
+  - first:
+      213: 5741106566226354020
+    second: emb-cornisa-arquitectura_8
+  - first:
+      213: 4266873435464896288
+    second: emb-cornisa-arquitectura_9
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 1
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 32
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: emb-cornisa-arquitectura_0
+      rect:
+        serializedVersion: 2
+        x: 7
+        y: 79
+        width: 142
+        height: 482
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 019979d0ab6139710800000000000000
+      internalID: 1698726472796576016
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: emb-cornisa-arquitectura_1
+      rect:
+        serializedVersion: 2
+        x: 167
+        y: 523
+        width: 810
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dc3f01df16dfaf240800000000000000
+      internalID: 4826448547980309453
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: emb-cornisa-arquitectura_2
+      rect:
+        serializedVersion: 2
+        x: 178
+        y: 369
+        width: 237
+        height: 154
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9da8ba0b8a3bfdf70800000000000000
+      internalID: 9214280899723234009
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: emb-cornisa-arquitectura_3
+      rect:
+        serializedVersion: 2
+        x: 737
+        y: 371
+        width: 237
+        height: 152
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ddb303f5bf18d2f20800000000000000
+      internalID: 3399516210368363485
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: emb-cornisa-arquitectura_4
+      rect:
+        serializedVersion: 2
+        x: 1003
+        y: 69
+        width: 142
+        height: 492
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f49a4e019584c8c20800000000000000
+      internalID: 3210020181781031247
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: emb-cornisa-arquitectura_5
+      rect:
+        serializedVersion: 2
+        x: 178
+        y: 120
+        width: 97
+        height: 147
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 60256f708a3107d50800000000000000
+      internalID: 6732903055327908358
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: emb-cornisa-arquitectura_6
+      rect:
+        serializedVersion: 2
+        x: 299
+        y: 116
+        width: 202
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0a679930fee720010800000000000000
+      internalID: 1153624019582940832
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: emb-cornisa-arquitectura_7
+      rect:
+        serializedVersion: 2
+        x: 649
+        y: 116
+        width: 202
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7c911731b10151300800000000000000
+      internalID: 222101465101048263
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: emb-cornisa-arquitectura_8
+      rect:
+        serializedVersion: 2
+        x: 877
+        y: 120
+        width: 97
+        height: 147
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 46f959911028caf40800000000000000
+      internalID: 5741106566226354020
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: emb-cornisa-arquitectura_9
+      rect:
+        serializedVersion: 2
+        x: 167
+        y: 107
+        width: 810
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 02f8f6e58caf63b30800000000000000
+      internalID: 4266873435464896288
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 5e97eb03825dee720800000000000000
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      emb-cornisa-arquitectura_0: 1698726472796576016
+      emb-cornisa-arquitectura_1: 4826448547980309453
+      emb-cornisa-arquitectura_2: 9214280899723234009
+      emb-cornisa-arquitectura_3: 3399516210368363485
+      emb-cornisa-arquitectura_4: 3210020181781031247
+      emb-cornisa-arquitectura_5: 6732903055327908358
+      emb-cornisa-arquitectura_6: 1153624019582940832
+      emb-cornisa-arquitectura_7: 222101465101048263
+      emb-cornisa-arquitectura_8: 5741106566226354020
+      emb-cornisa-arquitectura_9: 4266873435464896288
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

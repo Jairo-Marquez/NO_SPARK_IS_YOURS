@@ -1,0 +1,1261 @@
+fileFormatVersion: 2
+guid: 7302d911e24affb4c80c3f8e18ab5dda
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 6841674672596373852
+    second: bomba_0
+  - first:
+      213: -4220433553595941686
+    second: bomba_1
+  - first:
+      213: -3158692088969036744
+    second: bomba_2
+  - first:
+      213: -2007607360752662609
+    second: bomba_3
+  - first:
+      213: 5100968401380842522
+    second: bomba_4
+  - first:
+      213: 4790384253455750297
+    second: bomba_5
+  - first:
+      213: -2482395607165831249
+    second: bomba_6
+  - first:
+      213: -3972031532820584604
+    second: bomba_7
+  - first:
+      213: -814620130930810737
+    second: bomba_8
+  - first:
+      213: -2263490562748796577
+    second: bomba_9
+  - first:
+      213: 4293095145816468456
+    second: bomba_10
+  - first:
+      213: -2998775181188143066
+    second: bomba_11
+  - first:
+      213: 4024220420626131975
+    second: bomba_12
+  - first:
+      213: -7552399949957588093
+    second: bomba_13
+  - first:
+      213: -8561109574228522285
+    second: bomba_14
+  - first:
+      213: 1906746286350551739
+    second: bomba_15
+  - first:
+      213: 9039350839931890934
+    second: bomba_16
+  - first:
+      213: -3585669347039209373
+    second: bomba_17
+  - first:
+      213: 4901898789786719185
+    second: bomba_18
+  - first:
+      213: 5075945061326886179
+    second: bomba_19
+  - first:
+      213: -3834611343551954221
+    second: bomba_20
+  - first:
+      213: -2156567485300552234
+    second: bomba_21
+  - first:
+      213: 2051859396893327431
+    second: bomba_22
+  - first:
+      213: 1551651945271895417
+    second: bomba_23
+  - first:
+      213: 7824569383046063653
+    second: bomba_24
+  - first:
+      213: 6503060434619352748
+    second: bomba_25
+  - first:
+      213: -7586561705633411279
+    second: bomba_26
+  - first:
+      213: 5103330970857141825
+    second: bomba_27
+  - first:
+      213: 7370671327663423047
+    second: bomba_28
+  - first:
+      213: 2501024249522096434
+    second: bomba_29
+  - first:
+      213: 5474196426321180958
+    second: bomba_30
+  - first:
+      213: -6230886868799516483
+    second: bomba_31
+  - first:
+      213: -5366756625208023806
+    second: bomba_32
+  - first:
+      213: -8890005650899992266
+    second: bomba_33
+  - first:
+      213: -6067809564396827904
+    second: bomba_34
+  - first:
+      213: 6962563680132723598
+    second: bomba_35
+  - first:
+      213: 2833974976683335723
+    second: bomba_36
+  - first:
+      213: -2634360278282762183
+    second: bomba_37
+  - first:
+      213: 3749325995618781695
+    second: bomba_38
+  - first:
+      213: 2414382474061622519
+    second: bomba_39
+  - first:
+      213: -1760292989574016640
+    second: bomba_40
+  - first:
+      213: 5265106350171014708
+    second: bomba_41
+  - first:
+      213: 8561302914382747478
+    second: bomba_42
+  - first:
+      213: -7321120266193715297
+    second: bomba_43
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 0
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: bomba_0
+      rect:
+        serializedVersion: 2
+        x: 13
+        y: 301
+        width: 70
+        height: 66
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c51d4e0bdd282fe50800000000000000
+      internalID: 6841674672596373852
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bomba_1
+      rect:
+        serializedVersion: 2
+        x: 109
+        y: 301
+        width: 70
+        height: 66
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: acc36c73b020e65c0800000000000000
+      internalID: -4220433553595941686
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bomba_2
+      rect:
+        serializedVersion: 2
+        x: 205
+        y: 301
+        width: 70
+        height: 66
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 83cf922d7421a24d0800000000000000
+      internalID: -3158692088969036744
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bomba_3
+      rect:
+        serializedVersion: 2
+        x: 301
+        y: 301
+        width: 70
+        height: 66
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fa7c0edfdbb8324e0800000000000000
+      internalID: -2007607360752662609
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bomba_4
+      rect:
+        serializedVersion: 2
+        x: 397
+        y: 301
+        width: 70
+        height: 66
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a1c1cc62cb74ac640800000000000000
+      internalID: 5100968401380842522
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bomba_5
+      rect:
+        serializedVersion: 2
+        x: 493
+        y: 301
+        width: 70
+        height: 66
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 994dad4191dda7240800000000000000
+      internalID: 4790384253455750297
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bomba_6
+      rect:
+        serializedVersion: 2
+        x: 589
+        y: 301
+        width: 70
+        height: 66
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fa7f3eaf852cc8dd0800000000000000
+      internalID: -2482395607165831249
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bomba_7
+      rect:
+        serializedVersion: 2
+        x: 685
+        y: 301
+        width: 70
+        height: 66
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 46724999d5280e8c0800000000000000
+      internalID: -3972031532820584604
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bomba_8
+      rect:
+        serializedVersion: 2
+        x: 781
+        y: 301
+        width: 70
+        height: 66
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f80acf49e43e1b4f0800000000000000
+      internalID: -814620130930810737
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bomba_9
+      rect:
+        serializedVersion: 2
+        x: 877
+        y: 301
+        width: 70
+        height: 66
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f51b8ee53577690e0800000000000000
+      internalID: -2263490562748796577
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bomba_10
+      rect:
+        serializedVersion: 2
+        x: 973
+        y: 301
+        width: 70
+        height: 66
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8eb28511a43249b30800000000000000
+      internalID: 4293095145816468456
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bomba_11
+      rect:
+        serializedVersion: 2
+        x: 13
+        y: 205
+        width: 70
+        height: 66
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 628e5046cd53266d0800000000000000
+      internalID: -2998775181188143066
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bomba_12
+      rect:
+        serializedVersion: 2
+        x: 109
+        y: 205
+        width: 70
+        height: 66
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 70c2b4db627e8d730800000000000000
+      internalID: 4024220420626131975
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bomba_13
+      rect:
+        serializedVersion: 2
+        x: 205
+        y: 205
+        width: 70
+        height: 66
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 38b9915824c703790800000000000000
+      internalID: -7552399949957588093
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bomba_14
+      rect:
+        serializedVersion: 2
+        x: 301
+        y: 205
+        width: 70
+        height: 66
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3dac9e07334d03980800000000000000
+      internalID: -8561109574228522285
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bomba_15
+      rect:
+        serializedVersion: 2
+        x: 397
+        y: 205
+        width: 70
+        height: 66
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bba48b225af167a10800000000000000
+      internalID: 1906746286350551739
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bomba_16
+      rect:
+        serializedVersion: 2
+        x: 493
+        y: 205
+        width: 70
+        height: 66
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6fce44642b9327d70800000000000000
+      internalID: 9039350839931890934
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bomba_17
+      rect:
+        serializedVersion: 2
+        x: 589
+        y: 205
+        width: 70
+        height: 66
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 36898bff9b42d3ec0800000000000000
+      internalID: -3585669347039209373
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bomba_18
+      rect:
+        serializedVersion: 2
+        x: 685
+        y: 205
+        width: 70
+        height: 66
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1d3972a5afa070440800000000000000
+      internalID: 4901898789786719185
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bomba_19
+      rect:
+        serializedVersion: 2
+        x: 781
+        y: 205
+        width: 70
+        height: 66
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 32599c7c321617640800000000000000
+      internalID: 5075945061326886179
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bomba_20
+      rect:
+        serializedVersion: 2
+        x: 877
+        y: 205
+        width: 70
+        height: 66
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3d207e7bc49b8cac0800000000000000
+      internalID: -3834611343551954221
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bomba_21
+      rect:
+        serializedVersion: 2
+        x: 973
+        y: 205
+        width: 70
+        height: 66
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6ddc0805c455212e0800000000000000
+      internalID: -2156567485300552234
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bomba_22
+      rect:
+        serializedVersion: 2
+        x: 13
+        y: 109
+        width: 70
+        height: 66
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 740cfd0104ba97c10800000000000000
+      internalID: 2051859396893327431
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bomba_23
+      rect:
+        serializedVersion: 2
+        x: 109
+        y: 109
+        width: 70
+        height: 66
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 975a9f42933988510800000000000000
+      internalID: 1551651945271895417
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bomba_24
+      rect:
+        serializedVersion: 2
+        x: 205
+        y: 109
+        width: 70
+        height: 66
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 526abd4c564769c60800000000000000
+      internalID: 7824569383046063653
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bomba_25
+      rect:
+        serializedVersion: 2
+        x: 301
+        y: 109
+        width: 70
+        height: 66
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ca64266b2038f3a50800000000000000
+      internalID: 6503060434619352748
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bomba_26
+      rect:
+        serializedVersion: 2
+        x: 397
+        y: 109
+        width: 70
+        height: 66
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 13f8325f25e17b690800000000000000
+      internalID: -7586561705633411279
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bomba_27
+      rect:
+        serializedVersion: 2
+        x: 493
+        y: 109
+        width: 70
+        height: 66
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1467039ba7ca2d640800000000000000
+      internalID: 5103330970857141825
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bomba_28
+      rect:
+        serializedVersion: 2
+        x: 589
+        y: 109
+        width: 70
+        height: 66
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 74ef8816582e94660800000000000000
+      internalID: 7370671327663423047
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bomba_29
+      rect:
+        serializedVersion: 2
+        x: 685
+        y: 109
+        width: 70
+        height: 66
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 239076fcd4c65b220800000000000000
+      internalID: 2501024249522096434
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bomba_30
+      rect:
+        serializedVersion: 2
+        x: 781
+        y: 109
+        width: 70
+        height: 66
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e19369d65a048fb40800000000000000
+      internalID: 5474196426321180958
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bomba_31
+      rect:
+        serializedVersion: 2
+        x: 877
+        y: 109
+        width: 70
+        height: 66
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: db01f8dc7617789a0800000000000000
+      internalID: -6230886868799516483
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bomba_32
+      rect:
+        serializedVersion: 2
+        x: 973
+        y: 109
+        width: 70
+        height: 66
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 205608e98437585b0800000000000000
+      internalID: -5366756625208023806
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bomba_33
+      rect:
+        serializedVersion: 2
+        x: 13
+        y: 13
+        width: 70
+        height: 66
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 63104e636fa50a480800000000000000
+      internalID: -8890005650899992266
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bomba_34
+      rect:
+        serializedVersion: 2
+        x: 109
+        y: 13
+        width: 70
+        height: 66
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 00bc86d895fcacba0800000000000000
+      internalID: -6067809564396827904
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bomba_35
+      rect:
+        serializedVersion: 2
+        x: 205
+        y: 13
+        width: 70
+        height: 66
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e83f85027ceff9060800000000000000
+      internalID: 6962563680132723598
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bomba_36
+      rect:
+        serializedVersion: 2
+        x: 301
+        y: 13
+        width: 70
+        height: 66
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b206e8be93d445720800000000000000
+      internalID: 2833974976683335723
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bomba_37
+      rect:
+        serializedVersion: 2
+        x: 397
+        y: 13
+        width: 70
+        height: 66
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9388e8ac84fd07bd0800000000000000
+      internalID: -2634360278282762183
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bomba_38
+      rect:
+        serializedVersion: 2
+        x: 493
+        y: 13
+        width: 70
+        height: 66
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ff9cef3d028480430800000000000000
+      internalID: 3749325995618781695
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bomba_39
+      rect:
+        serializedVersion: 2
+        x: 589
+        y: 13
+        width: 70
+        height: 66
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7fc2f56711c918120800000000000000
+      internalID: 2414382474061622519
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bomba_40
+      rect:
+        serializedVersion: 2
+        x: 685
+        y: 13
+        width: 70
+        height: 66
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 08194d73ade2297e0800000000000000
+      internalID: -1760292989574016640
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bomba_41
+      rect:
+        serializedVersion: 2
+        x: 781
+        y: 13
+        width: 70
+        height: 66
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 436c89a645a611940800000000000000
+      internalID: 5265106350171014708
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bomba_42
+      rect:
+        serializedVersion: 2
+        x: 877
+        y: 13
+        width: 70
+        height: 66
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 657dc4214abdfc670800000000000000
+      internalID: 8561302914382747478
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bomba_43
+      rect:
+        serializedVersion: 2
+        x: 973
+        y: 13
+        width: 70
+        height: 66
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f9f3c9728e7266a90800000000000000
+      internalID: -7321120266193715297
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      bomba_0: 6841674672596373852
+      bomba_1: -4220433553595941686
+      bomba_10: 4293095145816468456
+      bomba_11: -2998775181188143066
+      bomba_12: 4024220420626131975
+      bomba_13: -7552399949957588093
+      bomba_14: -8561109574228522285
+      bomba_15: 1906746286350551739
+      bomba_16: 9039350839931890934
+      bomba_17: -3585669347039209373
+      bomba_18: 4901898789786719185
+      bomba_19: 5075945061326886179
+      bomba_2: -3158692088969036744
+      bomba_20: -3834611343551954221
+      bomba_21: -2156567485300552234
+      bomba_22: 2051859396893327431
+      bomba_23: 1551651945271895417
+      bomba_24: 7824569383046063653
+      bomba_25: 6503060434619352748
+      bomba_26: -7586561705633411279
+      bomba_27: 5103330970857141825
+      bomba_28: 7370671327663423047
+      bomba_29: 2501024249522096434
+      bomba_3: -2007607360752662609
+      bomba_30: 5474196426321180958
+      bomba_31: -6230886868799516483
+      bomba_32: -5366756625208023806
+      bomba_33: -8890005650899992266
+      bomba_34: -6067809564396827904
+      bomba_35: 6962563680132723598
+      bomba_36: 2833974976683335723
+      bomba_37: -2634360278282762183
+      bomba_38: 3749325995618781695
+      bomba_39: 2414382474061622519
+      bomba_4: 5100968401380842522
+      bomba_40: -1760292989574016640
+      bomba_41: 5265106350171014708
+      bomba_42: 8561302914382747478
+      bomba_43: -7321120266193715297
+      bomba_5: 4790384253455750297
+      bomba_6: -2482395607165831249
+      bomba_7: -3972031532820584604
+      bomba_8: -814620130930810737
+      bomba_9: -2263490562748796577
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

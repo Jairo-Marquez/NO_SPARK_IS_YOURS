@@ -1,7 +1,0 @@
-{
-  "name": "NoSpark.H09Content.Tests",
-  "references": ["NoSpark.H09Content", "NoSpark.Core"],
-  "includePlatforms": ["Editor"],
-  "optionalUnityReferences": ["TestAssemblies"],
-  "autoReferenced": false
-}

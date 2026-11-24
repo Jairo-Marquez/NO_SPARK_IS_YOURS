@@ -1,5 +1,0 @@
-{
-  "name": "NoSpark.ViveroVS1",
-  "references": ["NoSpark.Core", "NoSpark.Vivero"],
-  "autoReferenced": true
-}

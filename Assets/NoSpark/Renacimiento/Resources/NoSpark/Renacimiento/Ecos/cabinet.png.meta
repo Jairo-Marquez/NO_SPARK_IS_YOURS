@@ -1,0 +1,3081 @@
+fileFormatVersion: 2
+guid: 494a54a8848c0014d84dba283a4de726
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -2788250296871982078
+    second: cabinet_0
+  - first:
+      213: -3487173359856053500
+    second: cabinet_1
+  - first:
+      213: 6234024036764664779
+    second: cabinet_2
+  - first:
+      213: -5486792250860010595
+    second: cabinet_3
+  - first:
+      213: -3726516860671699891
+    second: cabinet_4
+  - first:
+      213: 6168202313673035854
+    second: cabinet_5
+  - first:
+      213: 3880780745644217713
+    second: cabinet_6
+  - first:
+      213: -4128397675636539363
+    second: cabinet_7
+  - first:
+      213: -5525861702703505952
+    second: cabinet_8
+  - first:
+      213: 489012463332584879
+    second: cabinet_9
+  - first:
+      213: 5985266042573537547
+    second: cabinet_10
+  - first:
+      213: -3127227582262802184
+    second: cabinet_11
+  - first:
+      213: -463574532666365533
+    second: cabinet_12
+  - first:
+      213: -2257187467135128293
+    second: cabinet_13
+  - first:
+      213: -7052573579674390254
+    second: cabinet_14
+  - first:
+      213: 5284216465832113664
+    second: cabinet_15
+  - first:
+      213: -1578325286229318374
+    second: cabinet_16
+  - first:
+      213: 9158490935593572671
+    second: cabinet_17
+  - first:
+      213: -4884364085551294537
+    second: cabinet_18
+  - first:
+      213: 4152599373095964636
+    second: cabinet_19
+  - first:
+      213: 4322708076209513049
+    second: cabinet_20
+  - first:
+      213: 733008073118371567
+    second: cabinet_21
+  - first:
+      213: 8166706639860611682
+    second: cabinet_22
+  - first:
+      213: -406827420253674724
+    second: cabinet_23
+  - first:
+      213: -3639419726358194926
+    second: cabinet_24
+  - first:
+      213: 7605721396689823516
+    second: cabinet_25
+  - first:
+      213: 4619896588797996565
+    second: cabinet_26
+  - first:
+      213: -8163834328573101735
+    second: cabinet_27
+  - first:
+      213: -3428067132092660357
+    second: cabinet_28
+  - first:
+      213: 4186906439804790090
+    second: cabinet_29
+  - first:
+      213: -2969814112658159568
+    second: cabinet_30
+  - first:
+      213: 8437097826809278908
+    second: cabinet_31
+  - first:
+      213: 3452647218042936924
+    second: cabinet_32
+  - first:
+      213: 8831306462434421102
+    second: cabinet_33
+  - first:
+      213: 1560809002288052372
+    second: cabinet_34
+  - first:
+      213: -5588952225577241779
+    second: cabinet_35
+  - first:
+      213: -1269074617874681848
+    second: cabinet_36
+  - first:
+      213: -4504086876245407947
+    second: cabinet_37
+  - first:
+      213: -6376359836294371949
+    second: cabinet_38
+  - first:
+      213: 6449545352444074999
+    second: cabinet_39
+  - first:
+      213: 8646314890638504197
+    second: cabinet_40
+  - first:
+      213: 2597704501064643676
+    second: cabinet_41
+  - first:
+      213: -7824540456622527042
+    second: cabinet_42
+  - first:
+      213: 593642182889990275
+    second: cabinet_43
+  - first:
+      213: -8982974465134504947
+    second: cabinet_44
+  - first:
+      213: -1052117755537714557
+    second: cabinet_45
+  - first:
+      213: 2436539904200851853
+    second: cabinet_46
+  - first:
+      213: 7629781955241121711
+    second: cabinet_47
+  - first:
+      213: 2078014070259481399
+    second: cabinet_48
+  - first:
+      213: 5240337379271282377
+    second: cabinet_49
+  - first:
+      213: -3511475709560762510
+    second: cabinet_50
+  - first:
+      213: 867660735298150018
+    second: cabinet_51
+  - first:
+      213: 8739603317502939018
+    second: cabinet_52
+  - first:
+      213: -5594793765582683129
+    second: cabinet_53
+  - first:
+      213: 2549460704901703560
+    second: cabinet_54
+  - first:
+      213: 1748354379700967460
+    second: cabinet_55
+  - first:
+      213: 4745771935428452472
+    second: cabinet_56
+  - first:
+      213: 4120264316281001552
+    second: cabinet_57
+  - first:
+      213: -6976476974376747379
+    second: cabinet_58
+  - first:
+      213: -4145584218658377933
+    second: cabinet_59
+  - first:
+      213: 8805623797628619733
+    second: cabinet_60
+  - first:
+      213: -3959765632652611296
+    second: cabinet_61
+  - first:
+      213: 5255838939073586291
+    second: cabinet_62
+  - first:
+      213: -6109866081338496672
+    second: cabinet_63
+  - first:
+      213: 7357168762643480028
+    second: cabinet_64
+  - first:
+      213: 6126618653802512682
+    second: cabinet_65
+  - first:
+      213: -6138867802457632175
+    second: cabinet_66
+  - first:
+      213: 5896082584189346223
+    second: cabinet_67
+  - first:
+      213: 8144391287665306456
+    second: cabinet_68
+  - first:
+      213: -2826331627552889621
+    second: cabinet_69
+  - first:
+      213: -5199933841520339631
+    second: cabinet_70
+  - first:
+      213: 3549626382036522978
+    second: cabinet_71
+  - first:
+      213: 1394526323521114407
+    second: cabinet_72
+  - first:
+      213: -6146287875643303739
+    second: cabinet_73
+  - first:
+      213: -7301102936097342802
+    second: cabinet_74
+  - first:
+      213: -3636803298392909437
+    second: cabinet_75
+  - first:
+      213: 5771526536004611165
+    second: cabinet_76
+  - first:
+      213: 8429169377066775262
+    second: cabinet_77
+  - first:
+      213: 3313721345391108285
+    second: cabinet_78
+  - first:
+      213: -3793177475906009137
+    second: cabinet_79
+  - first:
+      213: -6574691945373819038
+    second: cabinet_80
+  - first:
+      213: -5301676367712734212
+    second: cabinet_81
+  - first:
+      213: -7652861632972362567
+    second: cabinet_82
+  - first:
+      213: -618389494524478474
+    second: cabinet_83
+  - first:
+      213: -7351580911744150350
+    second: cabinet_84
+  - first:
+      213: -377424789684091793
+    second: cabinet_85
+  - first:
+      213: 7938063903286578729
+    second: cabinet_86
+  - first:
+      213: -7015557732582718960
+    second: cabinet_87
+  - first:
+      213: -5474959767667027744
+    second: cabinet_88
+  - first:
+      213: 593354443263326157
+    second: cabinet_89
+  - first:
+      213: 5359418746650108994
+    second: cabinet_90
+  - first:
+      213: 4554110585043265947
+    second: cabinet_91
+  - first:
+      213: 3121890657732766343
+    second: cabinet_92
+  - first:
+      213: -4971784885717854914
+    second: cabinet_93
+  - first:
+      213: -7231037618752602079
+    second: cabinet_94
+  - first:
+      213: -2522769322231700654
+    second: cabinet_95
+  - first:
+      213: -3434265463481347432
+    second: cabinet_96
+  - first:
+      213: 7718048220516234647
+    second: cabinet_97
+  - first:
+      213: 4671255320269689401
+    second: cabinet_98
+  - first:
+      213: 8027232139036678048
+    second: cabinet_99
+  - first:
+      213: 5560030396517976516
+    second: cabinet_100
+  - first:
+      213: -7156716381207208096
+    second: cabinet_101
+  - first:
+      213: -3878921980712283654
+    second: cabinet_102
+  - first:
+      213: 3714884449122453902
+    second: cabinet_103
+  - first:
+      213: 4356058414164187631
+    second: cabinet_104
+  - first:
+      213: -375891994301734764
+    second: cabinet_105
+  - first:
+      213: 5345963013819909371
+    second: cabinet_106
+  - first:
+      213: 6297994217303265962
+    second: cabinet_107
+  - first:
+      213: -284395971934602817
+    second: cabinet_108
+  - first:
+      213: 6752201239899063319
+    second: cabinet_109
+  - first:
+      213: 5971555004311719028
+    second: cabinet_110
+  - first:
+      213: 7595853030686600753
+    second: cabinet_111
+  - first:
+      213: -5184020979622384512
+    second: cabinet_112
+  - first:
+      213: -1990819573610919548
+    second: cabinet_113
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 1
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 32
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: cabinet_0
+      rect:
+        serializedVersion: 2
+        x: 390
+        y: 580
+        width: 45
+        height: 82
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 20c6116b0252e49d0800000000000000
+      internalID: -2788250296871982078
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: cabinet_1
+      rect:
+        serializedVersion: 2
+        x: 475
+        y: 638
+        width: 71
+        height: 46
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 40313971e421b9fc0800000000000000
+      internalID: -3487173359856053500
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: cabinet_2
+      rect:
+        serializedVersion: 2
+        x: 539
+        y: 578
+        width: 57
+        height: 92
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bc3ca9805d3b38650800000000000000
+      internalID: 6234024036764664779
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: cabinet_3
+      rect:
+        serializedVersion: 2
+        x: 680
+        y: 548
+        width: 75
+        height: 136
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d938f13a48ffad3b0800000000000000
+      internalID: -5486792250860010595
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: cabinet_4
+      rect:
+        serializedVersion: 2
+        x: 746
+        y: 640
+        width: 70
+        height: 34
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d44d82eb8a0c84cc0800000000000000
+      internalID: -3726516860671699891
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: cabinet_5
+      rect:
+        serializedVersion: 2
+        x: 933
+        y: 640
+        width: 25
+        height: 21
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e405931e25bd99550800000000000000
+      internalID: 6168202313673035854
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: cabinet_6
+      rect:
+        serializedVersion: 2
+        x: 995
+        y: 651
+        width: 17
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1759c43e68d4bd530800000000000000
+      internalID: 3880780745644217713
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: cabinet_7
+      rect:
+        serializedVersion: 2
+        x: 1014
+        y: 649
+        width: 15
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d10c22cef2cf4b6c0800000000000000
+      internalID: -4128397675636539363
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: cabinet_8
+      rect:
+        serializedVersion: 2
+        x: 1022
+        y: 642
+        width: 37
+        height: 44
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0ed1c640f023053b0800000000000000
+      internalID: -5525861702703505952
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: cabinet_9
+      rect:
+        serializedVersion: 2
+        x: 1100
+        y: 644
+        width: 37
+        height: 32
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fad6da79e3259c600800000000000000
+      internalID: 489012463332584879
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: cabinet_10
+      rect:
+        serializedVersion: 2
+        x: 1149
+        y: 642
+        width: 29
+        height: 22
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b01cdc121cfef0350800000000000000
+      internalID: 5985266042573537547
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: cabinet_11
+      rect:
+        serializedVersion: 2
+        x: 1242
+        y: 630
+        width: 34
+        height: 33
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8f80c6b251bd994d0800000000000000
+      internalID: -3127227582262802184
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: cabinet_12
+      rect:
+        serializedVersion: 2
+        x: 1317
+        y: 594
+        width: 78
+        height: 68
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3a9e08d2b6d0199f0800000000000000
+      internalID: -463574532666365533
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: cabinet_13
+      rect:
+        serializedVersion: 2
+        x: 1382
+        y: 642
+        width: 61
+        height: 36
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b1d62fd25fbdca0e0800000000000000
+      internalID: -2257187467135128293
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: cabinet_14
+      rect:
+        serializedVersion: 2
+        x: 1442
+        y: 561
+        width: 112
+        height: 128
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 211f33702b9302e90800000000000000
+      internalID: -7052573579674390254
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: cabinet_15
+      rect:
+        serializedVersion: 2
+        x: 1561
+        y: 614
+        width: 89
+        height: 58
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0067132f0ee455940800000000000000
+      internalID: 5284216465832113664
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: cabinet_16
+      rect:
+        serializedVersion: 2
+        x: 1692
+        y: 612
+        width: 45
+        height: 60
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a15e846b389a81ae0800000000000000
+      internalID: -1578325286229318374
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: cabinet_17
+      rect:
+        serializedVersion: 2
+        x: 1776
+        y: 612
+        width: 116
+        height: 64
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f3990be6bfe791f70800000000000000
+      internalID: 9158490935593572671
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: cabinet_18
+      rect:
+        serializedVersion: 2
+        x: 1896
+        y: 596
+        width: 62
+        height: 82
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7b71a0f1eb0473cb0800000000000000
+      internalID: -4884364085551294537
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: cabinet_19
+      rect:
+        serializedVersion: 2
+        x: 2003
+        y: 579
+        width: 76
+        height: 107
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cdf05efd02ff0a930800000000000000
+      internalID: 4152599373095964636
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: cabinet_20
+      rect:
+        serializedVersion: 2
+        x: 2003
+        y: 661
+        width: 7
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9522e26b7185dfb30800000000000000
+      internalID: 4322708076209513049
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: cabinet_21
+      rect:
+        serializedVersion: 2
+        x: 96
+        y: 617
+        width: 18
+        height: 27
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: feec6b775fa2c2a00800000000000000
+      internalID: 733008073118371567
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: cabinet_22
+      rect:
+        serializedVersion: 2
+        x: 219
+        y: 596
+        width: 170
+        height: 64
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 26a37bd7b68f55170800000000000000
+      internalID: 8166706639860611682
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: cabinet_23
+      rect:
+        serializedVersion: 2
+        x: 812
+        y: 642
+        width: 38
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c1324e2ed98aa5af0800000000000000
+      internalID: -406827420253674724
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: cabinet_24
+      rect:
+        serializedVersion: 2
+        x: 939
+        y: 583
+        width: 21
+        height: 71
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 215ded59a0f2e7dc0800000000000000
+      internalID: -3639419726358194926
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: cabinet_25
+      rect:
+        serializedVersion: 2
+        x: 957
+        y: 642
+        width: 17
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c17e84e3053fc8960800000000000000
+      internalID: 7605721396689823516
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: cabinet_26
+      rect:
+        serializedVersion: 2
+        x: 973
+        y: 624
+        width: 20
+        height: 29
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 51ee752687b2d1040800000000000000
+      internalID: 4619896588797996565
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: cabinet_27
+      rect:
+        serializedVersion: 2
+        x: 1003
+        y: 637
+        width: 12
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 959b2489eeb34be80800000000000000
+      internalID: -8163834328573101735
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: cabinet_28
+      rect:
+        serializedVersion: 2
+        x: 1178
+        y: 642
+        width: 10
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b75cc652b1f0d60d0800000000000000
+      internalID: -3428067132092660357
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: cabinet_29
+      rect:
+        serializedVersion: 2
+        x: 1187
+        y: 640
+        width: 13
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a452c5c4931ea1a30800000000000000
+      internalID: 4186906439804790090
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: cabinet_30
+      rect:
+        serializedVersion: 2
+        x: 1207
+        y: 634
+        width: 7
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 038811e9cc919c6d0800000000000000
+      internalID: -2969814112658159568
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: cabinet_31
+      rect:
+        serializedVersion: 2
+        x: 1213
+        y: 629
+        width: 30
+        height: 31
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cb1ff2695c7961570800000000000000
+      internalID: 8437097826809278908
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: cabinet_32
+      rect:
+        serializedVersion: 2
+        x: 1237
+        y: 633
+        width: 7
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c5e90361a544aef20800000000000000
+      internalID: 3452647218042936924
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: cabinet_33
+      rect:
+        serializedVersion: 2
+        x: 1382
+        y: 637
+        width: 9
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e69e304ff6a1f8a70800000000000000
+      internalID: 8831306462434421102
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: cabinet_34
+      rect:
+        serializedVersion: 2
+        x: 1665
+        y: 641
+        width: 27
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4987c9f948b19a510800000000000000
+      internalID: 1560809002288052372
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: cabinet_35
+      rect:
+        serializedVersion: 2
+        x: 1888
+        y: 644
+        width: 8
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d43f6d7ff8d0072b0800000000000000
+      internalID: -5588952225577241779
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: cabinet_36
+      rect:
+        serializedVersion: 2
+        x: 772
+        y: 576
+        width: 130
+        height: 55
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8007d10eb57536ee0800000000000000
+      internalID: -1269074617874681848
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: cabinet_37
+      rect:
+        serializedVersion: 2
+        x: 802
+        y: 631
+        width: 14
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 537c4e789d44e71c0800000000000000
+      internalID: -4504086876245407947
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: cabinet_38
+      rect:
+        serializedVersion: 2
+        x: 802
+        y: 626
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3952b95238e9287a0800000000000000
+      internalID: -6376359836294371949
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: cabinet_39
+      rect:
+        serializedVersion: 2
+        x: 1239
+        y: 628
+        width: 7
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7fb533fa353618950800000000000000
+      internalID: 6449545352444074999
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: cabinet_40
+      rect:
+        serializedVersion: 2
+        x: 1392
+        y: 618
+        width: 25
+        height: 20
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 501bda83591edf770800000000000000
+      internalID: 8646314890638504197
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: cabinet_41
+      rect:
+        serializedVersion: 2
+        x: 1518
+        y: 626
+        width: 19
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c5434610b76ec0420800000000000000
+      internalID: 2597704501064643676
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: cabinet_42
+      rect:
+        serializedVersion: 2
+        x: 1617
+        y: 626
+        width: 11
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ebd675039e5a96390800000000000000
+      internalID: -7824540456622527042
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: cabinet_43
+      rect:
+        serializedVersion: 2
+        x: 1629
+        y: 629
+        width: 7
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 38868da8b6a0d3800800000000000000
+      internalID: 593642182889990275
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: cabinet_44
+      rect:
+        serializedVersion: 2
+        x: 1633
+        y: 626
+        width: 9
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d04d04b5150165380800000000000000
+      internalID: -8982974465134504947
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: cabinet_45
+      rect:
+        serializedVersion: 2
+        x: 1800
+        y: 594
+        width: 25
+        height: 42
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3821b47c9702661f0800000000000000
+      internalID: -1052117755537714557
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: cabinet_46
+      rect:
+        serializedVersion: 2
+        x: 1906
+        y: 613
+        width: 12
+        height: 24
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d81c4fe222450d120800000000000000
+      internalID: 2436539904200851853
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: cabinet_47
+      rect:
+        serializedVersion: 2
+        x: 102
+        y: 578
+        width: 102
+        height: 46
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fa715d3934e62e960800000000000000
+      internalID: 7629781955241121711
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: cabinet_48
+      rect:
+        serializedVersion: 2
+        x: 1114
+        y: 598
+        width: 72
+        height: 32
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 73b741089c696dc10800000000000000
+      internalID: 2078014070259481399
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: cabinet_49
+      rect:
+        serializedVersion: 2
+        x: 1283
+        y: 613
+        width: 11
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9ce8aaaf41b69b840800000000000000
+      internalID: 5240337379271282377
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: cabinet_50
+      rect:
+        serializedVersion: 2
+        x: 1293
+        y: 614
+        width: 7
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 27fc73e527bb44fc0800000000000000
+      internalID: -3511475709560762510
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: cabinet_51
+      rect:
+        serializedVersion: 2
+        x: 1347
+        y: 622
+        width: 8
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 28e100977dc8a0c00800000000000000
+      internalID: 867660735298150018
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: cabinet_52
+      rect:
+        serializedVersion: 2
+        x: 1864
+        y: 610
+        width: 9
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a8f8691b9ee494970800000000000000
+      internalID: 8739603317502939018
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: cabinet_53
+      rect:
+        serializedVersion: 2
+        x: 688
+        y: 598
+        width: 17
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 704cfd276bc4b52b0800000000000000
+      internalID: -5594793765582683129
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: cabinet_54
+      rect:
+        serializedVersion: 2
+        x: 1001
+        y: 568
+        width: 76
+        height: 52
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 887ab74e001816320800000000000000
+      internalID: 2549460704901703560
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: cabinet_55
+      rect:
+        serializedVersion: 2
+        x: 1269
+        y: 600
+        width: 21
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 428139f8b07634810800000000000000
+      internalID: 1748354379700967460
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: cabinet_56
+      rect:
+        serializedVersion: 2
+        x: 1295
+        y: 612
+        width: 9
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8702b3c5e6e5cd140800000000000000
+      internalID: 4745771935428452472
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: cabinet_57
+      rect:
+        serializedVersion: 2
+        x: 1542
+        y: 594
+        width: 26
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 05695a8c09e1e2930800000000000000
+      internalID: 4120264316281001552
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: cabinet_58
+      rect:
+        serializedVersion: 2
+        x: 1756
+        y: 594
+        width: 25
+        height: 24
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d8ef49e97239e2f90800000000000000
+      internalID: -6976476974376747379
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: cabinet_59
+      rect:
+        serializedVersion: 2
+        x: 1792
+        y: 546
+        width: 79
+        height: 67
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 33fe66c0e1de776c0800000000000000
+      internalID: -4145584218658377933
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: cabinet_60
+      rect:
+        serializedVersion: 2
+        x: 279
+        y: 602
+        width: 6
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5db4163903cd33a70800000000000000
+      internalID: 8805623797628619733
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: cabinet_61
+      rect:
+        serializedVersion: 2
+        x: 336
+        y: 557
+        width: 37
+        height: 46
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 021f0f703261c09c0800000000000000
+      internalID: -3959765632652611296
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: cabinet_62
+      rect:
+        serializedVersion: 2
+        x: 1150
+        y: 594
+        width: 7
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 374a5202bad70f840800000000000000
+      internalID: 5255838939073586291
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: cabinet_63
+      rect:
+        serializedVersion: 2
+        x: 1774
+        y: 590
+        width: 20
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0696c94ab25653ba0800000000000000
+      internalID: -6109866081338496672
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: cabinet_64
+      rect:
+        serializedVersion: 2
+        x: 1874
+        y: 593
+        width: 14
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cddf6f9720ae91660800000000000000
+      internalID: 7357168762643480028
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: cabinet_65
+      rect:
+        serializedVersion: 2
+        x: 1150
+        y: 567
+        width: 26
+        height: 22
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a214e26943f160550800000000000000
+      internalID: 6126618653802512682
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: cabinet_66
+      rect:
+        serializedVersion: 2
+        x: 1231
+        y: 550
+        width: 53
+        height: 35
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1521e6f324c5ecaa0800000000000000
+      internalID: -6138867802457632175
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: cabinet_67
+      rect:
+        serializedVersion: 2
+        x: 1305
+        y: 574
+        width: 20
+        height: 21
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fa129fc1fd713d150800000000000000
+      internalID: 5896082584189346223
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: cabinet_68
+      rect:
+        serializedVersion: 2
+        x: 1324
+        y: 586
+        width: 12
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 85ba31da9b0b60170800000000000000
+      internalID: 8144391287665306456
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: cabinet_69
+      rect:
+        serializedVersion: 2
+        x: 1351
+        y: 548
+        width: 34
+        height: 40
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: be4224afb5ad6c8d0800000000000000
+      internalID: -2826331627552889621
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: cabinet_70
+      rect:
+        serializedVersion: 2
+        x: 1390
+        y: 578
+        width: 21
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 155d5a8b8bf16d7b0800000000000000
+      internalID: -5199933841520339631
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: cabinet_71
+      rect:
+        serializedVersion: 2
+        x: 1504
+        y: 576
+        width: 7
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2e754a2436ec24130800000000000000
+      internalID: 3549626382036522978
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: cabinet_72
+      rect:
+        serializedVersion: 2
+        x: 1536
+        y: 574
+        width: 16
+        height: 23
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 721586f7d4a5a5310800000000000000
+      internalID: 1394526323521114407
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: cabinet_73
+      rect:
+        serializedVersion: 2
+        x: 1631
+        y: 562
+        width: 31
+        height: 33
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5c89df4ddbff3baa0800000000000000
+      internalID: -6146287875643303739
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: cabinet_74
+      rect:
+        serializedVersion: 2
+        x: 1673
+        y: 550
+        width: 60
+        height: 37
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: eaa3b5100954daa90800000000000000
+      internalID: -7301102936097342802
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: cabinet_75
+      rect:
+        serializedVersion: 2
+        x: 1763
+        y: 585
+        width: 10
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 38952513baa778dc0800000000000000
+      internalID: -3636803298392909437
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: cabinet_76
+      rect:
+        serializedVersion: 2
+        x: 1784
+        y: 574
+        width: 9
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d5cab4e3ec4981050800000000000000
+      internalID: 5771526536004611165
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: cabinet_77
+      rect:
+        serializedVersion: 2
+        x: 1886
+        y: 568
+        width: 12
+        height: 21
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ed27aa783ec6af470800000000000000
+      internalID: 8429169377066775262
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: cabinet_78
+      rect:
+        serializedVersion: 2
+        x: 316
+        y: 548
+        width: 23
+        height: 20
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: db0aaacb104bcfd20800000000000000
+      internalID: 3313721345391108285
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: cabinet_79
+      rect:
+        serializedVersion: 2
+        x: 760
+        y: 564
+        width: 15
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fc70c9ace2deb5bc0800000000000000
+      internalID: -3793177475906009137
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: cabinet_80
+      rect:
+        serializedVersion: 2
+        x: 775
+        y: 562
+        width: 12
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 26f1f58828002c4a0800000000000000
+      internalID: -6574691945373819038
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: cabinet_81
+      rect:
+        serializedVersion: 2
+        x: 1215
+        y: 565
+        width: 17
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cf3366cde69ac66b0800000000000000
+      internalID: -5301676367712734212
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: cabinet_82
+      rect:
+        serializedVersion: 2
+        x: 1349
+        y: 570
+        width: 10
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9bc677334e29bc590800000000000000
+      internalID: -7652861632972362567
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: cabinet_83
+      rect:
+        serializedVersion: 2
+        x: 354
+        y: 538
+        width: 17
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6fbf806f70a0b67f0800000000000000
+      internalID: -618389494524478474
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: cabinet_84
+      rect:
+        serializedVersion: 2
+        x: 1361
+        y: 546
+        width: 10
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2b492f17c10f9f990800000000000000
+      internalID: -7351580911744150350
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: cabinet_85
+      rect:
+        serializedVersion: 2
+        x: 2089
+        y: 393
+        width: 70
+        height: 154
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f640479472e13caf0800000000000000
+      internalID: -377424789684091793
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: cabinet_86
+      rect:
+        serializedVersion: 2
+        x: 105
+        y: 0
+        width: 2048
+        height: 545
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 92e4fb7ff0ba92e60800000000000000
+      internalID: 7938063903286578729
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: cabinet_87
+      rect:
+        serializedVersion: 2
+        x: 2083
+        y: 530
+        width: 8
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0128928896bb3ae90800000000000000
+      internalID: -7015557732582718960
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: cabinet_88
+      rect:
+        serializedVersion: 2
+        x: 2090
+        y: 530
+        width: 13
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0e0d6a059190504b0800000000000000
+      internalID: -5474959767667027744
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: cabinet_89
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 217
+        width: 65
+        height: 251
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dc73c90f8b40c3800800000000000000
+      internalID: 593354443263326157
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: cabinet_90
+      rect:
+        serializedVersion: 2
+        x: 34
+        y: 443
+        width: 17
+        height: 70
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 24426a464fa706a40800000000000000
+      internalID: 5359418746650108994
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: cabinet_91
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 63
+        width: 94
+        height: 95
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b99a959c273733f30800000000000000
+      internalID: 4554110585043265947
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: cabinet_92
+      rect:
+        serializedVersion: 2
+        x: 86
+        y: 95
+        width: 12
+        height: 21
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 78aa5c1430f235b20800000000000000
+      internalID: 3121890657732766343
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: cabinet_93
+      rect:
+        serializedVersion: 2
+        x: 109
+        y: 73
+        width: 35
+        height: 26
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e359123fcfba00bb0800000000000000
+      internalID: -4971784885717854914
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: cabinet_94
+      rect:
+        serializedVersion: 2
+        x: 635
+        y: 95
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 120c3c0f89136ab90800000000000000
+      internalID: -7231037618752602079
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: cabinet_95
+      rect:
+        serializedVersion: 2
+        x: 875
+        y: 47
+        width: 12
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 253602aeaa25dfcd0800000000000000
+      internalID: -2522769322231700654
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: cabinet_96
+      rect:
+        serializedVersion: 2
+        x: 1357
+        y: 79
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8925dc8a1c90750d0800000000000000
+      internalID: -3434265463481347432
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: cabinet_97
+      rect:
+        serializedVersion: 2
+        x: 1357
+        y: 68
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 795b43fe6f30c1b60800000000000000
+      internalID: 7718048220516234647
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: cabinet_98
+      rect:
+        serializedVersion: 2
+        x: 1438
+        y: 75
+        width: 13
+        height: 20
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 93214d3e6f1a3d040800000000000000
+      internalID: 4671255320269689401
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: cabinet_99
+      rect:
+        serializedVersion: 2
+        x: 1454
+        y: 41
+        width: 17
+        height: 27
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0a751e0b915766f60800000000000000
+      internalID: 8027232139036678048
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: cabinet_100
+      rect:
+        serializedVersion: 2
+        x: 1468
+        y: 49
+        width: 13
+        height: 46
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4c904d4ff22392d40800000000000000
+      internalID: 5560030396517976516
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: cabinet_101
+      rect:
+        serializedVersion: 2
+        x: 1504
+        y: 61
+        width: 9
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 06fdce38e5c3eac90800000000000000
+      internalID: -7156716381207208096
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: cabinet_102
+      rect:
+        serializedVersion: 2
+        x: 1538
+        y: 57
+        width: 6
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: af1903c820d4b2ac0800000000000000
+      internalID: -3878921980712283654
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: cabinet_103
+      rect:
+        serializedVersion: 2
+        x: 1671
+        y: 57
+        width: 19
+        height: 30
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e89019369bbed8330800000000000000
+      internalID: 3714884449122453902
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: cabinet_104
+      rect:
+        serializedVersion: 2
+        x: 1719
+        y: 63
+        width: 14
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fe99b1d5c04d37c30800000000000000
+      internalID: 4356058414164187631
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: cabinet_105
+      rect:
+        serializedVersion: 2
+        x: 1746
+        y: 79
+        width: 21
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4906bb5093098caf0800000000000000
+      internalID: -375891994301734764
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: cabinet_106
+      rect:
+        serializedVersion: 2
+        x: 352
+        y: 47
+        width: 9
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bf4cc15790da03a40800000000000000
+      internalID: 5345963013819909371
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: cabinet_107
+      rect:
+        serializedVersion: 2
+        x: 1711
+        y: 49
+        width: 10
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: aa253d75f58f66750800000000000000
+      internalID: 6297994217303265962
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: cabinet_108
+      rect:
+        serializedVersion: 2
+        x: 1729
+        y: 47
+        width: 6
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fb9394dce5f9d0cf0800000000000000
+      internalID: -284395971934602817
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: cabinet_109
+      rect:
+        serializedVersion: 2
+        x: 877
+        y: 41
+        width: 7
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 714c224c043a4bd50800000000000000
+      internalID: 6752201239899063319
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: cabinet_110
+      rect:
+        serializedVersion: 2
+        x: 1961
+        y: 35
+        width: 15
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 47cc4b443a93fd250800000000000000
+      internalID: 5971555004311719028
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: cabinet_111
+      rect:
+        serializedVersion: 2
+        x: 2051
+        y: 33
+        width: 7
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 13e262c3614e96960800000000000000
+      internalID: 7595853030686600753
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: cabinet_112
+      rect:
+        serializedVersion: 2
+        x: 255
+        y: 25
+        width: 12
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 08c6f699268ae08b0800000000000000
+      internalID: -5184020979622384512
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: cabinet_113
+      rect:
+        serializedVersion: 2
+        x: 2067
+        y: 15
+        width: 10
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 489c60745203f54e0800000000000000
+      internalID: -1990819573610919548
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 5e97eb03825dee720800000000000000
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      cabinet_0: -2788250296871982078
+      cabinet_1: -3487173359856053500
+      cabinet_10: 5985266042573537547
+      cabinet_100: 5560030396517976516
+      cabinet_101: -7156716381207208096
+      cabinet_102: -3878921980712283654
+      cabinet_103: 3714884449122453902
+      cabinet_104: 4356058414164187631
+      cabinet_105: -375891994301734764
+      cabinet_106: 5345963013819909371
+      cabinet_107: 6297994217303265962
+      cabinet_108: -284395971934602817
+      cabinet_109: 6752201239899063319
+      cabinet_11: -3127227582262802184
+      cabinet_110: 5971555004311719028
+      cabinet_111: 7595853030686600753
+      cabinet_112: -5184020979622384512
+      cabinet_113: -1990819573610919548
+      cabinet_12: -463574532666365533
+      cabinet_13: -2257187467135128293
+      cabinet_14: -7052573579674390254
+      cabinet_15: 5284216465832113664
+      cabinet_16: -1578325286229318374
+      cabinet_17: 9158490935593572671
+      cabinet_18: -4884364085551294537
+      cabinet_19: 4152599373095964636
+      cabinet_2: 6234024036764664779
+      cabinet_20: 4322708076209513049
+      cabinet_21: 733008073118371567
+      cabinet_22: 8166706639860611682
+      cabinet_23: -406827420253674724
+      cabinet_24: -3639419726358194926
+      cabinet_25: 7605721396689823516
+      cabinet_26: 4619896588797996565
+      cabinet_27: -8163834328573101735
+      cabinet_28: -3428067132092660357
+      cabinet_29: 4186906439804790090
+      cabinet_3: -5486792250860010595
+      cabinet_30: -2969814112658159568
+      cabinet_31: 8437097826809278908
+      cabinet_32: 3452647218042936924
+      cabinet_33: 8831306462434421102
+      cabinet_34: 1560809002288052372
+      cabinet_35: -5588952225577241779
+      cabinet_36: -1269074617874681848
+      cabinet_37: -4504086876245407947
+      cabinet_38: -6376359836294371949
+      cabinet_39: 6449545352444074999
+      cabinet_4: -3726516860671699891
+      cabinet_40: 8646314890638504197
+      cabinet_41: 2597704501064643676
+      cabinet_42: -7824540456622527042
+      cabinet_43: 593642182889990275
+      cabinet_44: -8982974465134504947
+      cabinet_45: -1052117755537714557
+      cabinet_46: 2436539904200851853
+      cabinet_47: 7629781955241121711
+      cabinet_48: 2078014070259481399
+      cabinet_49: 5240337379271282377
+      cabinet_5: 6168202313673035854
+      cabinet_50: -3511475709560762510
+      cabinet_51: 867660735298150018
+      cabinet_52: 8739603317502939018
+      cabinet_53: -5594793765582683129
+      cabinet_54: 2549460704901703560
+      cabinet_55: 1748354379700967460
+      cabinet_56: 4745771935428452472
+      cabinet_57: 4120264316281001552
+      cabinet_58: -6976476974376747379
+      cabinet_59: -4145584218658377933
+      cabinet_6: 3880780745644217713
+      cabinet_60: 8805623797628619733
+      cabinet_61: -3959765632652611296
+      cabinet_62: 5255838939073586291
+      cabinet_63: -6109866081338496672
+      cabinet_64: 7357168762643480028
+      cabinet_65: 6126618653802512682
+      cabinet_66: -6138867802457632175
+      cabinet_67: 5896082584189346223
+      cabinet_68: 8144391287665306456
+      cabinet_69: -2826331627552889621
+      cabinet_7: -4128397675636539363
+      cabinet_70: -5199933841520339631
+      cabinet_71: 3549626382036522978
+      cabinet_72: 1394526323521114407
+      cabinet_73: -6146287875643303739
+      cabinet_74: -7301102936097342802
+      cabinet_75: -3636803298392909437
+      cabinet_76: 5771526536004611165
+      cabinet_77: 8429169377066775262
+      cabinet_78: 3313721345391108285
+      cabinet_79: -3793177475906009137
+      cabinet_8: -5525861702703505952
+      cabinet_80: -6574691945373819038
+      cabinet_81: -5301676367712734212
+      cabinet_82: -7652861632972362567
+      cabinet_83: -618389494524478474
+      cabinet_84: -7351580911744150350
+      cabinet_85: -377424789684091793
+      cabinet_86: 7938063903286578729
+      cabinet_87: -7015557732582718960
+      cabinet_88: -5474959767667027744
+      cabinet_89: 593354443263326157
+      cabinet_9: 489012463332584879
+      cabinet_90: 5359418746650108994
+      cabinet_91: 4554110585043265947
+      cabinet_92: 3121890657732766343
+      cabinet_93: -4971784885717854914
+      cabinet_94: -7231037618752602079
+      cabinet_95: -2522769322231700654
+      cabinet_96: -3434265463481347432
+      cabinet_97: 7718048220516234647
+      cabinet_98: 4671255320269689401
+      cabinet_99: 8027232139036678048
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

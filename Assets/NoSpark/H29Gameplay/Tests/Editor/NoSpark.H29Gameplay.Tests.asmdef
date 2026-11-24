@@ -1,7 +1,0 @@
-{
-  "name": "NoSpark.H29Gameplay.Tests",
-  "references": ["NoSpark.Core", "NoSpark.Operation"],
-  "includePlatforms": ["Editor"],
-  "optionalUnityReferences": ["TestAssemblies"],
-  "autoReferenced": false
-}
