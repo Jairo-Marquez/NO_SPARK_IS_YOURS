@@ -1,3 +1,76 @@
+# RENACER R‑27 · Proyección del Costurero
+
+La edición R‑27 hereda R‑26.1 y usa su propio identificador de raíz de revisión. R04Presentation proyecta el hecho confirmado de plazas con cinco poses y un sello local. Al reconstruir la sala, la pose y el sello parten del hecho guardado. Movimiento reducido elige una pose firme. La rama de nombres mantiene el registro y la proyección de Elba; el borde temporal de Nerea se mantiene exclusivamente en la vista. La planta de Refugios, GameSession, WorldGraph, CombatWorld, Domain, Persistence y el schema 2 conservan sus contratos. El piloto sustituye las bandas de profundidad ALMA por el zócalo pintado en el Costurero. [Informe](<E:/NO_SPARK_SALIDAS/RENACER_R27_PILOTO_20261201/INFORME_R27.md>) · [Auditoría](<E:/NO_SPARK_SALIDAS/RENACER_R27_PILOTO_20261201/AUDITORIA_SHA256_R27.json>)
+
+# RENACER R-26.1 · Cierre de presentación
+
+R04Presentation proyecta la región de los ocho identificadores de Refugios. GameSession consulta el hecho persistido de cada mecanismo antes de elegir el objetivo contextual y el aviso de interacción. El grafo, CombatWorld, schema 2 y los escritores de guardado conservan el contrato de R-26. [Candidata](<E:/NO_SPARK_SALIDAS/RENACER_R26_AJUSTE_20261130/REVISION_R26_1.md>) · [Informe](<E:/NO_SPARK_SALIDAS/RENACER_R26_AJUSTE_20261130/INFORME_R26_1.md>) · [QA](<E:/NO_SPARK_SALIDAS/RENACER_R26_AJUSTE_20261130/QA/CIERRE_R26_1.json>)
+
+# RENACER R-26 · La red de refugios
+
+WorldGraph agrega el grafo 88/234 bajo la identidad R-26. GameSession incorpora cinco hechos en Restorations de schema 2, con dos resultados excluyentes. CombatWorld reutiliza tres arquetipos del Atrio y lee el contador de Fundición para componer las incursiones pendientes. La vista, el atlas y el audio proyectan coberturas, ocupaciones y consecuencias desde el estado. [Candidata](<E:/NO_SPARK_SALIDAS/RENACER_R26_20261130/REVISION_R26.md>) · [Informe](<E:/NO_SPARK_SALIDAS/RENACER_R26_20261130/INFORME_R26.md>) · [QA](<E:/NO_SPARK_SALIDAS/RENACER_R26_20261130/QA/CIERRE_R26.json>)
+
+# RENACER R‑25 · El Atrio de las Dos Torres
+
+WorldGraph suma 12 espacios y 32 conexiones. GameSession persiste las hojas cotejadas y la matriz. La oferta consumida y el equipamiento activo son estados separados de schema 2. CombatWorld resuelve los contrapesos, Mampara y Lastre. [Candidata](<E:/NO_SPARK_SALIDAS/RENACER_R25_20261130/REVISION_R25.md>) · [Informe](<E:/NO_SPARK_SALIDAS/RENACER_R25_20261130/INFORME_R25.md>) · [QA](<E:/NO_SPARK_SALIDAS/RENACER_R25_20261130/QA/CIERRE_R25.json>)
+
+# RENACER R-24 · Los Dinteles de Vigilia
+
+WorldGraph acumula 68 espacios y 178 aristas. CombatWorld usa el contacto de los deflectores para devolver discos a los anclajes. GameSession registra el hallazgo y la nota de Sira en schema 2. El relato y el mapa proyectan esos hechos. [Candidata](<E:/NO_SPARK_SALIDAS/RENACER_R24_20261130/REVISION_R24.md>) · [Informe](<E:/NO_SPARK_SALIDAS/RENACER_R24_20261130/INFORME_R24.md>) · [QA](<E:/NO_SPARK_SALIDAS/RENACER_R24_20261130/QA/CIERRE_R24.json>)
+
+# RENACER R-23 · Los caminos de Trama
+
+WorldGraph conserva las 48 salas y 126 conexiones de R-22 y añade 10 salas y 28 aristas. GameSession guarda calco, atajo, despeje y plantones en schema 2. CombatWorld ejecuta los cierres de paso y las cargas. El Caballete admite daño en cualquier fase. HeartAuthority y el repositorio conservan su contrato. [Candidata](<E:/NO_SPARK_SALIDAS/RENACER_R23_20261130/REVISION_R23.md>) · [Informe](<E:/NO_SPARK_SALIDAS/RENACER_R23_20261130/INFORME_R23.md>) · [QA](<E:/NO_SPARK_SALIDAS/RENACER_R23_20261130/QA/CIERRE_R23.json>)
+
+# RENACER R-22 · Las Cisternas del Eco
+
+WorldGraph conserva 40 espacios y 102 conexiones y amplía a 48 y 126. GameSession valida la señal del Telar y conserva el nivel, el rescate y el rebosadero en schema 2. CombatWorld resuelve las hojas, la visibilidad y el oleaje. Sus cajas alimentan la física y su proyección. FixtureRepository y HeartAuthority conservan sus contratos. [Candidata](<E:/NO_SPARK_SALIDAS/RENACER_R22_20261130/REVISION_R22.md>) · [Informe](<E:/NO_SPARK_SALIDAS/RENACER_R22_20261130/INFORME_R22.md>) · [QA](<E:/NO_SPARK_SALIDAS/RENACER_R22_20261130/QA/CIERRE_R22.json>)
+
+# RENACER R-21 · Alto de las Cometas
+
+WorldGraph extiende la línea de rescate ampliado de 33/84 a 40/102. La puerta sur del Patio de sobres consulta el acuse de Reparto. CombatWorld resuelve apoyos, aviso, empuje, descarga y apertura. GameSession registra la reserva y la señal restaurada en schema 2. La presentación proyecta esos estados. FixtureRepository y HeartAuthority conservan sus contratos. [Candidata](<E:/NO_SPARK_SALIDAS/RENACER_R21_20261130/REVISION_R21.md>) · [Informe](<E:/NO_SPARK_SALIDAS/RENACER_R21_20261130/INFORME_R21.md>) · [QA](<E:/NO_SPARK_SALIDAS/RENACER_R21_20261130/QA/CIERRE_R21.json>)
+
+# RENACER R-20 · Consolidación
+
+La identidad R-20 conserva la cadena R-12 a R-19 y admite su propia raíz sintética para campaña y reapertura. La presentación consume fases y Facts de CombatWorld. El riego orienta por el umbral sur con el mismo hecho de Irrigation. La victoria y el acuse del saco conservan sus autoridades. Domain, Persistence y schema 2 conservan la identidad R-19. [Candidata](<E:/NO_SPARK_SALIDAS/RENACER_R20_20261130/REVISION_R20.md>) · [Informe](<E:/NO_SPARK_SALIDAS/RENACER_R20_20261130/INFORME_R20.md>) · [QA](<E:/NO_SPARK_SALIDAS/RENACER_R20_20261130/QA/CIERRE_R20.json>)
+
+# RENACER R-19 · Vivero entre surcos
+
+CombatWorld compone la Sembradora y el escalonamiento de Cabecera sólo en los encuentros pendientes de R‑19. GameSession conserva el riego confirmado y publica lecturas opcionales del flotador y del bastidor sin commits. La presentación deriva sus estados del riego. WorldGraph y schema 2 conservados. [Candidata](<E:/NO_SPARK_SALIDAS/RENACER_R19_20261129/REVISION_R19.md>) · [Informe](<E:/NO_SPARK_SALIDAS/RENACER_R19_20261129/INFORME_R19.md>) · [EQUISDE](<E:/NO_SPARK_SALIDAS/RENACER_R19_20261129/EQUISDE_R19.txt>) · [QA](<E:/NO_SPARK_SALIDAS/RENACER_R19_20261129/QA/CIERRE_R19.json>)
+
+# RENACER R-18 · Custodio de la baliza · Embarcadero de sobres
+
+CombatWorld compone el Custodio sólo para el Embarcadero pendiente en R‑18. Proyecta tramo de cuerda y pasadas desde el paso de combate. El despeje y el acuse de la entrega se confirman por separado en GameSession. Schema 2 y WorldGraph se conservan. [Candidata](<E:/NO_SPARK_SALIDAS/RENACER_R18_20261129/REVISION_R18.md>) · [Informe](<E:/NO_SPARK_SALIDAS/RENACER_R18_20261129/INFORME_R18.md>) · [EQUISDE](<E:/NO_SPARK_SALIDAS/RENACER_R18_20261129/EQUISDE_R18.txt>) · [QA](<E:/NO_SPARK_SALIDAS/RENACER_R18_20261129/QA/CIERRE_R18.json>)
+
+# RENACER R-17 · Repertorio de Fundición
+
+GameSession reabre Almacén y Presión al iniciar la tercera expedición y solo Presión en la cuarta. CombatWorld aplica las composiciones pendientes por ID, mantiene el cierre R‑16 y proyecta sus Facts por la ruta existente. Se conservan el contador, schema 2 y los hechos de despeje. [Candidata](<E:/NO_SPARK_SALIDAS/RENACER_R17_20261129/REVISION_R17.md>) · [Informe](<E:/NO_SPARK_SALIDAS/RENACER_R17_20261129/INFORME_R17.md>) · [EQUISDE](<E:/NO_SPARK_SALIDAS/RENACER_R17_20261129/EQUISDE_R17.txt>) · [QA](<E:/NO_SPARK_SALIDAS/RENACER_R17_20261129/QA/CIERRE_R17.json>)
+
+# RENACER R-16 · Cierre de proyectiles por victoria
+
+CombatWorld detiene los proyectiles Enemy y Neutral antes de que GameSession reciba el final de la simulación. La comprobación exige una victoria efectiva. Las fases Fighting y Rest de una defensa conservan su propia resolución. Un contacto anterior al golpe final conserva el daño habitual. La limpieza deja intactos los proyectiles de Team.Player y el orden del paso. GameSession conserva el acuse y FixtureRepository la escritura del mismo schema 2. [Informe](<E:/NO_SPARK_SALIDAS/RENACER_R16_CIERRE_20261129/INFORME_CIERRE_R16.md>)
+
+# RENACER R‑08C · Escala y escolta
+
+La edición reaprovecha cinco ensamblados y el escritor FixtureRepository. WorldGraph conserva los ID de Trama y agrega dos salas de Dependencia. Las plantas alimentan colisiones, cámara y atlas. GameSession usa la posición de paso de Miga para reconstruir los apoyos de la niña junto a los sólidos. El hallazgo, el lugar y el regalo del mismo schema 2 bastan para reabrir. CombatWorld maneja los enemigos y la aguja prestada. RenacerEscape conserva la autoridad de amenaza y el prólogo deriva apoyos y música de su desplazamiento. [Visión](../Design/RENACER_R08C_VISION.md) · [Informe](<E:/NO_SPARK_SALIDAS/RENACER_R08C_20261128/INFORME_R08C.md>).
+
+# RENACER R‑08B · Rescate previo al Patio
+
+WorldGraph incorpora Refugio y Dependencia al comienzo de R‑08B y conserva el resto de la campaña. Las cinco plantas nuevas y remodeladas alimentan colisiones, borde visual y atlas. GameSession comprueba préstamo, limpieza, hallazgo y regalo. La aguja inicial se admite en combate durante el préstamo y el acceso al Patio exige el regalo confirmado. FixtureRepository conserva un solo perfil schema 2 y confirma con la revisión esperada. Los guardados históricos siguen sus contratos propios. [Visión](../Design/RENACER_R08B_VISION.md) · [Informe](<E:/NO_SPARK_SALIDAS/RENACER_R08B_20261128/INFORME_R08B.md>).
+
+# RENACER R-08A · Llegada y aguja
+
+WorldGraph extiende la campaña acumulada con Pasillo, Galería y Aljibe. Los hechos de llegada, búsqueda, hallazgo y aguja usan el vocabulario de progresos de schema 2 y la revisión del mismo FixtureRepository. GameSession aplica el permiso de equipo y de cruce al combate. El producto histórico abre sus contenidos históricos. El contenido R-08A con llegada se admite en su edición sintética propia. El alcance local conserva el minimapa y las autoridades previas. [Visión](../Design/RENACER_R08A_VISION.md) · [Informe](<E:/NO_SPARK_SALIDAS/RENACER_R08A_20261127/INFORME_R08A.md>).
+
+# RENACER R-08 · entrada a Trama
+
+El producto `NoSparkFundicion-Renacer-R08` hereda el selector acumulado de R-07A. Campana y el teclado del Telar comparten la habilitación acumulada. La admisión de `ReviewRoot` exige prefijos sintéticos de R-08 y distingue arranques directos de reaperturas.
+
+`R04Menu` usa su cámara y su entrada exclusiva para la huida. `RenacerEscape` reutiliza el paseo del dominio y su radio físico mediante `UnityPhysics`. La derrota y el reinicio viven en ese tramo. Tras el cruce y las láminas, el menú invoca la creación de campaña ya existente. La primera escritura confirmada de R-08 conserva schema 2 y el identificador de contenido de Fundición. `R01Host` abre una única `GameSession` y su `CombatWorld` y `HeartAuthority`. Continuar selecciona el guardado y abre el host. Los accesos directos ceden ante un perfil con campaña confirmada.
+
+El recorrido está fuera de `WorldGraph`. El Patio proyecta capas visuales y sonido por edición, y usa los mismos identificadores, colisionadores, Tesa, guardados y hechos de restauración. [Orden](<E:/NO_SPARK_SALIDAS/RENACER_R08_20261127/ORDEN_R08.txt>) · [Informe](<E:/NO_SPARK_SALIDAS/RENACER_R08_20261127/INFORME_R08.md>).
+
+
 # UMBRAL BETA · continuidad de contratos
 
 Beta se reconoce por identidad exacta y usa BetaData/UmbralData/ReviewRuns. Activa la composición TESITURA r14.0/schema 2 existente, sin cambios de grafo, ensamblados o autoridades. El expediente conserva fuentes de base y cambios. En `GameSession.Compose`, una sala de TESITURA con limpieza confirmada abre su combate ya despejado y no necesita un nuevo Commit en el primer tick. El guardado al cruzar mantiene revisión y garantías existentes.

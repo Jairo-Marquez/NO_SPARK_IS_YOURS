@@ -15,12 +15,15 @@ namespace NoSpark.Renacimiento.Unity
         void BuildFoundryArt(){
             foundryKilns.Clear();foundryDuct=ceramicSupport=null;projectedHeat=false;var s=host.Session;if(!s.FoundryCampaign)return;
             if(s.Combat.Room!=null){
-                foreach(var e in s.Combat.Enemies){var v=enemies[e.Id];v.sprite=s.TramaFoundry?ActorSprite(ActorRole(e),0):FoundryFrames(FoundryRole(e.Role),4,(e.Role==EnemyRole.FurnaceBell||e.Role==EnemyRole.WaterPump)?96:64)[0];v.name="V07 Â· "+FoundryRole(e.Role);Fit(v,(e.Role==EnemyRole.FurnaceBell||e.Role==EnemyRole.WaterPump)?new V(2.6f,2.6f):new V(1.45f,1.45f));}
+                foreach(var e in s.Combat.Enemies){if((CombatWorld.IsExpansionEnemy(e.Role)||CombatWorld.IsPilotEnemy(e.Role)||CombatWorld.IsRenacerExpansionRole(e.Role)||CombatWorld.IsRepertoryEnemy(e.Role)||e.Role==EnemyRole.Custodio||e.Role==EnemyRole.Sembradora||e.Role==EnemyRole.Compas||CombatWorld.HasRegionalProjection(e.Role)))continue;var v=enemies[e.Id];v.sprite=s.TramaFoundry?ActorSprite(ActorRole(e),0):FoundryFrames(FoundryRole(e.Role),4,(e.Role==EnemyRole.FurnaceBell||e.Role==EnemyRole.WaterPump)?96:64)[0];v.name="V07 Â· "+FoundryRole(e.Role);Fit(v,(e.Role==EnemyRole.FurnaceBell||e.Role==EnemyRole.WaterPump)?new V(2.6f,2.6f):new V(1.45f,1.45f));}
                 for(int i=0;i<3;i++){var v=Image("V07 Â· horno confirmado",null,new V(-7+i*6,5.3f),new V(1,1),5);v.sprite=FoundryFrames("horno",2,64)[0];Fit(v,new V(1.8f,1.8f));foundryKilns.Add(v);}
                 if(s.State.Temporary.Space==WorldGraph.FoundryStore||s.State.Temporary.Space==WorldGraph.FoundryEntry){
                     for(int i=0;i<3;i++){var v=Image("V07 Â· cerÃ¡mica sin cocer",null,new V(-7+i*6,-5.3f),new V(1,1),5);v.sprite=FoundryFrames("ceramicas",1,64)[0];Fit(v,new V(1.6f,1.6f));}
                 }
-                foundryDuct=Image("V07 Â· conducciÃ³n tÃ©rmica",null,new V(0,6.5f),new V(22,.12f),4);
+                foundryDuct = FoundryExpeditionReview.RenacerOrientationSelected
+                    ? Image("Testigo de la conducción térmica",
+                        "NoSpark/Renacimiento/Art/Environment/pipe", new V(0, 5.82f), new V(2.4f, .25f), 4)
+                    : Image("V07 Â· conducciÃ³n tÃ©rmica", null, new V(0, 6.5f), new V(22, .12f), 4);
             }else if(s.Safe){
                 ceramicSupport=Image("V07 Â· apoyo cerÃ¡mico de Tesa",null,GameSession.TesaPosition+new V(.65f,-.35f),new V(.32f,.45f),10);
                 ceramicSupport.color=new Color(.75f,.61f,.44f);ceramicSupport.enabled=s.State.TesaSupportRestored;
@@ -29,7 +32,7 @@ namespace NoSpark.Renacimiento.Unity
         }
         void TickFoundryArt(){
             var s=host.Session;if(!s.FoundryCampaign)return;var c=s.Combat;
-            foreach(var e in c.Enemies)if(c.Room!=null&&!s.TramaFoundry){var v=enemies[e.Id];int f=e.AttackState==1?1:e.AttackState==2?2:e.AttackState==3?3:0;v.sprite=FoundryFrames(FoundryRole(e.Role),4,(e.Role==EnemyRole.FurnaceBell||e.Role==EnemyRole.WaterPump)?96:64)[f];v.color=Color.white;v.flipX=e.Aim.x<-.1f;}
+            foreach(var e in c.Enemies)if(c.Room!=null&&!s.TramaFoundry&&!(CombatWorld.IsExpansionEnemy(e.Role)||CombatWorld.IsPilotEnemy(e.Role)||CombatWorld.IsRenacerExpansionRole(e.Role)||CombatWorld.IsRepertoryEnemy(e.Role)||e.Role==EnemyRole.Custodio||e.Role==EnemyRole.Sembradora||e.Role==EnemyRole.Compas||CombatWorld.HasRegionalProjection(e.Role))){var v=enemies[e.Id];int f=e.AttackState==1?1:e.AttackState==2?2:e.AttackState==3?3:0;v.sprite=FoundryFrames(FoundryRole(e.Role),4,(e.Role==EnemyRole.FurnaceBell||e.Role==EnemyRole.WaterPump)?96:64)[f];v.color=Color.white;v.flipX=e.Aim.x<-.1f;}
             foreach(var v in foundryKilns)v.sprite=FoundryFrames("horno",2,64)[s.State.HeatRestored?1:0];
             if(foundryDuct)foundryDuct.color=s.State.HeatRestored?Warm:new Color(.28f,.34f,.34f);
             if(ceramicSupport)ceramicSupport.enabled=s.State.TesaSupportRestored&&!s.TramaFoundry;

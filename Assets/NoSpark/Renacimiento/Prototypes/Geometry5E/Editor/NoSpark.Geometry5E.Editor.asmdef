@@ -1,0 +1,6 @@
+{
+  "name": "NoSpark.Geometry5E.Editor",
+  "references": ["NoSpark.Geometry5E"],
+  "includePlatforms": ["Editor"],
+  "autoReferenced": false
+}

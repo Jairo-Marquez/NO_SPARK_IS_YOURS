@@ -58,10 +58,12 @@ namespace NoSpark.Renacimiento
             new Box(new V(-3.2f,2.7f),new V(2.8f,1.25f)),new Box(new V(3.5f,-3.6f),new V(2.7f,1.3f)),
             new Box(new V(1.7f,.8f),new V(1.1f,2.1f)),new Box(new V(6.1f,3.45f),new V(2f,1.2f)));
         static readonly SpaceDefinition distributionDefinition = new SpaceDefinition(DistributionRoom, "Archivo · Mesa de distribución", true);
-        static readonly FoundryRoom distributionLayout = new FoundryRoom(DistributionRoom, new V(-6,-4.7f), new V(0,-3), new V(0,3),
-            new Box(new V(-3.3f,3.15f),new V(2.6f,1.25f)),
-            new Box(new V(2.1f,-3.65f),new V(3.0f,1.25f)),
-            new Box(new V(7.7f,2.8f),new V(1.3f,2.1f)));
+        public static readonly Box DistributionDesk = new Box(new V(8.9f,-.4f),new V(2.72f,1.2f));
+        static readonly FoundryRoom distributionLayout = new FoundryRoom(DistributionRoom, new V(-6,-4.7f), new V(-4.25f,2.35f), new V(0,3),
+            new Box(new V(-7.65f,2.45f),new V(2.65f,1.05f)),
+            new Box(new V(1,-2.45f),new V(2.8f,.85f)),
+            DistributionDesk,
+            new Box(new V(-3.35f,-1.7f),new V(.7f,2)));
         static readonly SpaceDefinition dispatchDockDefinition = new SpaceDefinition(DispatchDock, "Embarcadero de sobres", true);
         static readonly SpaceDefinition dispatchWalkDefinition = new SpaceDefinition(DispatchWalk, "Pasarela de servicio", false);
         static readonly FoundryRoom dispatchDockLayout = new FoundryRoom(DispatchDock, new V(-10.94f,0), V.zero, V.zero,
@@ -128,6 +130,13 @@ namespace NoSpark.Renacimiento
             AddExpansionEdge(links,ReturnAccess,DispatchDock,ReturnWorkshop,new V(11.7f,2.2f),west,DispatchDelivered);
             AddExpansionEdge(links,ReturnPass,ReturnWorkshop,ReturnSluice,east,west,ReturnChosen);
             AddExpansionEdge(links,ReturnShortcut,ReturnSluice,Delivery,east,new V(4.65f,-5.7f),ReturnInstalled);
+            for(int i=0;i<links.Count;i++)
+            {
+                var edge=links[i];
+                var footprint=ArchiveFootprint(edge.From);
+                if(footprint!=null)
+                    links[i]=new Connection(edge.Id,edge.From,edge.To,edge.Door,edge.RequiredRoute,footprint);
+            }
             return links.ToArray();
         }
         public static bool ValidateArchiveRun() => ValidateDownstream() &&

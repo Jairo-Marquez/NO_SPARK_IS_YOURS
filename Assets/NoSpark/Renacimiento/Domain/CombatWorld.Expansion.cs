@@ -25,7 +25,7 @@ namespace NoSpark.Renacimiento
                 e.LiveFollowUp=false;e.AttackState=2;e.AttackRemaining=.35f;e.PatternStep++;Emit("guardian.strike","Descarga del canal "+(e.PatternStep%2==0?"alto":"bajo"));return;
             }
             e.Recovery=N.Max(0,e.Recovery-dt);if(e.Recovery>0)return;
-            e.Aim=new V(-1,e.PatternStep%2==0?.35f:-.35f).normalized;e.AttackPoint=e.Position+e.Aim*10;e.AttackState=1;e.AttackRemaining=1.2f;Emit("enemy.warning",e.Id);
+            e.Aim=RenacerExpansion&&spaceId==WorldGraph.Canal?RenacerCanalAim(e):new V(-1,e.PatternStep%2==0?.35f:-.35f).normalized;e.AttackPoint=e.Position+e.Aim*10;e.AttackState=1;e.AttackRemaining=1.2f;Emit("enemy.warning",e.Id);
         }
     }
 }

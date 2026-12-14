@@ -7,26 +7,33 @@ namespace NoSpark.Renacimiento.Unity
         const float CanalInletX=-9.85f, CanalGateX=3.35f, CanalOutletX=7.6f, CanalAxisY=4.1f;
         readonly SpriteRenderer[] canalWheelSpokes = new SpriteRenderer[4];
         readonly SpriteRenderer[] canalRipples = new SpriteRenderer[9];
-        SpriteRenderer canalGate, canalWater, canalWet;
+        SpriteRenderer canalGate, canalWater, canalWet, paintedCanalWater;
+        bool paintedPatioWater;
         bool canalProjectedFlow;
         float canalFlowAt = float.NegativeInfinity;
         static readonly V CanalWheelCenter = GameSession.CanalWheelPosition + new V(0,1.25f);
 
         void BuildCanalArt(GameSession session)
         {
-            canalGate = canalWater = canalWet = canalWheel = null;
+            canalGate = canalWater = canalWet = canalWheel = paintedCanalWater = null;
             System.Array.Clear(canalWheelSpokes,0,canalWheelSpokes.Length);
+            paintedPatioWater = false;
             canalFlowAt = float.NegativeInfinity;
             if (session.Safe)
             {
                 if (!session.State.TesaSupportRestored) return;
-                // Route passes through the center and ends at the west threshold.
-                V[] trace = { new V(1.4f,-.55f), new V(-.35f,-1.05f), new V(-6.85f,-1.05f), new V(-8.1f,0) };
-                for (int i=1;i<trace.Length;i++)
+                paintedPatioWater = HasExpeditionPaint(StableIds.Bank);
+                if (paintedPatioWater)
+                    Image("Patio · reguero reparado",ExpeditionArt+"patio-restaurado",V.zero,new V(19,9),-17);
+                else
                 {
-                    var bed = Image("Patio · reguero",null,V.zero,new V(1,1),7);
-                    PlaceSignalLine(bed,trace[i-1],trace[i],.16f);
-                    bed.color = new Color(.20f,.51f,.54f);
+                    V[] trace = { new V(1.4f,-.55f), new V(-.35f,-1.05f), new V(-6.85f,-1.05f), new V(-8.1f,0) };
+                    for (int i=1;i<trace.Length;i++)
+                    {
+                        var bed = Image("Patio · reguero",null,V.zero,new V(1,1),7);
+                        PlaceSignalLine(bed,trace[i-1],trace[i],.16f);
+                        bed.color = new Color(.20f,.51f,.54f);
+                    }
                 }
                 for (int i=0;i<canalRipples.Length;i++)
                     canalRipples[i] = Image("Patio · reflejo del reguero",null,V.zero,new V(.14f+i%4*.065f,.029f),8);
@@ -37,10 +44,22 @@ namespace NoSpark.Renacimiento.Unity
             foreach (var kiln in foundryKilns) kiln.enabled = false;
             if (foundryDuct) foundryDuct.enabled = false;
             if (fan) fan.enabled = false;
-            floorSurface.sprite = Asset(CanalArt+"embalse-seco");
+            floorSurface.sprite = Asset(ExpeditionPaint(WorldGraph.Canal, "canal", CanalArt+"embalse-seco"));
+            bool painted = HasExpeditionPaint(WorldGraph.Canal);
+            if (painted)
+            {
+                paintedCanalWater = Image("Pintura del Canal · caudal confirmado", ExpeditionArt+"canal-restaurado",
+                    V.zero,new V(26,14),-18);
+                string[] diques = { "canal-dique-n", "canal-dique-s", "canal-pilar" };
+                for (int i=0; i<diques.Length; i++)
+                    PaintExpeditionSolid(diques[i],session.Combat.Room.Solids[i],6);
+            }
             Fit(floorSurface,new V(26,14));
             var outlet=new V(CanalOutletX,CanalAxisY);
-            ExpansionImage("caja del conducto","pilar",outlet,new V(1.6f,1.7f),6);
+            if (painted)
+                Image("TRAMA · caja del conducto",ExpeditionArt+"canal-boca",outlet,new V(1.6f,1.7f),6);
+            else
+                ExpansionImage("caja del conducto","pilar",outlet,new V(1.6f,1.7f),6);
             ExpansionImage("boca bajo el barrio","compuerta",outlet,new V(.8f,.7f),8);
             var canalCenter=new V((CanalInletX+CanalOutletX)*.5f,CanalAxisY);
             var canalSize=new V(CanalOutletX-CanalInletX,1.16f);
@@ -84,12 +103,13 @@ namespace NoSpark.Renacimiento.Unity
                 for (int i=0;i<canalRipples.Length;i++)
                 {
                     var ripple=canalRipples[i];
+                    if (!ripple) continue;
                     ripple.enabled=PatioSupportElapsed>=PatioVentOpen||ReviewProfiles.ReducedMotion;
                     float distance=Mathf.Repeat(i*.83f+(ReviewProfiles.ReducedMotion?0:clock*.9f),8.05f);
                     float y=distance<6.7f?-1.05f:Mathf.Lerp(-1.05f,0,(distance-6.7f)/1.35f);
                     ripple.transform.position=new Vector3(-.12f-distance,y+(i%3-1)*.027f,0);
                     ripple.transform.rotation=Quaternion.Euler(0,0,distance<6.7f?0:-42);
-                    ripple.color=new Color(.57f,.94f,.94f,.55f+i%3*.17f);
+                    ripple.color=paintedPatioWater ? new Color(.62f,.67f,.52f,.38f) : new Color(.57f,.94f,.94f,.55f+i%3*.17f);
                 }
                 return;
             }
@@ -100,15 +120,19 @@ namespace NoSpark.Renacimiento.Unity
             bool filled=flow&&arrival>=1;
             if (filled!=canalProjectedFlow)
             {
-                floorSurface.sprite=Asset(CanalArt+"embalse-agua");
+                floorSurface.sprite=Asset(ExpeditionPaint(WorldGraph.Canal, "canal", CanalArt+"embalse-agua"));
                 Fit(floorSurface,new V(26,14));
                 canalProjectedFlow=filled;
             }
             floorSurface.color=Color.white;
+            if (paintedCanalWater) paintedCanalWater.enabled=filled;
             canalGate.enabled=!flow;
             canalWater.color=new Color(.48f,.42f,.34f);
             float edge=Mathf.Lerp(CanalGateX,CanalOutletX,flow?arrival:0);
-            canalWet.color=new Color(.46f,.91f,.94f);
+            bool painted = paintedCanalWater;
+            canalWater.enabled=!painted;
+            canalWet.enabled=!painted || flow && !filled;
+            canalWet.color=painted ? new Color(.39f,.54f,.41f,.86f) : new Color(.46f,.91f,.94f);
             canalWet.transform.position=new Vector3((edge+CanalInletX)*.5f,CanalAxisY,0);
             Fit(canalWet,new V(edge-CanalInletX,1.16f));
             if(canalWheel){canalWheel.transform.localRotation=Quaternion.Euler(0,0,edge>=CanalWheelCenter.x&&!ReviewProfiles.ReducedMotion?clock*73:0);canalWheel.color=flow?Color.white:new Color(.70f,.69f,.63f);}
@@ -126,7 +150,7 @@ namespace NoSpark.Renacimiento.Unity
                 float x=CanalInletX+.3f+Mathf.Repeat(i*2.3f+(ReviewProfiles.ReducedMotion?0:clock*2.1f),CanalOutletX-CanalInletX-.4f);
                 ripple.enabled=flow&&x<edge-.25f;
                 ripple.transform.position=new Vector3(x,CanalAxisY+(i%3-1)*.22f,0);
-                ripple.color=new Color(.74f,.97f,1f);
+                ripple.color=painted ? new Color(.64f,.71f,.57f,.52f) : new Color(.74f,.97f,1f);
             }
         }
 
@@ -135,10 +159,12 @@ namespace NoSpark.Renacimiento.Unity
             var temporary = session.State.Temporary;
             string label = session.Combat.Needle.Kind == NeedleKind.Close ? "Aguja cercana" : "Aguja lanzada";
             if (temporary.TwinNeedle) label += " \u00B7 Gemela";
-            if (temporary.BounceNeedle || session.ReturnBounce) label += " \u00B7 Rebote";
+            if (session.Combat.BounceNeedle) label += " \u00B7 Rebote";
             if (temporary.PiercingNeedle) label += " \u00B7 Perforante";
             if (temporary.CursedEmber) label += " \u00B7 \u00DAltima Brasa";
-            if (!temporary.TwinNeedle && !temporary.BounceNeedle && !session.ReturnBounce && !temporary.PiercingNeedle && !temporary.CursedEmber) label += " \u00B7 inicial";
+            if(temporary.Mampara)label += " · Mampara";
+            if(temporary.Lastre)label += " · Lastre";
+            if (!temporary.TwinNeedle && !session.Combat.BounceNeedle && !temporary.PiercingNeedle && !temporary.CursedEmber && !temporary.Mampara && !temporary.Lastre) label += " \u00B7 inicial";
             return label;
         }
 
@@ -146,11 +172,14 @@ namespace NoSpark.Renacimiento.Unity
         Transform expeditionSpool;
         Transform expeditionEcho;
         static readonly Color EchoViolet=new Color(.64f,.61f,1f);
+        static readonly Color EchoSilver=new Color(.69f,.93f,1f);
         const int EchoSegments=32;
         sealed class EchoVisual
         {
             public SpriteRenderer Center;
             public readonly SpriteRenderer[] Ring=new SpriteRenderer[EchoSegments];
+            public EchoVisual Second;
+            public readonly SpriteRenderer[] Bars=new SpriteRenderer[2];
         }
         readonly System.Collections.Generic.List<EchoVisual> echoVisuals=new System.Collections.Generic.List<EchoVisual>();
         readonly SpriteRenderer[] loomGuides = new SpriteRenderer[2], loomShuttles = new SpriteRenderer[2];
@@ -189,7 +218,7 @@ namespace NoSpark.Renacimiento.Unity
                 pressureTrailOut=Image("Aguja \u00B7 tramo de salida",null,V.zero,new V(1,1),14);
                 pressureTrailIn.enabled=pressureTrailOut.enabled=false;
             }
-            if(s.State.Temporary.Space==WorldGraph.FoundryStore&&!s.State.Temporary.TwinNeedle)
+            if(s.GuidedTwinOfferAvailable)
             {expeditionTwin=Image("Aguja Gemela \u00B7 oferta",null,GameSession.TwinPosition,new V(.72f,.22f),12);expeditionTwin.color=new Color(.35f,1f,1f);}
             if(s.SpoolOfferAvailable)
             {
@@ -221,6 +250,7 @@ namespace NoSpark.Renacimiento.Unity
             {expeditionBounce=Image("Rebote · oferta",null,GameSession.BouncePosition,new V(.55f,.55f),12);expeditionBounce.color=new Color(1f,.68f,.25f);}
             if(s.LastEmberOffered)
             {expeditionEmber=Image("\u00DAltima Brasa \u00B7 oferta",null,GameSession.LastEmberPosition,new V(.65f,.65f),12);expeditionEmber.color=new Color(1f,.22f,.18f);}
+            BuildPowerOfferMarker(s);
             if(s.State.Temporary.Space==WorldGraph.FoundryRegulation) BuildExpeditionLoom(s);
         }
         void TickExpeditionArt()
@@ -239,6 +269,7 @@ namespace NoSpark.Renacimiento.Unity
             if(expeditionBounce)expeditionBounce.enabled=s.SecondNeedleOfferAvailable||s.PressureBounceOfferAvailable;
             if(expeditionPerforating){expeditionPerforating.enabled=s.SecondNeedleOfferAvailable;expeditionPerforating.transform.localRotation=Quaternion.Euler(0,0,ReviewProfiles.ReducedMotion?0:Mathf.Sin(clock*3)*5);}
             if(expeditionEmber){expeditionEmber.enabled=s.LastEmberOffered;expeditionEmber.transform.localScale=Vector3.one*(1f+(!ReviewProfiles.ReducedMotion?Mathf.Sin(clock*6)*.14f:0));}
+            if (powerOfferMarker) powerOfferMarker.gameObject.SetActive(s.PowerOfferAvailable);
             if(expeditionLoom) TickExpeditionLoom(s);
         }
 
@@ -246,43 +277,88 @@ namespace NoSpark.Renacimiento.Unity
         {
             var marks=combat.EchoMarks;
             while(echoVisuals.Count<marks.Count)
-            {
-                var visual=new EchoVisual();
-                visual.Center=Image("Eco · punto fijo",null,V.zero,new V(.22f,.22f),17);
-                visual.Center.transform.rotation=Quaternion.Euler(0,0,45);
-                for(int i=0;i<EchoSegments;i++)
-                    visual.Ring[i]=Image("Eco · radio",null,V.zero,new V(.2f,.045f),8);
-                echoVisuals.Add(visual);
-            }
+                echoVisuals.Add(CreateEchoVisual(false));
 
             for(int i=0;i<echoVisuals.Count;i++)
             {
                 var visual=echoVisuals[i];
-                bool active=i<marks.Count;
-                visual.Center.enabled=active;
-                if(!active)
+                if(i>=marks.Count)
                 {
-                    foreach(var line in visual.Ring)line.enabled=false;
+                    HideEchoVisual(visual);
                     continue;
                 }
 
                 var mark=marks[i];
+                bool paired=mark.SecondaryPosition.HasValue;
                 float progress=Mathf.Clamp01(1-(mark.PulseAt-combat.Elapsed)/CombatWorld.EchoDelay);
                 float glow=mark.Pulsed?Mathf.Clamp01((mark.PulseAt+CombatWorld.EchoFlash-combat.Elapsed)/CombatWorld.EchoFlash):.65f+.3f*progress;
-                Color color=new Color(EchoViolet.r,EchoViolet.g,EchoViolet.b,glow);
-                visual.Center.transform.position=UnityPhysics.ToUnity(mark.Position);
-                visual.Center.color=color;
-                for(int j=0;j<EchoSegments;j++)
+                if (paired && ReviewProfiles.ReducedMotion) glow=mark.Pulsed?1f:.82f;
+                DrawEchoVisual(visual,mark.Position,EchoViolet,glow,mark.Pulsed,false);
+                if(paired)
                 {
-                    float angle=360f*j/EchoSegments;
-                    float span=360f/EchoSegments*(mark.Pulsed?1f:.56f);
-                    V a=mark.Position+V.Rotate(V.right,angle)*CombatWorld.EchoRadius;
-                    V b=mark.Position+V.Rotate(V.right,angle+span)*CombatWorld.EchoRadius;
-                    var line=visual.Ring[j];
-                    PlaceSignalLine(line,a,b,mark.Pulsed?.10f:.042f);
-                    line.color=color;
-                    line.enabled=true;
+                    visual.Second??=CreateEchoVisual(true);
+                    DrawEchoVisual(visual.Second,mark.SecondaryPosition.Value,EchoSilver,glow,mark.Pulsed,true);
                 }
+                else if(visual.Second!=null) HideEchoVisual(visual.Second);
+            }
+        }
+
+        EchoVisual CreateEchoVisual(bool second)
+        {
+            var visual=new EchoVisual();
+            if(second)
+            {
+                for(int i=0;i<visual.Bars.Length;i++)
+                    visual.Bars[i]=Image("Doble Eco · centro de dos trazos",null,V.zero,new V(.08f,.30f),17);
+            }
+            else
+            {
+                visual.Center=Image("Eco · punto fijo",null,V.zero,new V(.22f,.22f),17);
+                visual.Center.transform.rotation=Quaternion.Euler(0,0,45);
+            }
+            for(int i=0;i<EchoSegments;i++)
+                visual.Ring[i]=Image(second?"Doble Eco · segundo radio":"Eco · radio",null,V.zero,new V(.2f,.045f),8);
+            return visual;
+        }
+
+        static void HideEchoVisual(EchoVisual visual)
+        {
+            if(visual.Center) visual.Center.enabled=false;
+            foreach(var bar in visual.Bars) if(bar) bar.enabled=false;
+            foreach(var ring in visual.Ring) ring.enabled=false;
+            if(visual.Second!=null) HideEchoVisual(visual.Second);
+        }
+
+        void DrawEchoVisual(EchoVisual visual,V center,Color tint,float glow,bool pulsed,bool second)
+        {
+            var color=new Color(tint.r,tint.g,tint.b,glow);
+            if(visual.Center)
+            {
+                visual.Center.enabled=true;
+                visual.Center.transform.position=UnityPhysics.ToUnity(center);
+                visual.Center.color=color;
+            }
+            if(second)
+            {
+                for(int i=0;i<visual.Bars.Length;i++)
+                {
+                    var bar=visual.Bars[i];
+                    bar.enabled=true;
+                    bar.transform.position=UnityPhysics.ToUnity(center+new V(i==0?-.082f:.082f,0));
+                    bar.color=color;
+                }
+            }
+            float segment=360f/EchoSegments;
+            for(int i=0;i<EchoSegments;i++)
+            {
+                float angle=segment*(i+(second?.24f:0));
+                float span=segment*(pulsed?1f:second?(i%2==0?.72f:.28f):.56f);
+                V a=center+V.Rotate(V.right,angle)*CombatWorld.EchoRadius;
+                V b=center+V.Rotate(V.right,angle+span)*CombatWorld.EchoRadius;
+                var line=visual.Ring[i];
+                PlaceSignalLine(line,a,b,pulsed?.10f:second?.062f:.042f);
+                line.color=color;
+                line.enabled=true;
             }
         }
 
@@ -328,7 +404,8 @@ namespace NoSpark.Renacimiento.Unity
             if(fact.Kind=="projectile.emitted")
             {
                 var projectile=combat.Projectiles.Find(p=>p.Execution==fact.Execution);
-                if(projectile!=null&&projectile.Own&&(projectile.BouncesRemaining>0||projectile.PiercesRemaining>0))
+                if(projectile!=null&&projectile.Own&&!projectile.SurfaceRicochet&&
+                    (projectile.BouncesRemaining>0||projectile.PiercesRemaining>0))
                     pressureShots.Add(new PressureShot { Projectile=projectile, Origin=projectile.Position });
                 return;
             }
@@ -350,26 +427,72 @@ namespace NoSpark.Renacimiento.Unity
         string ExpeditionContext(GameSession s)
         {
             if(map||bank||s.Paused||s.Defeated||s.TesaReading) return string.Empty;
+            if(s.RefugeInteractionLabel is string refuge) return refuge;
+            if(s.AtrioInteractionLabel is string atrio) return atrio;
+            if(s.VigiliaInteractionLabel is string vigilia) return vigilia;
+            if(s.NearTowerCall) return "E / X · escuchar a Brais";
+            if(s.PathsInteractionLabel is string paths) return paths;
+            if(s.CisternInteractionLabel is string cistern) return cistern;
+            if(s.WindInteractionLabel is string wind) return wind;
+            if(s.DefenseInteractionAvailable) return s.Combat.SortingDefense ? "E / X · defender el clasificador (un intento)" : "E / X · defender el distribuidor (un intento)";
             if(s.LastEmberOfferInRange && !s.LoomChoicePending) return string.Empty;
             if(s.ExpeditionInteractionAvailable) return s.ExpeditionInteractionLabel;
             if(s.NearTesa) return "E / X · hablar con Tesa";
+            if (s.NearExpeditionVentilation)
+                return (host.Input.Gamepad ? "X · " : "E · ")+s.ExpeditionVentilationAction.label;
             if(expeditionLoom && s.ExpeditionLoomRepaired && V.Distance(s.Combat.Player.Position,GameSession.LoomPosition)<2.1f)
                 return "Telar reparado · la Gemela mueve dos lanzaderas";
             string door=DoorContext(s);
             return door!=""?door:s.Safe?"K / Y · banco":"";
         }
 
+        int loomKeyboardChoice;
+
+        bool HandleLoomKeyboard()
+        {
+            var session = host.Session;
+            if (!session.LoomChoicePending)
+            {
+                loomKeyboardChoice = 0;
+                return false;
+            }
+            if (host.Input.UIBack)
+            {
+                ChooseLoom(false);
+                return true;
+            }
+            if (loomKeyboardChoice == 0) loomKeyboardChoice = -1;
+            int direction = host.Input.UIAdjust;
+            if (direction != 0) loomKeyboardChoice = direction;
+            else if (host.Input.UINext || host.Input.UIPrevious) loomKeyboardChoice *= -1;
+            if (host.Input.UIConfirm) ChooseLoom(loomKeyboardChoice < 0);
+            return true;
+        }
+
+        void ChooseLoom(bool install)
+        {
+            host.Session.ResolveLoomChoice(install);
+            loomKeyboardChoice = 0;
+            host.Input.Flush();
+        }
+
         void DrawExpeditionUI(float width,float height)
         {
             var s=host.Session;if(!s.FoundryExpedition||map||bank||s.Paused||s.Defeated)return;
+            if(DrawPowerOffer(width,height,s))return;
             if(s.LoomChoicePending)
             {
-                Panel(new Rect(width/2-360,185,720,285));
-                GUI.Label(new Rect(width/2-330,204,660,40),"Telar averiado",title);
-                GUI.Label(new Rect(width/2-330,252,660,80),
-                    "Conservar Gemela mantiene tu doble disparo. Instalarla consume la segunda aguja y pone en marcha dos lanzaderas del telar.",text);
-                if(GUI.Button(new Rect(width/2-330,360,310,52),"Instalar Aguja Gemela"))s.ResolveLoomChoice(true);
-                if(GUI.Button(new Rect(width/2+20,360,310,52),"Seguir con ella equipada"))s.ResolveLoomChoice(false);
+                float x = width/2 - 322, y = height/2 - 136;
+                ExpeditionMapFill(new Rect(0,0,width,height),new Color(.012f,.03f,.05f,.4f));
+                DrawFieldPlate(new Rect(x,y,644,272),FieldCopper);
+                GUI.Label(new Rect(x+26,y+20,592,40),"Telar de Regulación",title);
+                string info = s.SpareAtLoom
+                    ? "Una Aguja Gemela de recambio descansa bajo el bastidor. Instálala para mover las dos lanzaderas. Tu equipo actual se mantiene."
+                    : "La Aguja Gemela moverá las dos lanzaderas. Mantendrás el doble disparo hasta el fin de esta expedición.";
+                if (s.Error != "") info = "No se pudo guardar. La Gemela sigue en su sitio. Vuelve a intentarlo.";
+                GUI.Label(new Rect(x+26,y+72,592,106),info,text);
+                if (FieldButton(new Rect(x+24,y+194,284,53),"Instalar",loomKeyboardChoice<=0)) ChooseLoom(true);
+                else if (FieldButton(new Rect(x+336,y+194,284,53),"Más tarde",loomKeyboardChoice>0)) ChooseLoom(false);
             }
             else if(s.LastEmberOfferInRange)
             {

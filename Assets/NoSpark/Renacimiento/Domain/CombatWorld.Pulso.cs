@@ -41,7 +41,7 @@ namespace NoSpark.Renacimiento
             if(V.Distance(before,e.Position)<step.magnitude*.25f)e.Position=physics.Move(before,e.Radius,V.Perpendicular(direction.normalized)*(speed*dt));
         }
         void PulsoImpact(Combatant e,V source){
-            if(!PulsoEnabled||!e.Alive||e.Role==EnemyRole.FurnaceBell||e.Role==EnemyRole.WaterPump||e.Role==EnemyRole.Quietud||e.Role==EnemyRole.Porter)return;
+            if(!PulsoEnabled||!e.Alive||IsExpansionEnemy(e.Role)||e.Role==EnemyRole.FurnaceBell||e.Role==EnemyRole.WaterPump||e.Role==EnemyRole.Quietud||e.Role==EnemyRole.Porter)return;
             V away=(e.Position-source).normalized;e.Position=physics.Move(e.Position,e.Radius,away*.16f);
             if(e.Interrupt())Emit("enemy.interrupted",e.Id);
             Emit("pulso.impact",e.Id);

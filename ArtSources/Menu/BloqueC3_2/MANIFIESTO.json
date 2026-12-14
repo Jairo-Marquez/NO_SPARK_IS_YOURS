@@ -1,0 +1,149 @@
+{
+  "recursos": [
+    {
+      "path": "ArtSources/Menu/BloqueC3_2/Ambiente.py",
+      "bytes": 3815,
+      "sha256": "590fd8741d5f96486e471bb06cdf28fbff79ed8de803f95588fabd094b13e8df"
+    },
+    {
+      "path": "ArtSources/Menu/BloqueC3_2/CapasTrama.cs",
+      "bytes": 7904,
+      "sha256": "7363b1f8dcc10d95789f7b0d00f495664503845b4e5bb7744577472ec69f837f"
+    },
+    {
+      "path": "ArtSources/Menu/BloqueC3_2/FUENTES.md",
+      "bytes": 3552,
+      "sha256": "27b450a1665365180242eb36d4a21a7c3f2a7005748658a96892e597906a9f43"
+    },
+    {
+      "path": "ArtSources/Menu/BloqueC3_2/LICENCIA_DEJAVU.txt",
+      "bytes": 8816,
+      "sha256": "7a083b136e64d064794c3419751e5c7dd10d2f64c108fe5ba161eae5e5958a93"
+    },
+    {
+      "path": "ArtSources/Menu/BloqueC3_2/SelloAtardecer.xaml",
+      "bytes": 32806,
+      "sha256": "32dd3cfdd279ca1d6c7937c569498e460bba1eb5d42876da5ffbd5ed14c4c33e"
+    },
+    {
+      "path": "ArtSources/Menu/BloqueC3_2/Trama_Original.png",
+      "bytes": 2410733,
+      "sha256": "17e5ca77108852bc561d46b2cdd1457d92e22196d84ef44d685eec144318203a",
+      "width": 1672,
+      "height": 941,
+      "depth": 8,
+      "colorType": 2
+    },
+    {
+      "path": "Assets/NoSpark/Renacimiento/Resources/NoSpark/Renacimiento/MenuAtardecer/Ambiente.png",
+      "bytes": 241312,
+      "sha256": "54cc4a283a2efd7174da69224da762cbe7453ba901a5bcd2a2eefad548b4e463",
+      "width": 512,
+      "height": 512,
+      "depth": 8,
+      "colorType": 6
+    },
+    {
+      "path": "Assets/NoSpark/Renacimiento/Resources/NoSpark/Renacimiento/MenuAtardecer/Composicion.json",
+      "bytes": 1699,
+      "sha256": "32b45849c92f49754f00ae999d59f85285f0e07a77f5b8373678b3914787e251"
+    },
+    {
+      "path": "Assets/NoSpark/Renacimiento/Resources/NoSpark/Renacimiento/MenuAtardecer/DejaVuSerif.ttf",
+      "bytes": 359016,
+      "sha256": "4210d8fe351343f45b239ff42f7b8b990e99ef930607cb4079a72c5945604d8c"
+    },
+    {
+      "path": "Assets/NoSpark/Renacimiento/Resources/NoSpark/Renacimiento/MenuAtardecer/HaloSello.png",
+      "bytes": 2359,
+      "sha256": "398e622b687522f9b94b3e338da278b702299402a16e98dd3923cd2adb6e4e92",
+      "width": 128,
+      "height": 128,
+      "depth": 8,
+      "colorType": 6
+    },
+    {
+      "path": "Assets/NoSpark/Renacimiento/Resources/NoSpark/Renacimiento/MenuAtardecer/Marcos.png",
+      "bytes": 26495,
+      "sha256": "596fc318573c0fba5f245f27003e4641c8949f9187dffb404f974ab3f3c57cd2",
+      "width": 512,
+      "height": 512,
+      "depth": 8,
+      "colorType": 6
+    },
+    {
+      "path": "Assets/NoSpark/Renacimiento/Resources/NoSpark/Renacimiento/MenuAtardecer/Plano1.png",
+      "bytes": 603262,
+      "sha256": "eaf04e56ad503f575b21426c24ba3621c68a65bf6d9a30e1428b164b6452aadd",
+      "width": 820,
+      "height": 277,
+      "depth": 8,
+      "colorType": 6
+    },
+    {
+      "path": "Assets/NoSpark/Renacimiento/Resources/NoSpark/Renacimiento/MenuAtardecer/Plano2.png",
+      "bytes": 819892,
+      "sha256": "a5694d680f03c11eb11927afb33fba87969b6ffbe717d019f2871011cbab7cc1",
+      "width": 695,
+      "height": 409,
+      "depth": 8,
+      "colorType": 6
+    },
+    {
+      "path": "Assets/NoSpark/Renacimiento/Resources/NoSpark/Renacimiento/MenuAtardecer/Plano3.png",
+      "bytes": 1407443,
+      "sha256": "b8b36740979cf8aa9f2e627213a7fbfd50b2afc708cf0aff366813314fcf00d4",
+      "width": 702,
+      "height": 714,
+      "depth": 8,
+      "colorType": 6
+    },
+    {
+      "path": "Assets/NoSpark/Renacimiento/Resources/NoSpark/Renacimiento/MenuAtardecer/Plano4.png",
+      "bytes": 580438,
+      "sha256": "2477c8142eef16b80139fc7b98f209a92f40ad8ebd97c81335571dba2ab3a0f5",
+      "width": 899,
+      "height": 257,
+      "depth": 8,
+      "colorType": 6
+    },
+    {
+      "path": "Assets/NoSpark/Renacimiento/Resources/NoSpark/Renacimiento/MenuAtardecer/Reflejos.png",
+      "bytes": 219114,
+      "sha256": "c736b69e9edee0bc9185c6151578fc6cfacbecdd175ab63e4772ea7ca29f3f19",
+      "width": 1024,
+      "height": 256,
+      "depth": 8,
+      "colorType": 6
+    },
+    {
+      "path": "Assets/NoSpark/Renacimiento/Resources/NoSpark/Renacimiento/MenuAtardecer/RuedaAtardecer.png",
+      "bytes": 109676,
+      "sha256": "cbacf2d2d32869f3e77853474081f4a415892f13670bfde588737b02d79fbd47",
+      "width": 256,
+      "height": 256,
+      "depth": 8,
+      "colorType": 6
+    },
+    {
+      "path": "Assets/NoSpark/Renacimiento/Resources/NoSpark/Renacimiento/MenuAtardecer/SelloAtardecer.png",
+      "bytes": 73695,
+      "sha256": "29f2cdd5c888cbec0f5872f734afa7790a729e7db81e82ec3ac4e2437d8a53e8",
+      "width": 640,
+      "height": 300,
+      "depth": 8,
+      "colorType": 6
+    },
+    {
+      "path": "Assets/NoSpark/Renacimiento/Resources/NoSpark/Renacimiento/MenuAtardecer/TramaAtardecer.png",
+      "bytes": 4691584,
+      "sha256": "d45dbe85b686a7fd23b75ff287cdeaff0ad27292dd4c39a13531df3ea50355dd",
+      "width": 1920,
+      "height": 1080,
+      "depth": 8,
+      "colorType": 2
+    }
+  ],
+  "procedencia": "ImageGen integrado y capas de producción independientes",
+  "importador": "E:\\NO_SPARK_SALIDAS\\Builds\\Fundicion\\MENU_C3_2_REALINEACION_R4\\Evidence\\Build\\importador.json"
+}

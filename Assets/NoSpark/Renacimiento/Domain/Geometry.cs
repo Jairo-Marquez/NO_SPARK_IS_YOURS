@@ -49,6 +49,28 @@ namespace NoSpark.Renacimiento
         float? SolidEntry(V from,V to,float radius);
         void SetCart(V center,V size);
     }
+    public readonly struct SolidSurfaceContact
+    {
+        public readonly float Fraction;
+        public readonly V Normal;
+        public readonly V CornerNormal;
+        public readonly object Surface;
+        public readonly object CornerSurface;
+
+        public SolidSurfaceContact(float fraction,V normal,V cornerNormal=default,object surface=null,object cornerSurface=null)
+        {
+            Fraction=fraction;
+            Normal=normal;
+            CornerNormal=cornerNormal;
+            Surface=surface;
+            CornerSurface=cornerSurface;
+        }
+    }
+
+    public interface IProjectileSurfacePhysics
+    {
+        SolidSurfaceContact? ProjectileSolidEntry(V from,V to,float radius,SolidSurfaceContact? departure=null);
+    }
     // Immutable influence volumes. A deflection retains this exact object until exit.
     public sealed class Influence
     {

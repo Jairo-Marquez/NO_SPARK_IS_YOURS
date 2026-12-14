@@ -1,0 +1,39 @@
+<?xml version='1.0' encoding='utf-8'?>
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="162" viewBox="0 0 640 162">
+  <title>Ornamento P-11 · líneas de cobre y remaches</title>
+  <desc>Grabado simétrico en dos rieles. El hueco mantiene el juego visible.</desc>
+  <g id="riel-superior">
+    <polygon points="43,25 251,25 270,14 287,14 267,29 49,29" fill="#171f22" fill-opacity="0.87" />
+    <polygon points="597,25 389,25 370,14 353,14 373,29 591,29" fill="#171f22" fill-opacity="0.87" />
+    <polygon points="45,25 251,25 270,14 284,14 265,27 51,27" fill="#bb805a" fill-opacity="0.95" />
+    <polygon points="595,25 389,25 370,14 356,14 375,27 589,27" fill="#bb805a" fill-opacity="0.95" />
+    <polygon points="70,25 240,25 250,26 70,26" fill="#ebbd8e" fill-opacity="0.75" />
+    <polygon points="570,25 400,25 390,26 570,26" fill="#ebbd8e" fill-opacity="0.75" />
+    <polygon points="60,30 113,30 119,31 66,31" fill="#74a099" fill-opacity="0.55" />
+    <polygon points="580,30 527,30 521,31 574,31" fill="#74a099" fill-opacity="0.55" />
+    <polygon points="96,21 103,15 123,15 133,25 128,25 121,18 105,18 101,22" fill="#bb805a" fill-opacity="0.84" />
+    <polygon points="544,21 537,15 517,15 507,25 512,25 519,18 535,18 539,22" fill="#bb805a" fill-opacity="0.84" />
+    <polygon points="108,20 117,20 117,23 108,23" fill="#ebbd8e" fill-opacity="0.83" />
+    <polygon points="532,20 523,20 523,23 532,23" fill="#ebbd8e" fill-opacity="0.83" />
+    <polygon points="287,17 294,11 301,17 294,23" fill="#bb805a" fill-opacity="0.84" />
+    <polygon points="353,17 346,11 339,17 346,23" fill="#bb805a" fill-opacity="0.84" />
+    <polygon points="320,4 334,17 320,30 306,17" fill="#171f22" fill-opacity="0.94" />
+    <polygon points="320,5 333,17 320,29 307,17" fill="#bb805a" fill-opacity="1" />
+    <polygon points="320,9 329,17 320,25 311,17" fill="#171f22" fill-opacity="1" />
+    <polygon points="320,12 326,17 320,22 314,17" fill="#ebbd8e" fill-opacity="1" />
+    <polygon points="320,14 324,17 320,20 316,17" fill="#74a099" fill-opacity="1" />
+  </g>
+  <g id="riel-inferior">
+    <polygon points="174,151 275,151 293,140 307,140 288,154 178,154" fill="#171f22" fill-opacity="0.86" />
+    <polygon points="466,151 365,151 347,140 333,140 352,154 462,154" fill="#171f22" fill-opacity="0.86" />
+    <polygon points="175,151 275,151 293,140 304,140 287,153 179,153" fill="#bb805a" fill-opacity="0.87" />
+    <polygon points="465,151 365,151 347,140 336,140 353,153 461,153" fill="#bb805a" fill-opacity="0.87" />
+    <polygon points="200,151 265,151 259,152 200,152" fill="#ebbd8e" fill-opacity="0.58" />
+    <polygon points="440,151 375,151 381,152 440,152" fill="#ebbd8e" fill-opacity="0.58" />
+    <polygon points="283,156 304,156 305,157 283,157" fill="#74a099" fill-opacity="0.58" />
+    <polygon points="357,156 336,156 335,157 357,157" fill="#74a099" fill-opacity="0.58" />
+    <polygon points="320,138 329,146 320,154 311,146" fill="#171f22" fill-opacity="0.94" />
+    <polygon points="320,139 328,146 320,153 312,146" fill="#bb805a" fill-opacity="1" />
+    <polygon points="320,142 325,146 320,150 315,146" fill="#ebbd8e" fill-opacity="1" />
+  </g>
+</svg>

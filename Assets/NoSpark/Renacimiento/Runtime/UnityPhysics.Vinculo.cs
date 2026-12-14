@@ -11,7 +11,7 @@ namespace NoSpark.Renacimiento.Unity
             if(!active){if(vinculoRoot)vinculoRoot.gameObject.SetActive(false);return;}
             if(!vinculoRoot){
                 vinculoRoot=new GameObject("V01 · cámara de regulación").transform;
-                vinculoRoot.SetParent(cart.parent,false);
+                vinculoRoot.SetParent(solidRoot,false);
                 AddSolid("V01 · límite superior",new V(.4f,3.55f),new V(3,.16f));
                 AddSolid("V01 · límite inferior",new V(.4f,.35f),new V(3,.16f));
                 AddSolid("V01 · límite interior",new V(1.85f,1.95f),new V(.16f,3.35f));

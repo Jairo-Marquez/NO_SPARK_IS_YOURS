@@ -1,0 +1,146 @@
+﻿{
+    "id":  "trama-menu-rueda-c3",
+    "original":  {
+                     "ruta":  "ArtSources/Menu/BloqueC3/Rueda/Rueda_Original.png",
+                     "formato":  "PNG RGBA8",
+                     "dimensiones":  [
+                                         1254,
+                                         1254
+                                     ],
+                     "sha256":  "8711ad91ac12ce74493688007a5ce6e3ce74ea3a97a89a0eef6a55b284ef490d"
+                 },
+    "derivado":  {
+                     "ruta":  "ArtSources/Menu/BloqueC3/Rueda/RuedaMenu.png",
+                     "destinoUnity":  "Assets/NoSpark/Renacimiento/Resources/NoSpark/Renacimiento/MenuTramaC3/RuedaMenu.png",
+                     "formato":  "PNG RGBA8",
+                     "dimensiones":  [
+                                         256,
+                                         256
+                                     ],
+                     "sha256":  "0931dab6f43928ec0009646ece5bf71e0ac0e83584a0839042061190f6a49b3f",
+                     "bounds":  [
+                                    7,
+                                    5,
+                                    247,
+                                    250
+                                ],
+                     "alphaClear":  30497,
+                     "alphaPartial":  3893,
+                     "alphaOpaque":  31146,
+                     "huecos":  [
+                                    {
+                                        "origen":  [
+                                                       505,
+                                                       300
+                                                   ],
+                                        "salida":  [
+                                                       103,
+                                                       59
+                                                   ],
+                                        "alfa":  0
+                                    },
+                                    {
+                                        "origen":  [
+                                                       750,
+                                                       300
+                                                   ],
+                                        "salida":  [
+                                                       153,
+                                                       59
+                                                   ],
+                                        "alfa":  0
+                                    },
+                                    {
+                                        "origen":  [
+                                                       950,
+                                                       550
+                                                   ],
+                                        "salida":  [
+                                                       194,
+                                                       110
+                                                   ],
+                                        "alfa":  0
+                                    },
+                                    {
+                                        "origen":  [
+                                                       1000,
+                                                       730
+                                                   ],
+                                        "salida":  [
+                                                       205,
+                                                       147
+                                                   ],
+                                        "alfa":  0
+                                    },
+                                    {
+                                        "origen":  [
+                                                       510,
+                                                       1008
+                                                   ],
+                                        "salida":  [
+                                                       104,
+                                                       205
+                                                   ],
+                                        "alfa":  0
+                                    },
+                                    {
+                                        "origen":  [
+                                                       710,
+                                                       1008
+                                                   ],
+                                        "salida":  [
+                                                       145,
+                                                       205
+                                                   ],
+                                        "alfa":  0
+                                    },
+                                    {
+                                        "origen":  [
+                                                       315,
+                                                       570
+                                                   ],
+                                        "salida":  [
+                                                       63,
+                                                       114
+                                                   ],
+                                        "alfa":  0
+                                    }
+                                ]
+                 },
+    "procesamiento":  {
+                          "sourceCenter":  [
+                                               625.5,
+                                               634
+                                           ],
+                          "halfSourceFrame":  620,
+                          "targetSize":  256,
+                          "coreAlpha":  96,
+                          "clearAlpha":  18,
+                          "solidAlpha":  242,
+                          "edgeRadius":  3,
+                          "sourceNonzeroCleared":  665472,
+                          "sourceNonzeroKept":  794687,
+                          "targetMaxRadiusPx":  122.672
+                      },
+    "centroMenu":  [
+                       1648,
+                       618
+                   ],
+    "rectMenu":  [
+                     1532,
+                     502,
+                     232,
+                     232
+                 ],
+    "pivote":  [
+                   0.5,
+                   0.5
+               ],
+    "gradosPorSegundo":  19,
+    "radioLogico":  111.17,
+    "recursoMundo":  {
+                         "ruta":  "Assets/NoSpark/Renacimiento/Resources/NoSpark/Renacimiento/TramaC03/wheel.png",
+                         "sha256":  "2997e64fe4d05154fa264f39398ceb489f78f26b326dc49b05b71dd250e39aea",
+                         "sha256Meta":  "198722a855c30611505fbc53f5a2cec79b31ad2e13b395abc4cf98fc67373a9c"
+                     }
+}

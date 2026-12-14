@@ -1,0 +1,563 @@
+{
+  "version": 1,
+  "asset_id": "Vapor_tuberia",
+  "origen_coordenadas": "superior izquierda; rectángulos [x, y, ancho, alto]",
+  "espacio_color": "sRGB",
+  "alfa": "recto",
+  "padding_transparente_por_lado_px": 2,
+  "rotacion_atlas": false,
+  "recorte_por_cuadro": false,
+  "pivote_normalizado_en_rectangulo": [
+    0.5,
+    0.5
+  ],
+  "ppu": null,
+  "lienzo_px": [
+    1920,
+    1080
+  ],
+  "rectangulo_logico_px": [
+    1250,
+    388,
+    184,
+    150
+  ],
+  "paleta_rgba_acento": [
+    [
+      136,
+      166,
+      186,
+      64
+    ]
+  ],
+  "tags": [
+    {
+      "id": "bucle",
+      "desde": 0,
+      "hasta": 23,
+      "direccion": "forward",
+      "repetir": true,
+      "duracion_total_ms": 7200
+    }
+  ],
+  "fuente": {
+    "ruta": "Fuentes/Bruma_y_vapor.aseprite",
+    "sha256": "2a6dc7ed77353d309004950ec9520cc6ac4fd9f180997d2dbbf9ced01f8b9c27"
+  },
+  "paginas": [
+    {
+      "ruta": "Vapor/Vapor_tuberia_Atlas_01.png",
+      "dimensiones_px": [
+        1128,
+        616
+      ],
+      "sha256": "1ce2481c300ecc33be0c201da5e23d30789d3702ca549dec70a5476537df103a"
+    }
+  ],
+  "frames": [
+    {
+      "id": "Vapor_tuberia.00",
+      "indice": 0,
+      "pagina": 0,
+      "rect_atlas_px": [
+        2,
+        2,
+        184,
+        150
+      ],
+      "lienzo_original_px": [
+        1920,
+        1080
+      ],
+      "desplazamiento_px": [
+        1250,
+        388
+      ],
+      "duracion_ms": 300,
+      "sha256_rgba": "c57341c52a9b69c75f0d59533e741ceb3a95fb56d05ab7ea7e349b416bf10ab7"
+    },
+    {
+      "id": "Vapor_tuberia.01",
+      "indice": 1,
+      "pagina": 0,
+      "rect_atlas_px": [
+        190,
+        2,
+        184,
+        150
+      ],
+      "lienzo_original_px": [
+        1920,
+        1080
+      ],
+      "desplazamiento_px": [
+        1250,
+        388
+      ],
+      "duracion_ms": 300,
+      "sha256_rgba": "d60b0a0233f3b3f114969f2c949390dad645462a74b1899b028851fef503361c"
+    },
+    {
+      "id": "Vapor_tuberia.02",
+      "indice": 2,
+      "pagina": 0,
+      "rect_atlas_px": [
+        378,
+        2,
+        184,
+        150
+      ],
+      "lienzo_original_px": [
+        1920,
+        1080
+      ],
+      "desplazamiento_px": [
+        1250,
+        388
+      ],
+      "duracion_ms": 300,
+      "sha256_rgba": "e6f4bfde1fd9ebc83db7827a72803ba15ef81cf60ac952bb71728e561fb752ce"
+    },
+    {
+      "id": "Vapor_tuberia.03",
+      "indice": 3,
+      "pagina": 0,
+      "rect_atlas_px": [
+        566,
+        2,
+        184,
+        150
+      ],
+      "lienzo_original_px": [
+        1920,
+        1080
+      ],
+      "desplazamiento_px": [
+        1250,
+        388
+      ],
+      "duracion_ms": 300,
+      "sha256_rgba": "56f9b55584fbcbea11794176ae5e2c17aee7034a92a85e60afc905c8c9471504"
+    },
+    {
+      "id": "Vapor_tuberia.04",
+      "indice": 4,
+      "pagina": 0,
+      "rect_atlas_px": [
+        754,
+        2,
+        184,
+        150
+      ],
+      "lienzo_original_px": [
+        1920,
+        1080
+      ],
+      "desplazamiento_px": [
+        1250,
+        388
+      ],
+      "duracion_ms": 300,
+      "sha256_rgba": "c662ced22ef5b3e324fb128e49749a5eda17f0af4f412723fb3c27a441a0965b"
+    },
+    {
+      "id": "Vapor_tuberia.05",
+      "indice": 5,
+      "pagina": 0,
+      "rect_atlas_px": [
+        942,
+        2,
+        184,
+        150
+      ],
+      "lienzo_original_px": [
+        1920,
+        1080
+      ],
+      "desplazamiento_px": [
+        1250,
+        388
+      ],
+      "duracion_ms": 300,
+      "sha256_rgba": "872806ac017ee3a68c43e123000644d00520febc3c474010d00a0c92176c4961"
+    },
+    {
+      "id": "Vapor_tuberia.06",
+      "indice": 6,
+      "pagina": 0,
+      "rect_atlas_px": [
+        2,
+        156,
+        184,
+        150
+      ],
+      "lienzo_original_px": [
+        1920,
+        1080
+      ],
+      "desplazamiento_px": [
+        1250,
+        388
+      ],
+      "duracion_ms": 300,
+      "sha256_rgba": "46584c806a444449cc2758bdd93a9bc0b4978a115955cc1b2f0e97ef850ce0f0"
+    },
+    {
+      "id": "Vapor_tuberia.07",
+      "indice": 7,
+      "pagina": 0,
+      "rect_atlas_px": [
+        190,
+        156,
+        184,
+        150
+      ],
+      "lienzo_original_px": [
+        1920,
+        1080
+      ],
+      "desplazamiento_px": [
+        1250,
+        388
+      ],
+      "duracion_ms": 300,
+      "sha256_rgba": "61a11ded7bb47ef831fc8d375aa560dae8da09f6759a0cf63ca8c6d7ba604282"
+    },
+    {
+      "id": "Vapor_tuberia.08",
+      "indice": 8,
+      "pagina": 0,
+      "rect_atlas_px": [
+        378,
+        156,
+        184,
+        150
+      ],
+      "lienzo_original_px": [
+        1920,
+        1080
+      ],
+      "desplazamiento_px": [
+        1250,
+        388
+      ],
+      "duracion_ms": 300,
+      "sha256_rgba": "9cdfdc29a0eecef73366cfcc0be5a68e273b4c662c4f5ef6d1bccd8f9b1ce5fb"
+    },
+    {
+      "id": "Vapor_tuberia.09",
+      "indice": 9,
+      "pagina": 0,
+      "rect_atlas_px": [
+        566,
+        156,
+        184,
+        150
+      ],
+      "lienzo_original_px": [
+        1920,
+        1080
+      ],
+      "desplazamiento_px": [
+        1250,
+        388
+      ],
+      "duracion_ms": 300,
+      "sha256_rgba": "aee90bc60dd77dce68b3ae52fdf2f5ce6fd59e324f145f7732ec959e9e09aa4d"
+    },
+    {
+      "id": "Vapor_tuberia.10",
+      "indice": 10,
+      "pagina": 0,
+      "rect_atlas_px": [
+        754,
+        156,
+        184,
+        150
+      ],
+      "lienzo_original_px": [
+        1920,
+        1080
+      ],
+      "desplazamiento_px": [
+        1250,
+        388
+      ],
+      "duracion_ms": 300,
+      "sha256_rgba": "6439fb254dcd6c27b8e05a463cd086f5da884d5918e3470043c3d5e434decf8c"
+    },
+    {
+      "id": "Vapor_tuberia.11",
+      "indice": 11,
+      "pagina": 0,
+      "rect_atlas_px": [
+        942,
+        156,
+        184,
+        150
+      ],
+      "lienzo_original_px": [
+        1920,
+        1080
+      ],
+      "desplazamiento_px": [
+        1250,
+        388
+      ],
+      "duracion_ms": 300,
+      "sha256_rgba": "c101b15da2abff4a274b7168c5a3a013909a7eff837efcd579d6325998b2eed0"
+    },
+    {
+      "id": "Vapor_tuberia.12",
+      "indice": 12,
+      "pagina": 0,
+      "rect_atlas_px": [
+        2,
+        310,
+        184,
+        150
+      ],
+      "lienzo_original_px": [
+        1920,
+        1080
+      ],
+      "desplazamiento_px": [
+        1250,
+        388
+      ],
+      "duracion_ms": 300,
+      "sha256_rgba": "325856afd96a7a0da8379a7bddf39739a9f23dace68e0edaf503b36e96f585bf"
+    },
+    {
+      "id": "Vapor_tuberia.13",
+      "indice": 13,
+      "pagina": 0,
+      "rect_atlas_px": [
+        190,
+        310,
+        184,
+        150
+      ],
+      "lienzo_original_px": [
+        1920,
+        1080
+      ],
+      "desplazamiento_px": [
+        1250,
+        388
+      ],
+      "duracion_ms": 300,
+      "sha256_rgba": "fc026ef1545a71685f27eb51dc308aa7cbcd42aa7ade909decae6bd1ef91bc33"
+    },
+    {
+      "id": "Vapor_tuberia.14",
+      "indice": 14,
+      "pagina": 0,
+      "rect_atlas_px": [
+        378,
+        310,
+        184,
+        150
+      ],
+      "lienzo_original_px": [
+        1920,
+        1080
+      ],
+      "desplazamiento_px": [
+        1250,
+        388
+      ],
+      "duracion_ms": 300,
+      "sha256_rgba": "2364cfe108043f6e711c29d2a35525c6204e822076864f1eac1fd2178269746c"
+    },
+    {
+      "id": "Vapor_tuberia.15",
+      "indice": 15,
+      "pagina": 0,
+      "rect_atlas_px": [
+        566,
+        310,
+        184,
+        150
+      ],
+      "lienzo_original_px": [
+        1920,
+        1080
+      ],
+      "desplazamiento_px": [
+        1250,
+        388
+      ],
+      "duracion_ms": 300,
+      "sha256_rgba": "bfb73384aa4e98b9c3a699e6da411fbdae9a1cf184d212c799f830f01c44cb2b"
+    },
+    {
+      "id": "Vapor_tuberia.16",
+      "indice": 16,
+      "pagina": 0,
+      "rect_atlas_px": [
+        754,
+        310,
+        184,
+        150
+      ],
+      "lienzo_original_px": [
+        1920,
+        1080
+      ],
+      "desplazamiento_px": [
+        1250,
+        388
+      ],
+      "duracion_ms": 300,
+      "sha256_rgba": "8af98c3456ef254bc88b984872d969bf0ae44ee83631a82fe7831fa31ad13bbc"
+    },
+    {
+      "id": "Vapor_tuberia.17",
+      "indice": 17,
+      "pagina": 0,
+      "rect_atlas_px": [
+        942,
+        310,
+        184,
+        150
+      ],
+      "lienzo_original_px": [
+        1920,
+        1080
+      ],
+      "desplazamiento_px": [
+        1250,
+        388
+      ],
+      "duracion_ms": 300,
+      "sha256_rgba": "dd13e2099e41d42966bbdacaebd5244fb605c8e637082ce985c894a358ad7e82"
+    },
+    {
+      "id": "Vapor_tuberia.18",
+      "indice": 18,
+      "pagina": 0,
+      "rect_atlas_px": [
+        2,
+        464,
+        184,
+        150
+      ],
+      "lienzo_original_px": [
+        1920,
+        1080
+      ],
+      "desplazamiento_px": [
+        1250,
+        388
+      ],
+      "duracion_ms": 300,
+      "sha256_rgba": "afff50b981512a9d8e2daabf35a11f3c998ea1aa895df0d281d219e66b86fbea"
+    },
+    {
+      "id": "Vapor_tuberia.19",
+      "indice": 19,
+      "pagina": 0,
+      "rect_atlas_px": [
+        190,
+        464,
+        184,
+        150
+      ],
+      "lienzo_original_px": [
+        1920,
+        1080
+      ],
+      "desplazamiento_px": [
+        1250,
+        388
+      ],
+      "duracion_ms": 300,
+      "sha256_rgba": "3801301734f793390b803829d04f1993da300fc67f86a098cdbfad28033b364b"
+    },
+    {
+      "id": "Vapor_tuberia.20",
+      "indice": 20,
+      "pagina": 0,
+      "rect_atlas_px": [
+        378,
+        464,
+        184,
+        150
+      ],
+      "lienzo_original_px": [
+        1920,
+        1080
+      ],
+      "desplazamiento_px": [
+        1250,
+        388
+      ],
+      "duracion_ms": 300,
+      "sha256_rgba": "c1ce972501d34387beb99def9873c14a5b1c2bd7ca374233146678e7960fc2d2"
+    },
+    {
+      "id": "Vapor_tuberia.21",
+      "indice": 21,
+      "pagina": 0,
+      "rect_atlas_px": [
+        566,
+        464,
+        184,
+        150
+      ],
+      "lienzo_original_px": [
+        1920,
+        1080
+      ],
+      "desplazamiento_px": [
+        1250,
+        388
+      ],
+      "duracion_ms": 300,
+      "sha256_rgba": "0fe25d5dddfa8b684ac19c49929ba29ec4fe2ec6dc6ed18bf9a9d8a3259d1fad"
+    },
+    {
+      "id": "Vapor_tuberia.22",
+      "indice": 22,
+      "pagina": 0,
+      "rect_atlas_px": [
+        754,
+        464,
+        184,
+        150
+      ],
+      "lienzo_original_px": [
+        1920,
+        1080
+      ],
+      "desplazamiento_px": [
+        1250,
+        388
+      ],
+      "duracion_ms": 300,
+      "sha256_rgba": "6d394c78db582f8c35574a3ce8d22f9210fc1f5cb8aabbf1b2f16daea7a647d2"
+    },
+    {
+      "id": "Vapor_tuberia.23",
+      "indice": 23,
+      "pagina": 0,
+      "rect_atlas_px": [
+        942,
+        464,
+        184,
+        150
+      ],
+      "lienzo_original_px": [
+        1920,
+        1080
+      ],
+      "desplazamiento_px": [
+        1250,
+        388
+      ],
+      "duracion_ms": 300,
+      "sha256_rgba": "4208c592c99bd52387668b9a1d8db00154f505c36d25da08ef284c8eb5660a35"
+    }
+  ]
+}

@@ -8,9 +8,10 @@ namespace NoSpark.Renacimiento.Unity
         public int FeedbackCount {get;private set;}
         void BuildFeedback()
         {
-            receiverMark=Image("Receptor seleccionado · proyeccion",null,V.zero,new V(.95f,.045f),20);
+            receiverMark=host.Session.FoundryExpedition ? null : Image("Receptor seleccionado · proyeccion",null,V.zero,new V(.95f,.045f),20);
             impactMark=Image("Impacto confirmado · proyeccion",null,V.zero,new V(.48f,.05f),21);
-            receiverMark.enabled=impactMark.enabled=false;feedbackLeft=impactLeft=0;BuildSinergia();
+            if (receiverMark) receiverMark.enabled=false;
+            impactMark.enabled=false;feedbackLeft=impactLeft=0;BuildSinergia();
         }
         void FeedbackFact(Fact f)
         {
@@ -18,7 +19,11 @@ namespace NoSpark.Renacimiento.Unity
             switch(f.Kind){
                 case "needle.started":if(host.SinergiaSignals&&feedbackLeft>.6f)break;message=host.Session.Combat.Needle.Kind==NeedleKind.Close?"Corte preparado":"Disparo preparado";break;
                 case "enemy.damage":message=host.SinergiaSignals&&redirected.Contains(f.Execution)?"Impacto por desvío · neutral":"Impacto confirmado";MarkEnemy(f.Detail,Warm);break;
-                case "enemy.defeated":message="Amenaza resuelta";break;
+                case "enemy.defeated":message="Enemigo derrotado";break;
+                case "defense.victory":message=host.Session.Combat.SortingDefense ?
+                    "Clasificador a salvo · 3 de 3" : "Distribuidor a salvo · 4 de 4";break;
+                case "loom.choice.confirmed":message=host.Session.ExpeditionLoomRepaired ?
+                    "Telar en marcha · "+host.Session.WorksProgress : "Aguja equipada";break;
                 case "player.damage":message="Impacto recibido · busca espacio";break;
                 case "enemy.interrupted":message="Ataque interrumpido · ventana abierta";MarkEnemy(f.Detail,Cyan);break;
                 case "projectile.deflected":message="DESVIO · proyectil neutral";break;
@@ -32,8 +37,20 @@ namespace NoSpark.Renacimiento.Unity
                 case "order.accepted":message=host.Session.EnvironmentalWork&&f.Detail=="Fuelle"?"El aire local mueve las telas; recuperar detiene el trabajo.":f.Detail=="Carro"?"Carro en marcha · recuperar lo detiene":"Fuelle · sal del corredor antes de soplar";break;
                 case "cart.state":message=f.Detail=="Blocked"?"Carro bloqueado · despeja el rail":"Carro · "+f.Detail;break;
                 case "bellows.interrupted":message="Fuelle · ataque interrumpido";break;
-                case "encounter.complete":message=host.Session.FoundryExpedition?"Encuentro despejado":"Encuentro despejado · servicio disponible";break;
-                case "restoration.confirmed":message=f.Detail==WorldGraph.Air?"EL AIRE VUELVE · atajos disponibles":"LA LUZ VUELVE · ruta este disponible";break;
+                case "encounter.complete":
+                    message=FoundryExpeditionReview.RenacerR20Selected && f.Space==WorldGraph.DispatchDock
+                        ? "Custodio vencido · lleva el saco al receptor"
+                        : host.Session.FoundryExpedition ? "Encuentro despejado" : "Encuentro despejado · servicio disponible";
+                    break;
+                case "restoration.confirmed":
+                    message=f.Detail switch
+                    {
+                        WorldGraph.ArchiveRepair => "Lector de Sira en marcha · " + host.Session.WorksProgress,
+                        WorldGraph.Air => "EL AIRE VUELVE · atajos disponibles",
+                        WorldGraph.Irrigation => "RIEGO ABIERTO · regreso sur al Patio de sobres",
+                        _ => "LA LUZ VUELVE · ruta este disponible"
+                    };
+                    break;
             }
             if(message==null)return;feedback=message;feedbackLeft=f.Kind=="restoration.confirmed"?5:1.8f;FeedbackCount++;
         }
@@ -44,8 +61,9 @@ namespace NoSpark.Renacimiento.Unity
         }
         void TickFeedback(float dt)
         {
-            TickSinergia(dt);if(!receiverMark)return;feedbackLeft=Mathf.Max(0,feedbackLeft-dt);impactLeft=Mathf.Max(0,impactLeft-dt);
+            TickSinergia(dt);if(!impactMark)return;feedbackLeft=Mathf.Max(0,feedbackLeft-dt);impactLeft=Mathf.Max(0,impactLeft-dt);
             impactMark.enabled=host.Session.Despertar&&impactLeft>0;
+            if (!receiverMark) return;
             var c=host.Session.Combat;var selected=c.Receiver(host.Selected);receiverMark.enabled=host.Session.Despertar&&selected!=null&&c.CanSelect(selected);
             if(receiverMark.enabled){receiverMark.transform.position=UnityPhysics.ToUnity(c.ReceiverPosition(selected)+new V(0,-.6f));receiverMark.color=ReferenceEquals(c.Heart.Host,selected)?Cyan:Warm;}
         }
@@ -54,7 +72,12 @@ namespace NoSpark.Renacimiento.Unity
             if(!host.Session.Despertar)return;var c=host.Session.Combat;
             if(!host.Session.FoundryExpedition)
                 GUI.Label(new Rect(20,112,650,30),host.Session.Orientation.NaturalText(host.Session),small);
-            if(feedbackLeft>0){Panel(new Rect(width/2-300,145,600,48));GUI.Label(new Rect(width/2-285,153,570,36),feedback,text);}
+            if(feedbackLeft>0)
+            {
+                float y=c.BrassIndex?.Alive==true ? 172 : 145;
+                Panel(new Rect(width/2-300,y,600,48));
+                GUI.Label(new Rect(width/2-285,y+8,570,36),feedback,text);
+            }
             string machine=host.Selected;
             if(machine!="")GUI.Label(new Rect(20,147,315,70),machine=="Carro"?"Carro: cobertura movil\nR / LB detiene y recupera":"Fuelle: corredor de control\nEmpuja cuerpos y desvia tiros",small);
             if(!c.Heart.PulseAvailable)GUI.Label(new Rect(364,102,400,30),"Pulso suspendido · R / LB para recuperar",small);

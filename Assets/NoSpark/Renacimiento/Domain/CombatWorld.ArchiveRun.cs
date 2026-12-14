@@ -6,14 +6,14 @@ namespace NoSpark.Renacimiento
         const string ArchiveKeeper = "fichas.guarda";
         public const float ArchiveChargeSpeed=11.5f;
         const float ArchiveChargeReach=11.5f;
-        public static bool IsArchiveKeeper(Combatant enemy)=>enemy.Id==ArchiveKeeper||enemy.Id=="reparto.guardavia";
+        public static bool IsArchiveKeeper(Combatant enemy)=>enemy.Id==ArchiveKeeper||enemy.Id=="reparto.guardavia"||enemy.Id==FactoryKeeperId;
         public static float ArchiveChargeRange(Combatant enemy) => V.Distance(enemy.AttackPoint,enemy.Position);
         static readonly FoundryRoom ReaderChamber=new FoundryRoom(WorldGraph.EchoDepot,
-            new V(-4,1),new V(.5f,-3.6f),new V(.5f,3.6f),
-            new Box(new V(-3,3.8f),new V(4,1)),
-            new Box(new V(5,-3.8f),new V(5,1)),
-            new Box(new V(3.4f,3.42f),new V(5.6f,.44f)),
-            new Box(new V(3.75f,1.64f),new V(.44f,1.24f)));
+            new V(-4,1),new V(.45f,-3.65f),new V(.5f,3.6f),
+            new Box(new V(-5.9f,3),new V(3.7f,1.15f)),
+            new Box(new V(3,-4.8f),new V(2.45f,1)),
+            new Box(new V(-.9f,1.25f),new V(.65f,2.4f)),
+            new Box(new V(9.1f,3.15f),new V(3.5f,1.2f)));
 
         void ComposeArchiveEnemies(string space)
         {
@@ -32,9 +32,9 @@ namespace NoSpark.Renacimiento
             }
             else if (space == WorldGraph.DistributionRoom)
             {
-                Enemies.Add(new Combatant("distribucion.tensor",new V(3.65f,-1.45f),role:EnemyRole.CableWinch)
+                Enemies.Add(new Combatant("distribucion.tensor",new V(5,-1.35f),role:EnemyRole.CableWinch)
                     {Health=32,Radius=.62f,Recovery=.35f});
-                Enemies.Add(new Combatant("distribucion.cruceta",new V(4.15f,2.55f),true,role:EnemyRole.CrossShuttle)
+                Enemies.Add(new Combatant("distribucion.cruceta",new V(3.3f,1.75f),true,role:EnemyRole.CrossShuttle)
                     {Health=32,Radius=.58f});
             }
             else if (space==WorldGraph.DispatchDock)
@@ -52,9 +52,9 @@ namespace NoSpark.Renacimiento
             }
             else if(space==WorldGraph.EchoDepot)
             {
-                Enemies.Add(new Combatant("fichas.tensor",new V(6.7f,-1.2f),role:EnemyRole.CableWinch)
+                Enemies.Add(new Combatant("fichas.tensor",new V(5.7f,-4.15f),role:EnemyRole.CableWinch)
                     {Health=48,Radius=.62f,Recovery=.62f});
-                Enemies.Add(new Combatant("fichas.cruceta",new V(5.3f,1.65f),true,role:EnemyRole.CrossShuttle)
+                Enemies.Add(new Combatant("fichas.cruceta",new V(2.6f,1.75f),true,role:EnemyRole.CrossShuttle)
                     {Health=48,Radius=.58f,Recovery=1.65f});
             }
         }
@@ -177,6 +177,7 @@ namespace NoSpark.Renacimiento
         public Influence CableSideLane(Combatant winch)
         {
             if(!CoordinatedCable||!winch.LiveFollowUp||CablePartner==null)return null;
+            if (StaggeredHead) return new Influence(new V(-10.6f,winch.AttackPoint.y+winch.Aim.y*1.8f),V.right,20.5f,.80f);
             return new Influence(new V(-10.6f,winch.AttackPoint.y+winch.Aim.y*1.25f),V.right,20.5f,.96f);
         }
         void PrepareCableSide(Combatant winch)
@@ -191,7 +192,7 @@ namespace NoSpark.Renacimiento
 
         void ResolveCableSide(Combatant winch)
         {
-            if(Invulnerable||winch.CableSideContact)return;
+            if(Invulnerable||winch.CableSideContact||!ViveroSideActive(winch))return;
             var lane=CableSideLane(winch);
             if(lane==null||!lane.Contains(Player.Position,Player.Radius))return;
             winch.CableSideContact=true;

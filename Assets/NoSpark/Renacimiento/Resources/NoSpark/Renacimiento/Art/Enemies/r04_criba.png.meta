@@ -1,0 +1,949 @@
+fileFormatVersion: 2
+guid: f348e542696ce9a4ea897e2e5d044680
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -8862794109514277115
+    second: r04_criba_0
+  - first:
+      213: 2151563528128396577
+    second: r04_criba_1
+  - first:
+      213: 7511161839338667956
+    second: r04_criba_2
+  - first:
+      213: -3637319404106628302
+    second: r04_criba_3
+  - first:
+      213: 1177700921015943503
+    second: r04_criba_4
+  - first:
+      213: 3002441108297483736
+    second: r04_criba_5
+  - first:
+      213: 1790059581373838232
+    second: r04_criba_6
+  - first:
+      213: -3421770820791970310
+    second: r04_criba_7
+  - first:
+      213: -2862113001993086957
+    second: r04_criba_8
+  - first:
+      213: -8158688695398916970
+    second: r04_criba_9
+  - first:
+      213: 8008791519842887580
+    second: r04_criba_10
+  - first:
+      213: -2655399644125818130
+    second: r04_criba_11
+  - first:
+      213: 8527288840579337399
+    second: r04_criba_12
+  - first:
+      213: -8926479994157826859
+    second: r04_criba_13
+  - first:
+      213: 6997954259021418845
+    second: r04_criba_14
+  - first:
+      213: 7068885779765801857
+    second: r04_criba_15
+  - first:
+      213: 5670547799588293503
+    second: r04_criba_16
+  - first:
+      213: 7001906770076500760
+    second: r04_criba_17
+  - first:
+      213: 4705701404254382502
+    second: r04_criba_18
+  - first:
+      213: 1104328973086434821
+    second: r04_criba_19
+  - first:
+      213: 7291715739939383059
+    second: r04_criba_20
+  - first:
+      213: -8212898258271362291
+    second: r04_criba_21
+  - first:
+      213: -3517577800651486114
+    second: r04_criba_22
+  - first:
+      213: 7644021395016097773
+    second: r04_criba_23
+  - first:
+      213: 4812970308108432088
+    second: r04_criba_24
+  - first:
+      213: 3391564872731932853
+    second: r04_criba_25
+  - first:
+      213: 4211695102270817793
+    second: r04_criba_26
+  - first:
+      213: 6568482686013167199
+    second: r04_criba_27
+  - first:
+      213: -3753059558222975367
+    second: r04_criba_28
+  - first:
+      213: 82731032072236087
+    second: r04_criba_29
+  - first:
+      213: -87258839800879225
+    second: r04_criba_30
+  - first:
+      213: -5057911227848584391
+    second: r04_criba_31
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: r04_criba_0
+      rect:
+        serializedVersion: 2
+        x: 5
+        y: 202
+        width: 54
+        height: 42
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 50f1af8e6b7010580800000000000000
+      internalID: -8862794109514277115
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: r04_criba_1
+      rect:
+        serializedVersion: 2
+        x: 69
+        y: 202
+        width: 54
+        height: 42
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 12d77cd11a3ebdd10800000000000000
+      internalID: 2151563528128396577
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: r04_criba_2
+      rect:
+        serializedVersion: 2
+        x: 133
+        y: 202
+        width: 54
+        height: 42
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4bf3044a5e10d3860800000000000000
+      internalID: 7511161839338667956
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: r04_criba_3
+      rect:
+        serializedVersion: 2
+        x: 197
+        y: 202
+        width: 54
+        height: 42
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 233c697f545a58dc0800000000000000
+      internalID: -3637319404106628302
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: r04_criba_4
+      rect:
+        serializedVersion: 2
+        x: 261
+        y: 202
+        width: 53
+        height: 42
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f414ec87fb8085010800000000000000
+      internalID: 1177700921015943503
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: r04_criba_5
+      rect:
+        serializedVersion: 2
+        x: 326
+        y: 202
+        width: 53
+        height: 42
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8d50a17c740daa920800000000000000
+      internalID: 3002441108297483736
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: r04_criba_6
+      rect:
+        serializedVersion: 2
+        x: 390
+        y: 202
+        width: 52
+        height: 42
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 893729284b197d810800000000000000
+      internalID: 1790059581373838232
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: r04_criba_7
+      rect:
+        serializedVersion: 2
+        x: 453
+        y: 202
+        width: 54
+        height: 44
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: af5d5eb519d6380d0800000000000000
+      internalID: -3421770820791970310
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: r04_criba_8
+      rect:
+        serializedVersion: 2
+        x: 7
+        y: 136
+        width: 48
+        height: 44
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 318dc29836bb748d0800000000000000
+      internalID: -2862113001993086957
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: r04_criba_9
+      rect:
+        serializedVersion: 2
+        x: 72
+        y: 136
+        width: 47
+        height: 44
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 69c90cdabd386ce80800000000000000
+      internalID: -8158688695398916970
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: r04_criba_10
+      rect:
+        serializedVersion: 2
+        x: 136
+        y: 136
+        width: 47
+        height: 44
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c9765647471f42f60800000000000000
+      internalID: 8008791519842887580
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: r04_criba_11
+      rect:
+        serializedVersion: 2
+        x: 200
+        y: 136
+        width: 47
+        height: 44
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ee29e23b710262bd0800000000000000
+      internalID: -2655399644125818130
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: r04_criba_12
+      rect:
+        serializedVersion: 2
+        x: 264
+        y: 136
+        width: 46
+        height: 44
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7bc42ef5504075670800000000000000
+      internalID: 8527288840579337399
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: r04_criba_13
+      rect:
+        serializedVersion: 2
+        x: 328
+        y: 136
+        width: 46
+        height: 44
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5dc77956db5ce1480800000000000000
+      internalID: -8926479994157826859
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: r04_criba_14
+      rect:
+        serializedVersion: 2
+        x: 392
+        y: 136
+        width: 46
+        height: 44
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d515763625abd1160800000000000000
+      internalID: 6997954259021418845
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: r04_criba_15
+      rect:
+        serializedVersion: 2
+        x: 456
+        y: 136
+        width: 47
+        height: 46
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 18330c40a2ab91260800000000000000
+      internalID: 7068885779765801857
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: r04_criba_16
+      rect:
+        serializedVersion: 2
+        x: 6
+        y: 74
+        width: 52
+        height: 38
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f7b455c0e25d1be40800000000000000
+      internalID: 5670547799588293503
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: r04_criba_17
+      rect:
+        serializedVersion: 2
+        x: 70
+        y: 74
+        width: 52
+        height: 38
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 81300d41c15cb2160800000000000000
+      internalID: 7001906770076500760
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: r04_criba_18
+      rect:
+        serializedVersion: 2
+        x: 134
+        y: 74
+        width: 52
+        height: 38
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6a9a3abce720e4140800000000000000
+      internalID: 4705701404254382502
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: r04_criba_19
+      rect:
+        serializedVersion: 2
+        x: 198
+        y: 74
+        width: 51
+        height: 38
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5062dfb995d535f00800000000000000
+      internalID: 1104328973086434821
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: r04_criba_20
+      rect:
+        serializedVersion: 2
+        x: 263
+        y: 74
+        width: 50
+        height: 38
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 317263215d0613560800000000000000
+      internalID: 7291715739939383059
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: r04_criba_21
+      rect:
+        serializedVersion: 2
+        x: 327
+        y: 74
+        width: 50
+        height: 38
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d03af434c8ce50e80800000000000000
+      internalID: -8212898258271362291
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: r04_criba_22
+      rect:
+        serializedVersion: 2
+        x: 391
+        y: 74
+        width: 50
+        height: 38
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e5c4e5290ad0f2fc0800000000000000
+      internalID: -3517577800651486114
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: r04_criba_23
+      rect:
+        serializedVersion: 2
+        x: 454
+        y: 74
+        width: 52
+        height: 40
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: def9b6185f4051a60800000000000000
+      internalID: 7644021395016097773
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: r04_criba_24
+      rect:
+        serializedVersion: 2
+        x: 9
+        y: 8
+        width: 48
+        height: 44
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8d23e49befa1bc240800000000000000
+      internalID: 4812970308108432088
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: r04_criba_25
+      rect:
+        serializedVersion: 2
+        x: 73
+        y: 8
+        width: 47
+        height: 44
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5b831ef4842411f20800000000000000
+      internalID: 3391564872731932853
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: r04_criba_26
+      rect:
+        serializedVersion: 2
+        x: 137
+        y: 8
+        width: 47
+        height: 44
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 106ca198162f27a30800000000000000
+      internalID: 4211695102270817793
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: r04_criba_27
+      rect:
+        serializedVersion: 2
+        x: 201
+        y: 8
+        width: 47
+        height: 44
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f565e1d9330f72b50800000000000000
+      internalID: 6568482686013167199
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: r04_criba_28
+      rect:
+        serializedVersion: 2
+        x: 266
+        y: 8
+        width: 46
+        height: 44
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 97e2c3367347aebc0800000000000000
+      internalID: -3753059558222975367
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: r04_criba_29
+      rect:
+        serializedVersion: 2
+        x: 330
+        y: 8
+        width: 46
+        height: 44
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 73c21927f6be52100800000000000000
+      internalID: 82731032072236087
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: r04_criba_30
+      rect:
+        serializedVersion: 2
+        x: 394
+        y: 8
+        width: 46
+        height: 44
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 787e72a2c8ef9cef0800000000000000
+      internalID: -87258839800879225
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: r04_criba_31
+      rect:
+        serializedVersion: 2
+        x: 457
+        y: 8
+        width: 47
+        height: 46
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 93310a64980bec9b0800000000000000
+      internalID: -5057911227848584391
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      r04_criba_0: -8862794109514277115
+      r04_criba_1: 2151563528128396577
+      r04_criba_10: 8008791519842887580
+      r04_criba_11: -2655399644125818130
+      r04_criba_12: 8527288840579337399
+      r04_criba_13: -8926479994157826859
+      r04_criba_14: 6997954259021418845
+      r04_criba_15: 7068885779765801857
+      r04_criba_16: 5670547799588293503
+      r04_criba_17: 7001906770076500760
+      r04_criba_18: 4705701404254382502
+      r04_criba_19: 1104328973086434821
+      r04_criba_2: 7511161839338667956
+      r04_criba_20: 7291715739939383059
+      r04_criba_21: -8212898258271362291
+      r04_criba_22: -3517577800651486114
+      r04_criba_23: 7644021395016097773
+      r04_criba_24: 4812970308108432088
+      r04_criba_25: 3391564872731932853
+      r04_criba_26: 4211695102270817793
+      r04_criba_27: 6568482686013167199
+      r04_criba_28: -3753059558222975367
+      r04_criba_29: 82731032072236087
+      r04_criba_3: -3637319404106628302
+      r04_criba_30: -87258839800879225
+      r04_criba_31: -5057911227848584391
+      r04_criba_4: 1177700921015943503
+      r04_criba_5: 3002441108297483736
+      r04_criba_6: 1790059581373838232
+      r04_criba_7: -3421770820791970310
+      r04_criba_8: -2862113001993086957
+      r04_criba_9: -8158688695398916970
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

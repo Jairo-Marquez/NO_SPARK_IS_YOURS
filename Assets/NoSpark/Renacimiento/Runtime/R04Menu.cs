@@ -11,28 +11,66 @@ namespace NoSpark.Renacimiento.Unity
         void Awake()
         {using(TravesiaProfile.Measure("menu.awake")){
             integrated=IntegrationReview.Selected;
-            if(!NoSpark.Renacimiento.Persistence.ReviewRoot.IsConfigured){Error="Almacenamiento de revisión sin configurar. Usa el lanzador autorizado.";enabled=false;return;}
+            if(!NoSpark.Renacimiento.Persistence.ReviewRoot.IsConfigured)
+            {
+                Error=ReviewStorageBootstrap.Error;
+                if (string.IsNullOrEmpty(Error)) { Error="No se pudo abrir el perfil.";enabled=false;return; }
+                menuView=new GameObject("Aviso de almacenamiento").AddComponent<Camera>();
+                menuView.transform.SetParent(transform,false);
+                menuView.clearFlags=CameraClearFlags.SolidColor;
+                menuView.backgroundColor=new Color(.025f,.045f,.055f);
+                Input=new ExclusiveInput();
+                return;
+            }
             if(SceneManager.sceneCount!=1||FindObjectsByType<R04Menu>().Length!=1||FindObjectsByType<R01Host>().Length>0||R01Host.HistoricalPresent()){Error="La presentación requiere una única composición.";enabled=false;return;}
-            var camera=new GameObject("Cámara menú").AddComponent<Camera>();camera.transform.SetParent(transform,false);camera.clearFlags=CameraClearFlags.SolidColor;camera.backgroundColor=new Color(.02f,.03f,.06f);camera.gameObject.AddComponent<AudioListener>();
+            var camera=menuView=new GameObject("Cámara menú").AddComponent<Camera>();camera.transform.SetParent(transform,false);camera.clearFlags=CameraClearFlags.SolidColor;camera.backgroundColor=new Color(.02f,.03f,.06f);camera.gameObject.AddComponent<AudioListener>();
             if(FoundryExpeditionReview.TramaSelected)LoadTramaMenu();
             else if(integrated&&!EvolutionReview.Selected)background=TravesiaProfile.Load<Texture2D>("NoSpark/Renacimiento/IntegrationT065/menu-t065");else {background=TravesiaProfile.Load<Texture2D>("NoSpark/Renacimiento/Art/Menu/city_background");logo=TravesiaProfile.Load<Texture2D>("NoSpark/Renacimiento/Art/Menu/cinematic_logo");mist=TravesiaProfile.Load<Texture2D>("NoSpark/Renacimiento/Art/Menu/mist");glow=TravesiaProfile.Load<Texture2D>("NoSpark/Renacimiento/Art/Menu/spark_glow");plate=TravesiaProfile.Load<Texture2D>("NoSpark/Renacimiento/Art/Menu/button_normal");selected=TravesiaProfile.Load<Texture2D>("NoSpark/Renacimiento/Art/Menu/button_selected");
             }
-            Input=new ExclusiveInput();Audio=new R04Audio(transform,true);Available=ReviewProfiles.FindLatest();if(UmbralReview.Selected)Error=TravesiaReview.Selected?TravesiaReview.SaveMessage(ReviewProfiles.LatestError):ReviewProfiles.LatestError;StartEvolutionMenuCapture(camera);if(PulidoMaestroReview.Selected&&Array.IndexOf(Environment.GetCommandLineArgs(),"--pulido-smoke-world")>=0)Invoke(nameof(StartPulidoSmoke),.5f);for(int i=0;i<Environment.GetCommandLineArgs().Length-1;i++)if(Environment.GetCommandLineArgs()[i]=="--pulido-smoke-seconds"&&float.TryParse(Environment.GetCommandLineArgs()[i+1],out float smokeSeconds)&&smokeSeconds>0)Invoke(nameof(Quit),smokeSeconds);
+            Input=new ExclusiveInput();Audio=new R04Audio(transform,true);Available=ReviewProfiles.FindLatest();if(tramaScenery!=null){focus=TramaInitialFocus;Error=ReviewProfiles.LatestError;}if(UmbralReview.Selected)Error=TravesiaReview.Selected?TravesiaReview.SaveMessage(ReviewProfiles.LatestError):ReviewProfiles.LatestError; 
+#if !NOSPARK_V4_PLAYER
+            StartEvolutionMenuCapture(camera);if(PulidoMaestroReview.Selected&&Array.IndexOf(Environment.GetCommandLineArgs(),"--pulido-smoke-world")>=0)Invoke(nameof(StartPulidoSmoke),.5f);for(int i=0;i<Environment.GetCommandLineArgs().Length-1;i++)if(Environment.GetCommandLineArgs()[i]=="--pulido-smoke-seconds"&&float.TryParse(Environment.GetCommandLineArgs()[i+1],out float smokeSeconds)&&smokeSeconds>0)Invoke(nameof(Quit),smokeSeconds);
+#endif
         }}
+        void Start()
+        {
+#if !NOSPARK_V4_PLAYER
+            if (OpenRenacerReview()) return;
+            if (FoundryExpeditionReview.RenacerR05Selected && Available != null &&
+                Array.IndexOf(Environment.GetCommandLineArgs(),"--r05-sample")>=0 &&
+                System.IO.Path.GetFileName(NoSpark.Renacimiento.Persistence.ReviewRoot.Root)
+                    .StartsWith(FoundryExpeditionReview.ProfilePrefix+"review-r05-muestra-",StringComparison.Ordinal))
+                Continue();
+#endif
+        }
+
+#if !NOSPARK_V4_PLAYER
         void StartPulidoSmoke(){if(!leaving)StartNew();}
+#endif
         void Update()
         {
-            if(leaving||Input==null)return;elapsed+=Time.unscaledDeltaTime;Audio.Tick(false);TickEvolutionMenuCapture();
-            if(FoundryExpeditionReview.TramaSelected&&page=="options"){HandleTramaOptions();return;}
+            if(leaving||Input==null)return;
+            if (Audio==null) { if (Input.UIConfirm || Input.UIBack) Quit(); return; }
+            if(prologue!=null){prologue.Update();return;}elapsed+=Time.unscaledDeltaTime;Audio.Tick(false);
+#if !NOSPARK_V4_PLAYER
+            TickEvolutionMenuCapture();
+#endif
+            if(tramaScenery!=null){HandleTramaInput();return;}
             if(UmbralReview.Selected&&page=="options"){HandleUmbralOptions();return;}
             int before=focus;if(Input.UIPrevious)focus=Mathf.Max(0,focus-1);if(Input.UINext)focus=Mathf.Min(page=="main"?3:1,focus+1);if(before!=focus)Audio.Cue("NoSpark/Renacimiento/Audio/Menu/ui_focus",.14f);
             if(Input.UIBack){page="main";focus=0;Audio.Cue("NoSpark/Renacimiento/Audio/Menu/ui_back");}
             if(Input.UIConfirm&&Time.unscaledTime-lastSubmit>.2f){lastSubmit=Time.unscaledTime;Activate(focus);}
         }
         public bool StartNew()
-        {if(leaving)return false;try{ReviewProfiles.Create();return Launch();}catch(Exception e){Error=TravesiaReview.Selected?TravesiaReview.SaveMessage(e.ToString(),true):"No se pudo crear la experiencia de revisión: "+e.Message;return false;}}
+        {
+            if(leaving||prologue!=null)return false;
+            if(FoundryExpeditionReview.RenacerOpeningSelected){BeginRenacer(false);return true;}
+            return EnterNewCampaign();
+        }
+        bool EnterNewCampaign(bool atTesa=false,RescueReviewStart rescueStart=RescueReviewStart.Passage)
+        {if(leaving)return false;try{string profile=ReviewProfiles.Create(atTesa,rescueStart);if(FoundryExpeditionReview.RenacerR05Selected&&!FoundryExpeditionReview.TramaArrivalSelected)ReviewProfiles.MarkNewPatio(profile);return Launch();}catch(Exception e){Error=TravesiaReview.Selected?TravesiaReview.SaveMessage(e.ToString(),true):NoSpark.Renacimiento.Persistence.ReviewRoot.Explain(e);return false;}}
         public bool Continue()
-        {if(leaving)return false;Available=ReviewProfiles.FindLatest();if(UmbralReview.Selected)Error=TravesiaReview.Selected?TravesiaReview.SaveMessage(ReviewProfiles.LatestError):ReviewProfiles.LatestError;return Available!=null&&Launch();}
+        {if(leaving||prologue!=null)return false;Available=ReviewProfiles.FindLatest();Error=ReviewProfiles.LatestError;if(UmbralReview.Selected)Error=TravesiaReview.Selected?TravesiaReview.SaveMessage(ReviewProfiles.LatestError):ReviewProfiles.LatestError;return Available!=null&&Launch();}
         bool Launch()
         {
             leaving=true;
@@ -79,6 +117,15 @@ namespace NoSpark.Renacimiento.Unity
         }}
         void OnGUI()
         {
+            if (Input!=null && Audio==null && !Released)
+            {
+                Styles();
+                float w=Mathf.Min(680,Screen.width-40);
+                GUI.Label(new Rect((Screen.width-w)/2,Screen.height/2-125,w,188),Error,small);
+                if (GUI.Button(new Rect(Screen.width/2-110,Screen.height/2+68,220,54),"Salir")) Quit();
+                return;
+            }
+            if(prologue!=null){prologue.Draw(leaving);return;}
             if(FoundryExpeditionReview.TramaSelected){if(Input!=null&&(!leaving||FoundryExpeditionReview.ArchiveSelected))DrawTramaMenu();return;}
             if(integrated&&!EvolutionReview.Selected){DrawIntegratedMenu();return;}Styles();if(UmbralReview.Selected)small.fontSize=Mathf.RoundToInt(21*ReviewProfiles.TextScale);float s=Mathf.Min(Screen.width/1920f,Screen.height/1080f);var old=GUI.matrix;GUI.matrix=Matrix4x4.TRS(new Vector3((Screen.width-1920*s)/2,(Screen.height-1080*s)/2,0),Quaternion.identity,new Vector3(s,s,1));
             Draw(background,new Rect(0,0,1920,1080),Color.white);Draw(mist,new Rect(-60+(ReviewProfiles.ReducedMotion?0:Mathf.Sin(elapsed*.17f)*18),810,2040,270),new Color(.72f,.82f,1,.28f));Draw(glow,new Rect(470,565,285,285),new Color(1,.78f,.44f,.28f));
@@ -110,7 +157,11 @@ namespace NoSpark.Renacimiento.Unity
             Application.Quit();
 #endif
         }
-        void Shutdown(){if(Released)return;if(FoundryExpeditionReview.TramaSelected&&page=="options")UmbralOptions.Save();FinishEvolutionMenuCapture();Released=true;Input?.Dispose();Audio?.Dispose();}
+        void Shutdown(){if(Released)return;if(FoundryExpeditionReview.TramaSelected&&page=="options")UmbralOptions.Save();
+#if !NOSPARK_V4_PLAYER
+            FinishEvolutionMenuCapture();
+#endif
+            EndRenacer();Released=true;ReleaseTramaMenu();Input?.Dispose();Audio?.Dispose();}
         void OnDestroy()=>Shutdown();void OnApplicationQuit()=>Shutdown();
     }
 }

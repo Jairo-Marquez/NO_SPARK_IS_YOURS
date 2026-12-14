@@ -1,0 +1,571 @@
+{
+  "version": 1,
+  "asset_id": "Bruma",
+  "origen_coordenadas": "superior izquierda; rectángulos [x, y, ancho, alto]",
+  "espacio_color": "sRGB",
+  "alfa": "recto",
+  "padding_transparente_por_lado_px": 2,
+  "rotacion_atlas": false,
+  "recorte_por_cuadro": false,
+  "pivote_normalizado_en_rectangulo": [
+    0.5,
+    0.5
+  ],
+  "ppu": null,
+  "lienzo_px": [
+    1920,
+    1080
+  ],
+  "rectangulo_logico_px": [
+    520,
+    410,
+    715,
+    260
+  ],
+  "paleta_rgba_acento": [
+    [
+      105,
+      149,
+      182,
+      23
+    ]
+  ],
+  "tags": [
+    {
+      "id": "bucle",
+      "desde": 0,
+      "hasta": 23,
+      "direccion": "forward",
+      "repetir": true,
+      "duracion_total_ms": 7200
+    }
+  ],
+  "fuente": {
+    "ruta": "Fuentes/Bruma_y_vapor.aseprite",
+    "sha256": "2a6dc7ed77353d309004950ec9520cc6ac4fd9f180997d2dbbf9ced01f8b9c27"
+  },
+  "paginas": [
+    {
+      "ruta": "Vapor/Bruma_Atlas_01.png",
+      "dimensiones_px": [
+        1438,
+        1584
+      ],
+      "sha256": "15ff3a1fd1ba9035970942069b965e528d972fb2b5108649d9b4435a1ef47401"
+    },
+    {
+      "ruta": "Vapor/Bruma_Atlas_02.png",
+      "dimensiones_px": [
+        1438,
+        1584
+      ],
+      "sha256": "3e0c200936e89909ff66bf8a325541c26520f85a0d5c772c40836fcea6c60279"
+    }
+  ],
+  "frames": [
+    {
+      "id": "Bruma.00",
+      "indice": 0,
+      "pagina": 0,
+      "rect_atlas_px": [
+        2,
+        2,
+        715,
+        260
+      ],
+      "lienzo_original_px": [
+        1920,
+        1080
+      ],
+      "desplazamiento_px": [
+        520,
+        410
+      ],
+      "duracion_ms": 300,
+      "sha256_rgba": "80c43844091cc29c53b5c0e713c28213e65e465705e9e83c982aafb27cb8d39e"
+    },
+    {
+      "id": "Bruma.01",
+      "indice": 1,
+      "pagina": 0,
+      "rect_atlas_px": [
+        721,
+        2,
+        715,
+        260
+      ],
+      "lienzo_original_px": [
+        1920,
+        1080
+      ],
+      "desplazamiento_px": [
+        520,
+        410
+      ],
+      "duracion_ms": 300,
+      "sha256_rgba": "cbe9e091f902b32d7e524fe97e7b8240b40c366dd1c8a637a72c345b0ad7328b"
+    },
+    {
+      "id": "Bruma.02",
+      "indice": 2,
+      "pagina": 0,
+      "rect_atlas_px": [
+        2,
+        266,
+        715,
+        260
+      ],
+      "lienzo_original_px": [
+        1920,
+        1080
+      ],
+      "desplazamiento_px": [
+        520,
+        410
+      ],
+      "duracion_ms": 300,
+      "sha256_rgba": "796594bf04e01a03029aee18f1f29d34f4b936adb125c50635860e01923c06ff"
+    },
+    {
+      "id": "Bruma.03",
+      "indice": 3,
+      "pagina": 0,
+      "rect_atlas_px": [
+        721,
+        266,
+        715,
+        260
+      ],
+      "lienzo_original_px": [
+        1920,
+        1080
+      ],
+      "desplazamiento_px": [
+        520,
+        410
+      ],
+      "duracion_ms": 300,
+      "sha256_rgba": "e069017d174ec34c6325d24b6b924ce7f12c8b76b382d24e9976eecc819a4008"
+    },
+    {
+      "id": "Bruma.04",
+      "indice": 4,
+      "pagina": 0,
+      "rect_atlas_px": [
+        2,
+        530,
+        715,
+        260
+      ],
+      "lienzo_original_px": [
+        1920,
+        1080
+      ],
+      "desplazamiento_px": [
+        520,
+        410
+      ],
+      "duracion_ms": 300,
+      "sha256_rgba": "7e65d1a2fd98c94e1077958c8f547d81d819bd79fa1082b5eb6e41d51572f9f6"
+    },
+    {
+      "id": "Bruma.05",
+      "indice": 5,
+      "pagina": 0,
+      "rect_atlas_px": [
+        721,
+        530,
+        715,
+        260
+      ],
+      "lienzo_original_px": [
+        1920,
+        1080
+      ],
+      "desplazamiento_px": [
+        520,
+        410
+      ],
+      "duracion_ms": 300,
+      "sha256_rgba": "cb186dd5ad298128958fa285a920a2062f309ff46dbc6eb33f7a4b5187f89317"
+    },
+    {
+      "id": "Bruma.06",
+      "indice": 6,
+      "pagina": 0,
+      "rect_atlas_px": [
+        2,
+        794,
+        715,
+        260
+      ],
+      "lienzo_original_px": [
+        1920,
+        1080
+      ],
+      "desplazamiento_px": [
+        520,
+        410
+      ],
+      "duracion_ms": 300,
+      "sha256_rgba": "e2d59fff5c9fdf9d4add594c54e294cae858ceb2f6a542314ebfe5aad1269d3b"
+    },
+    {
+      "id": "Bruma.07",
+      "indice": 7,
+      "pagina": 0,
+      "rect_atlas_px": [
+        721,
+        794,
+        715,
+        260
+      ],
+      "lienzo_original_px": [
+        1920,
+        1080
+      ],
+      "desplazamiento_px": [
+        520,
+        410
+      ],
+      "duracion_ms": 300,
+      "sha256_rgba": "e8d4b8ac23a76d8ac1297b19f0d168727e0a251d50be7d8379d7f1fff5a2c078"
+    },
+    {
+      "id": "Bruma.08",
+      "indice": 8,
+      "pagina": 0,
+      "rect_atlas_px": [
+        2,
+        1058,
+        715,
+        260
+      ],
+      "lienzo_original_px": [
+        1920,
+        1080
+      ],
+      "desplazamiento_px": [
+        520,
+        410
+      ],
+      "duracion_ms": 300,
+      "sha256_rgba": "7938331f4d5f0763e2e4907f18cbd0d276da35ecf1755597aa7917f4188901e7"
+    },
+    {
+      "id": "Bruma.09",
+      "indice": 9,
+      "pagina": 0,
+      "rect_atlas_px": [
+        721,
+        1058,
+        715,
+        260
+      ],
+      "lienzo_original_px": [
+        1920,
+        1080
+      ],
+      "desplazamiento_px": [
+        520,
+        410
+      ],
+      "duracion_ms": 300,
+      "sha256_rgba": "bcf5240c1227ce4d8a2cbe78456f56f94f7145be69c819b2f59e1dfa9ae19cb2"
+    },
+    {
+      "id": "Bruma.10",
+      "indice": 10,
+      "pagina": 0,
+      "rect_atlas_px": [
+        2,
+        1322,
+        715,
+        260
+      ],
+      "lienzo_original_px": [
+        1920,
+        1080
+      ],
+      "desplazamiento_px": [
+        520,
+        410
+      ],
+      "duracion_ms": 300,
+      "sha256_rgba": "9e04444d0fac5287bc881a512651e9ea5b0823699048699c313335392fa5c478"
+    },
+    {
+      "id": "Bruma.11",
+      "indice": 11,
+      "pagina": 0,
+      "rect_atlas_px": [
+        721,
+        1322,
+        715,
+        260
+      ],
+      "lienzo_original_px": [
+        1920,
+        1080
+      ],
+      "desplazamiento_px": [
+        520,
+        410
+      ],
+      "duracion_ms": 300,
+      "sha256_rgba": "528fe75d59c3bd7765aa695c3dea69017c1f73f9ef0f9682df9320a84a1ba4ad"
+    },
+    {
+      "id": "Bruma.12",
+      "indice": 12,
+      "pagina": 1,
+      "rect_atlas_px": [
+        2,
+        2,
+        715,
+        260
+      ],
+      "lienzo_original_px": [
+        1920,
+        1080
+      ],
+      "desplazamiento_px": [
+        520,
+        410
+      ],
+      "duracion_ms": 300,
+      "sha256_rgba": "1a40e1875fcdf88404216e4ef38453ac0f768ef30fc27994efbf8793212e5f39"
+    },
+    {
+      "id": "Bruma.13",
+      "indice": 13,
+      "pagina": 1,
+      "rect_atlas_px": [
+        721,
+        2,
+        715,
+        260
+      ],
+      "lienzo_original_px": [
+        1920,
+        1080
+      ],
+      "desplazamiento_px": [
+        520,
+        410
+      ],
+      "duracion_ms": 300,
+      "sha256_rgba": "ae4cb25a37ffc4135194be6b89266e33561a8e85952467a59904ebfdf8778cb4"
+    },
+    {
+      "id": "Bruma.14",
+      "indice": 14,
+      "pagina": 1,
+      "rect_atlas_px": [
+        2,
+        266,
+        715,
+        260
+      ],
+      "lienzo_original_px": [
+        1920,
+        1080
+      ],
+      "desplazamiento_px": [
+        520,
+        410
+      ],
+      "duracion_ms": 300,
+      "sha256_rgba": "9b2580e6eb1974235b9201a8923d6f81e49ad103399a8b3f4d1f676fad168be4"
+    },
+    {
+      "id": "Bruma.15",
+      "indice": 15,
+      "pagina": 1,
+      "rect_atlas_px": [
+        721,
+        266,
+        715,
+        260
+      ],
+      "lienzo_original_px": [
+        1920,
+        1080
+      ],
+      "desplazamiento_px": [
+        520,
+        410
+      ],
+      "duracion_ms": 300,
+      "sha256_rgba": "f97f491e4e0acd6d7fe0cf04525031bc546eefa3a9aa761b61461d3436db5988"
+    },
+    {
+      "id": "Bruma.16",
+      "indice": 16,
+      "pagina": 1,
+      "rect_atlas_px": [
+        2,
+        530,
+        715,
+        260
+      ],
+      "lienzo_original_px": [
+        1920,
+        1080
+      ],
+      "desplazamiento_px": [
+        520,
+        410
+      ],
+      "duracion_ms": 300,
+      "sha256_rgba": "b81ae762b171c9c2da7f313370b74b640edcdeb980a8ff4ae77fc94c239f5e8e"
+    },
+    {
+      "id": "Bruma.17",
+      "indice": 17,
+      "pagina": 1,
+      "rect_atlas_px": [
+        721,
+        530,
+        715,
+        260
+      ],
+      "lienzo_original_px": [
+        1920,
+        1080
+      ],
+      "desplazamiento_px": [
+        520,
+        410
+      ],
+      "duracion_ms": 300,
+      "sha256_rgba": "6041bbed3e4ff04e26d524c3734d9c1087e916f544f578944123df5b3bef2d85"
+    },
+    {
+      "id": "Bruma.18",
+      "indice": 18,
+      "pagina": 1,
+      "rect_atlas_px": [
+        2,
+        794,
+        715,
+        260
+      ],
+      "lienzo_original_px": [
+        1920,
+        1080
+      ],
+      "desplazamiento_px": [
+        520,
+        410
+      ],
+      "duracion_ms": 300,
+      "sha256_rgba": "b40889545a821a72007cc727f68252370475dfa6fea975e1b3cdcfa7ba4916f4"
+    },
+    {
+      "id": "Bruma.19",
+      "indice": 19,
+      "pagina": 1,
+      "rect_atlas_px": [
+        721,
+        794,
+        715,
+        260
+      ],
+      "lienzo_original_px": [
+        1920,
+        1080
+      ],
+      "desplazamiento_px": [
+        520,
+        410
+      ],
+      "duracion_ms": 300,
+      "sha256_rgba": "300989fb21c3f1051c9ea387099039fcbef3ef93c53524da724e2eef15cb6d41"
+    },
+    {
+      "id": "Bruma.20",
+      "indice": 20,
+      "pagina": 1,
+      "rect_atlas_px": [
+        2,
+        1058,
+        715,
+        260
+      ],
+      "lienzo_original_px": [
+        1920,
+        1080
+      ],
+      "desplazamiento_px": [
+        520,
+        410
+      ],
+      "duracion_ms": 300,
+      "sha256_rgba": "95f3fa5cbac85ea5c8ef51830a6bcd9e5cc1c20f4d787cc93b8c1fbd83cd1f36"
+    },
+    {
+      "id": "Bruma.21",
+      "indice": 21,
+      "pagina": 1,
+      "rect_atlas_px": [
+        721,
+        1058,
+        715,
+        260
+      ],
+      "lienzo_original_px": [
+        1920,
+        1080
+      ],
+      "desplazamiento_px": [
+        520,
+        410
+      ],
+      "duracion_ms": 300,
+      "sha256_rgba": "c7ebd41886b42726d94088210d69ca99c7e04a55cc78bb28887d85e53330b866"
+    },
+    {
+      "id": "Bruma.22",
+      "indice": 22,
+      "pagina": 1,
+      "rect_atlas_px": [
+        2,
+        1322,
+        715,
+        260
+      ],
+      "lienzo_original_px": [
+        1920,
+        1080
+      ],
+      "desplazamiento_px": [
+        520,
+        410
+      ],
+      "duracion_ms": 300,
+      "sha256_rgba": "639ac9295c3a6f3252738f721a63773803d7b1a1a75e356bb04b0a0d9285afbd"
+    },
+    {
+      "id": "Bruma.23",
+      "indice": 23,
+      "pagina": 1,
+      "rect_atlas_px": [
+        721,
+        1322,
+        715,
+        260
+      ],
+      "lienzo_original_px": [
+        1920,
+        1080
+      ],
+      "desplazamiento_px": [
+        520,
+        410
+      ],
+      "duracion_ms": 300,
+      "sha256_rgba": "2f4fe700b8f305e04c6587aaa97ddfc6f7daa17d30289c1f5f7b090f0abbf23f"
+    }
+  ]
+}

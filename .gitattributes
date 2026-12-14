@@ -2,3 +2,4 @@
 * -text
 *.unity merge=unityyamlmerge
 *.prefab merge=unityyamlmerge
+Assets/StreamingAssets/TeatroD/Teatro.frames filter=lfs diff=lfs merge=lfs -text

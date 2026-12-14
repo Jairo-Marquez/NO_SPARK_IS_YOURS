@@ -1,0 +1,44 @@
+{
+  "assets": [
+    {
+      "path": "ArtSources/Menu/BloqueC3_2/PulidoAmbiental/FUENTES.md",
+      "bytes": 1103,
+      "sha256": "afbac19519a0d9d1d5e105e325af9894d32abef0a5ffe6df5c02caa8f40b3ed7"
+    },
+    {
+      "path": "ArtSources/Menu/BloqueC3_2/PulidoAmbiental/PulidoAmbiental.cs",
+      "bytes": 7408,
+      "sha256": "5cbefff63d61622c94e8664a9649b682ce99b94e88efca5b33840f44f2061a88"
+    },
+    {
+      "path": "Assets/NoSpark/Renacimiento/Resources/NoSpark/Renacimiento/MenuAtardecer/CascadaPulido.png",
+      "bytes": 492375,
+      "sha256": "2d01cac0e0fa6b8b2169c86b1290bff2422d708bd3e39b2c6836f0cc6437af0f"
+    },
+    {
+      "path": "Assets/NoSpark/Renacimiento/Resources/NoSpark/Renacimiento/MenuAtardecer/CascadaPulido.png.meta",
+      "bytes": 12619,
+      "sha256": "f24189eddccd708afa6b77fac419d6a04fcaa07f3181ef0ee45b64a7c337ee64"
+    },
+    {
+      "path": "Assets/NoSpark/Renacimiento/Resources/NoSpark/Renacimiento/MenuAtardecer/CaucePulido.png",
+      "bytes": 1876836,
+      "sha256": "d97773a6fd908d638d18ab793de6ebf8555628fd0fa2b6410cfbde7324373671"
+    },
+    {
+      "path": "Assets/NoSpark/Renacimiento/Resources/NoSpark/Renacimiento/MenuAtardecer/CaucePulido.png.meta",
+      "bytes": 12547,
+      "sha256": "ca46636cf9e42b14bb92d904b9ec1011a73395a88f4ced49b338f91c87411795"
+    },
+    {
+      "path": "Assets/NoSpark/Renacimiento/Resources/NoSpark/Renacimiento/MenuAtardecer/FloraPulido.png",
+      "bytes": 448494,
+      "sha256": "364b3c3d9e5ee2a6e307462e639aac661a8c82ca5c10188a31ce84a3ceed57b7"
+    },
+    {
+      "path": "Assets/NoSpark/Renacimiento/Resources/NoSpark/Renacimiento/MenuAtardecer/FloraPulido.png.meta",
+      "bytes": 91736,
+      "sha256": "89ca9edc58ed3567e92609fec7c5a3f63f0bad43dc52262335f47bcc93be0b8f"
+    }
+  ]
+}

@@ -18,14 +18,14 @@ namespace NoSpark.Renacimiento.Persistence
         public FixtureRepository(string directory,string expectedContent=null)
         {
             this.expectedContent=expectedContent;string full=ReviewRoot.ValidateChild(directory,AllowedRoot);
-            Directory.CreateDirectory(full);path=Path.Combine(full,"r04-synthetic.json");
+            Directory.CreateDirectory(full);path=Path.Combine(full,ReviewRoot.LocalPlayer?"historia.json":"r04-synthetic.json");
             ReviewRoot.ValidateChild(Path.Combine(full,"writer.lock"),AllowedRoot);
             lease=new FileStream(Path.Combine(full,"writer.lock"),FileMode.OpenOrCreate,FileAccess.ReadWrite,FileShare.None);
             ReviewRoot.RepositoryOpened();
         }
         static string Hash(string s){using(var h=SHA256.Create())return BitConverter.ToString(h.ComputeHash(Encoding.UTF8.GetBytes(s))).Replace("-","").ToLowerInvariant();}
-        static string Json<T>(T value){using(var m=new MemoryStream()){new DataContractJsonSerializer(typeof(T)).WriteObject(m,value);return Encoding.UTF8.GetString(m.ToArray());}}
-        static T Parse<T>(string value){try{using(var m=new MemoryStream(Encoding.UTF8.GetBytes(value)))return (T)new DataContractJsonSerializer(typeof(T)).ReadObject(m);}catch(Exception e) when(e is SerializationException||e is ArgumentException){throw new InvalidDataException("Malformed synthetic snapshot",e);}}
+        internal static string Json<T>(T value){using(var m=new MemoryStream()){new DataContractJsonSerializer(typeof(T)).WriteObject(m,value);return Encoding.UTF8.GetString(m.ToArray());}}
+        internal static T Parse<T>(string value){try{using(var m=new MemoryStream(Encoding.UTF8.GetBytes(value)))return (T)new DataContractJsonSerializer(typeof(T)).ReadObject(m);}catch(Exception e) when(e is SerializationException||e is ArgumentException){throw new InvalidDataException("Malformed synthetic snapshot",e);}}
         public static string Encode(SaveData state){if(state==null||!state.Valid())throw new InvalidDataException("Invalid candidate snapshot");string body=Json(state);return Json(new Envelope{Payload=body,Sha256=Hash(body)});}
         public static SaveData Decode(string text)
         {

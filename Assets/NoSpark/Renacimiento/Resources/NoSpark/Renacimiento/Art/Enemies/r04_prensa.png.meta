@@ -1,0 +1,949 @@
+fileFormatVersion: 2
+guid: 31a84a7be54cca348bbd964965fac136
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -396147020949962997
+    second: r04_prensa_0
+  - first:
+      213: 4340337755848802735
+    second: r04_prensa_1
+  - first:
+      213: 7389622913353462782
+    second: r04_prensa_2
+  - first:
+      213: 252566259727961590
+    second: r04_prensa_3
+  - first:
+      213: -5861959618545368684
+    second: r04_prensa_4
+  - first:
+      213: 1117748776474225288
+    second: r04_prensa_5
+  - first:
+      213: 5118798322286064997
+    second: r04_prensa_6
+  - first:
+      213: 3859829164086379423
+    second: r04_prensa_7
+  - first:
+      213: 7420396262030349724
+    second: r04_prensa_8
+  - first:
+      213: 99047447284795078
+    second: r04_prensa_9
+  - first:
+      213: -5386652923672739080
+    second: r04_prensa_10
+  - first:
+      213: -2367809051870395735
+    second: r04_prensa_11
+  - first:
+      213: 9189472732015915031
+    second: r04_prensa_12
+  - first:
+      213: -3135215320900017009
+    second: r04_prensa_13
+  - first:
+      213: -8641393426873287366
+    second: r04_prensa_14
+  - first:
+      213: 5414622936567059073
+    second: r04_prensa_15
+  - first:
+      213: -2725479312351825013
+    second: r04_prensa_16
+  - first:
+      213: -8471245065659007428
+    second: r04_prensa_17
+  - first:
+      213: 3283867720175199114
+    second: r04_prensa_18
+  - first:
+      213: 5108813830229800141
+    second: r04_prensa_19
+  - first:
+      213: -7673938956682980111
+    second: r04_prensa_20
+  - first:
+      213: 6894546169406266256
+    second: r04_prensa_21
+  - first:
+      213: -2804256118485301015
+    second: r04_prensa_22
+  - first:
+      213: -836440965469593358
+    second: r04_prensa_23
+  - first:
+      213: -529722901038088211
+    second: r04_prensa_24
+  - first:
+      213: -3197102935585471176
+    second: r04_prensa_25
+  - first:
+      213: -8303368343435060835
+    second: r04_prensa_26
+  - first:
+      213: 8539945905426429461
+    second: r04_prensa_27
+  - first:
+      213: -5950925836921040627
+    second: r04_prensa_28
+  - first:
+      213: -2942272100118597386
+    second: r04_prensa_29
+  - first:
+      213: 6535805696910676645
+    second: r04_prensa_30
+  - first:
+      213: 2294458657754314659
+    second: r04_prensa_31
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: r04_prensa_0
+      rect:
+        serializedVersion: 2
+        x: 3
+        y: 204
+        width: 57
+        height: 42
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b0fb271226a908af0800000000000000
+      internalID: -396147020949962997
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: r04_prensa_1
+      rect:
+        serializedVersion: 2
+        x: 67
+        y: 204
+        width: 57
+        height: 44
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fa1859e513afb3c30800000000000000
+      internalID: 4340337755848802735
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: r04_prensa_2
+      rect:
+        serializedVersion: 2
+        x: 131
+        y: 204
+        width: 57
+        height: 40
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ef3358643e63d8660800000000000000
+      internalID: 7389622913353462782
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: r04_prensa_3
+      rect:
+        serializedVersion: 2
+        x: 195
+        y: 204
+        width: 57
+        height: 46
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6fd8551dcab418300800000000000000
+      internalID: 252566259727961590
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: r04_prensa_4
+      rect:
+        serializedVersion: 2
+        x: 259
+        y: 204
+        width: 57
+        height: 48
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4914be0f8c226aea0800000000000000
+      internalID: -5861959618545368684
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: r04_prensa_5
+      rect:
+        serializedVersion: 2
+        x: 323
+        y: 204
+        width: 57
+        height: 38
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 88aafd1179a038f00800000000000000
+      internalID: 1117748776474225288
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: r04_prensa_6
+      rect:
+        serializedVersion: 2
+        x: 387
+        y: 204
+        width: 57
+        height: 43
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 565f9bc14ff990740800000000000000
+      internalID: 5118798322286064997
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: r04_prensa_7
+      rect:
+        serializedVersion: 2
+        x: 451
+        y: 204
+        width: 57
+        height: 42
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f93cf0bac2ed09530800000000000000
+      internalID: 3859829164086379423
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: r04_prensa_8
+      rect:
+        serializedVersion: 2
+        x: 6
+        y: 137
+        width: 50
+        height: 47
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c9594fad51b8af660800000000000000
+      internalID: 7420396262030349724
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: r04_prensa_9
+      rect:
+        serializedVersion: 2
+        x: 70
+        y: 137
+        width: 50
+        height: 49
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6c6c157e023ef5100800000000000000
+      internalID: 99047447284795078
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: r04_prensa_10
+      rect:
+        serializedVersion: 2
+        x: 134
+        y: 137
+        width: 50
+        height: 45
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8f2ca24a4b3ce35b0800000000000000
+      internalID: -5386652923672739080
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: r04_prensa_11
+      rect:
+        serializedVersion: 2
+        x: 198
+        y: 137
+        width: 50
+        height: 51
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9a28f47663ad32fd0800000000000000
+      internalID: -2367809051870395735
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: r04_prensa_12
+      rect:
+        serializedVersion: 2
+        x: 262
+        y: 137
+        width: 50
+        height: 53
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 71072f803c0978f70800000000000000
+      internalID: 9189472732015915031
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: r04_prensa_13
+      rect:
+        serializedVersion: 2
+        x: 326
+        y: 137
+        width: 50
+        height: 43
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f846467d64a7d74d0800000000000000
+      internalID: -3135215320900017009
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: r04_prensa_14
+      rect:
+        serializedVersion: 2
+        x: 390
+        y: 137
+        width: 50
+        height: 48
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a3d72da567a931880800000000000000
+      internalID: -8641393426873287366
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: r04_prensa_15
+      rect:
+        serializedVersion: 2
+        x: 454
+        y: 137
+        width: 50
+        height: 47
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 18213c67fda942b40800000000000000
+      internalID: 5414622936567059073
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: r04_prensa_16
+      rect:
+        serializedVersion: 2
+        x: 4
+        y: 76
+        width: 55
+        height: 38
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b83f79071072d2ad0800000000000000
+      internalID: -2725479312351825013
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: r04_prensa_17
+      rect:
+        serializedVersion: 2
+        x: 68
+        y: 76
+        width: 55
+        height: 40
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c3e3d10de77107a80800000000000000
+      internalID: -8471245065659007428
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: r04_prensa_18
+      rect:
+        serializedVersion: 2
+        x: 132
+        y: 76
+        width: 55
+        height: 36
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a832a66fa44a29d20800000000000000
+      internalID: 3283867720175199114
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: r04_prensa_19
+      rect:
+        serializedVersion: 2
+        x: 196
+        y: 76
+        width: 55
+        height: 41
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dc433766c1726e640800000000000000
+      internalID: 5108813830229800141
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: r04_prensa_20
+      rect:
+        serializedVersion: 2
+        x: 260
+        y: 76
+        width: 55
+        height: 43
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1f411ea5d21b08590800000000000000
+      internalID: -7673938956682980111
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: r04_prensa_21
+      rect:
+        serializedVersion: 2
+        x: 324
+        y: 76
+        width: 55
+        height: 34
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 09b9df256395eaf50800000000000000
+      internalID: 6894546169406266256
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: r04_prensa_22
+      rect:
+        serializedVersion: 2
+        x: 388
+        y: 76
+        width: 55
+        height: 39
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9e8c776fae74519d0800000000000000
+      internalID: -2804256118485301015
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: r04_prensa_23
+      rect:
+        serializedVersion: 2
+        x: 452
+        y: 76
+        width: 55
+        height: 38
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2f0a991af5d5464f0800000000000000
+      internalID: -836440965469593358
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: r04_prensa_24
+      rect:
+        serializedVersion: 2
+        x: 8
+        y: 9
+        width: 50
+        height: 47
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: def3c3ef3db06a8f0800000000000000
+      internalID: -529722901038088211
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: r04_prensa_25
+      rect:
+        serializedVersion: 2
+        x: 72
+        y: 9
+        width: 50
+        height: 49
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 835c11ea1db91a3d0800000000000000
+      internalID: -3197102935585471176
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: r04_prensa_26
+      rect:
+        serializedVersion: 2
+        x: 136
+        y: 9
+        width: 50
+        height: 45
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d99545a1c7284cc80800000000000000
+      internalID: -8303368343435060835
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: r04_prensa_27
+      rect:
+        serializedVersion: 2
+        x: 200
+        y: 9
+        width: 50
+        height: 51
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5167efded8bf38670800000000000000
+      internalID: 8539945905426429461
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: r04_prensa_28
+      rect:
+        serializedVersion: 2
+        x: 264
+        y: 9
+        width: 50
+        height: 53
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d0190ad0b701a6da0800000000000000
+      internalID: -5950925836921040627
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: r04_prensa_29
+      rect:
+        serializedVersion: 2
+        x: 328
+        y: 9
+        width: 50
+        height: 43
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6f073ef1d13fa27d0800000000000000
+      internalID: -2942272100118597386
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: r04_prensa_30
+      rect:
+        serializedVersion: 2
+        x: 392
+        y: 9
+        width: 50
+        height: 48
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5a2d55537a8d3ba50800000000000000
+      internalID: 6535805696910676645
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: r04_prensa_31
+      rect:
+        serializedVersion: 2
+        x: 456
+        y: 9
+        width: 50
+        height: 47
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3a7f34f1efd87df10800000000000000
+      internalID: 2294458657754314659
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      r04_prensa_0: -396147020949962997
+      r04_prensa_1: 4340337755848802735
+      r04_prensa_10: -5386652923672739080
+      r04_prensa_11: -2367809051870395735
+      r04_prensa_12: 9189472732015915031
+      r04_prensa_13: -3135215320900017009
+      r04_prensa_14: -8641393426873287366
+      r04_prensa_15: 5414622936567059073
+      r04_prensa_16: -2725479312351825013
+      r04_prensa_17: -8471245065659007428
+      r04_prensa_18: 3283867720175199114
+      r04_prensa_19: 5108813830229800141
+      r04_prensa_2: 7389622913353462782
+      r04_prensa_20: -7673938956682980111
+      r04_prensa_21: 6894546169406266256
+      r04_prensa_22: -2804256118485301015
+      r04_prensa_23: -836440965469593358
+      r04_prensa_24: -529722901038088211
+      r04_prensa_25: -3197102935585471176
+      r04_prensa_26: -8303368343435060835
+      r04_prensa_27: 8539945905426429461
+      r04_prensa_28: -5950925836921040627
+      r04_prensa_29: -2942272100118597386
+      r04_prensa_3: 252566259727961590
+      r04_prensa_30: 6535805696910676645
+      r04_prensa_31: 2294458657754314659
+      r04_prensa_4: -5861959618545368684
+      r04_prensa_5: 1117748776474225288
+      r04_prensa_6: 5118798322286064997
+      r04_prensa_7: 3859829164086379423
+      r04_prensa_8: 7420396262030349724
+      r04_prensa_9: 99047447284795078
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

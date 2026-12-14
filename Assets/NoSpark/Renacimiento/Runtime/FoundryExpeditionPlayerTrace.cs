@@ -91,6 +91,7 @@ namespace NoSpark.Renacimiento.Unity
 
         void Update()
         {
+            using var measured=PathsFrameProbe.Measure(PathsFrameProbe.Part.Trace);
             elapsed += Time.unscaledDeltaTime;
             var menu = FindFirstObjectByType<R04Menu>();
             if (!menuStarted && HasArgument("--expedition-qa-start") && menu != null && elapsed >= 1f)

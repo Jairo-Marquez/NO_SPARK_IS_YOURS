@@ -1,0 +1,3445 @@
+fileFormatVersion: 2
+guid: 40c0cada3fa88bc448c1f300f31c5ceb
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -5927923575121972629
+    second: FloraCierre_0
+  - first:
+      213: 3949076326458873799
+    second: FloraCierre_1
+  - first:
+      213: -5368148020973677126
+    second: FloraCierre_2
+  - first:
+      213: -1799025962025960272
+    second: FloraCierre_3
+  - first:
+      213: 5569927610660524589
+    second: FloraCierre_4
+  - first:
+      213: -7038542106836738768
+    second: FloraCierre_5
+  - first:
+      213: -5058059988002293267
+    second: FloraCierre_6
+  - first:
+      213: -5414302655372262620
+    second: FloraCierre_7
+  - first:
+      213: 4015486487745557751
+    second: FloraCierre_8
+  - first:
+      213: 5399098613224093689
+    second: FloraCierre_9
+  - first:
+      213: -6571635389146013620
+    second: FloraCierre_10
+  - first:
+      213: -616778529642897618
+    second: FloraCierre_11
+  - first:
+      213: 5418781556285828294
+    second: FloraCierre_12
+  - first:
+      213: 2405672720023447970
+    second: FloraCierre_13
+  - first:
+      213: 3246372279401828355
+    second: FloraCierre_14
+  - first:
+      213: -9002936093606621454
+    second: FloraCierre_15
+  - first:
+      213: -1929729896101337091
+    second: FloraCierre_16
+  - first:
+      213: -5499133400323784843
+    second: FloraCierre_17
+  - first:
+      213: -4153645681093921187
+    second: FloraCierre_18
+  - first:
+      213: -320628088627337460
+    second: FloraCierre_19
+  - first:
+      213: -4350230569793812889
+    second: FloraCierre_20
+  - first:
+      213: -7287898138808331831
+    second: FloraCierre_21
+  - first:
+      213: -606207515009105903
+    second: FloraCierre_22
+  - first:
+      213: 9178177048448244971
+    second: FloraCierre_23
+  - first:
+      213: -3527628896603602750
+    second: FloraCierre_24
+  - first:
+      213: 1423063663426697276
+    second: FloraCierre_25
+  - first:
+      213: -1137973363766831779
+    second: FloraCierre_26
+  - first:
+      213: 685089500839814625
+    second: FloraCierre_27
+  - first:
+      213: 4614994465910419189
+    second: FloraCierre_28
+  - first:
+      213: -1691380626405510289
+    second: FloraCierre_29
+  - first:
+      213: -2968966870671649110
+    second: FloraCierre_30
+  - first:
+      213: 4412501595840486548
+    second: FloraCierre_31
+  - first:
+      213: -5074227560363636554
+    second: FloraCierre_32
+  - first:
+      213: -3877321034661486432
+    second: FloraCierre_33
+  - first:
+      213: -7074748819857958446
+    second: FloraCierre_34
+  - first:
+      213: -8777643006308371470
+    second: FloraCierre_35
+  - first:
+      213: 1645222571859663070
+    second: FloraCierre_36
+  - first:
+      213: -7204789759535179326
+    second: FloraCierre_37
+  - first:
+      213: -8722841864445802115
+    second: FloraCierre_38
+  - first:
+      213: 4889604932970494722
+    second: FloraCierre_39
+  - first:
+      213: -3851148699677475925
+    second: FloraCierre_40
+  - first:
+      213: 6953809230903251846
+    second: FloraCierre_41
+  - first:
+      213: -4649797036110332548
+    second: FloraCierre_42
+  - first:
+      213: 6772676744567669824
+    second: FloraCierre_43
+  - first:
+      213: -3619034270366968249
+    second: FloraCierre_44
+  - first:
+      213: 1672463480376528024
+    second: FloraCierre_45
+  - first:
+      213: 3681138762400606553
+    second: FloraCierre_46
+  - first:
+      213: -4242730601635101917
+    second: FloraCierre_47
+  - first:
+      213: 4484246791444533309
+    second: FloraCierre_48
+  - first:
+      213: -7981162167860760693
+    second: FloraCierre_49
+  - first:
+      213: -7797110004967730154
+    second: FloraCierre_50
+  - first:
+      213: -688806192724737883
+    second: FloraCierre_51
+  - first:
+      213: 7309002714845328318
+    second: FloraCierre_52
+  - first:
+      213: -6615727512595318225
+    second: FloraCierre_53
+  - first:
+      213: 3665745749357040727
+    second: FloraCierre_54
+  - first:
+      213: 339923715361817132
+    second: FloraCierre_55
+  - first:
+      213: 4890292792317195947
+    second: FloraCierre_56
+  - first:
+      213: -8029209346262139426
+    second: FloraCierre_57
+  - first:
+      213: -1738228992389864260
+    second: FloraCierre_58
+  - first:
+      213: 8405611345879396544
+    second: FloraCierre_59
+  - first:
+      213: -6109108760956263206
+    second: FloraCierre_60
+  - first:
+      213: -9214020500197636021
+    second: FloraCierre_61
+  - first:
+      213: 301720651128935693
+    second: FloraCierre_62
+  - first:
+      213: 5427681197995341638
+    second: FloraCierre_63
+  - first:
+      213: -8222749738691723545
+    second: FloraCierre_64
+  - first:
+      213: 7266954935665441908
+    second: FloraCierre_65
+  - first:
+      213: -741532402077862276
+    second: FloraCierre_66
+  - first:
+      213: 6429233222378305827
+    second: FloraCierre_67
+  - first:
+      213: 6379551887245460392
+    second: FloraCierre_68
+  - first:
+      213: -3429885946354623914
+    second: FloraCierre_69
+  - first:
+      213: 4378771454579967553
+    second: FloraCierre_70
+  - first:
+      213: 2676725028740912317
+    second: FloraCierre_71
+  - first:
+      213: -4285015098162602685
+    second: FloraCierre_72
+  - first:
+      213: 3158732869066952293
+    second: FloraCierre_73
+  - first:
+      213: 1434145822599392899
+    second: FloraCierre_74
+  - first:
+      213: 4078928398111825239
+    second: FloraCierre_75
+  - first:
+      213: -4277297798442821989
+    second: FloraCierre_76
+  - first:
+      213: -3423257051966626422
+    second: FloraCierre_77
+  - first:
+      213: 1254018111346005623
+    second: FloraCierre_78
+  - first:
+      213: 9104461243367533757
+    second: FloraCierre_79
+  - first:
+      213: -198582604279902364
+    second: FloraCierre_80
+  - first:
+      213: -8416853189236644903
+    second: FloraCierre_81
+  - first:
+      213: 7533659527348746537
+    second: FloraCierre_82
+  - first:
+      213: -4810240691371677574
+    second: FloraCierre_83
+  - first:
+      213: -5358593969545710148
+    second: FloraCierre_84
+  - first:
+      213: 4014596072000756183
+    second: FloraCierre_85
+  - first:
+      213: 1272225268931647267
+    second: FloraCierre_86
+  - first:
+      213: -9106735693804248775
+    second: FloraCierre_87
+  - first:
+      213: -2952302375380718476
+    second: FloraCierre_88
+  - first:
+      213: -1581696292718343166
+    second: FloraCierre_89
+  - first:
+      213: 4754402423265165213
+    second: FloraCierre_90
+  - first:
+      213: -970946434386306935
+    second: FloraCierre_91
+  - first:
+      213: 144694953755027798
+    second: FloraCierre_92
+  - first:
+      213: -85043635320386010
+    second: FloraCierre_93
+  - first:
+      213: 4742461187158635903
+    second: FloraCierre_94
+  - first:
+      213: -7672950097007155798
+    second: FloraCierre_95
+  - first:
+      213: 3080666229993657239
+    second: FloraCierre_96
+  - first:
+      213: -7748145170257976950
+    second: FloraCierre_97
+  - first:
+      213: -4895712933666556155
+    second: FloraCierre_98
+  - first:
+      213: -587496743776650560
+    second: FloraCierre_99
+  - first:
+      213: 5614267353847973313
+    second: FloraCierre_100
+  - first:
+      213: 1866699423715779016
+    second: FloraCierre_101
+  - first:
+      213: 1909283028303909461
+    second: FloraCierre_102
+  - first:
+      213: -2576282138017463294
+    second: FloraCierre_103
+  - first:
+      213: 8419734778117412383
+    second: FloraCierre_104
+  - first:
+      213: 6783728335030417035
+    second: FloraCierre_105
+  - first:
+      213: 946166114685422245
+    second: FloraCierre_106
+  - first:
+      213: 6374084395428853646
+    second: FloraCierre_107
+  - first:
+      213: 1030046412227774176
+    second: FloraCierre_108
+  - first:
+      213: -1588693214847321177
+    second: FloraCierre_109
+  - first:
+      213: -5068157862381351376
+    second: FloraCierre_110
+  - first:
+      213: -6292540921510101013
+    second: FloraCierre_111
+  - first:
+      213: 6649132988996266343
+    second: FloraCierre_112
+  - first:
+      213: -3770585791801962701
+    second: FloraCierre_113
+  - first:
+      213: 5883520597538718523
+    second: FloraCierre_114
+  - first:
+      213: 8036840008268239862
+    second: FloraCierre_115
+  - first:
+      213: -5840713647630904209
+    second: FloraCierre_116
+  - first:
+      213: 4769428026658787574
+    second: FloraCierre_117
+  - first:
+      213: 8691371524942943375
+    second: FloraCierre_118
+  - first:
+      213: -1986488683396582273
+    second: FloraCierre_119
+  - first:
+      213: -1747065797098529503
+    second: FloraCierre_120
+  - first:
+      213: 7184689767184615792
+    second: FloraCierre_121
+  - first:
+      213: -4058199770992591392
+    second: FloraCierre_122
+  - first:
+      213: -6259385963854250648
+    second: FloraCierre_123
+  - first:
+      213: 6096117952491532489
+    second: FloraCierre_124
+  - first:
+      213: -1673638174203048302
+    second: FloraCierre_125
+  - first:
+      213: -8289773887904680440
+    second: FloraCierre_126
+  - first:
+      213: 2792464448301477019
+    second: FloraCierre_127
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 0
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: FloraCierre_0
+      rect:
+        serializedVersion: 2
+        x: 4
+        y: 395
+        width: 119
+        height: 114
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b62f0397ae8cbbda0800000000000000
+      internalID: -5927923575121972629
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FloraCierre_1
+      rect:
+        serializedVersion: 2
+        x: 132
+        y: 395
+        width: 119
+        height: 114
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7c75c7deeffedc630800000000000000
+      internalID: 3949076326458873799
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FloraCierre_2
+      rect:
+        serializedVersion: 2
+        x: 260
+        y: 395
+        width: 119
+        height: 114
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ab5d52c01d18085b0800000000000000
+      internalID: -5368148020973677126
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FloraCierre_3
+      rect:
+        serializedVersion: 2
+        x: 388
+        y: 395
+        width: 119
+        height: 114
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0bcbcbf4b639807e0800000000000000
+      internalID: -1799025962025960272
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FloraCierre_4
+      rect:
+        serializedVersion: 2
+        x: 4
+        y: 267
+        width: 119
+        height: 114
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d229f02b6ab5c4d40800000000000000
+      internalID: 5569927610660524589
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FloraCierre_5
+      rect:
+        serializedVersion: 2
+        x: 132
+        y: 267
+        width: 119
+        height: 114
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 03ddd51ee33125e90800000000000000
+      internalID: -7038542106836738768
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FloraCierre_6
+      rect:
+        serializedVersion: 2
+        x: 260
+        y: 267
+        width: 119
+        height: 114
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: de9b18a5d392ec9b0800000000000000
+      internalID: -5058059988002293267
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FloraCierre_7
+      rect:
+        serializedVersion: 2
+        x: 388
+        y: 267
+        width: 119
+        height: 114
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4230510db688cd4b0800000000000000
+      internalID: -5414302655372262620
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FloraCierre_8
+      rect:
+        serializedVersion: 2
+        x: 13
+        y: 207
+        width: 17
+        height: 38
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7f474768fafd9b730800000000000000
+      internalID: 4015486487745557751
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FloraCierre_9
+      rect:
+        serializedVersion: 2
+        x: 41
+        y: 225
+        width: 13
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9f7b68445937dea40800000000000000
+      internalID: 5399098613224093689
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FloraCierre_10
+      rect:
+        serializedVersion: 2
+        x: 47
+        y: 238
+        width: 9
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c40e09c7e6cdcc4a0800000000000000
+      internalID: -6571635389146013620
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FloraCierre_11
+      rect:
+        serializedVersion: 2
+        x: 54
+        y: 231
+        width: 9
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e2f1c83f133c077f0800000000000000
+      internalID: -616778529642897618
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FloraCierre_12
+      rect:
+        serializedVersion: 2
+        x: 73
+        y: 234
+        width: 6
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6ccead19d11633b40800000000000000
+      internalID: 5418781556285828294
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FloraCierre_13
+      rect:
+        serializedVersion: 2
+        x: 84
+        y: 202
+        width: 39
+        height: 39
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2a968d2d79aa26120800000000000000
+      internalID: 2405672720023447970
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FloraCierre_14
+      rect:
+        serializedVersion: 2
+        x: 141
+        y: 207
+        width: 17
+        height: 38
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 300db6a536e6d0d20800000000000000
+      internalID: 3246372279401828355
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FloraCierre_15
+      rect:
+        serializedVersion: 2
+        x: 169
+        y: 225
+        width: 13
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2fec80d82552f0380800000000000000
+      internalID: -9002936093606621454
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FloraCierre_16
+      rect:
+        serializedVersion: 2
+        x: 175
+        y: 238
+        width: 9
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: df7ad6632e83835e0800000000000000
+      internalID: -1929729896101337091
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FloraCierre_17
+      rect:
+        serializedVersion: 2
+        x: 182
+        y: 231
+        width: 9
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 57ff63dde472fa3b0800000000000000
+      internalID: -5499133400323784843
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FloraCierre_18
+      rect:
+        serializedVersion: 2
+        x: 201
+        y: 234
+        width: 6
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d56bf8f82494b56c0800000000000000
+      internalID: -4153645681093921187
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FloraCierre_19
+      rect:
+        serializedVersion: 2
+        x: 212
+        y: 202
+        width: 39
+        height: 39
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c07ea50c376ec8bf0800000000000000
+      internalID: -320628088627337460
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FloraCierre_20
+      rect:
+        serializedVersion: 2
+        x: 269
+        y: 207
+        width: 17
+        height: 38
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 76605646850e0a3c0800000000000000
+      internalID: -4350230569793812889
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FloraCierre_21
+      rect:
+        serializedVersion: 2
+        x: 297
+        y: 225
+        width: 13
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9c15915714f2cda90800000000000000
+      internalID: -7287898138808331831
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FloraCierre_22
+      rect:
+        serializedVersion: 2
+        x: 303
+        y: 238
+        width: 9
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 110c5b71a715697f0800000000000000
+      internalID: -606207515009105903
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FloraCierre_23
+      rect:
+        serializedVersion: 2
+        x: 310
+        y: 231
+        width: 9
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bec9662c56f6f5f70800000000000000
+      internalID: 9178177048448244971
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FloraCierre_24
+      rect:
+        serializedVersion: 2
+        x: 329
+        y: 234
+        width: 6
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2c00a8e65385b0fc0800000000000000
+      internalID: -3527628896603602750
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FloraCierre_25
+      rect:
+        serializedVersion: 2
+        x: 340
+        y: 202
+        width: 39
+        height: 39
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c387057bcdcbfb310800000000000000
+      internalID: 1423063663426697276
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FloraCierre_26
+      rect:
+        serializedVersion: 2
+        x: 397
+        y: 207
+        width: 17
+        height: 38
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d5552d0414b1530f0800000000000000
+      internalID: -1137973363766831779
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FloraCierre_27
+      rect:
+        serializedVersion: 2
+        x: 425
+        y: 225
+        width: 13
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1e528e0754de18900800000000000000
+      internalID: 685089500839814625
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FloraCierre_28
+      rect:
+        serializedVersion: 2
+        x: 431
+        y: 238
+        width: 9
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5feebf4f301cb0040800000000000000
+      internalID: 4614994465910419189
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FloraCierre_29
+      rect:
+        serializedVersion: 2
+        x: 438
+        y: 231
+        width: 9
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f633f1718420788e0800000000000000
+      internalID: -1691380626405510289
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FloraCierre_30
+      rect:
+        serializedVersion: 2
+        x: 457
+        y: 234
+        width: 6
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: aa696b38c5c1cc6d0800000000000000
+      internalID: -2968966870671649110
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FloraCierre_31
+      rect:
+        serializedVersion: 2
+        x: 468
+        y: 202
+        width: 39
+        height: 39
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 49c9aeea2da5c3d30800000000000000
+      internalID: 4412501595840486548
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FloraCierre_32
+      rect:
+        serializedVersion: 2
+        x: 39
+        y: 208
+        width: 14
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6b847031be8b499b0800000000000000
+      internalID: -5074227560363636554
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FloraCierre_33
+      rect:
+        serializedVersion: 2
+        x: 51
+        y: 198
+        width: 26
+        height: 24
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0a02ad8df0df03ac0800000000000000
+      internalID: -3877321034661486432
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FloraCierre_34
+      rect:
+        serializedVersion: 2
+        x: 52
+        y: 218
+        width: 7
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2d990459e6171dd90800000000000000
+      internalID: -7074748819857958446
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FloraCierre_35
+      rect:
+        serializedVersion: 2
+        x: 167
+        y: 208
+        width: 14
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2f33cc3113c8f2680800000000000000
+      internalID: -8777643006308371470
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FloraCierre_36
+      rect:
+        serializedVersion: 2
+        x: 179
+        y: 198
+        width: 26
+        height: 24
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ed8562c563105d610800000000000000
+      internalID: 1645222571859663070
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FloraCierre_37
+      rect:
+        serializedVersion: 2
+        x: 180
+        y: 218
+        width: 7
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2c99885e2e1730c90800000000000000
+      internalID: -7204789759535179326
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FloraCierre_38
+      rect:
+        serializedVersion: 2
+        x: 295
+        y: 208
+        width: 14
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d794dc53a8d32f680800000000000000
+      internalID: -8722841864445802115
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FloraCierre_39
+      rect:
+        serializedVersion: 2
+        x: 307
+        y: 198
+        width: 26
+        height: 24
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 20b34b1c7cd5bd340800000000000000
+      internalID: 4889604932970494722
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FloraCierre_40
+      rect:
+        serializedVersion: 2
+        x: 308
+        y: 218
+        width: 7
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bab348279a8fd8ac0800000000000000
+      internalID: -3851148699677475925
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FloraCierre_41
+      rect:
+        serializedVersion: 2
+        x: 423
+        y: 208
+        width: 14
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 68312d317a4e08060800000000000000
+      internalID: 6953809230903251846
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FloraCierre_42
+      rect:
+        serializedVersion: 2
+        x: 435
+        y: 198
+        width: 26
+        height: 24
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c7dbaf83b3a987fb0800000000000000
+      internalID: -4649797036110332548
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FloraCierre_43
+      rect:
+        serializedVersion: 2
+        x: 436
+        y: 218
+        width: 7
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0444182bd916dfd50800000000000000
+      internalID: 6772676744567669824
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FloraCierre_44
+      rect:
+        serializedVersion: 2
+        x: 13
+        y: 174
+        width: 39
+        height: 39
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 746dfcc618b96cdc0800000000000000
+      internalID: -3619034270366968249
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FloraCierre_45
+      rect:
+        serializedVersion: 2
+        x: 24
+        y: 145
+        width: 97
+        height: 44
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 89c08af9ca8c53710800000000000000
+      internalID: 1672463480376528024
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FloraCierre_46
+      rect:
+        serializedVersion: 2
+        x: 52
+        y: 185
+        width: 11
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9592fcd6338061330800000000000000
+      internalID: 3681138762400606553
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FloraCierre_47
+      rect:
+        serializedVersion: 2
+        x: 88
+        y: 189
+        width: 17
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3234cdb2fface15c0800000000000000
+      internalID: -4242730601635101917
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FloraCierre_48
+      rect:
+        serializedVersion: 2
+        x: 103
+        y: 166
+        width: 20
+        height: 35
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d309c31c2be3b3e30800000000000000
+      internalID: 4484246791444533309
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FloraCierre_49
+      rect:
+        serializedVersion: 2
+        x: 141
+        y: 174
+        width: 39
+        height: 39
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b8f6fd95b473d3190800000000000000
+      internalID: -7981162167860760693
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FloraCierre_50
+      rect:
+        serializedVersion: 2
+        x: 152
+        y: 145
+        width: 97
+        height: 44
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6141147e2c91bc390800000000000000
+      internalID: -7797110004967730154
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FloraCierre_51
+      rect:
+        serializedVersion: 2
+        x: 180
+        y: 185
+        width: 11
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5a08d8bca6ed076f0800000000000000
+      internalID: -688806192724737883
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FloraCierre_52
+      rect:
+        serializedVersion: 2
+        x: 216
+        y: 189
+        width: 17
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: eb3b8b09e3bce6560800000000000000
+      internalID: 7309002714845328318
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FloraCierre_53
+      rect:
+        serializedVersion: 2
+        x: 231
+        y: 166
+        width: 20
+        height: 35
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f2a3af001e63034a0800000000000000
+      internalID: -6615727512595318225
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FloraCierre_54
+      rect:
+        serializedVersion: 2
+        x: 269
+        y: 174
+        width: 39
+        height: 39
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 754135b46585fd230800000000000000
+      internalID: 3665745749357040727
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FloraCierre_55
+      rect:
+        serializedVersion: 2
+        x: 280
+        y: 145
+        width: 97
+        height: 44
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c224fd071d6a7b400800000000000000
+      internalID: 339923715361817132
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FloraCierre_56
+      rect:
+        serializedVersion: 2
+        x: 308
+        y: 185
+        width: 11
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ba638bd726fcdd340800000000000000
+      internalID: 4890292792317195947
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FloraCierre_57
+      rect:
+        serializedVersion: 2
+        x: 344
+        y: 189
+        width: 17
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: edd7cc0e3a4829090800000000000000
+      internalID: -8029209346262139426
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FloraCierre_58
+      rect:
+        serializedVersion: 2
+        x: 359
+        y: 166
+        width: 20
+        height: 35
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cb42152e0f190e7e0800000000000000
+      internalID: -1738228992389864260
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FloraCierre_59
+      rect:
+        serializedVersion: 2
+        x: 397
+        y: 174
+        width: 39
+        height: 39
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0c07227fbfab6a470800000000000000
+      internalID: 8405611345879396544
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FloraCierre_60
+      rect:
+        serializedVersion: 2
+        x: 408
+        y: 145
+        width: 97
+        height: 44
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ad4a9f803f5183ba0800000000000000
+      internalID: -6109108760956263206
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FloraCierre_61
+      rect:
+        serializedVersion: 2
+        x: 436
+        y: 185
+        width: 11
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b488d8c4c29312080800000000000000
+      internalID: -9214020500197636021
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FloraCierre_62
+      rect:
+        serializedVersion: 2
+        x: 472
+        y: 189
+        width: 17
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d0590f7655def2400800000000000000
+      internalID: 301720651128935693
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FloraCierre_63
+      rect:
+        serializedVersion: 2
+        x: 487
+        y: 166
+        width: 20
+        height: 35
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6473490ea4ff25b40800000000000000
+      internalID: 5427681197995341638
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FloraCierre_64
+      rect:
+        serializedVersion: 2
+        x: 12
+        y: 182
+        width: 7
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7eef75cbdace2ed80800000000000000
+      internalID: -8222749738691723545
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FloraCierre_65
+      rect:
+        serializedVersion: 2
+        x: 140
+        y: 182
+        width: 7
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 47c3c13130969d460800000000000000
+      internalID: 7266954935665441908
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FloraCierre_66
+      rect:
+        serializedVersion: 2
+        x: 268
+        y: 182
+        width: 7
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c76f4b8853c85b5f0800000000000000
+      internalID: -741532402077862276
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FloraCierre_67
+      rect:
+        serializedVersion: 2
+        x: 396
+        y: 182
+        width: 7
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 329bffd5d89393950800000000000000
+      internalID: 6429233222378305827
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FloraCierre_68
+      rect:
+        serializedVersion: 2
+        x: 13
+        y: 79
+        width: 17
+        height: 38
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8a3407124a8b88850800000000000000
+      internalID: 6379551887245460392
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FloraCierre_69
+      rect:
+        serializedVersion: 2
+        x: 41
+        y: 97
+        width: 13
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 65a9d6377e89660d0800000000000000
+      internalID: -3429885946354623914
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FloraCierre_70
+      rect:
+        serializedVersion: 2
+        x: 47
+        y: 110
+        width: 9
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1460cde207584cc30800000000000000
+      internalID: 4378771454579967553
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FloraCierre_71
+      rect:
+        serializedVersion: 2
+        x: 54
+        y: 103
+        width: 9
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: db4df735b33a52520800000000000000
+      internalID: 2676725028740912317
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FloraCierre_72
+      rect:
+        serializedVersion: 2
+        x: 73
+        y: 106
+        width: 6
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 34d15d0a8719884c0800000000000000
+      internalID: -4285015098162602685
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FloraCierre_73
+      rect:
+        serializedVersion: 2
+        x: 84
+        y: 74
+        width: 39
+        height: 39
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 56e06190fc216db20800000000000000
+      internalID: 3158732869066952293
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FloraCierre_74
+      rect:
+        serializedVersion: 2
+        x: 141
+        y: 79
+        width: 17
+        height: 38
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 38ea528f60c17e310800000000000000
+      internalID: 1434145822599392899
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FloraCierre_75
+      rect:
+        serializedVersion: 2
+        x: 169
+        y: 97
+        width: 13
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 75d55b954c34b9830800000000000000
+      internalID: 4078928398111825239
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FloraCierre_76
+      rect:
+        serializedVersion: 2
+        x: 175
+        y: 110
+        width: 9
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b96514d705cf3a4c0800000000000000
+      internalID: -4277297798442821989
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FloraCierre_77
+      rect:
+        serializedVersion: 2
+        x: 182
+        y: 103
+        width: 9
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a85ada239d52e70d0800000000000000
+      internalID: -3423257051966626422
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FloraCierre_78
+      rect:
+        serializedVersion: 2
+        x: 201
+        y: 106
+        width: 6
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7765fa404da276110800000000000000
+      internalID: 1254018111346005623
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FloraCierre_79
+      rect:
+        serializedVersion: 2
+        x: 212
+        y: 74
+        width: 39
+        height: 39
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dbcab3a634b895e70800000000000000
+      internalID: 9104461243367533757
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FloraCierre_80
+      rect:
+        serializedVersion: 2
+        x: 269
+        y: 79
+        width: 17
+        height: 38
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 46f035d6c2e7e3df0800000000000000
+      internalID: -198582604279902364
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FloraCierre_81
+      rect:
+        serializedVersion: 2
+        x: 297
+        y: 97
+        width: 13
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9d3afe86e94513b80800000000000000
+      internalID: -8416853189236644903
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FloraCierre_82
+      rect:
+        serializedVersion: 2
+        x: 303
+        y: 110
+        width: 9
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 929fb52dc6fec8860800000000000000
+      internalID: 7533659527348746537
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FloraCierre_83
+      rect:
+        serializedVersion: 2
+        x: 310
+        y: 103
+        width: 9
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a7869a2b3979e3db0800000000000000
+      internalID: -4810240691371677574
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FloraCierre_84
+      rect:
+        serializedVersion: 2
+        x: 329
+        y: 106
+        width: 6
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cb57dadfc2372a5b0800000000000000
+      internalID: -5358593969545710148
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FloraCierre_85
+      rect:
+        serializedVersion: 2
+        x: 340
+        y: 74
+        width: 39
+        height: 39
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7d998447bd5b6b730800000000000000
+      internalID: 4014596072000756183
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FloraCierre_86
+      rect:
+        serializedVersion: 2
+        x: 397
+        y: 79
+        width: 17
+        height: 38
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 32752fc342ad7a110800000000000000
+      internalID: 1272225268931647267
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FloraCierre_87
+      rect:
+        serializedVersion: 2
+        x: 425
+        y: 97
+        width: 13
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9316d63d2206e9180800000000000000
+      internalID: -9106735693804248775
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FloraCierre_88
+      rect:
+        serializedVersion: 2
+        x: 431
+        y: 110
+        width: 9
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 47ce3eda1a05707d0800000000000000
+      internalID: -2952302375380718476
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FloraCierre_89
+      rect:
+        serializedVersion: 2
+        x: 438
+        y: 103
+        width: 9
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 20c88f91a9fac0ae0800000000000000
+      internalID: -1581696292718343166
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FloraCierre_90
+      rect:
+        serializedVersion: 2
+        x: 457
+        y: 106
+        width: 6
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d9ff9f560d70bf140800000000000000
+      internalID: 4754402423265165213
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FloraCierre_91
+      rect:
+        serializedVersion: 2
+        x: 468
+        y: 74
+        width: 39
+        height: 39
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 988d87abc518682f0800000000000000
+      internalID: -970946434386306935
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FloraCierre_92
+      rect:
+        serializedVersion: 2
+        x: 39
+        y: 80
+        width: 14
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6592c573b4f020200800000000000000
+      internalID: 144694953755027798
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FloraCierre_93
+      rect:
+        serializedVersion: 2
+        x: 51
+        y: 70
+        width: 26
+        height: 24
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 62e0256a34dd1def0800000000000000
+      internalID: -85043635320386010
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FloraCierre_94
+      rect:
+        serializedVersion: 2
+        x: 52
+        y: 90
+        width: 7
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f75faa5b25b90d140800000000000000
+      internalID: 4742461187158635903
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FloraCierre_95
+      rect:
+        serializedVersion: 2
+        x: 167
+        y: 80
+        width: 14
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: aa5e6903a84348590800000000000000
+      internalID: -7672950097007155798
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FloraCierre_96
+      rect:
+        serializedVersion: 2
+        x: 179
+        y: 70
+        width: 26
+        height: 24
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 79350563d99b0ca20800000000000000
+      internalID: 3080666229993657239
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FloraCierre_97
+      rect:
+        serializedVersion: 2
+        x: 180
+        y: 90
+        width: 7
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a816d92e40f097490800000000000000
+      internalID: -7748145170257976950
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FloraCierre_98
+      rect:
+        serializedVersion: 2
+        x: 295
+        y: 80
+        width: 14
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 507f482860fee0cb0800000000000000
+      internalID: -4895712933666556155
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FloraCierre_99
+      rect:
+        serializedVersion: 2
+        x: 307
+        y: 70
+        width: 26
+        height: 24
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0ca7e7003dac8d7f0800000000000000
+      internalID: -587496743776650560
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FloraCierre_100
+      rect:
+        serializedVersion: 2
+        x: 308
+        y: 90
+        width: 7
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1c54e24a962e9ed40800000000000000
+      internalID: 5614267353847973313
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FloraCierre_101
+      rect:
+        serializedVersion: 2
+        x: 423
+        y: 80
+        width: 14
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8c161055c39d7e910800000000000000
+      internalID: 1866699423715779016
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FloraCierre_102
+      rect:
+        serializedVersion: 2
+        x: 435
+        y: 70
+        width: 26
+        height: 24
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5529cb56cc22f7a10800000000000000
+      internalID: 1909283028303909461
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FloraCierre_103
+      rect:
+        serializedVersion: 2
+        x: 436
+        y: 90
+        width: 7
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 20409429b053f3cd0800000000000000
+      internalID: -2576282138017463294
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FloraCierre_104
+      rect:
+        serializedVersion: 2
+        x: 13
+        y: 46
+        width: 39
+        height: 39
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f16d0b8cb28e8d470800000000000000
+      internalID: 8419734778117412383
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FloraCierre_105
+      rect:
+        serializedVersion: 2
+        x: 24
+        y: 17
+        width: 97
+        height: 44
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b867d3e9af4a42e50800000000000000
+      internalID: 6783728335030417035
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FloraCierre_106
+      rect:
+        serializedVersion: 2
+        x: 52
+        y: 57
+        width: 11
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5aa065c7115712d00800000000000000
+      internalID: 946166114685422245
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FloraCierre_107
+      rect:
+        serializedVersion: 2
+        x: 88
+        y: 61
+        width: 17
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e87b5ed7cfb457850800000000000000
+      internalID: 6374084395428853646
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FloraCierre_108
+      rect:
+        serializedVersion: 2
+        x: 103
+        y: 38
+        width: 20
+        height: 35
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0e6800721c57b4e00800000000000000
+      internalID: 1030046412227774176
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FloraCierre_109
+      rect:
+        serializedVersion: 2
+        x: 141
+        y: 46
+        width: 39
+        height: 39
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7abb3f730f3d3f9e0800000000000000
+      internalID: -1588693214847321177
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FloraCierre_110
+      rect:
+        serializedVersion: 2
+        x: 152
+        y: 17
+        width: 97
+        height: 44
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 03e0823c6494aa9b0800000000000000
+      internalID: -5068157862381351376
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FloraCierre_111
+      rect:
+        serializedVersion: 2
+        x: 180
+        y: 57
+        width: 11
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: beff7c60f576ca8a0800000000000000
+      internalID: -6292540921510101013
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FloraCierre_112
+      rect:
+        serializedVersion: 2
+        x: 216
+        y: 61
+        width: 17
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 76924719937764c50800000000000000
+      internalID: 6649132988996266343
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FloraCierre_113
+      rect:
+        serializedVersion: 2
+        x: 231
+        y: 38
+        width: 20
+        height: 35
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 33f428423303cabc0800000000000000
+      internalID: -3770585791801962701
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FloraCierre_114
+      rect:
+        serializedVersion: 2
+        x: 269
+        y: 46
+        width: 39
+        height: 39
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b334dfcafc676a150800000000000000
+      internalID: 5883520597538718523
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FloraCierre_115
+      rect:
+        serializedVersion: 2
+        x: 280
+        y: 17
+        width: 97
+        height: 44
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6f3d9711867988f60800000000000000
+      internalID: 8036840008268239862
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FloraCierre_116
+      rect:
+        serializedVersion: 2
+        x: 308
+        y: 57
+        width: 11
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f641f2602ed91fea0800000000000000
+      internalID: -5840713647630904209
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FloraCierre_117
+      rect:
+        serializedVersion: 2
+        x: 344
+        y: 61
+        width: 17
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6f01ace4589603240800000000000000
+      internalID: 4769428026658787574
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FloraCierre_118
+      rect:
+        serializedVersion: 2
+        x: 359
+        y: 38
+        width: 20
+        height: 35
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f845b236a54fd9870800000000000000
+      internalID: 8691371524942943375
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FloraCierre_119
+      rect:
+        serializedVersion: 2
+        x: 397
+        y: 46
+        width: 39
+        height: 39
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f7430db31139e64e0800000000000000
+      internalID: -1986488683396582273
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FloraCierre_120
+      rect:
+        serializedVersion: 2
+        x: 408
+        y: 17
+        width: 97
+        height: 44
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 12d15b4f9ec21c7e0800000000000000
+      internalID: -1747065797098529503
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FloraCierre_121
+      rect:
+        serializedVersion: 2
+        x: 436
+        y: 57
+        width: 11
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0794c62f64525b360800000000000000
+      internalID: 7184689767184615792
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FloraCierre_122
+      rect:
+        serializedVersion: 2
+        x: 472
+        y: 61
+        width: 17
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0ed3a6e3fc06ea7c0800000000000000
+      internalID: -4058199770992591392
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FloraCierre_123
+      rect:
+        serializedVersion: 2
+        x: 487
+        y: 38
+        width: 20
+        height: 35
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 86db66821a13229a0800000000000000
+      internalID: -6259385963854250648
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FloraCierre_124
+      rect:
+        serializedVersion: 2
+        x: 12
+        y: 54
+        width: 7
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9c0b32baaf2c99450800000000000000
+      internalID: 6096117952491532489
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FloraCierre_125
+      rect:
+        serializedVersion: 2
+        x: 140
+        y: 54
+        width: 7
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 29e0818a2fa06c8e0800000000000000
+      internalID: -1673638174203048302
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FloraCierre_126
+      rect:
+        serializedVersion: 2
+        x: 268
+        y: 54
+        width: 7
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 806f12fe19ec4fc80800000000000000
+      internalID: -8289773887904680440
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FloraCierre_127
+      rect:
+        serializedVersion: 2
+        x: 396
+        y: 54
+        width: 7
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b9caae0ee93d0c620800000000000000
+      internalID: 2792464448301477019
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      FloraCierre_0: -5927923575121972629
+      FloraCierre_1: 3949076326458873799
+      FloraCierre_10: -6571635389146013620
+      FloraCierre_100: 5614267353847973313
+      FloraCierre_101: 1866699423715779016
+      FloraCierre_102: 1909283028303909461
+      FloraCierre_103: -2576282138017463294
+      FloraCierre_104: 8419734778117412383
+      FloraCierre_105: 6783728335030417035
+      FloraCierre_106: 946166114685422245
+      FloraCierre_107: 6374084395428853646
+      FloraCierre_108: 1030046412227774176
+      FloraCierre_109: -1588693214847321177
+      FloraCierre_11: -616778529642897618
+      FloraCierre_110: -5068157862381351376
+      FloraCierre_111: -6292540921510101013
+      FloraCierre_112: 6649132988996266343
+      FloraCierre_113: -3770585791801962701
+      FloraCierre_114: 5883520597538718523
+      FloraCierre_115: 8036840008268239862
+      FloraCierre_116: -5840713647630904209
+      FloraCierre_117: 4769428026658787574
+      FloraCierre_118: 8691371524942943375
+      FloraCierre_119: -1986488683396582273
+      FloraCierre_12: 5418781556285828294
+      FloraCierre_120: -1747065797098529503
+      FloraCierre_121: 7184689767184615792
+      FloraCierre_122: -4058199770992591392
+      FloraCierre_123: -6259385963854250648
+      FloraCierre_124: 6096117952491532489
+      FloraCierre_125: -1673638174203048302
+      FloraCierre_126: -8289773887904680440
+      FloraCierre_127: 2792464448301477019
+      FloraCierre_13: 2405672720023447970
+      FloraCierre_14: 3246372279401828355
+      FloraCierre_15: -9002936093606621454
+      FloraCierre_16: -1929729896101337091
+      FloraCierre_17: -5499133400323784843
+      FloraCierre_18: -4153645681093921187
+      FloraCierre_19: -320628088627337460
+      FloraCierre_2: -5368148020973677126
+      FloraCierre_20: -4350230569793812889
+      FloraCierre_21: -7287898138808331831
+      FloraCierre_22: -606207515009105903
+      FloraCierre_23: 9178177048448244971
+      FloraCierre_24: -3527628896603602750
+      FloraCierre_25: 1423063663426697276
+      FloraCierre_26: -1137973363766831779
+      FloraCierre_27: 685089500839814625
+      FloraCierre_28: 4614994465910419189
+      FloraCierre_29: -1691380626405510289
+      FloraCierre_3: -1799025962025960272
+      FloraCierre_30: -2968966870671649110
+      FloraCierre_31: 4412501595840486548
+      FloraCierre_32: -5074227560363636554
+      FloraCierre_33: -3877321034661486432
+      FloraCierre_34: -7074748819857958446
+      FloraCierre_35: -8777643006308371470
+      FloraCierre_36: 1645222571859663070
+      FloraCierre_37: -7204789759535179326
+      FloraCierre_38: -8722841864445802115
+      FloraCierre_39: 4889604932970494722
+      FloraCierre_4: 5569927610660524589
+      FloraCierre_40: -3851148699677475925
+      FloraCierre_41: 6953809230903251846
+      FloraCierre_42: -4649797036110332548
+      FloraCierre_43: 6772676744567669824
+      FloraCierre_44: -3619034270366968249
+      FloraCierre_45: 1672463480376528024
+      FloraCierre_46: 3681138762400606553
+      FloraCierre_47: -4242730601635101917
+      FloraCierre_48: 4484246791444533309
+      FloraCierre_49: -7981162167860760693
+      FloraCierre_5: -7038542106836738768
+      FloraCierre_50: -7797110004967730154
+      FloraCierre_51: -688806192724737883
+      FloraCierre_52: 7309002714845328318
+      FloraCierre_53: -6615727512595318225
+      FloraCierre_54: 3665745749357040727
+      FloraCierre_55: 339923715361817132
+      FloraCierre_56: 4890292792317195947
+      FloraCierre_57: -8029209346262139426
+      FloraCierre_58: -1738228992389864260
+      FloraCierre_59: 8405611345879396544
+      FloraCierre_6: -5058059988002293267
+      FloraCierre_60: -6109108760956263206
+      FloraCierre_61: -9214020500197636021
+      FloraCierre_62: 301720651128935693
+      FloraCierre_63: 5427681197995341638
+      FloraCierre_64: -8222749738691723545
+      FloraCierre_65: 7266954935665441908
+      FloraCierre_66: -741532402077862276
+      FloraCierre_67: 6429233222378305827
+      FloraCierre_68: 6379551887245460392
+      FloraCierre_69: -3429885946354623914
+      FloraCierre_7: -5414302655372262620
+      FloraCierre_70: 4378771454579967553
+      FloraCierre_71: 2676725028740912317
+      FloraCierre_72: -4285015098162602685
+      FloraCierre_73: 3158732869066952293
+      FloraCierre_74: 1434145822599392899
+      FloraCierre_75: 4078928398111825239
+      FloraCierre_76: -4277297798442821989
+      FloraCierre_77: -3423257051966626422
+      FloraCierre_78: 1254018111346005623
+      FloraCierre_79: 9104461243367533757
+      FloraCierre_8: 4015486487745557751
+      FloraCierre_80: -198582604279902364
+      FloraCierre_81: -8416853189236644903
+      FloraCierre_82: 7533659527348746537
+      FloraCierre_83: -4810240691371677574
+      FloraCierre_84: -5358593969545710148
+      FloraCierre_85: 4014596072000756183
+      FloraCierre_86: 1272225268931647267
+      FloraCierre_87: -9106735693804248775
+      FloraCierre_88: -2952302375380718476
+      FloraCierre_89: -1581696292718343166
+      FloraCierre_9: 5399098613224093689
+      FloraCierre_90: 4754402423265165213
+      FloraCierre_91: -970946434386306935
+      FloraCierre_92: 144694953755027798
+      FloraCierre_93: -85043635320386010
+      FloraCierre_94: 4742461187158635903
+      FloraCierre_95: -7672950097007155798
+      FloraCierre_96: 3080666229993657239
+      FloraCierre_97: -7748145170257976950
+      FloraCierre_98: -4895712933666556155
+      FloraCierre_99: -587496743776650560
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

@@ -15,9 +15,15 @@ namespace NoSpark.Renacimiento.Unity
             atmosphereDust.Clear();atmosphereMarks.Clear();atmosphereVisualFacts.Clear();atmosphereFx=AtmosphereReview.Selected&&host.Session.Expansion;if(!atmosphereFx)return;
             if(atmosphereSigns==null){var t=Resources.Load<Texture2D>("NoSpark/Renacimiento/AtmosphereT064/vfx");atmosphereSigns=new Sprite[10];for(int i=0;i<10;i++){var sp=Sprite.Create(t,new Rect(i*32,0,32,32),new Vector2(.5f,.5f),32);sp.name="T064-vfx/"+i;atmosphereSigns[i]=sp;transient.Add(sp);}}
             var s=host.Session;atmosphereFxElapsed=s.Combat.Elapsed;atmosphereFxNeedle=s.Combat.Needle.Phase;atmosphereFxDefeated=s.Defeated;bool large=WorldGraph.FoundryLayout(s.State.Temporary.Space)!=null;
+            bool paintedReading=HasExpeditionPaint(WorldGraph.EchoDepot);
             for(int i=0;i<8;i++){
-                V p=new V((i%4-1.5f)*(large?6:4.4f),i<4?(large?5.7f:3.9f):-(large?5.7f:3.9f));atmosphereDustOrigins[i]=p;
-                var dust=Image("T06.4 · ambiente subordinado "+i,null,p,new V(.22f,.22f),2);dust.sprite=atmosphereSigns[9];Fit(dust,new V(.22f,.22f));atmosphereDust.Add(dust);
+                V p=new V((i%4-1.5f)*(large?6:4.4f),i<4?(large?5.7f:3.9f):-(large?5.7f:3.9f));
+                if (!paintedReading || s.Combat.Footprint.Contains(p, .3f))
+                {
+                    atmosphereDustOrigins[atmosphereDust.Count]=p;
+                    var dust=Image("T06.4 · ambiente subordinado "+i,null,p,new V(.22f,.22f),2);
+                    dust.sprite=atmosphereSigns[9];Fit(dust,new V(.22f,.22f));atmosphereDust.Add(dust);
+                }
                 var mark=Image("T06.4 · respuesta de evento "+i,null,V.zero,new V(.55f,.55f),16);mark.sprite=atmosphereSigns[2];Fit(mark,new V(.55f,.55f));mark.enabled=false;atmosphereMarks.Add(mark);atmosphereMarkLife[i]=0;
             }
         }

@@ -134,6 +134,45 @@ namespace NoSpark.Renacimiento.Editor
                 Array.Empty<string>(), FoundryExpeditionReview.MapProduct, "0.8.8-mapa-zonas");
         }
 
+        public static void BuildFase5DCartografia() => BuildCartographyEdition("-fase5d-output","0.8.8-fase5d-cartografia");
+        public static void BuildFase5DCorreccion() => BuildCartographyEdition("-fase5dc-output","0.8.9-fase5dc-atlas");
+        public static void BuildFase5DConsolidacion() => BuildCartographyEdition("-fase5d-consolidacion-output","0.8.10-fase5dc-consolidacion");
+
+        public static void BuildCP02() => BuildIntegratedArchive("-cp02-output");
+
+        public static void BuildGeometry5E03B() => BuildIntegratedArchive("-geometry5e03b-output");
+
+        static void BuildIntegratedArchive(string outputArgument)
+        {
+            string destination = NewDistributionPath(outputArgument);
+            CP02AssemblyFilter.Enabled = true;
+            try
+            {
+                BuildWindows(Path.Combine(destination,"Windows","NoSparkFundicion.exe"),
+                    Path.Combine(destination,"Evidence","Build"),new[]{"NOSPARK_CP02_PLAYER"});
+            }
+            finally { CP02AssemblyFilter.Enabled = false; }
+        }
+
+        static void BuildCartographyEdition(string outputArgument,string version)
+        {
+            string destination = NewDistributionPath(outputArgument);
+            Build(Path.Combine(destination,"Windows","NoSparkFundicion.exe"),
+                Path.Combine(destination,"Evidence","Build")+Path.DirectorySeparatorChar,
+                Array.Empty<string>(),FoundryExpeditionReview.MapProduct,version);
+        }
+
+        static string NewDistributionPath(string outputArgument)
+        {
+            var args = Environment.GetCommandLineArgs();
+            int index = Array.IndexOf(args,outputArgument);
+            if (index < 0 || index+1 >= args.Length) throw new ArgumentException("Falta "+outputArgument);
+            string destination = Path.GetFullPath(args[index+1]);
+            if (Directory.Exists(destination) || File.Exists(destination))
+                throw new IOException("La distribución requiere una ruta nueva.");
+            return destination;
+        }
+
         public static void BuildFichasC05TallerTesa()
         {
             const string root="D:/Unity/OperacionFundicion/FichasC05/Candidata02_TallerTesa/";
@@ -169,19 +208,13 @@ namespace NoSpark.Renacimiento.Editor
             var backend=PlayerSettings.GetScriptingBackend(NamedBuildTarget.Standalone);
             byte[] settings=File.ReadAllBytes("ProjectSettings/ProjectSettings.asset");
             File.WriteAllBytes(evidence+"ProjectSettings-before-build.asset",settings);
-            BuildReport report=null;
             try
             {
                 PlayerSettings.companyName="NoSparkExperimental";
                 PlayerSettings.productName=edition;
                 PlayerSettings.bundleVersion=versionOverride??(edition==FoundryExpeditionReview.ArchiveProduct?"0.8.5-fichas":edition==FoundryExpeditionReview.DownstreamProduct?"0.8.4-vivero":edition==FoundryExpeditionReview.TramaProduct?"0.8.3-trama":"0.8.1-expedition");
                 PlayerSettings.SetScriptingBackend(NamedBuildTarget.Standalone,ScriptingImplementation.Mono2x);
-                Directory.CreateDirectory(Path.GetDirectoryName(output));
-                report=BuildPipeline.BuildPlayer(new BuildPlayerOptions{scenes=new[]{Unity.R04Menu.ScenePath,Unity.R01Host.ScenePath},target=BuildTarget.StandaloneWindows64,locationPathName=output,options=BuildOptions.DetailedBuildReport,extraScriptingDefines=defines});
-                var s=report.summary;
-                File.WriteAllText(evidence+"build-result.json",JsonUtility.ToJson(new Result{result=s.result.ToString(),errors=s.totalErrors,warnings=s.totalWarnings,seconds=s.totalTime.TotalSeconds,bytes=s.totalSize,output=s.outputPath,product=PlayerSettings.productName},true));
-                File.WriteAllText(evidence+"build-messages.txt",string.Join("\n",report.steps.SelectMany(x=>x.messages).Select(x=>x.type+": "+x.content)));
-                if(s.result!=BuildResult.Succeeded)throw new InvalidOperationException("La compilaci\u00F3n Windows termin\u00F3 con "+s.result);
+                BuildWindows(output,evidence,defines);
             }
             finally
             {
@@ -190,7 +223,41 @@ namespace NoSpark.Renacimiento.Editor
                 File.WriteAllText(evidence+"settings-restored.txt",Convert.ToBase64String(File.ReadAllBytes("ProjectSettings/ProjectSettings.asset"))==Convert.ToBase64String(settings)?"PASS":"FAIL");
             }
         }
+        static void BuildWindows(string output,string evidence,string[] defines)
+        {
+            if (EditorApplication.isPlayingOrWillChangePlaymode || EditorApplication.isCompiling)
+                throw new InvalidOperationException("Editor debe estar detenido y compilado");
+            if (File.Exists(output)) throw new IOException("La build existente se conserva");
+            Directory.CreateDirectory(evidence);
+            Directory.CreateDirectory(Path.GetDirectoryName(output));
+            var report = BuildPipeline.BuildPlayer(new BuildPlayerOptions
+            {
+                scenes = new[]{Unity.R04Menu.ScenePath,Unity.R01Host.ScenePath},
+                target = BuildTarget.StandaloneWindows64,
+                locationPathName = output,
+                options = BuildOptions.DetailedBuildReport,
+                extraScriptingDefines = defines
+            });
+            var s = report.summary;
+            File.WriteAllText(Path.Combine(evidence,"build-result.json"),JsonUtility.ToJson(new Result
+            {
+                result=s.result.ToString(),errors=s.totalErrors,warnings=s.totalWarnings,
+                seconds=s.totalTime.TotalSeconds,bytes=s.totalSize,output=s.outputPath,product=PlayerSettings.productName
+            },true));
+            File.WriteAllText(Path.Combine(evidence,"build-messages.txt"),
+                string.Join("\n",report.steps.SelectMany(x=>x.messages).Select(x=>x.type+": "+x.content)));
+            if (s.result!=BuildResult.Succeeded) throw new InvalidOperationException("La compilación Windows terminó con "+s.result);
+        }
+
         [Serializable] sealed class Result {public string result,output,product;public int errors,warnings;public double seconds;public ulong bytes;}
+    }
+
+    sealed class CP02AssemblyFilter : IFilterBuildAssemblies
+    {
+        internal static bool Enabled { get; set; }
+        public int callbackOrder => 0;
+        public string[] OnFilterAssemblies(BuildOptions buildOptions,string[] assemblies) =>
+            Enabled ? Array.FindAll(assemblies,path => Path.GetFileName(path) != "NoSpark.Geometry5E.dll") : assemblies;
     }
 }
 

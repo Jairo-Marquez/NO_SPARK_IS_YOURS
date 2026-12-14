@@ -52,15 +52,22 @@ namespace NoSpark.Renacimiento.Unity
             AlmaFinishActive = host.Session.Tesitura || IntegrationReview.Selected || FoundryExpeditionReview.Selected;
             if (!AlmaFinishActive) return;
 
-            almaDistrict = AlmaDistrictFor(host.Session.State.Temporary.Space);
+            string room = host.Session.State.Temporary.Space;
+            bool paintedRoom = HasPaintedExpeditionFurniture(room) || PaintedVentilation || PaintedDistribution;
+            bool paintedReading = paintedRoom && room==WorldGraph.EchoDepot;
+            almaDistrict = AlmaDistrictFor(room);
             almaAccent = AlmaAccentFor(almaDistrict);
             V area = host.Session.Combat.Room == null ? new V(19, 9) : new V(26, 14);
 
             almaHalo = Image("ALMA · halo de región", "NoSpark/Renacimiento/Art/Menu/spark_glow", V.zero,
                 new V(area.x * .86f, area.y * .86f), -18);
             almaHalo.color = new Color(almaAccent.r, almaAccent.g, almaAccent.b, .035f);
+            almaHalo.enabled = !paintedReading && !PaintedDistribution;
 
-            for (int i = 0; i < almaDepthOrigins.Length; i++)
+            bool regionalEdge=host.Session.InWindRegion||host.Session.InCisternRegion||host.Session.InPathsRegion||host.Session.InVigilia||host.Session.InAtrio||SewingPilotRoom;
+            bool paintedFront = FoundryExpeditionReview.RenacerOrientationSelected &&
+                WorldGraph.PaintedArchiveNorthBoundary(room) != null;
+            for (int i = 0; !regionalEdge && !paintedRoom && !paintedFront && i < almaDepthOrigins.Length; i++)
             {
                 float x = -area.x * .5f + (i + .5f) * area.x / 5f;
                 var band = Image("ALMA · profundidad de muro " + i, null, new V(x, area.y * .46f),
@@ -74,9 +81,11 @@ namespace NoSpark.Renacimiento.Unity
             {
                 float x = -area.x * .46f + (i % 6) * area.x * .18f;
                 float y = (i < 6 ? .28f : -.34f) * area.y;
-                almaParticleOrigins[i] = new V(x, y);
+                var origin = new V(x, y);
+                if ((paintedReading || PaintedDistribution) && !host.Session.Combat.Footprint.Contains(origin, .3f)) continue;
+                almaParticleOrigins[almaParticles.Count] = origin;
                 var particle = Image("ALMA · polvo suspendido " + i, "NoSpark/Renacimiento/Art/Menu/spark_glow",
-                    almaParticleOrigins[i], new V(.12f, .12f), 2);
+                    origin, new V(.12f, .12f), 2);
                 particle.color = new Color(almaAccent.r, almaAccent.g, almaAccent.b, .18f);
                 almaParticles.Add(particle);
             }

@@ -1,0 +1,65 @@
+{
+  "water": [
+    {
+      "x": 787,
+      "y": 768,
+      "width": 986,
+      "height": 312,
+      "pages": [
+        {
+          "name": "Agua1_1",
+          "width": 1980,
+          "height": 1896,
+          "columns": 2,
+          "count": 12
+        },
+        {
+          "name": "Agua2_1",
+          "width": 1980,
+          "height": 1896,
+          "columns": 2,
+          "count": 12
+        }
+      ]
+    }
+  ],
+  "atmosphere": [
+    {
+      "x": 529,
+      "y": 423,
+      "width": 691,
+      "height": 233,
+      "pages": [
+        {
+          "name": "Bruma_1",
+          "columns": 2,
+          "count": 16,
+          "width": 1390,
+          "height": 1896
+        },
+        {
+          "name": "Bruma_2",
+          "columns": 2,
+          "count": 8,
+          "width": 1390,
+          "height": 948
+        }
+      ]
+    },
+    {
+      "x": 1291,
+      "y": 396,
+      "width": 127,
+      "height": 111,
+      "pages": [
+        {
+          "name": "Vapor_1",
+          "columns": 15,
+          "count": 24,
+          "width": 1965,
+          "height": 230
+        }
+      ]
+    }
+  ]
+}

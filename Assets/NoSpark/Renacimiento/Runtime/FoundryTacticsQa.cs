@@ -130,7 +130,7 @@ namespace NoSpark.Renacimiento.Unity
 
         void PrepareCheckpoint()
         {
-            var save=FoundryExpeditionReview.InitialSnapshot();
+            var save=FoundryExpeditionReview.InitialSnapshot(airRestored:true);
             save.ExpeditionCount=1;
             save.Temporary=new TemporaryData{Space=StableIds.Beyond,Integrity=100};
             save.Checkpoint=StableIds.Beyond;

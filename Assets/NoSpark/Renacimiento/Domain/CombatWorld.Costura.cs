@@ -12,11 +12,11 @@ namespace NoSpark.Renacimiento {
   public int CosturaScreenTurns {get;private set;}
   public bool CosturaEncounterAwake {get;private set;}
   public int CosturaCartTrips {get;private set;}
-  public bool HasCart=>!CosturaRoom||Room.Id==WorldGraph.CosturaScreens||Room.Id==WorldGraph.CosturaGuardian||Room.Id==WorldGraph.CosturaKiln||Room.Id==WorldGraph.CosturaLookout;public bool HasBellows=>!CosturaRoom;
+  public bool HasCart=>!Expedition&&(!CosturaRoom||Room.Id==WorldGraph.CosturaScreens||Room.Id==WorldGraph.CosturaGuardian||Room.Id==WorldGraph.CosturaKiln||Room.Id==WorldGraph.CosturaLookout);public bool HasBellows=>!Expedition&&!CosturaRoom;
   public bool CosturaStaplerAwake=>Room.Id!=WorldGraph.CosturaScreens||!Enemies.Exists(e=>e.Alive&&e.Role==EnemyRole.Shuttle)||Enemies.Exists(e=>e.Role==EnemyRole.Stapler&&e.Health<48);
   public bool CosturaHasReparto=>CosturaRoom&&(Room.Id==WorldGraph.CosturaDestinations||Room.Id==WorldGraph.CosturaContinuation);
   static readonly string[] standardReceivers={"Fuelle","Carro"},cartReceivers={"Carro"},deskReceivers={"Reparto"},combinedReceivers={"Carro","Reparto"},noReceivers={};
-  public System.Collections.Generic.IEnumerable<string> ReceiverIds=>!CosturaRoom?standardReceivers:HasCart?(CosturaHasReparto?combinedReceivers:cartReceivers):CosturaHasReparto?deskReceivers:noReceivers;
+  public System.Collections.Generic.IEnumerable<string> ReceiverIds=>Expedition?noReceivers:!CosturaRoom?standardReceivers:HasCart?(CosturaHasReparto?combinedReceivers:cartReceivers):CosturaHasReparto?deskReceivers:noReceivers;
   public V ScreenCenter=>new V(2,0);public V ScreenSize=>ScreenOrientation==0?new V(.4f,4):new V(4,.4f);
   public V CosturaScreenPreviewSize=>ScreenOrientation==0?new V(4,.4f):new V(.4f,4);
   public Box CosturaScreenSweep=>new Box(ScreenCenter,new V(4.4f,4.4f));

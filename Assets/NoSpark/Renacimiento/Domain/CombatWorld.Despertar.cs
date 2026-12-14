@@ -1,7 +1,7 @@
 using System;
 namespace NoSpark.Renacimiento
 {
-    public enum EnemyRole { Standard, Rusher, Marker, Closer, Shuttle, Porter, FurnaceBell, WaterPump, Quietud, CrossShuttle, RailKeeper, Stapler, LoadDistributor, SlagBellows, CableWinch, DispatchProwler }
+    public enum EnemyRole { Standard, Rusher, Marker, Closer, Shuttle, Porter, FurnaceBell, WaterPump, Quietud, CrossShuttle, RailKeeper, Stapler, LoadDistributor, SlagBellows, CableWinch, DispatchProwler, SootRondador, NestBuilder, Picket, RollingScreen, RopeRegulator, CinderPress, RotarySieve, WaxSealer, BrassIndex, Compas, Horquilla, Condensador, Bobinador, Custodio, Sembradora, Tirabrida, Velero, Desanudadora, Cucharero, Decantador, Bivalva, Tizador, Pesero, Caballete, SeedComb, Rasante, Broncista, Cimbra, BlindHinge, AtrioCable, AtrioTender, AtrioSetter, AtrioHoist }
 
     // Same CombatWorld and clock. Authored review composition; never campaign state.
     public sealed partial class CombatWorld

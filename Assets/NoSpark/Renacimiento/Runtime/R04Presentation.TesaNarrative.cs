@@ -47,14 +47,15 @@ namespace NoSpark.Renacimiento.Unity
         void DrawTesaNarrative(float width,float height)
         {
             var s=host.Session;if(!s.TesaPresent)return;
+            string identity = FoundryExpeditionReview.RenacerOpeningSelected ? "Tesa — Taller del Nudo." : TesaIdentity;
             if(NarrativeReadingVisible){
                 Rect r=NarrativeDialogueRect(width,height);Panel(r);
-                GUI.Label(new Rect(r.x+14,r.y+8,r.width-28,30),s.State.AirRestored?"Tesa":TesaIdentity,text);
+                GUI.Label(new Rect(r.x+14,r.y+8,r.width-28,30),s.State.AirRestored?"Tesa":identity,text);
                 GUI.Label(new Rect(r.x+14,r.y+42,r.width-28,r.height-48),s.TesaText,text);
             }else if(!s.State.AirRestored&&s.NearTesa){
                 // A single non-modal line; does not require beginning a conversation.
                 Panel(new Rect(20,150,620,46));
-                GUI.Label(new Rect(34,158,592,30),TesaIdentity,text);
+                GUI.Label(new Rect(34,158,592,30),identity,text);
             }
         }
         void DrawNarrativeCompletion(float width)

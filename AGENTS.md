@@ -4,10 +4,11 @@ Proyecto exclusivo: `D:/Unity/NO SPARK IS YOURS`. Unity **6000.5.5f1**, C#, URP 
 
 ## Autoridad y entrada
 
-1. Cumplir la orden actual de dirección, su alcance y las instrucciones superiores aplicables.
-2. Leer [estado y siguiente tarea autorizada](Documentation/Development/ESTADO_ACTUAL.md); ampliar solo los enlaces pertinentes.
-3. Consultar la [autoridad de diseño y procedencia](Documentation/Design/README.md) para identificar la referencia creativa aplicable a la línea y al alcance del encargo. Aplicar las decisiones posteriores de Dirección únicamente dentro del alcance que resuelven. Las hipótesis y parámetros provisionales requieren ratificación expresa.
-4. Código e informes actuales acreditan implementación; documentos históricos acreditan su fecha, no instrucciones operativas presentes. No rediseñar ni inventar mecánicas aprobadas.
+1. La orden aprobada por el usuario fija el alcance. Aplicar también las instrucciones superiores.
+2. **Chat director.** Consultar la [bitácora del director](<E:/NO_SPARK_SALIDAS/BITACORA_DIRECTOR.md>) y [Dirección actual](<E:/NO_SPARK_SALIDAS/DIRECCION_ACTUAL.md>). Revisar entregas, preparar órdenes y elevar al usuario las decisiones.
+3. **Chat ejecutor.** Leer la orden activa indicada por el usuario y el [último estado técnico](Documentation/Development/ESTADO_ACTUAL.md). Ampliar solo los enlaces pertinentes.
+4. Consultar la [autoridad de diseño y procedencia](Documentation/Design/README.md) para identificar la referencia creativa aplicable a la línea y al alcance del encargo. Aplicar las decisiones posteriores de Dirección únicamente dentro del alcance que resuelven. Las hipótesis y parámetros provisionales requieren ratificación expresa.
+5. Código e informes actuales acreditan implementación; documentos históricos acreditan su fecha, no instrucciones operativas presentes. No rediseñar ni inventar mecánicas aprobadas.
 
 ## Trabajo y preservación
 
@@ -35,7 +36,7 @@ Proyecto exclusivo: `D:/Unity/NO SPARK IS YOURS`. Unity **6000.5.5f1**, C#, URP 
 
 ### Enrutamiento de producción — Forja F02
 
-La orden actual prevalece sobre el estado histórico F01. Índice de las siete skills (elegir una entrada principal):
+La orden actual prevalece sobre el estado histórico F01. Índice de las ocho skills (elegir una entrada principal):
 - [art-production](.agents/skills/no-spark-art-production/SKILL.md): sprites, fuentes y atlas.
 - [content-design](.agents/skills/no-spark-content-design/SKILL.md): espacios, rutas y consecuencias de estado.
 - [audiovisual](.agents/skills/no-spark-audiovisual/SKILL.md): audio, señales y capturas.
@@ -43,5 +44,6 @@ La orden actual prevalece sobre el estado histórico F01. Índice de las siete s
 - [unity-test-gate](.agents/skills/no-spark-unity-test-gate/SKILL.md): selección y evidencia de pruebas autorizadas.
 - [documentation](.agents/skills/no-spark-documentation/SKILL.md): documentación y continuidad.
 - [unity-cli](.agents/skills/unity-cli/SKILL.md): operación concreta del Editor/CLI autorizada.
+- [direccion](.agents/skills/no-spark-direccion/SKILL.md): revisión de entregas y redacción de órdenes, solo lectura (chat director, no ejecutor).
 
 Ampliar por disciplina solo cuando la tarea lo requiera. Las nuevas skills no aprueban contenido ni autorizan integración, instalaciones o F03. [Entrega F02](D:/Unity/OperacionForja/F02/INFORME_FINAL_F02.md).

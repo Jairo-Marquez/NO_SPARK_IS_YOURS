@@ -1,0 +1,60 @@
+NO SPARK IS YOURS · EQUISDE VIGENTE · CONTINUIDAD CANÓNICA 0b/0c
+
+05/12/2026 · Base acumulativa vigente · Encargo 07. Candidata encargo-07-remate-visual-primera-expedicion-20261205, Windows x64, 0.8.60-renacer-orientacion-cierre. Cauces de Patio del Nudo, Canal y Cabecera, sombras de las mesas bajas del Patio del Nudo y gavetas de Cámara de lectura. Build con 0 errores y 485 avisos frente a 487 en Encargo 06. NUnit 11/11 con NewCompositionGate. PASS técnico dirigido en Player con 14 casos sintéticos. Aceptación artística y humana acumulativa pendientes.
+Informe del Encargo 07: E:/NO_SPARK_SALIDAS/ENCARGO_07_REMATE_VISUAL_PRIMERA_EXPEDICION_20261205/INFORME_IMPLEMENTACION.md
+Comparativas del Encargo 07: E:/NO_SPARK_SALIDAS/ENCARGO_07_REMATE_VISUAL_PRIMERA_EXPEDICION_20261205/COMPARATIVAS.html
+QA del Encargo 07: E:/NO_SPARK_SALIDAS/ENCARGO_07_REMATE_VISUAL_PRIMERA_EXPEDICION_20261205/RESULTADOS_QA.json
+Sello del Encargo 07: E:/NO_SPARK_SALIDAS/ENCARGO_07_REMATE_VISUAL_PRIMERA_EXPEDICION_20261205/SELLO_PLAYER.json
+
+05/12/2026 · Base anterior · Encargo 06. Candidata encargo-06-rediseno-produccion-20261204, Windows x64, 0.8.60-renacer-orientacion-cierre. Integra el HUD de campo, seis fondos y agua de Patio, Canal y Cabecera. Build sin errores y NUnit 10/10 incluido NewCompositionGate. La aceptación artística sigue pendiente de Dirección.
+Lanzador del Encargo 06: E:/NO_SPARK_SALIDAS/ENCARGO_06_REDISENO_PRODUCCION_20261204/Distribucion/ABRIR_REVISION.cmd
+Informe del Encargo 06: E:/NO_SPARK_SALIDAS/ENCARGO_06_REDISENO_PRODUCCION_20261204/INFORME_TECNICO.md
+Comparativas del Encargo 06: E:/NO_SPARK_SALIDAS/ENCARGO_06_REDISENO_PRODUCCION_20261204/COMPARATIVAS.html
+
+04/12/2026 · Encargo 03. Dirección ratifica el cierre parcial de 0b y la Guía visual v1 consolidada como marco controlado de producción A + C. Recomendaciones y heurísticas flexibles. PASS de preservación y muestreo dirigido de 0b. B7 parcial, B1 y B3 pendientes de valoración humana, B2 provisional en validación general. 48 px/u y 1440 × 810 siguen como candidatos. Salida nativa operativa, 720p para comparación y 900p para control. Cámara, escalado y filtro global conservan su estado.
+Continuidad y fuentes: Documentation/Development/ESTADO_ACTUAL.md
+Reconciliación: E:/NO_SPARK_SALIDAS/ENCARGO_03_CONTINUIDAD_0B_0C_20261204/INFORME_RECONCILIACION.md
+
+Referencia histórica del rework: rework-visual-primera-expedicion-20261204, Windows x64, 0.8.60-renacer-orientacion-cierre. Ocho espacios: Prólogo de ese corte, Patio del Nudo, Galería, Canal, Cabecera, Turnos, Taller de Sira y Cámara de lectura. PASS técnico dirigido, 23/23 Editor más repetición puntual 1/1 y 6 PASS de 11 procesos Player. Pendientes la lectura humana y artística acumulativa y B7. Comparar continuidad material, riego y legibilidad de Miga, umbrales y amenazas.
+Lanzador: E:/NO_SPARK_SALIDAS/REWORK_VISUAL_PRIMERA_EXPEDICION_20261204/Distribucion/ABRIR_REVISION.cmd
+Informe: E:/NO_SPARK_SALIDAS/REWORK_VISUAL_PRIMERA_EXPEDICION_20261204/INFORME_INTEGRACION.md
+Comparativas: E:/NO_SPARK_SALIDAS/REWORK_VISUAL_PRIMERA_EXPEDICION_20261204/Comparativas/COMPARATIVAS.html
+
+Galería del Lavadero · encargo-02r-galeria-lavadero-20261204. Referencia local vigente y PASS técnico dirigido, 6/6 incluido NewCompositionGate y ocho cruces. El PNG y el importador actuales coinciden con 02R. Bilinear se aplica a la pintura local. Aceptación artística pendiente. El solape norte documentado en 02R se vuelve a comprobar en el HUD del Encargo 06. La auditoría específica anterior de Claude sobre Galería 02 sigue sin localizarse.
+Cerrada: E:/NO_SPARK_SALIDAS/ENCARGO_02R_GALERIA_LAVADERO_20261204/Distribucion/ABRIR_GALERIA_CERRADA.cmd
+Abierta: E:/NO_SPARK_SALIDAS/ENCARGO_02R_GALERIA_LAVADERO_20261204/Distribucion/ABRIR_GALERIA_ABIERTA.cmd
+Informe: E:/NO_SPARK_SALIDAS/ENCARGO_02R_GALERIA_LAVADERO_20261204/INFORME_ENTREGA.md
+
+Prólogo del Encargo 01 aceptado artísticamente. R-27 protegido, con Costurero y Nerea aceptados con observaciones, y Elba como control. R-29 conserva su carácter y sus doce recursos. P1c conserva la aprobación del paintover como referencia y el PASS técnico de integración, 46/46 Editor y controles a 720p y 900p. La aceptación artística del Player P1c y la propuesta reversible del arco oriental siguen pendientes.
+P1c: E:/NO_SPARK_SALIDAS/P1C_PATIO_SOBRES_INTEGRACION_20261204/INFORME_INTEGRACION_P1C.md
+
+03/12/2026 · 0.8.60-renacer-orientacion-cierre · candidata integrada de revisión
+
+Primera expedición oficial. PASS técnico dirigido en Windows x64. Candidata nueva del árbol oficial con combate corporal y orientación acumulativa. Llegada a Turnos desde Nueva partida y continuación de las dos elecciones desde el checkpoint generado en Regulación. Aceptación humana y artística pendientes. Se conservan las reservas de anticipación remota, rendimiento, mezcla y el estudio parcial B7. Expediente: E:/NO_SPARK_SALIDAS/CANDIDATA_REVISION_PRIMERA_EXPEDICION_OFICIAL_20261203/INFORME_TECNICO.md
+
+- Bivalva. Pico histórico de 582,70 ms en R‑22. Atribución pendiente.
+- Bisagra Ciega. Pico histórico de 399,58 ms en R‑24. R‑25 verificó una contribución de la captura al P95. La causa del máximo sigue pendiente.
+- Desanudadora. Balance y posicionamiento pendientes de evaluación humana.
+- Mampara y Lastre. Disponibilidad y valor en primera visita, más evaluación humana de las 28 parejas.
+- Experiencia humana acumulativa y aceptación auditiva integral de R‑26.1/R‑27 pendientes.
+- ComputeBuffer. Corrección aplazada por Dirección el 01/12/2026.
+
+Cierre y fuentes en E:/NO_SPARK_SALIDAS/RENACER_R27_CIERRE_DOCUMENTAL_20261201/INFORME_CIERRE_DOCUMENTAL_R27.md.
+
+- Fundición. Cerrada la regresión reproducida en la primera entrada a Hornos mediante preparación tras despejar Presión. Se conservaron las 12 texturas y se verificó su liberación. En Campana sigue pendiente atribuir los cuadros extremos de residencia de R‑29. La diferencia nocturna de p99 no se reprodujo en combate real.
+- Primera expedición. Revisión humana y artística integrada pendiente. La auditoría confirma que Giro emite el primer aviso de la composición R‑15 conservada en Turnos. La mención anterior al Guardavía correspondía a otro reparto.
+Fuentes en E:/NO_SPARK_SALIDAS/RENACER_HITO_INTEGRADO_20261202/INFORME_TECNICO.md y E:/NO_SPARK_SALIDAS/RENACER_HITO_INTEGRADO_20261202/FASE_A.md.
+
+Transiciones y orientación. Cierre técnico de la confusión entre cartelas de sector y avisos de mazmorra en Fundición y Casa y de la orientación contradictoria del Patio de sobres. Verificada la ruta hasta Casa desde Nueva partida y la reapertura del Patio avanzado con el mismo guardado sintético. Revisión humana de la candidata acumulativa pendiente.
+Fuentes en E:/NO_SPARK_SALIDAS/RENACER_TRANSICIONES_ORIENTACION_20261202/INFORME_TECNICO.md.
+
+Cierre autorizado por Dirección tras la auditoría independiente de la 0.8.60. Recuperados el hecho de inicio de Casa y su notificación y la señal de incursión nueva en Fundición. Reconciliadas la prioridad compartida del Patio y la guía al Puente del Arribo. El fallo inicial correspondía al recuento del conductor. PASS técnico dirigido. Revisión humana acumulada pendiente.
+Orden humana en E:/NO_SPARK_SALIDAS/RENACER_TRANSICIONES_ORIENTACION_CIERRE_20261202/ORDEN_HUMANA.md.
+Evidencias en E:/NO_SPARK_SALIDAS/RENACER_TRANSICIONES_ORIENTACION_CIERRE_20261202/INFORME_FINAL.md.
+
+
+Piloto del Rondador de Hollín. Dirección autorizó BASE / A1 / B en un Player de QA para los seis actores elegibles. Compilación y 42/42 pruebas dirigidas acreditadas. Quedan pendientes la justicia perceptual y la aceptación artística. El informe recoge cobertura de C1–C8 y reservas técnicas. Orden humana en E:/NO_SPARK_SALIDAS/IMPLEMENTACION_PILOTO_RONDADOR_BASE_A1_B_20261203/ORDEN_HUMANA.md. Evidencia en E:/NO_SPARK_SALIDAS/IMPLEMENTACION_PILOTO_RONDADOR_BASE_A1_B_20261203/INFORME_PRINCIPAL.md.
+
+
+Dirección de combate · 03/12/2026. Integrada la retirada de guías de ataque en familias con señales corporales disponibles. Pendientes por ataque la sustitución de blancos remotos, carriles dobles y señales reflejadas o tensadas que carecen de equivalente visual probado. Lectura humana de las familias integradas pendiente. El Player anterior iniciaba los perfiles de prueba con flechas. Corregida la descripción de movimiento del HUD, con WASD como valor inicial vigente.
+Evidencia en E:/NO_SPARK_SALIDAS/RENACER_NUEVA_DIRECCION_COMBATE_20261203/INFORME_IMPLEMENTACION.md e inventario en E:/NO_SPARK_SALIDAS/RENACER_NUEVA_DIRECCION_COMBATE_20261203/INVENTARIO_ATAQUES.md.

@@ -35,14 +35,19 @@ namespace NoSpark.Renacimiento.Unity
             // No identical kiln row in the new districts; machine footprints remain authoritative.
             bool vivero=WorldGraph.ViveroSpace(id);
             floorSurface.sprite=Asset("NoSpark/Renacimiento/Expansion/"+(vivero?"vivero-seco":"embalse-seco"));Fit(floorSurface,new V(26,14));
+            bool paintedHead=HasExpeditionPaint(WorldGraph.Head);
             foreach(var tag in host.GetComponentsInChildren<SolidTag>()){
+                if (paintedHead && (tag.name=="Cobertura norte" || tag.name=="Cobertura sur" ||
+                    tag.name.StartsWith("V07 · pieza ",System.StringComparison.Ordinal) || tag.name==R01Host.ExpeditionCoverName))
+                    continue;
                 if(tag.name=="Carro"||tag.name.StartsWith("TRAMA · compuerta")||tag.name.StartsWith("V01 ·"))continue;
                 var box=tag.GetComponent<BoxCollider2D>();if(!box||!box.enabled)continue;
                 var size=new V(tag.transform.lossyScale.x*box.size.x,tag.transform.lossyScale.y*box.size.y);
                 var pos=UnityPhysics.ToDomain(tag.transform.position);
                 var v=ExpansionImage(vivero?"bancal de cobre":"pilar de cuenca",vivero?"bancal":"pilar",pos,size,5);if(vivero)expansionPlants.Add(v);
             }
-            expansionWater=ExpansionImage("canal de servicio","canal",new V(0,-5.1f),new V(21,.35f),-10);
+            if (!paintedHead)
+                expansionWater=ExpansionImage("canal de servicio","canal",new V(0,-5.1f),new V(21,.35f),-10);
             if(id==WorldGraph.Gates||id==WorldGraph.Bridge){
                 expansionGate=ExpansionImage("paso de infraestructura","compuerta",new V(9.5f,0),new V(.65f,14),6);
                 expansionLever=ExpansionImage("selector de canal","mando",GameSession.ExpansionControl,new V(.8f,.9f),8);

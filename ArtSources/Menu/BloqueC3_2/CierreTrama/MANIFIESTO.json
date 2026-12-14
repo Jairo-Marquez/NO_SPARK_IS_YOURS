@@ -1,0 +1,34 @@
+{
+  "assets": [
+    {
+      "path": "ArtSources/Menu/BloqueC3_2/CierreTrama/CierreTramaArte.cs",
+      "bytes": 4746,
+      "sha256": "06891283ee6cd1b0044f481ca6f35843bd7ce9722587c282bc32c51da864018e"
+    },
+    {
+      "path": "ArtSources/Menu/BloqueC3_2/CierreTrama/FUENTES.md",
+      "bytes": 1248,
+      "sha256": "5b496da2402691229626e2c87211ba94aad6d84c971516f82e5d113ca5557ad5"
+    },
+    {
+      "path": "Assets/NoSpark/Renacimiento/Resources/NoSpark/Renacimiento/MenuAtardecer/FloraCierre.png",
+      "bytes": 490157,
+      "sha256": "eff683ca747e6643e5605fec18d336cdc47cdcd897274cff4f92d8cb51695749"
+    },
+    {
+      "path": "Assets/NoSpark/Renacimiento/Resources/NoSpark/Renacimiento/MenuAtardecer/FloraCierre.png.meta",
+      "bytes": 81827,
+      "sha256": "32a402ae7c2b3b4063c553bab53a957d9ddd54b4075032fd088e858326c3ab21"
+    },
+    {
+      "path": "Assets/NoSpark/Renacimiento/Resources/NoSpark/Renacimiento/MenuAtardecer/JambaCierre.png",
+      "bytes": 100391,
+      "sha256": "016b4f131b0fc93062dc939ed8a6e9c2398609f2cb17e7132d5ac674689a6bba"
+    },
+    {
+      "path": "Assets/NoSpark/Renacimiento/Resources/NoSpark/Renacimiento/MenuAtardecer/JambaCierre.png.meta",
+      "bytes": 3259,
+      "sha256": "34a7e0e8e2e0e3fa49c1e283f9c36699e222402b778da2747e18dbad152e0785"
+    }
+  ]
+}

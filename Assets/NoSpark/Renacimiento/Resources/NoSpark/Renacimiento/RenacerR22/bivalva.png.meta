@@ -1,0 +1,1079 @@
+fileFormatVersion: 2
+guid: c396dfad0eb0a944b9bcc06d47cf7910
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -4432228949198319780
+    second: bivalva_0
+  - first:
+      213: 5801934752578888094
+    second: bivalva_1
+  - first:
+      213: 1119404925907706886
+    second: bivalva_2
+  - first:
+      213: 2750850691425108268
+    second: bivalva_3
+  - first:
+      213: 3596609215104728539
+    second: bivalva_4
+  - first:
+      213: -6351659517331646141
+    second: bivalva_5
+  - first:
+      213: -9134975732681948349
+    second: bivalva_6
+  - first:
+      213: 5912262353640783722
+    second: bivalva_7
+  - first:
+      213: 9040099065673277618
+    second: bivalva_8
+  - first:
+      213: -4086104367555075746
+    second: bivalva_9
+  - first:
+      213: -2573175557857194870
+    second: bivalva_10
+  - first:
+      213: 8786094979392937484
+    second: bivalva_11
+  - first:
+      213: 8111905240545783389
+    second: bivalva_12
+  - first:
+      213: 7551353551560598840
+    second: bivalva_13
+  - first:
+      213: 2399307093553849099
+    second: bivalva_14
+  - first:
+      213: -8639588234156322215
+    second: bivalva_15
+  - first:
+      213: -1622574445112221310
+    second: bivalva_16
+  - first:
+      213: -9124073129262053433
+    second: bivalva_17
+  - first:
+      213: 2220622907047052515
+    second: bivalva_18
+  - first:
+      213: -7939188275798246149
+    second: bivalva_19
+  - first:
+      213: -2351388093460420330
+    second: bivalva_20
+  - first:
+      213: 5112961819759961969
+    second: bivalva_21
+  - first:
+      213: -8817263648262044706
+    second: bivalva_22
+  - first:
+      213: 5493646861093573422
+    second: bivalva_23
+  - first:
+      213: -768508283165279101
+    second: bivalva_24
+  - first:
+      213: 5086128228265657865
+    second: bivalva_25
+  - first:
+      213: -8994662238678036821
+    second: bivalva_26
+  - first:
+      213: 1053014600152672429
+    second: bivalva_27
+  - first:
+      213: -6621738937704729748
+    second: bivalva_28
+  - first:
+      213: -2709446027561517400
+    second: bivalva_29
+  - first:
+      213: -2529506840838224207
+    second: bivalva_30
+  - first:
+      213: 644064773235855968
+    second: bivalva_31
+  - first:
+      213: 8966643680219319853
+    second: bivalva_32
+  - first:
+      213: -466283124204971307
+    second: bivalva_33
+  - first:
+      213: -240351402958376750
+    second: bivalva_34
+  - first:
+      213: -3848101896662670371
+    second: bivalva_35
+  - first:
+      213: 3018989714114802998
+    second: bivalva_36
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: bivalva_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 1528
+        height: 1000
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c5fc4dfe04f8d72c0800000000000000
+      internalID: -4432228949198319780
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bivalva_1
+      rect:
+        serializedVersion: 2
+        x: 1400
+        y: 609
+        width: 15
+        height: 21
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e916571eaec948050800000000000000
+      internalID: 5801934752578888094
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bivalva_2
+      rect:
+        serializedVersion: 2
+        x: 1406
+        y: 629
+        width: 19
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6042d8869dce88f00800000000000000
+      internalID: 1119404925907706886
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bivalva_3
+      rect:
+        serializedVersion: 2
+        x: 1386
+        y: 523
+        width: 7
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c210884112cfc2620800000000000000
+      internalID: 2750850691425108268
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bivalva_4
+      rect:
+        serializedVersion: 2
+        x: 1386
+        y: 514
+        width: 9
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bddb6368609b9e130800000000000000
+      internalID: 3596609215104728539
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bivalva_5
+      rect:
+        serializedVersion: 2
+        x: 1400
+        y: 515
+        width: 7
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 349d73f425f5ad7a0800000000000000
+      internalID: -6351659517331646141
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bivalva_6
+      rect:
+        serializedVersion: 2
+        x: 1366
+        y: 455
+        width: 11
+        height: 26
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 343cda568fb0a3180800000000000000
+      internalID: -9134975732681948349
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bivalva_7
+      rect:
+        serializedVersion: 2
+        x: 1390
+        y: 455
+        width: 9
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a6f7caf39439c0250800000000000000
+      internalID: 5912262353640783722
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bivalva_8
+      rect:
+        serializedVersion: 2
+        x: 1374
+        y: 383
+        width: 9
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2b0ebc72432e47d70800000000000000
+      internalID: 9040099065673277618
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bivalva_9
+      rect:
+        serializedVersion: 2
+        x: 1386
+        y: 335
+        width: 21
+        height: 21
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e5125b01abd3b47c0800000000000000
+      internalID: -4086104367555075746
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bivalva_10
+      rect:
+        serializedVersion: 2
+        x: 1406
+        y: 309
+        width: 35
+        height: 45
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a8c4431a67e3a4cd0800000000000000
+      internalID: -2573175557857194870
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bivalva_11
+      rect:
+        serializedVersion: 2
+        x: 1400
+        y: 295
+        width: 23
+        height: 23
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c0e1f8145da7ee970800000000000000
+      internalID: 8786094979392937484
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bivalva_12
+      rect:
+        serializedVersion: 2
+        x: 22
+        y: 253
+        width: 15
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d5e6c5a66d6439070800000000000000
+      internalID: 8111905240545783389
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bivalva_13
+      rect:
+        serializedVersion: 2
+        x: 1344
+        y: 272
+        width: 7
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 835672edb0ccbc860800000000000000
+      internalID: 7551353551560598840
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bivalva_14
+      rect:
+        serializedVersion: 2
+        x: 118
+        y: 159
+        width: 25
+        height: 41
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b032a5ae61d0c4120800000000000000
+      internalID: 2399307093553849099
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bivalva_15
+      rect:
+        serializedVersion: 2
+        x: 224
+        y: 95
+        width: 15
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 952d77986440a1880800000000000000
+      internalID: -8639588234156322215
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bivalva_16
+      rect:
+        serializedVersion: 2
+        x: 248
+        y: 96
+        width: 7
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 281a57193257b79e0800000000000000
+      internalID: -1622574445112221310
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bivalva_17
+      rect:
+        serializedVersion: 2
+        x: 874
+        y: 85
+        width: 9
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7c706a194d7c06180800000000000000
+      internalID: -9124073129262053433
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bivalva_18
+      rect:
+        serializedVersion: 2
+        x: 888
+        y: 87
+        width: 9
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3e482a2c4cc31de10800000000000000
+      internalID: 2220622907047052515
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bivalva_19
+      rect:
+        serializedVersion: 2
+        x: 910
+        y: 79
+        width: 13
+        height: 26
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bfc7918a35652d190800000000000000
+      internalID: -7939188275798246149
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bivalva_20
+      rect:
+        serializedVersion: 2
+        x: 1056
+        y: 84
+        width: 17
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6196538bcf03e5fd0800000000000000
+      internalID: -2351388093460420330
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bivalva_21
+      rect:
+        serializedVersion: 2
+        x: 1084
+        y: 79
+        width: 21
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1776de87fa3e4f640800000000000000
+      internalID: 5112961819759961969
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bivalva_22
+      rect:
+        serializedVersion: 2
+        x: 1104
+        y: 87
+        width: 35
+        height: 25
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ed340628d69c2a580800000000000000
+      internalID: -8817263648262044706
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bivalva_23
+      rect:
+        serializedVersion: 2
+        x: 342
+        y: 55
+        width: 9
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e231ceca6ba5d3c40800000000000000
+      internalID: 5493646861093573422
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bivalva_24
+      rect:
+        serializedVersion: 2
+        x: 858
+        y: 41
+        width: 37
+        height: 32
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 38cfcf6c9c5b555f0800000000000000
+      internalID: -768508283165279101
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bivalva_25
+      rect:
+        serializedVersion: 2
+        x: 893
+        y: 41
+        width: 12
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9068cd71dae859640800000000000000
+      internalID: 5086128228265657865
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bivalva_26
+      rect:
+        serializedVersion: 2
+        x: 958
+        y: 54
+        width: 17
+        height: 27
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: baec9f4895a8c2380800000000000000
+      internalID: -8994662238678036821
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bivalva_27
+      rect:
+        serializedVersion: 2
+        x: 968
+        y: 49
+        width: 7
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: da86661233f0d9e00800000000000000
+      internalID: 1053014600152672429
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bivalva_28
+      rect:
+        serializedVersion: 2
+        x: 1102
+        y: 39
+        width: 17
+        height: 27
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c63bcb6058bda14a0800000000000000
+      internalID: -6621738937704729748
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bivalva_29
+      rect:
+        serializedVersion: 2
+        x: 352
+        y: 13
+        width: 25
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8ae3a15713d166ad0800000000000000
+      internalID: -2709446027561517400
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bivalva_30
+      rect:
+        serializedVersion: 2
+        x: 834
+        y: 27
+        width: 7
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1b6caee1ee265ecd0800000000000000
+      internalID: -2529506840838224207
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bivalva_31
+      rect:
+        serializedVersion: 2
+        x: 846
+        y: 27
+        width: 7
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 062d015bf7d20f800800000000000000
+      internalID: 644064773235855968
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bivalva_32
+      rect:
+        serializedVersion: 2
+        x: 1128
+        y: 15
+        width: 23
+        height: 34
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d2e49fa7beaef6c70800000000000000
+      internalID: 8966643680219319853
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bivalva_33
+      rect:
+        serializedVersion: 2
+        x: 1158
+        y: 5
+        width: 21
+        height: 24
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5dad00118fd6789f0800000000000000
+      internalID: -466283124204971307
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bivalva_34
+      rect:
+        serializedVersion: 2
+        x: 1202
+        y: 16
+        width: 15
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2d036652ca91aacf0800000000000000
+      internalID: -240351402958376750
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bivalva_35
+      rect:
+        serializedVersion: 2
+        x: 376
+        y: 20
+        width: 7
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dd32aed86bbc89ac0800000000000000
+      internalID: -3848101896662670371
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bivalva_36
+      rect:
+        serializedVersion: 2
+        x: 1158
+        y: 0
+        width: 24
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 635fe52562b95e920800000000000000
+      internalID: 3018989714114802998
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      bivalva_0: -4432228949198319780
+      bivalva_1: 5801934752578888094
+      bivalva_10: -2573175557857194870
+      bivalva_11: 8786094979392937484
+      bivalva_12: 8111905240545783389
+      bivalva_13: 7551353551560598840
+      bivalva_14: 2399307093553849099
+      bivalva_15: -8639588234156322215
+      bivalva_16: -1622574445112221310
+      bivalva_17: -9124073129262053433
+      bivalva_18: 2220622907047052515
+      bivalva_19: -7939188275798246149
+      bivalva_2: 1119404925907706886
+      bivalva_20: -2351388093460420330
+      bivalva_21: 5112961819759961969
+      bivalva_22: -8817263648262044706
+      bivalva_23: 5493646861093573422
+      bivalva_24: -768508283165279101
+      bivalva_25: 5086128228265657865
+      bivalva_26: -8994662238678036821
+      bivalva_27: 1053014600152672429
+      bivalva_28: -6621738937704729748
+      bivalva_29: -2709446027561517400
+      bivalva_3: 2750850691425108268
+      bivalva_30: -2529506840838224207
+      bivalva_31: 644064773235855968
+      bivalva_32: 8966643680219319853
+      bivalva_33: -466283124204971307
+      bivalva_34: -240351402958376750
+      bivalva_35: -3848101896662670371
+      bivalva_36: 3018989714114802998
+      bivalva_4: 3596609215104728539
+      bivalva_5: -6351659517331646141
+      bivalva_6: -9134975732681948349
+      bivalva_7: 5912262353640783722
+      bivalva_8: 9040099065673277618
+      bivalva_9: -4086104367555075746
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

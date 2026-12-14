@@ -27,7 +27,7 @@ namespace NoSpark.Renacimiento.Unity
             }
             pulsoInspection=Image("PULSO · pieza observable",null,s.PulsoInspectionPoint,new V(.7f,.7f),6);pulsoInspection.sprite=PulsoDetail("paper",0);Fit(pulsoInspection,new V(.7f,.7f));
             pulsoPlayerShadow=Image("PULSO · apoyo Miga","NoSpark/Renacimiento/Pulso/shadow",s.Combat.Player.Position,new V(.72f,.25f),2);
-            foreach(var e in s.Combat.Enemies){var sh=Image("PULSO · apoyo "+e.Id,"NoSpark/Renacimiento/Pulso/shadow",e.Position,new V(e.Radius*2.5f,.3f),2);pulsoShadows[e.Id]=sh;}
+            foreach(var e in s.Combat.Enemies){if(CombatWorld.IsExpansionEnemy(e.Role))continue;var sh=Image("PULSO · apoyo "+e.Id,"NoSpark/Renacimiento/Pulso/shadow",e.Position,new V(e.Radius*2.5f,.3f),2);pulsoShadows[e.Id]=sh;}
             for(int i=0;i<8;i++){pulsoImpacts[i]=Image("PULSO · impacto "+i,null,V.zero,new V(.06f,.32f),17);pulsoImpacts[i].enabled=false;pulsoImpactLife[i]=0;}
             for(int i=0;i<3;i++){pulsoGhosts[i]=Image("PULSO · apoyo de esquiva "+i,null,V.zero,new V(1,1),8);pulsoGhosts[i].enabled=false;}
             pulsoGhostClock=0;
@@ -52,7 +52,7 @@ namespace NoSpark.Renacimiento.Unity
             pulsoPlayerShadow.transform.position=UnityPhysics.ToUnity(c.Player.Position+new V(0,-.08f));
             foreach(var e in c.Enemies)if(pulsoShadows.TryGetValue(e.Id,out var shadow)){shadow.enabled=e.Alive;shadow.transform.position=UnityPhysics.ToUnity(e.Position+new V(0,-.12f));
                 // Recovery/attack poses follow authority; subtle gait interpolates only the render support.
-                if(e.Alive&&e.AttackState==0&&!ReviewProfiles.ReducedMotion){var r=enemies[e.Id];r.transform.position+=new Vector3(0,Mathf.Sin(e.Clock*10)*.025f,0);}}
+                if(e.Alive&&enemies.ContainsKey(e.Id)&&e.AttackState==0&&!ReviewProfiles.ReducedMotion){var r=enemies[e.Id];r.transform.position+=new Vector3(0,Mathf.Sin(e.Clock*10)*.025f,0);}}
             foreach(var item in pulsoDetails){int f=PulsoRestored&&!ReviewProfiles.ReducedMotion?(int)(clock/(item.Item2=="wheel"?.18f:.5f))%3:0;item.Item1.sprite=PulsoDetail(item.Item2,f);Fit(item.Item1,new V(1.25f,1.25f));item.Item1.color=PulsoRestored?Color.white:new Color(.68f,.75f,.77f);}
             pulsoInspection.color=s.PulsoInspectionAvailable?new Color(1,.9f,.67f):new Color(.7f,.74f,.7f);
             for(int i=0;i<8;i++){pulsoImpactLife[i]=Mathf.Max(0,pulsoImpactLife[i]-dt);pulsoImpacts[i].enabled=pulsoImpactLife[i]>0;}

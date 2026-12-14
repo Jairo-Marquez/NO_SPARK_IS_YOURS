@@ -1,0 +1,741 @@
+fileFormatVersion: 2
+guid: c7cdebf4412c07d4dac4614e9c7890d5
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -2480839534589164639
+    second: Vapor_1_0
+  - first:
+      213: -119603610521000944
+    second: Vapor_1_1
+  - first:
+      213: 1563864224931657547
+    second: Vapor_1_2
+  - first:
+      213: 1973325494446520332
+    second: Vapor_1_3
+  - first:
+      213: 7533883807244555019
+    second: Vapor_1_4
+  - first:
+      213: -2740792724053695
+    second: Vapor_1_5
+  - first:
+      213: 2972324376680316599
+    second: Vapor_1_6
+  - first:
+      213: 9193331525830892928
+    second: Vapor_1_7
+  - first:
+      213: 4989303017329073182
+    second: Vapor_1_8
+  - first:
+      213: -5258199015327937201
+    second: Vapor_1_9
+  - first:
+      213: -3624904284329781721
+    second: Vapor_1_10
+  - first:
+      213: -2296152003255317375
+    second: Vapor_1_11
+  - first:
+      213: 2449136068947969744
+    second: Vapor_1_12
+  - first:
+      213: 5551730358914741797
+    second: Vapor_1_13
+  - first:
+      213: -5798934190061105541
+    second: Vapor_1_14
+  - first:
+      213: 6244338919156162648
+    second: Vapor_1_15
+  - first:
+      213: 9195528486481182629
+    second: Vapor_1_16
+  - first:
+      213: 2295512465084040435
+    second: Vapor_1_17
+  - first:
+      213: 30132103689371720
+    second: Vapor_1_18
+  - first:
+      213: 4507892571511095298
+    second: Vapor_1_19
+  - first:
+      213: -3962659697088767444
+    second: Vapor_1_20
+  - first:
+      213: -8410512524057508817
+    second: Vapor_1_21
+  - first:
+      213: -8160817297936620124
+    second: Vapor_1_22
+  - first:
+      213: -4351275291809266002
+    second: Vapor_1_23
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 0
+  spriteTessellationDetail: -1
+  textureType: 0
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: Vapor_1_0
+      rect:
+        serializedVersion: 2
+        x: 10
+        y: 117
+        width: 118
+        height: 109
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1a3411c5699429dd0800000000000000
+      internalID: -2480839534589164639
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Vapor_1_1
+      rect:
+        serializedVersion: 2
+        x: 137
+        y: 117
+        width: 122
+        height: 111
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 014aa016625175ef0800000000000000
+      internalID: -119603610521000944
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Vapor_1_2
+      rect:
+        serializedVersion: 2
+        x: 265
+        y: 116
+        width: 125
+        height: 112
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b473ef31a36f3b510800000000000000
+      internalID: 1563864224931657547
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Vapor_1_3
+      rect:
+        serializedVersion: 2
+        x: 394
+        y: 116
+        width: 127
+        height: 113
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c08f4b20519a26b10800000000000000
+      internalID: 1973325494446520332
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Vapor_1_4
+      rect:
+        serializedVersion: 2
+        x: 528
+        y: 116
+        width: 124
+        height: 112
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b0311ed086bbd8860800000000000000
+      internalID: 7533883807244555019
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Vapor_1_5
+      rect:
+        serializedVersion: 2
+        x: 663
+        y: 116
+        width: 121
+        height: 109
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 141a747734346fff0800000000000000
+      internalID: -2740792724053695
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Vapor_1_6
+      rect:
+        serializedVersion: 2
+        x: 791
+        y: 116
+        width: 124
+        height: 111
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7beb345c541df3920800000000000000
+      internalID: 2972324376680316599
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Vapor_1_7
+      rect:
+        serializedVersion: 2
+        x: 920
+        y: 116
+        width: 127
+        height: 113
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 08ddc8b7056459f70800000000000000
+      internalID: 9193331525830892928
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Vapor_1_8
+      rect:
+        serializedVersion: 2
+        x: 1052
+        y: 116
+        width: 125
+        height: 113
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e1c1fa8e8a09d3540800000000000000
+      internalID: 4989303017329073182
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Vapor_1_9
+      rect:
+        serializedVersion: 2
+        x: 1187
+        y: 116
+        width: 121
+        height: 111
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f4dc11dcadf1707b0800000000000000
+      internalID: -5258199015327937201
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Vapor_1_10
+      rect:
+        serializedVersion: 2
+        x: 1317
+        y: 116
+        width: 121
+        height: 111
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7265bbb42c0c1bdc0800000000000000
+      internalID: -3624904284329781721
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Vapor_1_11
+      rect:
+        serializedVersion: 2
+        x: 1445
+        y: 117
+        width: 125
+        height: 111
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 18c4aa72bed6220e0800000000000000
+      internalID: -2296152003255317375
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Vapor_1_12
+      rect:
+        serializedVersion: 2
+        x: 1575
+        y: 117
+        width: 126
+        height: 112
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0d68d3457441df120800000000000000
+      internalID: 2449136068947969744
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Vapor_1_13
+      rect:
+        serializedVersion: 2
+        x: 1709
+        y: 117
+        width: 123
+        height: 112
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5267ddbd855bb0d40800000000000000
+      internalID: 5551730358914741797
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Vapor_1_14
+      rect:
+        serializedVersion: 2
+        x: 1844
+        y: 117
+        width: 118
+        height: 109
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b7e4a85041c068fa0800000000000000
+      internalID: -5798934190061105541
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Vapor_1_15
+      rect:
+        serializedVersion: 2
+        x: 10
+        y: 3
+        width: 118
+        height: 109
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 850237db92958a650800000000000000
+      internalID: 6244338919156162648
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Vapor_1_16
+      rect:
+        serializedVersion: 2
+        x: 139
+        y: 3
+        width: 120
+        height: 110
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5af32be30741d9f70800000000000000
+      internalID: 9195528486481182629
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Vapor_1_17
+      rect:
+        serializedVersion: 2
+        x: 271
+        y: 3
+        width: 118
+        height: 111
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3f4c0d2cc6c4bdf10800000000000000
+      internalID: 2295512465084040435
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Vapor_1_18
+      rect:
+        serializedVersion: 2
+        x: 402
+        y: 3
+        width: 118
+        height: 110
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8408db81dfc0b6000800000000000000
+      internalID: 30132103689371720
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Vapor_1_19
+      rect:
+        serializedVersion: 2
+        x: 534
+        y: 3
+        width: 117
+        height: 109
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2008a82f8604f8e30800000000000000
+      internalID: 4507892571511095298
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Vapor_1_20
+      rect:
+        serializedVersion: 2
+        x: 664
+        y: 3
+        width: 118
+        height: 110
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c2a5445200ec109c0800000000000000
+      internalID: -3962659697088767444
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Vapor_1_21
+      rect:
+        serializedVersion: 2
+        x: 793
+        y: 3
+        width: 121
+        height: 111
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f2404909b6bd74b80800000000000000
+      internalID: -8410512524057508817
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Vapor_1_22
+      rect:
+        serializedVersion: 2
+        x: 923
+        y: 2
+        width: 122
+        height: 112
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4a5ef97c7e3febe80800000000000000
+      internalID: -8160817297936620124
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Vapor_1_23
+      rect:
+        serializedVersion: 2
+        x: 1054
+        y: 2
+        width: 122
+        height: 111
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ea646c71d2a2d93c0800000000000000
+      internalID: -4351275291809266002
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      Vapor_1_0: -2480839534589164639
+      Vapor_1_1: -119603610521000944
+      Vapor_1_10: -3624904284329781721
+      Vapor_1_11: -2296152003255317375
+      Vapor_1_12: 2449136068947969744
+      Vapor_1_13: 5551730358914741797
+      Vapor_1_14: -5798934190061105541
+      Vapor_1_15: 6244338919156162648
+      Vapor_1_16: 9195528486481182629
+      Vapor_1_17: 2295512465084040435
+      Vapor_1_18: 30132103689371720
+      Vapor_1_19: 4507892571511095298
+      Vapor_1_2: 1563864224931657547
+      Vapor_1_20: -3962659697088767444
+      Vapor_1_21: -8410512524057508817
+      Vapor_1_22: -8160817297936620124
+      Vapor_1_23: -4351275291809266002
+      Vapor_1_3: 1973325494446520332
+      Vapor_1_4: 7533883807244555019
+      Vapor_1_5: -2740792724053695
+      Vapor_1_6: 2972324376680316599
+      Vapor_1_7: 9193331525830892928
+      Vapor_1_8: 4989303017329073182
+      Vapor_1_9: -5258199015327937201
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

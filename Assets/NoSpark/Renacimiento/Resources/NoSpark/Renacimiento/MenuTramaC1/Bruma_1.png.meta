@@ -1,0 +1,533 @@
+fileFormatVersion: 2
+guid: 77466c469c4c7f94abcd70ea294eefbe
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 1313622477362867505
+    second: Bruma_1_0
+  - first:
+      213: -9125707003725969631
+    second: Bruma_1_1
+  - first:
+      213: -3294014631432131130
+    second: Bruma_1_2
+  - first:
+      213: -69602419017115532
+    second: Bruma_1_3
+  - first:
+      213: 6152078459575746701
+    second: Bruma_1_4
+  - first:
+      213: 3552924184695753409
+    second: Bruma_1_5
+  - first:
+      213: -3226730751534341643
+    second: Bruma_1_6
+  - first:
+      213: -3436554652056761875
+    second: Bruma_1_7
+  - first:
+      213: 5213187749594224725
+    second: Bruma_1_8
+  - first:
+      213: 7844585751062544001
+    second: Bruma_1_9
+  - first:
+      213: -4085010528520325374
+    second: Bruma_1_10
+  - first:
+      213: -8062513702814384089
+    second: Bruma_1_11
+  - first:
+      213: -3624658859926292332
+    second: Bruma_1_12
+  - first:
+      213: 2732873142475535706
+    second: Bruma_1_13
+  - first:
+      213: 4625300239828633636
+    second: Bruma_1_14
+  - first:
+      213: 2673984845108825782
+    second: Bruma_1_15
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 0
+  spriteTessellationDetail: -1
+  textureType: 0
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: Bruma_1_0
+      rect:
+        serializedVersion: 2
+        x: 1
+        y: 1664
+        width: 693
+        height: 230
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 13dae2ceeacea3210800000000000000
+      internalID: 1313622477362867505
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Bruma_1_1
+      rect:
+        serializedVersion: 2
+        x: 697
+        y: 1663
+        width: 692
+        height: 232
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1278e9684d9fa5180800000000000000
+      internalID: -9125707003725969631
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Bruma_1_2
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 1426
+        width: 692
+        height: 232
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6cd6c88252f4942d0800000000000000
+      internalID: -3294014631432131130
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Bruma_1_3
+      rect:
+        serializedVersion: 2
+        x: 697
+        y: 1425
+        width: 691
+        height: 233
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4781afaf7f8b80ff0800000000000000
+      internalID: -69602419017115532
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Bruma_1_4
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 1188
+        width: 690
+        height: 233
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d80485d83c2906550800000000000000
+      internalID: 6152078459575746701
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Bruma_1_5
+      rect:
+        serializedVersion: 2
+        x: 698
+        y: 1187
+        width: 688
+        height: 234
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1ca4fa6c8b58e4130800000000000000
+      internalID: 3552924184695753409
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Bruma_1_6
+      rect:
+        serializedVersion: 2
+        x: 3
+        y: 950
+        width: 687
+        height: 233
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5f167f83a795833d0800000000000000
+      internalID: -3226730751534341643
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Bruma_1_7
+      rect:
+        serializedVersion: 2
+        x: 698
+        y: 949
+        width: 686
+        height: 234
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: de9c0f860c7ee40d0800000000000000
+      internalID: -3436554652056761875
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Bruma_1_8
+      rect:
+        serializedVersion: 2
+        x: 4
+        y: 712
+        width: 684
+        height: 233
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5585bf933a6f85840800000000000000
+      internalID: 5213187749594224725
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Bruma_1_9
+      rect:
+        serializedVersion: 2
+        x: 699
+        y: 712
+        width: 684
+        height: 232
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 18e7c2e9d219ddc60800000000000000
+      internalID: 7844585751062544001
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Bruma_1_10
+      rect:
+        serializedVersion: 2
+        x: 4
+        y: 475
+        width: 684
+        height: 232
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 207b0df41902f47c0800000000000000
+      internalID: -4085010528520325374
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Bruma_1_11
+      rect:
+        serializedVersion: 2
+        x: 699
+        y: 475
+        width: 684
+        height: 231
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 720870b11823c1090800000000000000
+      internalID: -8062513702814384089
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Bruma_1_12
+      rect:
+        serializedVersion: 2
+        x: 3
+        y: 238
+        width: 686
+        height: 230
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 498fe1e98ff92bdc0800000000000000
+      internalID: -3624658859926292332
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Bruma_1_13
+      rect:
+        serializedVersion: 2
+        x: 698
+        y: 239
+        width: 686
+        height: 228
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a55b579c4ad1de520800000000000000
+      internalID: 2732873142475535706
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Bruma_1_14
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 2
+        width: 688
+        height: 227
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 428c38eef0e503040800000000000000
+      internalID: 4625300239828633636
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Bruma_1_15
+      rect:
+        serializedVersion: 2
+        x: 697
+        y: 3
+        width: 689
+        height: 225
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6be4d7b9c07eb1520800000000000000
+      internalID: 2673984845108825782
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      Bruma_1_0: 1313622477362867505
+      Bruma_1_1: -9125707003725969631
+      Bruma_1_10: -4085010528520325374
+      Bruma_1_11: -8062513702814384089
+      Bruma_1_12: -3624658859926292332
+      Bruma_1_13: 2732873142475535706
+      Bruma_1_14: 4625300239828633636
+      Bruma_1_15: 2673984845108825782
+      Bruma_1_2: -3294014631432131130
+      Bruma_1_3: -69602419017115532
+      Bruma_1_4: 6152078459575746701
+      Bruma_1_5: 3552924184695753409
+      Bruma_1_6: -3226730751534341643
+      Bruma_1_7: -3436554652056761875
+      Bruma_1_8: 5213187749594224725
+      Bruma_1_9: 7844585751062544001
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

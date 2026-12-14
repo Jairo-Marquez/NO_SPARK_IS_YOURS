@@ -1,3 +1,138 @@
+# RENACER · QA dirigida de Galería del Lavadero · 04/12/2026
+
+Unity 6000.5.5f1, Windows x64 Mono2x y captura D3D11 a 1280 × 720. NUnit 6/6, NewCompositionGate Passed. Arranque sin sonda y ocho cruces por sesión con perfiles sintéticos independientes. Norte cerrado antes de confirmar Ventilación y accesible después, con paso sur y salida lateral este observados. Cinco comparativas con estado y encuadre registrados. Vídeo continuo con audio del Player. Aceptación humana y artística de Galería pendientes. [XML](<E:/NO_SPARK_SALIDAS/ENCARGO_02_GALERIA_LAVADERO_20261204/QA/NUNIT_ENCARGO02.xml>) · [Resultados](<E:/NO_SPARK_SALIDAS/ENCARGO_02_GALERIA_LAVADERO_20261204/RESULTADOS_QA.json>) · [Comparativas](<E:/NO_SPARK_SALIDAS/ENCARGO_02_GALERIA_LAVADERO_20261204/Comparativas/COMPARATIVAS.html>) · [Vídeo](<E:/NO_SPARK_SALIDAS/ENCARGO_02_GALERIA_LAVADERO_20261204/Video/Galeria-del-Lavadero-720p.mp4>)
+
+# RENACER · QA dirigido del rework visual acumulativo · 04/12/2026
+
+Unity 6000.5.5f1, Windows x64 Mono, D3D11 a 1280 × 720. 23/23 casos Editor. Comprobaciones del Player con PASS consignado en 6/11 casos ejecutados. Los recibos distinguen Nueva partida, arranque, perfiles sintéticos de continuidad y captura instrumentada. Hay 12 pares de capturas comparables y 10 clips decodificados con audio. La rama e índice del inventario permanecen, y el paquete P1c anterior se revalidó. La evidencia mantiene B7 parcial. [QA y límites](<E:/NO_SPARK_SALIDAS/REWORK_VISUAL_PRIMERA_EXPEDICION_20261204/INFORME_INTEGRACION.md>) · [Preservación](<E:/NO_SPARK_SALIDAS/REWORK_VISUAL_PRIMERA_EXPEDICION_20261204/PRESERVACION.json>) · [Comparativas](<E:/NO_SPARK_SALIDAS/REWORK_VISUAL_PRIMERA_EXPEDICION_20261204/Comparativas/COMPARATIVAS.html>)
+
+# 04/12/2026 · RENACER P1c · Patio de sobres
+
+Unity 6000.5.5f1 y Windows x64 Mono2x. NUnit dirigido 46/46 en seis grupos, incluido `RuntimeTests.NewCompositionGate` Passed. Player con viewport nativo 1280 × 720 para la ruta y la reapertura, 1600 × 900 para controles seco/regado y el cruce a Turnos. Entrada virtual, perfiles sintéticos independientes y mismo guardado para Continuar. Se preservan los intentos a 1366 × 768 del primer control de resolución. La sonda temporal se retiró con identidad binaria de la distribución verificada. El aviso al cierre de ComputeBuffer conserva su historial y aplazamiento. B7 parcial y aceptación artística pendientes. [Expediente P1c](<E:/NO_SPARK_SALIDAS/P1C_PATIO_SOBRES_INTEGRACION_20261204/INFORME_INTEGRACION_P1C.md>) · [Resultados técnicos](<E:/NO_SPARK_SALIDAS/P1C_PATIO_SOBRES_INTEGRACION_20261204/RESULTADOS_QA.json>) · [NUnit](<E:/NO_SPARK_SALIDAS/P1C_PATIO_SOBRES_INTEGRACION_20261204/NUNIT_P1C.xml>)
+
+# RENACER · Revisión oficial de la primera expedición · 03/12/2026
+
+Unity 6000.5.5f1, Windows x64 Mono2x, 1280 × 720, D3D11 y perfiles sintéticos en escritorio privado. Cinco comprobaciones del Player, con las dos elecciones del telar hasta Turnos, retención de schema 2, 12 agrupaciones, 88 habitaciones y 234 conexiones, bloqueo en seco, concordancia de guías, cartelas y guardado al reabrir. WASD inicial y Flechas se contrastaron con la cartela de pausa. Rondador observado en Presión y Hornos. Los 194/194 casos, incluido `RuntimeTests.NewCompositionGate`, y las 39 pruebas dirigidas de navegación se mantienen como antecedentes diferenciados. Revisiones perceptual y humana pendientes. [Lanzador](<E:/NO_SPARK_SALIDAS/CANDIDATA_REVISION_PRIMERA_EXPEDICION_OFICIAL_20261203/Distribucion/ABRIR_REVISION.cmd>) · [Informe técnico](<E:/NO_SPARK_SALIDAS/CANDIDATA_REVISION_PRIMERA_EXPEDICION_OFICIAL_20261203/INFORME_TECNICO.md>) · [Resultados del Player](<E:/NO_SPARK_SALIDAS/CANDIDATA_REVISION_PRIMERA_EXPEDICION_OFICIAL_20261203/RESULTADOS_QA.json>).
+
+# Renacer · Anticipación corporal · 03/12/2026
+
+Proyecto oficial Unity 6000.5.5f1. QA dirigido 194/194, `RuntimeTests.NewCompositionGate` Passed, 2/2 pruebas de teclas y 12 capturas de cámara del Editor en perfiles sintéticos. La cobertura perceptual queda acotada a lo observado y los sellos Windows anteriores conservan sus propias evidencias. [Resultados](<E:/NO_SPARK_SALIDAS/RENACER_NUEVA_DIRECCION_COMBATE_20261203/RESULTADOS.json>) · [Capturas](<E:/NO_SPARK_SALIDAS/RENACER_NUEVA_DIRECCION_COMBATE_20261203/EVIDENCIAS.md>).
+
+# Piloto del Rondador BASE / A1 / B · 03/12/2026
+
+Unity 6000.5.5f1, Player Win64 de QA y perfiles sintéticos independientes. 42/42 en Edit Mode, incluido `RuntimeTests.NewCompositionGate`. Comparación en Presión y Hornos a 720p y 1080p. 30/30 tríadas completas con coincidencia de los hechos registrados, 45 ejecuciones de rendimiento válidas y 6 procesos de reapertura por menú con tres ciclos. La confirmación de Hornos a 1080p no reprodujo el umbral de P95 de la primera serie. Límites de captura, entradas y rendimiento en el informe. [XML](<E:/NO_SPARK_SALIDAS/IMPLEMENTACION_PILOTO_RONDADOR_BASE_A1_B_20261203/NUnit-dirigido.xml>) · [Player y métricas](<E:/NO_SPARK_SALIDAS/IMPLEMENTACION_PILOTO_RONDADOR_BASE_A1_B_20261203/RESULTADOS_PLAYER.json>) · [Preservación](<E:/NO_SPARK_SALIDAS/IMPLEMENTACION_PILOTO_RONDADOR_BASE_A1_B_20261203/PRESERVACION.json>).
+
+# RENACER · Cierre de transiciones y orientación tras auditoría independiente
+
+**02/12/2026 · 0.8.60-renacer-orientacion-cierre**. 9 ejecuciones comparativas y dirigidas a 1280 × 720 sobre candidatos identificados, perfiles sintéticos y escritorio privado. Se verificaron arranque, inicios de Fundición y Casa, control de Bancales, lectura de Ada, prioridad de Atrio y 12 agrupaciones, 88 habitaciones y 234 conexiones con asignación única. La campaña de 27 cruces y Edit Mode 12/12, incluido NewCompositionGate, siguen como evidencia histórica de 0.8.60. [Recibos](<E:/NO_SPARK_SALIDAS/RENACER_TRANSICIONES_ORIENTACION_CIERRE_20261202/QA_CIERRE.json>) · [Orden humana](<E:/NO_SPARK_SALIDAS/RENACER_TRANSICIONES_ORIENTACION_CIERRE_20261202/ORDEN_HUMANA.md>) · [Informe](<E:/NO_SPARK_SALIDAS/RENACER_TRANSICIONES_ORIENTACION_CIERRE_20261202/INFORME_FINAL.md>) · [Candidata](<E:/NO_SPARK_SALIDAS/RENACER_TRANSICIONES_ORIENTACION_CIERRE_20261202/CandidataFinal/AbrirPrimeraExpedicion.cmd>).
+
+# RENACER · Transiciones y orientación de Trama
+
+**02/12/2026 · 0.8.60-renacer-orientacion.** Player Windows x64 a 1280 × 720. Nueva partida hasta Casa por 27 cruces legítimos, una sola cartela por Fundición y Casa incluso tras reentrada, confirmación en mazmorras conservada, Patio seco y regado, reproducción comparada de la tablilla en el estado posterior de Cisternas y Continuar sobre el mismo perfil sintético. Atlas de 12 agrupaciones, 88 habitaciones y 234 conexiones. Edit Mode 12/12, incluido NewCompositionGate. Lanzador aprobado técnicamente y revisión humana pendiente. [Informe](<E:/NO_SPARK_SALIDAS/RENACER_TRANSICIONES_ORIENTACION_20261202/INFORME_TECNICO.md>) · [Candidata](<E:/NO_SPARK_SALIDAS/RENACER_TRANSICIONES_ORIENTACION_20261202/CandidataFinal/AbrirPrimeraExpedicion.cmd>) · [QA](<E:/NO_SPARK_SALIDAS/RENACER_TRANSICIONES_ORIENTACION_20261202/QA_FINAL.json>)
+
+# RENACER · Primera expedición hasta Casa de las Fichas
+
+**02/12/2026 · QA dirigido.** NUnit 35/35 y NewCompositionGate Passed. Windows x64 a 1280 × 720 con perfiles sintéticos. El recorrido y ambas ramas del telar conservan los contratos de derrota, continuidad, restauración y acceso. M, minimapa de Cisternas, 88 habitaciones, 234 conexiones y schema 2 comprobados. [Recibos](<E:/NO_SPARK_SALIDAS/RENACER_HITO_INTEGRADO_20261202/EVIDENCIAS.md>) · [Rendimiento](<E:/NO_SPARK_SALIDAS/RENACER_HITO_INTEGRADO_20261202/FASE_A.md>) · [Preservación](<E:/NO_SPARK_SALIDAS/RENACER_HITO_INTEGRADO_20261202/PRESERVACION.json>)
+
+# RENACER R-29 · Evidencia dirigida
+
+**02/12/2026 · PASS técnico dirigido.** 6/6 parejas antes/después a 1280 × 720 con los mismos perfiles sintéticos, huellas, rutas y reparto de actores observado. NUnit 3/3. NewCompositionGate Passed. El escritorio privado se acredita por proceso. La muestra de tiempo de frame describe el tramo activo observado. Aceptación humana y artística pendientes. [Pruebas y sello](<E:/NO_SPARK_SALIDAS/RENACER_R29_20261202/RESULTADOS_R29.json>) · [Rendimiento](<E:/NO_SPARK_SALIDAS/RENACER_R29_20261202/RENDIMIENTO_R29.md>) · [NUnit](<E:/NO_SPARK_SALIDAS/RENACER_R29_20261202/NUNIT_R29.xml>)
+
+## Auditoría de rendimiento · 02/12/2026
+
+**Auditoría diagnóstica sobre los sellos R-28 y R-29.** 36 primeras entradas y cuatro sesiones de residencia de al menos 600 s en Campana y Almacén. La primera entrada mostró +38,47 ms y +14,68 MiB de mediana pareada en R-29. Campana registró p99 de 16,80 → 33,32 ms en la comparación de sala despejada. Almacén mantuvo p99 de 16,65 ms en ambas versiones. Queda por comprobar el combate continuo y la acumulación de recursos en un recorrido de las seis salas. Se conserva el PASS técnico dirigido de la entrega, el aplazamiento de ComputeBuffer y la revisión pendiente de Dirección. Recomendación técnica: conservar R-29 para revisión y confirmar el patrón de Campana antes de intervenir. [Informe](<E:/NO_SPARK_SALIDAS/RENACER_R29_AUDITORIA_RENDIMIENTO_20261202/INFORME_AUDITORIA_R29.md>) · [Originales](<E:/NO_SPARK_SALIDAS/RENACER_R29_AUDITORIA_RENDIMIENTO_20261202/EVIDENCIAS_ORIGINALES.md>)
+
+## Seguimiento final de rendimiento R-29 · 02/12/2026
+
+**Seguimiento comparativo sobre R-28 y R-29.** Tres parejas de Campana con combate real, dos parejas de Fundición de seis salas y 26 cruces por proceso, más una pareja sellada de residencia de diez minutos. En combate real, las parejas no repitieron la diferencia de p99 nocturna. En residencia, el p99 quedó en 33,31 y 33,33 ms. La atribución de los cuadros extremos en R-29 sigue abierta. Se confirmó un retraso de 80–85 ms al cruzar por primera vez de Presión a Hornos. La prueba de preparación anticipada aisló una contribución sustancial de la carga síncrona del fondo y el apoyo. Los dos recorridos R-29 retuvieron 12 texturas de 33,15 MiB tras las seis salas, con recuento estable en las revisitas. Se conserva la candidata R-29 y su PASS técnico dirigido. La intervención mínima de Hornos y el siguiente hito quedan pendientes de ratificación. [Seguimiento final](<E:/NO_SPARK_SALIDAS/RENACER_R29_SEGUIMIENTO_FINAL_20261202/INFORME_FINAL_RENDIMIENTO.md>) · [Propuesta para Dirección](<E:/NO_SPARK_SALIDAS/RENACER_R29_SEGUIMIENTO_FINAL_20261202/PROPUESTA_SIGUIENTE_HITO.md>)
+
+# RENACER R-28 · Evidencia dirigida
+
+**02/12/2026 · PASS técnico dirigido.** Unity 19/19 y NewCompositionGate Passed en la primera revisión R-28. El cierre recompila Windows x64 y repite sonda de dominio y recorrido dirigido en escritorio privado. Los recibos distinguen las pruebas de la revisión final de las realizadas en compilaciones internas. Reintentar y Continuar desde derrota producen guardados equivalentes. La prueba de conflicto conserva la revisión más reciente. Aceptación humana y artística pendientes. [XML](<E:/NO_SPARK_SALIDAS/RENACER_R28_20261201/NUNIT_R28.xml>) · [Sonda final](<E:/NO_SPARK_SALIDAS/RENACER_R28_20261201/DominioEntrega/RESUMEN.json>) · [Detalle gráfico](<E:/NO_SPARK_SALIDAS/RENACER_R28_20261201/EVIDENCIA_WINDOWS_R28.md>) · [Informe de guardado](<E:/NO_SPARK_SALIDAS/RENACER_R28_20261201/INFORME_MUERTE_R28.md>)
+
+# Orientación de Trama y anticipación de Casa
+
+**01/12/2026 · Validación separada por revisión.** Antes del ajuste tipográfico final, Unity 19/19 y RuntimeTests.NewCompositionGate Passed. Player intermedio 8/9 recorridos dirigidos con perfiles sintéticos, incluidas puerta seca, riego confirmado, entrada y Continuar. La candidata final se compiló con cero errores. Su sonda sin interfaz comprobó las interacciones de Tesa y Jun, el bloqueo seco, la válvula, la confirmación y la reapertura, 3/3. El ensamblado de persistencia es idéntico a R‑27. El cierre inicial dejó pendientes el Player y el lanzador público finales. El QA posterior en escritorio privado confirmó el lanzador y los recorridos dirigidos, incluida la captura de Tesa en la derivada. Las reservas de presentación se documentaron antes de R-28. [XML de Unity](<E:/NO_SPARK_SALIDAS/RENACER_ORIENTACION_CASA_20261201/NUNIT_ORIENTACION.xml>) · [QA](<E:/NO_SPARK_SALIDAS/RENACER_ORIENTACION_CASA_20261201/QA/RESUMEN_QA.json>) · [Sonda de dominio](<E:/NO_SPARK_SALIDAS/RENACER_ORIENTACION_CASA_20261201/QA/Dominio-Candidata/RESULTADO.json>) · [Candidata](<E:/NO_SPARK_SALIDAS/RENACER_ORIENTACION_CASA_20261201/REVISION_ORIENTACION.md>) · [Informe](<E:/NO_SPARK_SALIDAS/RENACER_ORIENTACION_CASA_20261201/INFORME_ORIENTACION_CASA.md>) · [Evidencia](<E:/NO_SPARK_SALIDAS/RENACER_ORIENTACION_CASA_20261201/EVIDENCIA_PLAYER.md>)
+
+# RENACER R‑27 · Evidencia dirigida del piloto
+
+NUnit 11/11, NewCompositionGate Passed. Windows x64, tres recorridos del piloto con perfiles sintéticos independientes y dos controles nuevos de R‑26.1. Las revisiones 128 → 129 → 131 acreditan publicación, cruce, retorno y reapertura sin escritura adicional. Tres casos de presentación cubren plazas, movimiento reducido y nombres autorizados. Se comprobó el acceso público local del Costurero. Comparativa a 1280 × 720 con cámara común y cinco grabaciones de observación. El aviso ComputeBuffer conserva la atribución y aplazamiento documentados abajo. [XML](<E:/NO_SPARK_SALIDAS/RENACER_R27_PILOTO_20261201/NUNIT_R27.xml>) · [Comparativas](<E:/NO_SPARK_SALIDAS/RENACER_R27_PILOTO_20261201/COMPARATIVAS_R27.html>) · [Auditoría](<E:/NO_SPARK_SALIDAS/RENACER_R27_PILOTO_20261201/AUDITORIA_SHA256_R27.json>)
+
+**Aceptación humana y artística del piloto · 01/12/2026.** Dirección aceptó R‑27 con observaciones tras revisar la composición, la secuencia de Nerea y la reapertura del Costurero en el Player 0.8.56-renacer-r27. La orden no comunica una validación humana específica de movimiento reducido. La aceptación auditiva integral de R‑26.1/R‑27 sigue pendiente. El PASS técnico dirigido pertenece a la entrega y se conserva. [Cierre y reconciliación](<E:/NO_SPARK_SALIDAS/RENACER_R27_CIERRE_DOCUMENTAL_20261201/INFORME_CIERRE_DOCUMENTAL_R27.md>)
+
+# RENACER R-26.1 · Cierre de presentación
+
+NUnit 219/219 con la unión de R-25 y R-26, NewCompositionGate Passed y 28 parejas. Windows 12/12 con perfiles sintéticos, incluidos ambos guardados R-26 ya confirmados. El recorrido integral de 34 min 44 s sigue documentado en R-26 como antecedente. [Candidata](<E:/NO_SPARK_SALIDAS/RENACER_R26_AJUSTE_20261130/REVISION_R26_1.md>) · [Informe](<E:/NO_SPARK_SALIDAS/RENACER_R26_AJUSTE_20261130/INFORME_R26_1.md>) · [QA](<E:/NO_SPARK_SALIDAS/RENACER_R26_AJUSTE_20261130/QA/CIERRE_R26_1.json>)
+
+## Diagnóstico de ComputeBuffer
+
+**01/12/2026 · R-26.1.** Clasificación B por liberación explícita omitida durante el cierre. Atribución C con confianza alta al respaldo estático `GpuDeformationSystem.s_FallbackBuffer` de 2D Animation 15.1.0. `UmbralBufferLifetime` permanece inactivo en el producto Renacer por su selector actual. Gravedad observada baja. La evidencia disponible es insuficiente para afirmar crecimiento de memoria durante sesiones prolongadas. [Diagnóstico original](<E:/NO_SPARK_SALIDAS/RENACER_R26_AJUSTE_20261130/DIAGNOSTICO_COMPUTEBUFFER_R26_1.md>)
+
+Los 18 avisos del cierre previo corresponden a 18 procesos distintos, uno por proceso. La reproducción controlada fue 4/4 entre R-26 y R-26.1, con cierres desde el menú y después de «Continuar». Los cuatro procesos finalizaron con código 0 y los dos guardados sintéticos cargados conservaron su SHA-256. [Auditoría de logs](<E:/NO_SPARK_SALIDAS/RENACER_R26_AJUSTE_20261130/DIAGNOSTICO_COMPUTEBUFFER_QA_20261201/AUDITORIA_COMPUTEBUFFER.json>) · [Índice de recibos](<E:/NO_SPARK_SALIDAS/RENACER_R26_AJUSTE_20261130/DIAGNOSTICO_COMPUTEBUFFER_QA_20261201/REPRODUCCION.json>)
+
+# RENACER R-26 · La red de refugios
+
+NUnit 203/203, NewCompositionGate Passed y 28 parejas. Windows dirigido 5/5. Recorrido integral completado en una raíz sintética desde Nueva partida hasta el cierre de la red. Guardado final en revisión 209, con 74 espacios observados. Las sesiones suman 34 min 44 s de reloj, incluidas pausas, capturas, reintentos y reaperturas. Los accesos preparados tienen recibos separados. [Candidata](<E:/NO_SPARK_SALIDAS/RENACER_R26_20261130/REVISION_R26.md>) · [Informe](<E:/NO_SPARK_SALIDAS/RENACER_R26_20261130/INFORME_R26.md>) · [QA](<E:/NO_SPARK_SALIDAS/RENACER_R26_20261130/QA/CIERRE_R26.json>)
+
+# RENACER R‑25 · 30 de noviembre de 2026
+
+NUnit 209/209, NewCompositionGate Passed y parejas 28/28. Windows 6/6 y accesos 3/3. La Bisagra comparó ocho pasadas equivalentes. Las dos rutas del Atrio usan perfiles sintéticos de R‑24. La revisión humana y artística sigue pendiente. [Candidata](<E:/NO_SPARK_SALIDAS/RENACER_R25_20261130/REVISION_R25.md>) · [Informe](<E:/NO_SPARK_SALIDAS/RENACER_R25_20261130/INFORME_R25.md>) · [QA](<E:/NO_SPARK_SALIDAS/RENACER_R25_20261130/QA/CIERRE_R25.json>)
+
+# RENACER R-24 · 30 de noviembre de 2026
+
+NUnit 114/114, NewCompositionGate Passed. Windows 5/5 y accesos 3/3. Aceptación humana y artística pendientes. Los perfiles sintéticos conservan los estados de origen de R-23. El expediente distingue captura, tiempos de cuadro y validación humana. [Candidata](<E:/NO_SPARK_SALIDAS/RENACER_R24_20261130/REVISION_R24.md>) · [Informe](<E:/NO_SPARK_SALIDAS/RENACER_R24_20261130/INFORME_R24.md>) · [QA](<E:/NO_SPARK_SALIDAS/RENACER_R24_20261130/QA/CIERRE_R24.json>)
+
+# RENACER R-23 · 30 de noviembre de 2026
+
+NUnit 102/102, NewCompositionGate Passed. Windows 5/5 y accesos 3/3. PASS técnico. Aceptación humana y artística pendientes. La prueba Windows usa raíces sintéticas. Los recibos fijan edición, manifiesto y estado de partida. El pico histórico de Bivalva y las nuevas mediciones tienen intervalos propios. [Candidata](<E:/NO_SPARK_SALIDAS/RENACER_R23_20261130/REVISION_R23.md>) · [Informe](<E:/NO_SPARK_SALIDAS/RENACER_R23_20261130/INFORME_R23.md>) · [QA](<E:/NO_SPARK_SALIDAS/RENACER_R23_20261130/QA/CIERRE_R23.json>)
+
+# RENACER R-22 · 30 de noviembre de 2026
+
+NUnit 95/95, NewCompositionGate Passed. Windows 6/6 y accesos 3/3. PASS técnico. Aceptación humana y artística pendientes. Los recibos de Windows identifican Player y perfil sintético. La comparación dirigida de la Desanudadora identifica su propia compilación. [Candidata](<E:/NO_SPARK_SALIDAS/RENACER_R22_20261130/REVISION_R22.md>) · [Informe](<E:/NO_SPARK_SALIDAS/RENACER_R22_20261130/INFORME_R22.md>) · [QA](<E:/NO_SPARK_SALIDAS/RENACER_R22_20261130/QA/CIERRE_R22.json>)
+
+# RENACER R-21 · 30 de noviembre de 2026
+
+NUnit 91/91, NewCompositionGate Passed. Windows 5/5 y accesos 3/3. PASS técnico. Aceptación humana y artística pendientes. Perfiles sintéticos. El mapa, la restauración y la reapertura usan schema 2. Los ensayos Windows vinculan sus recibos al mismo conjunto de binarios. [Candidata](<E:/NO_SPARK_SALIDAS/RENACER_R21_20261130/REVISION_R21.md>) · [Informe](<E:/NO_SPARK_SALIDAS/RENACER_R21_20261130/INFORME_R21.md>) · [QA](<E:/NO_SPARK_SALIDAS/RENACER_R21_20261130/QA/CIERRE_R21.json>)
+
+# RENACER R-20 · 30 de noviembre de 2026
+
+Riego de Cabecera orientado al sur. Señales de Bobinador, Horquilla y Custodio reforzadas. Sala de turnos gana luz y separación de muebles. NUnit 207/207, NewCompositionGate Passed, Windows 8/8, accesos 6/6. PASS técnico. Aceptación humana y artística pendientes. [Candidata](<E:/NO_SPARK_SALIDAS/RENACER_R20_20261130/REVISION_R20.md>) · [Informe](<E:/NO_SPARK_SALIDAS/RENACER_R20_20261130/INFORME_R20.md>) · [QA](<E:/NO_SPARK_SALIDAS/RENACER_R20_20261130/QA/CIERRE_R20.json>)
+
+# RENACER R-19 · Vivero entre surcos
+
+NUnit 175/175, NewCompositionGate Passed, Windows 6/6 y lanzadores 6/6. Entrada nativa, perfiles sintéticos independientes y comparativas del riego. La evidencia Windows se vincula al mismo manifiesto de Player. [Candidata](<E:/NO_SPARK_SALIDAS/RENACER_R19_20261129/REVISION_R19.md>) · [Informe](<E:/NO_SPARK_SALIDAS/RENACER_R19_20261129/INFORME_R19.md>) · [EQUISDE](<E:/NO_SPARK_SALIDAS/RENACER_R19_20261129/EQUISDE_R19.txt>) · [QA](<E:/NO_SPARK_SALIDAS/RENACER_R19_20261129/QA/CIERRE_R19.json>)
+
+# RENACER R-18 · Custodio de la baliza · Embarcadero de sobres
+
+NUnit 168/168, NewCompositionGate Passed, Windows 8/8 y lanzadores 3/3. Perfiles sintéticos, ambas aproximaciones con aguja inicial, caída, entrega y reapertura. La evidencia de Windows se vincula al SHA‑256 del Player. [Candidata](<E:/NO_SPARK_SALIDAS/RENACER_R18_20261129/REVISION_R18.md>) · [Informe](<E:/NO_SPARK_SALIDAS/RENACER_R18_20261129/INFORME_R18.md>) · [EQUISDE](<E:/NO_SPARK_SALIDAS/RENACER_R18_20261129/EQUISDE_R18.txt>) · [QA](<E:/NO_SPARK_SALIDAS/RENACER_R18_20261129/QA/CIERRE_R18.json>)
+
+# RENACER R-17 · QA del repertorio de Fundición
+
+NUnit 133/133, NewCompositionGate Passed, Windows 10/10 y lanzadores 8/8. Se comprobaron la tercera y cuarta expediciones, la aguja inicial, guardado y reintento, los tres arquetipos y las regresiones de poderes, defensa y cierre. Capturas y vídeos de Player. La valoración humana y artística queda pendiente. [Candidata](<E:/NO_SPARK_SALIDAS/RENACER_R17_20261129/REVISION_R17.md>) · [Informe](<E:/NO_SPARK_SALIDAS/RENACER_R17_20261129/INFORME_R17.md>) · [EQUISDE](<E:/NO_SPARK_SALIDAS/RENACER_R17_20261129/EQUISDE_R17.txt>) · [QA](<E:/NO_SPARK_SALIDAS/RENACER_R17_20261129/QA/CIERRE_R17.json>)
+
+# RENACER R-16 · QA del cierre técnico
+
+NUnit 116/116, NewCompositionGate Passed, Windows 2/2 y lanzadores 4/4. Las pruebas nuevas cubren llegada antes del cierre, cancelación en el subpaso, defensa activa, derrota, reintento y continuidad del perfil. [QA y recibos](<E:/NO_SPARK_SALIDAS/RENACER_R16_CIERRE_20261129/QA/CIERRE_TECNICO_R16.json>)
+
+# RENACER R‑08C · Evidencia dirigida
+
+Windows 16/16, lanzadores 4, NUnit 53/53 y NewCompositionGate aprobado. El alcance incluye perfiles sintéticos R‑08B reproducidos, continuidad de la escolta y tiempos del Player Development. Los pases técnicos del montaje cubren el orden de los siete hitos. La valoración humana y artística y las cuatro láminas pendientes quedan registradas. [Resultados](<E:/NO_SPARK_SALIDAS/RENACER_R08C_20261128/RESULTADOS_R08C.json>) · [Mediciones](<E:/NO_SPARK_SALIDAS/RENACER_R08C_20261128/MEDICIONES_R08C.json>).
+
+# RENACER R‑08B · Evidencia dirigida
+
+NUnit 49/49 y NewCompositionGate aprobado. Los recibos de Windows registran 13/13 escenarios y 4 lanzadores. Las reaperturas usan perfiles sintéticos independientes. La revisión humana y artística queda pendiente. [Resultados](<E:/NO_SPARK_SALIDAS/RENACER_R08B_20261128/RESULTADOS_R08B.json>) · [Informe](<E:/NO_SPARK_SALIDAS/RENACER_R08B_20261128/INFORME_R08B.md>).
+
+# RENACER R-08A · Pruebas de la llegada
+
+NUnit inicial 89/91, revalidación 6/6 y NewCompositionGate aprobó. Los recibos de Windows registran entrada, umbrales, guardados y Fundición acumulada. El resultado del recentrado se observa en los tres mecanismos de entrada, con mando virtual durante el ensayo dirigido. [Resultados](<E:/NO_SPARK_SALIDAS/RENACER_R08A_20261127/RESULTADOS_R08A.json>) · [Informe](<E:/NO_SPARK_SALIDAS/RENACER_R08A_20261127/INFORME_R08A.md>).
+
+# RENACER R-08 · evidencia dirigida
+
+La suite del 27/11/2026 dejó 85 de 86 casos aprobados, incluido `RuntimeTests.NewCompositionGate`. En el pase de cierre el Gate volvió a aprobar y el caso del atlas con mando reprodujo `x=3,55 e y=1,55` frente a `x=0 e y=1` en la aserción de recentrado. El ensayo usa el selector de vista previa de C08. La proyección de cartografía y la prueba conservan su identidad de origen. [NUnit dirigido](<E:/NO_SPARK_SALIDAS/RENACER_R08_20261127/NUNIT.xml>) · [NUnit de cierre](<E:/NO_SPARK_SALIDAS/RENACER_R08_20261127/NUNIT_CIERRE.xml>).
+
+Las pruebas reproducibles de Windows y capturas acreditan la llegada desde gameplay y sus variantes. La apreciación artística y de accesibilidad corresponde a Dirección. [Resultados](<E:/NO_SPARK_SALIDAS/RENACER_R08_20261127/RESULTADOS_R08.json>) · [Informe](<E:/NO_SPARK_SALIDAS/RENACER_R08_20261127/INFORME_R08.md>).
+
+
 # UMBRAL BETA · evidencia dirigida
 
 Candidata Windows 0.9.0-beta,50 habitaciones/144 conexiones,38 originales y12 de La Costura,ocho puestos,ambas agujas y final original. [Informe](D:/Unity/OperacionUmbralBeta/INFORME_EJECUTIVO.md) · [Lanzador](D:/Unity/OperacionUmbralBeta/IniciarUmbralBeta.cmd) · [Recibos Windows](D:/Unity/OperacionUmbralBeta/RESULTADOS_WINDOWS.json).

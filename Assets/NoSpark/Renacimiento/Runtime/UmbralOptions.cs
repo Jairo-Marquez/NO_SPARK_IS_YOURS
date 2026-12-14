@@ -10,6 +10,7 @@ namespace NoSpark.Renacimiento.Unity {
   static FullScreenMode previousMode;
   static bool savedBorderless;
   static bool changed;
+  static bool allowRetry;
   static float displayDeadline;
   public static bool DisplayPending=>displayDeadline>0;
   public static int DisplaySeconds=>Mathf.Max(0,Mathf.CeilToInt(displayDeadline-Time.unscaledTime));
@@ -67,16 +68,18 @@ namespace NoSpark.Renacimiento.Unity {
   static string FileName=>ReviewRoot.ValidateChild(Path.Combine(ReviewRoot.Root,FoundryExpeditionReview.TramaSelected?"trama-options.json":"umbral-options.json"),ReviewRoot.Root);
   public static void Load(){
    if(!SettingsEnabled||!ReviewRoot.IsConfigured)return;
-   Error="";savedSize=default;displayDeadline=0;changed=false;
+   Error="";allowRetry=true;savedSize=default;displayDeadline=0;changed=false;
    try{
     if(!File.Exists(FileName))return;
     var v=JsonUtility.FromJson<Values>(File.ReadAllText(FileName));
     if(v==null||(v.version!=1&&v.version!=2)||!Valid(v.master)||!Valid(v.ambience)||!Valid(v.effects)||v.text<1||v.text>1.15f||float.IsNaN(v.text))throw new InvalidDataException("Opciones incompatibles. Se conservó el archivo anterior.");
     ReviewProfiles.Master=v.master;ReviewProfiles.Ambience=v.ambience;ReviewProfiles.Effects=v.effects;ReviewProfiles.TextScale=v.text;ReviewProfiles.ReducedMotion=v.reduced;ReviewProfiles.AimSensitivity=v.version>=2?Mathf.Clamp(v.sensitivity,.5f,1.5f):1;ReviewProfiles.AimAssist=v.version>=2&&v.assist;ReviewProfiles.ArrowMovement=v.version>=2&&v.arrows;ReviewProfiles.HighContrast=v.version>=2&&v.highContrast;
     if(TesituraReview.BetaSelected||PulidoMaestroReview.Selected){var size=new Vector2Int(v.width,v.height);if(SupportedSize(size)&&CanFit(size)){savedSize=size;savedBorderless=v.borderless;ApplyDisplay(size,v.borderless);}}
-   }catch(Exception e)when(e is IOException||e is UnauthorizedAccessException||e is ArgumentException){Error=e.Message;Debug.LogWarning("Opciones no cargadas: "+Error);}
+   }catch(Exception e)when(e is IOException||e is InvalidDataException||e is UnauthorizedAccessException||e is ArgumentException){allowRetry=false;Error="Las opciones no se reconocen. Se conserva el archivo anterior.";Debug.LogWarning(Error);}
   }
   static bool Valid(float v)=>!float.IsNaN(v)&&v>=0&&v<=1;
-  public static void Save(){if(!SettingsEnabled||!ReviewRoot.IsConfigured||(TesituraReview.BetaSelected||PulidoMaestroReview.Selected||FoundryExpeditionReview.TramaSelected)&&!changed)return;string tmp=null;try{string p=FileName;tmp=p+".tmp-"+Guid.NewGuid().ToString("N");var v=new Values{master=ReviewProfiles.Master,ambience=ReviewProfiles.Ambience,effects=ReviewProfiles.Effects,text=ReviewProfiles.TextScale,reduced=ReviewProfiles.ReducedMotion,sensitivity=ReviewProfiles.AimSensitivity,assist=ReviewProfiles.AimAssist,arrows=ReviewProfiles.ArrowMovement,highContrast=ReviewProfiles.HighContrast,width=savedSize.x,height=savedSize.y,borderless=savedBorderless};using(var f=new FileStream(tmp,FileMode.CreateNew,FileAccess.Write,FileShare.None)){byte[] bytes=System.Text.Encoding.UTF8.GetBytes(JsonUtility.ToJson(v,true));f.Write(bytes,0,bytes.Length);f.Flush(true);}if(File.Exists(p))File.Replace(tmp,p,p+".bak");else File.Move(tmp,p);Error="";changed=false;}catch(Exception e)when(e is IOException||e is UnauthorizedAccessException){Error=e.Message;Debug.LogWarning("Opciones no guardadas: "+Error);}finally{if(tmp!=null&&File.Exists(tmp))try{File.Delete(tmp);}catch(IOException){}catch(UnauthorizedAccessException){}}}
+  public static void Save(){if(!SettingsEnabled||!ReviewRoot.IsConfigured||(TesituraReview.BetaSelected||PulidoMaestroReview.Selected||FoundryExpeditionReview.TramaSelected)&&!changed)return;string tmp=null;try{string p=FileName;
+   if (!string.IsNullOrEmpty(Error) && !allowRetry) return;
+   ReviewRoot.ValidateChild(p+".bak",ReviewRoot.Root);tmp=p+".tmp-"+Guid.NewGuid().ToString("N");var v=new Values{master=ReviewProfiles.Master,ambience=ReviewProfiles.Ambience,effects=ReviewProfiles.Effects,text=ReviewProfiles.TextScale,reduced=ReviewProfiles.ReducedMotion,sensitivity=ReviewProfiles.AimSensitivity,assist=ReviewProfiles.AimAssist,arrows=ReviewProfiles.ArrowMovement,highContrast=ReviewProfiles.HighContrast,width=savedSize.x,height=savedSize.y,borderless=savedBorderless};using(var f=new FileStream(tmp,FileMode.CreateNew,FileAccess.Write,FileShare.None)){byte[] bytes=System.Text.Encoding.UTF8.GetBytes(JsonUtility.ToJson(v,true));f.Write(bytes,0,bytes.Length);f.Flush(true);}if(File.Exists(p))File.Replace(tmp,p,p+".bak");else File.Move(tmp,p);Error="";changed=false;}catch(Exception e)when(e is IOException||e is UnauthorizedAccessException||e is ArgumentException){Error="No se pudieron guardar las opciones. Revisa el espacio y los permisos.";Debug.LogWarning(Error);}finally{if(tmp!=null&&File.Exists(tmp))try{File.Delete(tmp);}catch(IOException){}catch(UnauthorizedAccessException){}}}
  }
 }

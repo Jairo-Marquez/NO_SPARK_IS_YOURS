@@ -6,6 +6,7 @@ namespace NoSpark.Renacimiento
 
     public sealed partial class SaveData
     {
+        internal const string ArchiveCampaignCompletion = "archive.campaign.completed";
         [System.Runtime.Serialization.OptionalField] public bool ArchiveSpool;
         [System.Runtime.Serialization.OptionalField] public bool FirstDeliveryStarted;
         [System.Runtime.Serialization.OptionalField] public bool FirstDeliveryClosed;
@@ -41,10 +42,15 @@ namespace NoSpark.Renacimiento
             bool piece=WorldGraph.Has(Restorations,WorldGraph.ReturnPiece);
             bool kept=WorldGraph.Has(Restorations,WorldGraph.ReturnKept);
             bool installed=WorldGraph.Has(Restorations,WorldGraph.ReturnInstalled);
-            return (!(workshop || sluice) || dispatched) &&
+            bool sluiceCleared = WorldGraph.Has(ClearedSpaces,WorldGraph.ReturnSluice);
+            bool completed = WorldGraph.Has(Restorations,ArchiveCampaignCompletion);
+            bool carried = WorldGraph.Has(Restorations, ReturnInTransit);
+            return (!carried || piece && sluice && !kept && !installed) &&
+                (!completed || dispatched && (kept || installed || carried) && sluiceCleared) &&
+                (!(workshop || sluice) || dispatched) &&
                 (!piece || workshop && WorldGraph.Has(ClearedSpaces,WorldGraph.ReturnWorkshop)) &&
-                (!(kept || installed) || piece) && !(kept && installed) && (!sluice || kept || installed) &&
-                (!WorldGraph.Has(ClearedSpaces,WorldGraph.ReturnSluice) || sluice);
+                (!(kept || installed) || piece) && !(kept && installed) && (!sluice || kept || installed || carried) &&
+                (!sluiceCleared || sluice);
         }
     }
 
@@ -62,15 +68,17 @@ namespace NoSpark.Renacimiento
         public bool ReturnGateInstalled => WorldGraph.Has(State.Restorations,WorldGraph.ReturnInstalled);
         public bool ReturnPieceKept => WorldGraph.Has(State.Restorations,WorldGraph.ReturnKept);
         public bool ReturnDecisionMade => ReturnGateInstalled || ReturnPieceKept;
-        public bool ReturnBounce => ReturnPieceKept && WorldGraph.ReturnSpace(State.Temporary.Space) && !State.Temporary.PiercingNeedle;
+        public bool ReturnBounce => (ReturnPieceKept || ClosingEdition && ReturnGateInstalled) && WorldGraph.ReturnSpace(State.Temporary.Space) && !State.Temporary.PiercingNeedle;
         public static readonly V ReturnPickup=new V(-5.2f,1.15f), ReturnBench=new V(-2.65f,1.65f);
         bool InClearedReturnWorkshop => State.Temporary.Space==WorldGraph.ReturnWorkshop && Combat.Completed;
-        bool ReturnPickupNear => InClearedReturnWorkshop && !ReturnPieceFound && V.Distance(Combat.Player.Position,ReturnPickup)<1.15f;
-        bool ReturnBenchNear => InClearedReturnWorkshop && ReturnPieceFound && !ReturnDecisionMade && V.Distance(Combat.Player.Position,ReturnBench)<1.2f;
+        public bool ReturnPickupAvailable => InClearedReturnWorkshop && !ReturnPieceFound;
+        bool ReturnPickupNear => ReturnPickupAvailable && V.Distance(Combat.Player.Position,ReturnPickup)<1.15f;
+        public bool ReturnBenchAvailable => InClearedReturnWorkshop && ReturnPieceFound && (ClosingEdition ? !ReturnGateInstalled : !ReturnDecisionMade);
+        bool ReturnBenchNear => ReturnBenchAvailable && V.Distance(Combat.Player.Position,ReturnBench)<1.2f;
         public static readonly V DispatchReceiver = new V(8.4f,2.2f);
-        bool DispatchReceiverNear => DistributionReady && !DispatchComplete &&
-            State.Temporary.Space==WorldGraph.DispatchDock && Combat.Completed &&
-            V.Distance(Combat.Player.Position,DispatchReceiver)<1.25f;
+        public bool DispatchReceiverAvailable => DistributionReady && !DispatchComplete &&
+            State.Temporary.Space==WorldGraph.DispatchDock && Combat.Completed;
+        bool DispatchReceiverNear => DispatchReceiverAvailable && V.Distance(Combat.Player.Position,DispatchReceiver)<1.25f;
         public static string DispatchRouteHint(string edge) =>
             edge==WorldGraph.ReturnAccess ? "Taller · sigue la luz de la baliza" :
             edge==WorldGraph.ReturnPass ? "Compuerta · Rondador y Tensor" :
@@ -81,9 +89,9 @@ namespace NoSpark.Renacimiento
             edge==WorldGraph.DispatchCovered ? "Embarcadero · entrada cubierta" :
             edge==WorldGraph.DispatchDirect+".vuelta" ? "Regreso · Mesa de distribución" : null;
         public static readonly V DistributionTable = new V(8.5f,-1.35f);
-        bool DistributionTableNear => ArchiveRun && FirstDeliveryClosed && !DistributionReady &&
-            State.Temporary.Space==WorldGraph.DistributionRoom && Combat.Completed &&
-            V.Distance(Combat.Player.Position,DistributionTable)<1.25f;
+        public bool DistributionTableAvailable => ArchiveRun && FirstDeliveryClosed && !DistributionReady &&
+            State.Temporary.Space==WorldGraph.DistributionRoom && Combat.Completed;
+        bool DistributionTableNear => DistributionTableAvailable && V.Distance(Combat.Player.Position,DistributionTable)<1.25f;
         public string FirstDeliveryVariant => ArchiveRestoredReader
             ? "Sello del lector · marca azul hacia la Antesala del Telar"
             : "Indicación manuscrita · hilo rojo hacia la Antesala del Telar";
@@ -92,11 +100,23 @@ namespace NoSpark.Renacimiento
         public ArchivePrompt PendingArchivePrompt { get; private set; }
         public static readonly V ArchiveSpoolPosition=new V(-4.1f,1.4f), ArchiveReaderPosition=new V(6,1.9f);
         public string SpaceLabel(string id)=>ArchiveRun?WorldGraph.ArchiveLabel(id):WorldGraph.Label(id);
-        public string DoorDestination(Connection edge)=>ArchiveRun&&edge.Id==WorldGraph.ArchiveEntry?"Mazmorra · "+WorldGraph.ArchiveName:SpaceLabel(edge.To);
+        public string DoorDestination(Connection edge)
+        {
+            string dungeon=DungeonAccessName(edge);
+            if(dungeon!=null)return "Mazmorra · "+dungeon;
+            if (ArchiveRun && edge.Id == WorldGraph.ArchiveEntry)
+                return TramaOrientationEdition ? WorldGraph.ArchiveName : "Mazmorra · " + WorldGraph.ArchiveName;
+            return SpaceLabel(edge.To);
+        }
         public static readonly V ArchiveReturnSiraPosition=new V(-7.9f,3.35f);
         public bool ArchiveReturnVisible => ArchiveFinished&&State.Temporary.Space==WorldGraph.Delivery;
-        public string ArchiveReturnReading => ReturnDecisionMade && WorldGraph.Has(State.ClearedSpaces,WorldGraph.ReturnSluice)
-            ? ReturnGateInstalled ? "Sira: Oí abrirse la compuerta. El agua ya trae el retorno bajo el Patio."
+        public bool ArchiveReturnResolved => CanCrossWorkshop &&
+            WorldGraph.Has(State.ClearedSpaces,WorldGraph.ReturnSluice);
+        public bool ArchiveCampaignCompleted => ArchiveRun && WorldGraph.Has(State.Restorations,SaveData.ArchiveCampaignCompletion);
+        public bool ArchiveSiraObjective => ArchiveReturnVisible && !ArchiveCampaignCompleted &&
+            (!FirstDeliveryStarted || DispatchComplete);
+        public string ArchiveReturnReading => ArchiveReturnResolved && DeliveryEdition ? RepartoSiraReading :
+            ArchiveReturnResolved ? ReturnGateInstalled ? "Sira: Oí abrirse la compuerta. El agua ya trae el retorno bajo el Patio."
                 : "Sira: El carrete te sirvió en la compuerta. Dejé libre el paso por el Embarcadero."
             : DispatchComplete
             ? "Sira: Ya llegó el acuse del Embarcadero. Jun puede avisar a los destinatarios."
@@ -109,15 +129,15 @@ namespace NoSpark.Renacimiento
 
         public static readonly V FirstDeliveryDesk=new V(6.15f,2.25f);
         public V FirstDeliveryGuide => ArchiveRestoredReader ? new V(-2.8f,2.15f) : new V(-2.8f,-3.3f);
-        bool FirstDeliveryDeskNear => FirstDeliveryStarted&&!FirstDeliveryClosed&&
-            State.Temporary.Space==WorldGraph.FirstDeliveryAntechamber&&Combat.Completed&&
-            V.Distance(Combat.Player.Position,FirstDeliveryDesk)<1.2f;
+        public bool FirstDeliveryDeskAvailable => FirstDeliveryStarted&&!FirstDeliveryClosed&&
+            State.Temporary.Space==WorldGraph.FirstDeliveryAntechamber&&Combat.Completed;
+        bool FirstDeliveryDeskNear => FirstDeliveryDeskAvailable && V.Distance(Combat.Player.Position,FirstDeliveryDesk)<1.2f;
         bool ArchiveToolNear(V p)=>ArchiveSpoolOffer&&V.Distance(p,ArchiveSpoolPosition)<1.1f;
         bool ArchiveReaderNear(V p)=>InsideArchive&&State.Temporary.Space==WorldGraph.EchoWorkshop&&
             State.ArchiveSpool&&V.Distance(p,ArchiveReaderPosition)<1.1f;
         bool ArchiveSiraNear=>ArchiveReturnVisible&&V.Distance(Combat.Player.Position,ArchiveReturnSiraPosition)<1.2f;
-        bool ArchiveInteractionAvailable=>ArchiveToolNear(Combat.Player.Position)||ArchiveReaderNear(Combat.Player.Position)||ArchiveSiraNear||FirstDeliveryDeskNear||DistributionTableNear||DispatchReceiverNear||ReturnPickupNear||ReturnBenchNear;
-        string ArchiveToolContext=>ReturnPickupNear?"E · recoger el carrete de retorno":ReturnBenchNear?"E · decidir qué hacer con el carrete":DispatchReceiverNear?"E · entregar el saco de Jun":DistributionTableNear?"E · poner en marcha la mesa":FirstDeliveryDeskNear?"E · entregar el sobre en la Antesala del Telar":ArchiveSiraNear?"E · hablar con Sira":ArchiveToolNear(Combat.Player.Position)?"E · recoger el Carrete de latón":"E · lector de fichas";
+        bool ArchiveInteractionAvailable=>ArchiveToolNear(Combat.Player.Position)||ArchiveReaderNear(Combat.Player.Position)||ArchiveSiraNear||FirstDeliveryDeskNear||DistributionTableNear||DispatchReceiverNear||ReturnPickupNear||ReturnBenchNear||RepartoInspectionNear;
+        string ArchiveToolContext=>ReturnPickupNear?"E · recoger el carrete de retorno":ReturnBenchNear?"E / X · instalar el Carrete de retorno":DispatchReceiverNear?"E · entregar el saco de Jun":DistributionTableNear?"E · poner en marcha la mesa":FirstDeliveryDeskNear?"E · entregar el sobre en la Antesala del Telar":ArchiveSiraNear?"E · hablar con Sira":ArchiveToolNear(Combat.Player.Position)?"E · recoger el Carrete de latón":ArchiveReaderNear(Combat.Player.Position)?"E / X · instalar el Carrete de latón": "E · leer "+RepartoInspectionLabel;
 
         bool TryArchiveTool(out bool handled)
         {
@@ -129,7 +149,7 @@ namespace NoSpark.Renacimiento
                 found.Restorations=WorldGraph.Add(found.Restorations,WorldGraph.ReturnPiece);
                 found.Temporary.Integrity=Combat.Integrity.Value;
                 handled=Commit(found);
-                if (handled) Emit("archive.return.piece","Carrete encontrado. Decide en el banco antes de cruzar hacia la compuerta.");
+                if (handled) Emit("archive.return.piece","Carrete de retorno recogido. El banco está junto al soporte.");
                 return true;
             }
             if (ReturnBenchNear)
@@ -177,7 +197,21 @@ namespace NoSpark.Renacimiento
                     if(handled)Emit("archive.delivery.started",FirstDeliveryVariant);
                     return true;
                 }
-                else Emit("archive.return.read",ArchiveReturnReading);
+                if (ArchiveReturnResolved && !ArchiveCampaignCompleted)
+                {
+                    var completed = State.Copy();
+                    completed.Restorations = WorldGraph.Add(completed.Restorations,SaveData.ArchiveCampaignCompletion);
+                    completed.Temporary.Integrity = Combat.Integrity.Value;
+                    if (!Commit(completed)) return true;
+                    Emit(SaveData.ArchiveCampaignCompletion,ReturnGateInstalled?"instalar":ReturnPieceKept?"conservar":"pendiente");
+                }
+                Emit("archive.return.read",ArchiveReturnReading);
+                handled=true;
+                return true;
+            }
+            if(RepartoInspectionNear && !ArchiveReaderNear(Combat.Player.Position))
+            {
+                Emit("archive.reparto.inspect",RepartoInspectionText);
                 handled=true;
                 return true;
             }
@@ -196,10 +230,11 @@ namespace NoSpark.Renacimiento
             return true;
         }
 
-        ArchivePrompt ArchiveDoorPrompt(Connection edge)
+        public ArchivePrompt ArchiveDoorPrompt(Connection edge)
         {
             if(!ArchiveRun||edge==null||!RouteOpen(edge))return ArchivePrompt.None;
-            if(edge.Id==WorldGraph.ArchiveEntry)return ArchivePrompt.Enter;
+            if (DungeonAccessName(edge) != null || !TramaOrientationEdition && edge.Id == WorldGraph.ArchiveEntry)
+                return ArchivePrompt.Enter;
             if(edge.Id==WorldGraph.ArchiveExit&&!ArchiveFinished)return ArchivePrompt.Leave;
             return ArchivePrompt.None;
         }
@@ -208,19 +243,26 @@ namespace NoSpark.Renacimiento
         {
             var prompt=PendingArchivePrompt;
             if(prompt==ArchivePrompt.None||disposed||Paused)return;
+            var selectedDoor=pendingArchiveDoor;
+            pendingArchiveDoor=null;
             PendingArchivePrompt=ArchivePrompt.None;
-            if(cancel||!accept&&prompt!=ArchivePrompt.ReturnPiece){Emit("archive.choice.cancel",prompt.ToString());return;}
+            if(cancel||!accept&&(ClosingEdition||prompt!=ArchivePrompt.ReturnPiece)){Emit("archive.choice.cancel",prompt.ToString());return;}
             if (prompt==ArchivePrompt.ReturnPiece)
             {
                 if (!ReturnBenchNear) return;
                 var choice=State.Copy();
+                if (ClosingEdition)
+                    choice.Restorations=Array.FindAll(choice.Restorations,
+                        fact => fact != WorldGraph.ReturnKept && fact != SaveData.ReturnInTransit);
                 choice.Restorations=WorldGraph.Add(choice.Restorations,accept?WorldGraph.ReturnInstalled:WorldGraph.ReturnKept);
                 choice.Temporary.Integrity=Combat.Integrity.Value;
                 if (Commit(choice))
                 {
                     ApplyExpeditionLoadout();
                     Emit("archive.return.choice",accept?"instalar":"conservar");
-                    Emit("archive.return.effect",accept?"Compuerta conectada. Despeja la sala para cruzar al Patio.":"Rebote activo en este tramo. Regreso por el Embarcadero.");
+                    Emit("archive.return.effect",!accept?"Rebote activo en este tramo. Regreso por el Embarcadero.":
+                        ArchiveReturnResolved?"Compuerta conectada. El atajo al Patio está abierto.":
+                        "Compuerta conectada. Despeja la sala para abrir el atajo al Patio.");
                 }
                 return;
             }
@@ -229,24 +271,31 @@ namespace NoSpark.Renacimiento
                 if(!ArchiveReaderNear(Combat.Player.Position))return;
                 var next=State.Copy();
                 next.ArchiveSpool=false;
+                next.Temporary.ReaderBounce=ClosingEdition;
                 next.Temporary.Integrity=Combat.Integrity.Value;
                 next.Restorations=WorldGraph.Add(next.Restorations,WorldGraph.ArchiveRepair);
                 if(Commit(next)){ApplyExpeditionLoadout();Emit("restoration.confirmed",WorldGraph.ArchiveRepair);}
                 return;
             }
-            var edge=Array.Find(Connections,c=>c.From==State.Temporary.Space&&
-                c.Id==(prompt==ArchivePrompt.Enter?WorldGraph.ArchiveEntry:WorldGraph.ArchiveExit));
-            if(edge==null||V.Distance(Combat.Player.Position,edge.Door)>=DoorUseRadius)return;
-            if(TravelCore(edge.To,true)&&prompt==ArchivePrompt.Enter)
-                Emit("archive.started",WorldGraph.ArchiveName);
+            if(selectedDoor==null || selectedDoor.From!=State.Temporary.Space ||
+                V.Distance(Combat.Player.Position,selectedDoor.Door)>=DoorUseRadius ||
+                ArchiveDoorPrompt(selectedDoor)!=prompt)return;
+            if(TravelCore(selectedDoor.To,true)&&prompt==ArchivePrompt.Enter)
+            {
+                if(selectedDoor.Id==WorldGraph.ArchiveEntry)Emit("archive.started",WorldGraph.ArchiveName);
+                else Emit("dungeon.entered",DungeonAccessName(selectedDoor));
+            }
         }
 
         void UpdateArchiveTravel(SaveData next,Connection edge)
         {
             if(!ArchiveRun)return;
+            if(ClosingEdition && edge.Id==WorldGraph.ReturnPass && !ReturnDecisionMade)
+                next.Restorations=WorldGraph.Add(next.Restorations, SaveData.ReturnInTransit);
             if(WorldGraph.ArchiveRoom(edge.To))next.Content=WorldGraph.ArchiveRunContent;
             if(!WorldGraph.ArchiveRoom(edge.From)||WorldGraph.ArchiveRoom(edge.To))return;
             next.ArchiveSpool=false;
+            next.Temporary.ReaderBounce=false;
             if(edge.Id!=WorldGraph.ArchiveExit||ArchiveFinished)return;
             next.ClearedSpaces=Array.FindAll(next.ClearedSpaces,id=>!WorldGraph.ArchiveRoom(id));
         }
@@ -254,20 +303,24 @@ namespace NoSpark.Renacimiento
         string ArchiveObjective()
         {
             if(!ArchiveRun||!State.Irrigated)return null;
+            string reparto=RepartoObjective();
+            if(reparto!=null)return reparto;
             switch(State.Temporary.Space)
             {
                 case WorldGraph.Delivery:
                     if (FirstDeliveryStarted && !FirstDeliveryClosed) return "El primer reparto está abierto. Sigue la marca hacia la Galería del primer reparto.";
-                    if (ReturnDecisionMade && WorldGraph.Has(State.ClearedSpaces,WorldGraph.ReturnSluice))
-                        return ReturnGateInstalled ? "Compuerta en servicio. El atajo del Patio sigue abierto." : "Carrete conservado. El regreso pasa por el Embarcadero y la Mesa.";
+                    if (ArchiveCampaignCompleted) return ClosingEdition ? "Reparto completado. Sigue los paños del Alto." : "Campaña completada";
+                    if (ArchiveReturnResolved) return "Vuelve con Sira junto a la mesa para cerrar el reparto.";
                     if (DispatchComplete) return "Sira tiene el acuse del Embarcadero. Habla con ella junto a la mesa.";
                     if (DistributionReady) return "Lleva el saco de Jun al Embarcadero de sobres. Noreste por la Antesala y la Mesa. Regreso por la Mesa y el sur de la Antesala.";
                     if (FirstDeliveryClosed) return "Lleva el reparto a la mesa. Vuelve a la Antesala por el paso del noreste.";
                     return ArchiveFinished ? (ArchiveRestoredReader?"Jun recibe sobres sellados por el lector. Habla con Sira junto a la mesa.":"Habla con Sira junto a la mesa. Tiene un sobre marcado a mano.") :
                         "Jun señala la tubería al noroeste. Alimenta la Casa de las Fichas.";
-                case WorldGraph.EchoTurns: return Combat.Completed?"Taller al este. La salida oeste permite abandonar la incursión.":"Sal del carril. Dispara de lado cuando se abran las placas del Guardavía.";
-                case WorldGraph.EchoWorkshop: return ArchiveRestoredReader?"El lector ya marca los sobres. Cámara de lectura al este.":"Al lector de Sira le falta su carrete. Instálalo para marcar los sobres de Jun o conserva el rebote.";
-                case WorldGraph.EchoDepot: return Combat.Completed?"La salida sur vuelve a Jun por el atajo.":"Lee el cable y la franja violeta. Cambia de lado o elimina primero la Cruceta.";
+                case WorldGraph.EchoTurns: return Combat.Completed?"Taller al este. La salida oeste permite abandonar la incursión.":Combat.CasaTurnos
+                    ? "Despeja Turnos. La mesa baja cubre el cruce. El carril norte y el paso sur llevan al Taller."
+                    : BrassArchiveEdition ? "Flanquea al Guardavía al replegarse. Las bocas del estante anuncian los piquetes." : "Sal del carril. Dispara de lado cuando se abran las placas del Guardavía.";
+                case WorldGraph.EchoWorkshop: return ArchiveRestoredReader?"El lector ya marca los sobres. Cámara de lectura al este.":"Instala el Carrete de latón en el lector de Sira. Rebote seguirá activo durante esta incursión.";
+                case WorldGraph.EchoDepot: return Combat.Completed?"La salida sur vuelve a Jun por el atajo.":BrassArchiveEdition ? "Recupera las fichas de salida. Esquiva los cajones y apunta a la bisagra cuando se abra." : "Lee el cable y la franja violeta. Cambia de lado o elimina primero la Cruceta.";
                 case WorldGraph.FirstDeliveryHall: return Combat.Completed
                     ? "Este · Antesala del Telar. Lleva el sobre al banco de recepción."
                     : (ArchiveRestoredReader ? "Sello azul al norte. Sal del carril del Guardavía y dispara al recuperar el aliento."
@@ -288,11 +341,12 @@ namespace NoSpark.Renacimiento
                         : "Oeste · Mesa de distribución. Sur de la Antesala · Patio de sobres.";
                     
                     return Combat.Completed ? "Entrega el saco en la baliza apagada del este." :
+                        Combat.Custodio!=null ? "Custodio de la baliza · sal de la estacha y busca el costado libre." :
                         "El Rondador busca tu flanco. Corta el aviso con una aguja o sal del carril cuando se lance.";
                 case WorldGraph.ReturnWorkshop:
                     if (!Combat.Completed) return "Recupera el carrete. Sal de la cruz anunciada y alcanza la leva abierta.";
                     if (!ReturnPieceFound) return "Recoge el carrete que dejó la Cruceta.";
-                    if (!ReturnDecisionMade) return "Decide en el banco. Conserva Rebote o instala el carrete para abrir el atajo al Patio.";
+                    if (!ReturnGateInstalled) return "Instala el Carrete de retorno en el banco. Despeja la compuerta para abrir el atajo.";
                     return WorldGraph.Has(State.ClearedSpaces,WorldGraph.ReturnSluice)
                         ? "Oeste · Embarcadero. Vuelve por la Mesa y la Antesala."
                         : "Este · Compuerta de retorno.";
@@ -301,7 +355,7 @@ namespace NoSpark.Renacimiento
                         ? "Rondador y Tensor. La placa sur devuelve la aguja detrás del mamparo."
                         : "Rondador y Tensor. Rodea el mamparo por el norte para buscar la leva abierta.";
                     return ReturnGateInstalled ? "Compuerta en marcha. Este · atajo al Patio de sobres."
-                        : "Carrete conservado. Oeste · vuelve por el Taller, el Embarcadero y la Mesa.";
+                        : "Oeste · vuelve al banco del Taller para conectar la compuerta.";
                 default: return null;
             }
         }

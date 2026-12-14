@@ -9,7 +9,12 @@ namespace NoSpark.Renacimiento
     public sealed class Connection
     {
         public readonly string Id,From,To,RequiredRoute;public readonly V Door;
-        public Connection(string id,string from,string to,V door,string route=""){Id=id;From=from;To=to;Door=door;RequiredRoute=route;}
+        public readonly V Threshold, Inward;
+        public Connection(string id,string from,string to,V door,string route="",RoomFootprint footprint=null)
+        {
+            Id=id;From=from;To=to;Door=door;RequiredRoute=route;
+            (Threshold,Inward)=footprint==null ? (door,V.zero) : footprint.ThresholdAt(door);
+        }
     }
     // Authored data only. GameSession owns all decisions and the single simulation.
     public static partial class WorldGraph
@@ -23,7 +28,7 @@ namespace NoSpark.Renacimiento
             new Connection("galeria.paso",StableIds.Beyond,Passage,new V(0,-3.6f),Shortcuts),new Connection("paso.galeria",Passage,StableIds.Beyond,new V(8.1f,0),Shortcuts),
             new Connection("paso.entrada",Passage,StableIds.Encounter,new V(-8.1f,0),Shortcuts),new Connection("entrada.paso",StableIds.Encounter,Passage,new V(0,-3.6f),Shortcuts),
             new Connection("paso.patio",Passage,StableIds.Bank,new V(0,-3.6f),Shortcuts),new Connection("patio.paso",StableIds.Bank,Passage,new V(0,-3.6f),Shortcuts)};
-        public static SpaceDefinition Find(string id){foreach(var s in Spaces)if(s.Id==id)return s;foreach(var s in foundrySpaces)if(s.Id==id)return s;foreach(var s in canalSpaces)if(s.Id==id)return s;foreach(var s in expansionSpaces)if(s.Id==id)return s;return EcosDefinition(id)??ArchiveDefinition(id)??FinalDefinition(id)??EvolutionDefinition(id)??CosturaDefinition(id)??TesituraDefinition(id);}
+        public static SpaceDefinition Find(string id){foreach(var s in Spaces)if(s.Id==id)return s;foreach(var s in foundrySpaces)if(s.Id==id)return s;foreach(var s in canalSpaces)if(s.Id==id)return s;foreach(var s in expansionSpaces)if(s.Id==id)return s;return ArrivalDefinition(id)??RescueDefinition(id)??RescueDepthDefinition(id)??EcosDefinition(id)??ArchiveDefinition(id)??FinalDefinition(id)??EvolutionDefinition(id)??CosturaDefinition(id)??TesituraDefinition(id)??WindDefinition(id)??CisternDefinition(id)??PathsDefinition(id)??VigiliaDefinition(id)??AtrioDefinition(id)??RefugeDefinition(id);}
         public static Connection Edge(string from,string to){foreach(var c in Connections)if(c.From==from&&c.To==to)return c;return null;}
         public static bool Has(string[] values,string id)=>values!=null&&Array.IndexOf(values,id)>=0;
         public static string[] Add(string[] values,string id){if(Has(values,id))return values;var copy=new string[values.Length+1];Array.Copy(values,copy,values.Length);copy[values.Length]=id;Array.Sort(copy,StringComparer.Ordinal);return copy;}

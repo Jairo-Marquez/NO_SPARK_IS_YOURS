@@ -1,0 +1,533 @@
+fileFormatVersion: 2
+guid: a8499117c43081942b2748613951c1b6
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 9047244418734807680
+    second: CaucePulido_0
+  - first:
+      213: 4018159064916151350
+    second: CaucePulido_1
+  - first:
+      213: 6756563484628867538
+    second: CaucePulido_2
+  - first:
+      213: -2512580995811177140
+    second: CaucePulido_3
+  - first:
+      213: -7739415224270919765
+    second: CaucePulido_4
+  - first:
+      213: -8320978573027170071
+    second: CaucePulido_5
+  - first:
+      213: -2032197189473690281
+    second: CaucePulido_6
+  - first:
+      213: 1091689853801390704
+    second: CaucePulido_7
+  - first:
+      213: -4832699138067781948
+    second: CaucePulido_8
+  - first:
+      213: 8041552712157976653
+    second: CaucePulido_9
+  - first:
+      213: 4338602323972562073
+    second: CaucePulido_10
+  - first:
+      213: 8069248321034889134
+    second: CaucePulido_11
+  - first:
+      213: 6038080742317126666
+    second: CaucePulido_12
+  - first:
+      213: 5021663540487963327
+    second: CaucePulido_13
+  - first:
+      213: -5382545744921112917
+    second: CaucePulido_14
+  - first:
+      213: 7799327693934068111
+    second: CaucePulido_15
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 0
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: CaucePulido_0
+      rect:
+        serializedVersion: 2
+        x: 67
+        y: 385
+        width: 444
+        height: 125
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 08ad2de4dd44e8d70800000000000000
+      internalID: 9047244418734807680
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CaucePulido_1
+      rect:
+        serializedVersion: 2
+        x: 579
+        y: 385
+        width: 444
+        height: 125
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 63cc753616e53c730800000000000000
+      internalID: 4018159064916151350
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CaucePulido_2
+      rect:
+        serializedVersion: 2
+        x: 1091
+        y: 385
+        width: 444
+        height: 125
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2d9dda301b224cd50800000000000000
+      internalID: 6756563484628867538
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CaucePulido_3
+      rect:
+        serializedVersion: 2
+        x: 1603
+        y: 385
+        width: 444
+        height: 125
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c4d074385e4812dd0800000000000000
+      internalID: -2512580995811177140
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CaucePulido_4
+      rect:
+        serializedVersion: 2
+        x: 67
+        y: 257
+        width: 444
+        height: 125
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ba7e414dbd2189490800000000000000
+      internalID: -7739415224270919765
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CaucePulido_5
+      rect:
+        serializedVersion: 2
+        x: 579
+        y: 257
+        width: 444
+        height: 125
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9e824130312f58c80800000000000000
+      internalID: -8320978573027170071
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CaucePulido_6
+      rect:
+        serializedVersion: 2
+        x: 1091
+        y: 257
+        width: 444
+        height: 125
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 75d9fd75c6f2cc3e0800000000000000
+      internalID: -2032197189473690281
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CaucePulido_7
+      rect:
+        serializedVersion: 2
+        x: 1603
+        y: 257
+        width: 444
+        height: 125
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 072eab45326762f00800000000000000
+      internalID: 1091689853801390704
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CaucePulido_8
+      rect:
+        serializedVersion: 2
+        x: 67
+        y: 129
+        width: 444
+        height: 125
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4c622291dbdceecb0800000000000000
+      internalID: -4832699138067781948
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CaucePulido_9
+      rect:
+        serializedVersion: 2
+        x: 579
+        y: 129
+        width: 444
+        height: 125
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d4851c2f595599f60800000000000000
+      internalID: 8041552712157976653
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CaucePulido_10
+      rect:
+        serializedVersion: 2
+        x: 1091
+        y: 129
+        width: 444
+        height: 125
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 99c9116a3dfc53c30800000000000000
+      internalID: 4338602323972562073
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CaucePulido_11
+      rect:
+        serializedVersion: 2
+        x: 1603
+        y: 129
+        width: 444
+        height: 125
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ea7a3b3689abbff60800000000000000
+      internalID: 8069248321034889134
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CaucePulido_12
+      rect:
+        serializedVersion: 2
+        x: 67
+        y: 1
+        width: 444
+        height: 125
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a0470faa1729bc350800000000000000
+      internalID: 6038080742317126666
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CaucePulido_13
+      rect:
+        serializedVersion: 2
+        x: 579
+        y: 1
+        width: 444
+        height: 125
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fb2c058526880b540800000000000000
+      internalID: 5021663540487963327
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CaucePulido_14
+      rect:
+        serializedVersion: 2
+        x: 1091
+        y: 1
+        width: 444
+        height: 125
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: baecfa6b92b5d45b0800000000000000
+      internalID: -5382545744921112917
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CaucePulido_15
+      rect:
+        serializedVersion: 2
+        x: 1603
+        y: 1
+        width: 444
+        height: 125
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f818ecb0737cc3c60800000000000000
+      internalID: 7799327693934068111
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      CaucePulido_0: 9047244418734807680
+      CaucePulido_1: 4018159064916151350
+      CaucePulido_10: 4338602323972562073
+      CaucePulido_11: 8069248321034889134
+      CaucePulido_12: 6038080742317126666
+      CaucePulido_13: 5021663540487963327
+      CaucePulido_14: -5382545744921112917
+      CaucePulido_15: 7799327693934068111
+      CaucePulido_2: 6756563484628867538
+      CaucePulido_3: -2512580995811177140
+      CaucePulido_4: -7739415224270919765
+      CaucePulido_5: -8320978573027170071
+      CaucePulido_6: -2032197189473690281
+      CaucePulido_7: 1091689853801390704
+      CaucePulido_8: -4832699138067781948
+      CaucePulido_9: 8041552712157976653
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

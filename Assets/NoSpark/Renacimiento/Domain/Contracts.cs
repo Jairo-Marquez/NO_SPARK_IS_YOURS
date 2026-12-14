@@ -29,6 +29,8 @@ namespace NoSpark.Renacimiento
         public void Step(float dt){N.Time(dt);Protection=N.Max(0,Protection-dt);}
         public bool Damage(float amount,bool invulnerable=false)
         {if(invulnerable||Protection>1e-5f||Value<=0||amount<=0||float.IsNaN(amount)||float.IsInfinity(amount))return false;Value=N.Max(0,Value-N.Min(25,amount));Protection=.65f;return true;}
-        public void Restore(float value){if(float.IsNaN(value)||float.IsInfinity(value))throw new ArgumentOutOfRangeException();Value=N.Clamp(value,0,100);Protection=0;}
+        internal void StoryGrace()=>Protection+=.1f;
+        internal void StoryHeal(float amount)=>Value=N.Clamp(Value+amount,0,100);
+        internal void NoriaHeal(float amount,float max){Value=N.Clamp(Value+amount,0,max);}internal void NoriaGrace(float time){Protection=time;}public void Restore(float value){if(float.IsNaN(value)||float.IsInfinity(value))throw new ArgumentOutOfRangeException();Value=N.Clamp(value,0,100);Protection=0;}
     }
 }

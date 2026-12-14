@@ -20,7 +20,8 @@ namespace NoSpark.Renacimiento
         public NeedleKind Kind {get;}
         public NeedlePhase Phase {get;private set;}
         public float Remaining {get;private set;}
-        public NeedleCycle(NeedleKind kind){Kind=kind;}
+        internal bool StoryClock;
+        internal float NoriaRecovery;public NeedleCycle(NeedleKind kind){Kind=kind;}
         // At most one start per call. Holding repeats only when ready; there is no queued click.
         public void Step(float dt,bool held,bool canStart,Action begin,Action impact)
         {
@@ -37,7 +38,7 @@ namespace NoSpark.Renacimiento
                 float step=Math.Min(left,Remaining);Remaining=Math.Max(0,Remaining-step);left-=step;
                 if(Remaining>.000001f)return;
                 if(Phase==NeedlePhase.Preparation){Phase=NeedlePhase.Impact;Remaining=NeedleTuning.Impact(Kind);}
-                else if(Phase==NeedlePhase.Impact){Phase=NeedlePhase.Recovery;Remaining=NeedleTuning.Recovery(Kind);}
+                else if(Phase==NeedlePhase.Impact){Phase=NeedlePhase.Recovery;Remaining=NoriaRecovery>0?NoriaRecovery:NeedleTuning.Recovery(Kind)-(StoryClock?.03f:0);}
                 else {Phase=NeedlePhase.Ready;Remaining=0;return;}
                 // Evaluate impact at the exact boundary, even if the current step ends there.
                 if(left<=.000001f && Phase!=NeedlePhase.Impact)return;

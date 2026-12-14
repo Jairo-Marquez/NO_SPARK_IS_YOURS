@@ -1,0 +1,583 @@
+{
+  "version": 1,
+  "asset_id": "Agua",
+  "origen_coordenadas": "superior izquierda; rectángulos [x, y, ancho, alto]",
+  "espacio_color": "sRGB",
+  "alfa": "recto",
+  "padding_transparente_por_lado_px": 2,
+  "rotacion_atlas": false,
+  "recorte_por_cuadro": false,
+  "pivote_normalizado_en_rectangulo": [
+    0.5,
+    0.5
+  ],
+  "ppu": null,
+  "lienzo_px": [
+    1920,
+    1080
+  ],
+  "rectangulo_logico_px": [
+    782,
+    765,
+    996,
+    315
+  ],
+  "paleta_rgba_acento": [
+    [
+      27,
+      53,
+      74,
+      255
+    ],
+    [
+      67,
+      122,
+      145,
+      74
+    ],
+    [
+      174,
+      134,
+      97,
+      87
+    ]
+  ],
+  "tags": [
+    {
+      "id": "bucle",
+      "desde": 0,
+      "hasta": 23,
+      "direccion": "forward",
+      "repetir": true,
+      "duracion_total_ms": 2400
+    }
+  ],
+  "fuente": {
+    "ruta": "Fuentes/Agua_Trama.aseprite",
+    "sha256": "2264ac2cc81946adbcd2a695292d52cf251e8955d86aad8c09b132edf2710527"
+  },
+  "paginas": [
+    {
+      "ruta": "Agua/Agua_Atlas_01.png",
+      "dimensiones_px": [
+        2000,
+        1914
+      ],
+      "sha256": "f40cb361739a170459f825b2029dcfb8a67cce51cfe7634b85b211a55826e212"
+    },
+    {
+      "ruta": "Agua/Agua_Atlas_02.png",
+      "dimensiones_px": [
+        2000,
+        1914
+      ],
+      "sha256": "7dd04b8eb2994c635aeb3b340b37dbfdcfcb65e030a6636e3a1ea2ec5960a6fb"
+    }
+  ],
+  "frames": [
+    {
+      "id": "Agua.00",
+      "indice": 0,
+      "pagina": 0,
+      "rect_atlas_px": [
+        2,
+        2,
+        996,
+        315
+      ],
+      "lienzo_original_px": [
+        1920,
+        1080
+      ],
+      "desplazamiento_px": [
+        782,
+        765
+      ],
+      "duracion_ms": 100,
+      "sha256_rgba": "9e4bb0b854fcf0af22925e03cc3e1848f5a7c3cf8592b04112e26811e9917588"
+    },
+    {
+      "id": "Agua.01",
+      "indice": 1,
+      "pagina": 0,
+      "rect_atlas_px": [
+        1002,
+        2,
+        996,
+        315
+      ],
+      "lienzo_original_px": [
+        1920,
+        1080
+      ],
+      "desplazamiento_px": [
+        782,
+        765
+      ],
+      "duracion_ms": 100,
+      "sha256_rgba": "155894fc03eb7a45012a85157425b456ac98a1b72c069eb698597096b3ad2cba"
+    },
+    {
+      "id": "Agua.02",
+      "indice": 2,
+      "pagina": 0,
+      "rect_atlas_px": [
+        2,
+        321,
+        996,
+        315
+      ],
+      "lienzo_original_px": [
+        1920,
+        1080
+      ],
+      "desplazamiento_px": [
+        782,
+        765
+      ],
+      "duracion_ms": 100,
+      "sha256_rgba": "4889f6410c9f8e7229f74e12cf399494dc486aee09dca13a14d1e440c08bc0ce"
+    },
+    {
+      "id": "Agua.03",
+      "indice": 3,
+      "pagina": 0,
+      "rect_atlas_px": [
+        1002,
+        321,
+        996,
+        315
+      ],
+      "lienzo_original_px": [
+        1920,
+        1080
+      ],
+      "desplazamiento_px": [
+        782,
+        765
+      ],
+      "duracion_ms": 100,
+      "sha256_rgba": "fe65cd800ee34e151885a22cd4cafdf6c43d3593f383621fa75d0e2c988cc97a"
+    },
+    {
+      "id": "Agua.04",
+      "indice": 4,
+      "pagina": 0,
+      "rect_atlas_px": [
+        2,
+        640,
+        996,
+        315
+      ],
+      "lienzo_original_px": [
+        1920,
+        1080
+      ],
+      "desplazamiento_px": [
+        782,
+        765
+      ],
+      "duracion_ms": 100,
+      "sha256_rgba": "c6250e3a7d6f84c6030fe3ca5d07c18c007a8a4b9511d74ca9c96931fcc9b982"
+    },
+    {
+      "id": "Agua.05",
+      "indice": 5,
+      "pagina": 0,
+      "rect_atlas_px": [
+        1002,
+        640,
+        996,
+        315
+      ],
+      "lienzo_original_px": [
+        1920,
+        1080
+      ],
+      "desplazamiento_px": [
+        782,
+        765
+      ],
+      "duracion_ms": 100,
+      "sha256_rgba": "d3e3aca496bb392f4a2f7ffbcb06993ec7782b72d2f36157a10511469a645acd"
+    },
+    {
+      "id": "Agua.06",
+      "indice": 6,
+      "pagina": 0,
+      "rect_atlas_px": [
+        2,
+        959,
+        996,
+        315
+      ],
+      "lienzo_original_px": [
+        1920,
+        1080
+      ],
+      "desplazamiento_px": [
+        782,
+        765
+      ],
+      "duracion_ms": 100,
+      "sha256_rgba": "f10ed79f4d20c64f35e37f3409ad2fbfa8d2af3c22264b43f48f3ffa0b37a69d"
+    },
+    {
+      "id": "Agua.07",
+      "indice": 7,
+      "pagina": 0,
+      "rect_atlas_px": [
+        1002,
+        959,
+        996,
+        315
+      ],
+      "lienzo_original_px": [
+        1920,
+        1080
+      ],
+      "desplazamiento_px": [
+        782,
+        765
+      ],
+      "duracion_ms": 100,
+      "sha256_rgba": "111503ccb4a7346e5acd5c7c1d62286a1c61f1389710d4b08d183a35cf08c3c0"
+    },
+    {
+      "id": "Agua.08",
+      "indice": 8,
+      "pagina": 0,
+      "rect_atlas_px": [
+        2,
+        1278,
+        996,
+        315
+      ],
+      "lienzo_original_px": [
+        1920,
+        1080
+      ],
+      "desplazamiento_px": [
+        782,
+        765
+      ],
+      "duracion_ms": 100,
+      "sha256_rgba": "7163c7577c1d803eb662207393926b2fe602bfef36a6ecd1e0007b7ebe464f08"
+    },
+    {
+      "id": "Agua.09",
+      "indice": 9,
+      "pagina": 0,
+      "rect_atlas_px": [
+        1002,
+        1278,
+        996,
+        315
+      ],
+      "lienzo_original_px": [
+        1920,
+        1080
+      ],
+      "desplazamiento_px": [
+        782,
+        765
+      ],
+      "duracion_ms": 100,
+      "sha256_rgba": "a57874a9a31beb438fa81329ae6e1acda19b16fc5a9b56312dc91f460c1a1945"
+    },
+    {
+      "id": "Agua.10",
+      "indice": 10,
+      "pagina": 0,
+      "rect_atlas_px": [
+        2,
+        1597,
+        996,
+        315
+      ],
+      "lienzo_original_px": [
+        1920,
+        1080
+      ],
+      "desplazamiento_px": [
+        782,
+        765
+      ],
+      "duracion_ms": 100,
+      "sha256_rgba": "0023b1b875309f1bfac856133bdf291f53ec804d2291ae0ed63d885995132f5b"
+    },
+    {
+      "id": "Agua.11",
+      "indice": 11,
+      "pagina": 0,
+      "rect_atlas_px": [
+        1002,
+        1597,
+        996,
+        315
+      ],
+      "lienzo_original_px": [
+        1920,
+        1080
+      ],
+      "desplazamiento_px": [
+        782,
+        765
+      ],
+      "duracion_ms": 100,
+      "sha256_rgba": "e78920620715e669c69d62ca11aadce2fe109112ce80bb7518235bc671a794df"
+    },
+    {
+      "id": "Agua.12",
+      "indice": 12,
+      "pagina": 1,
+      "rect_atlas_px": [
+        2,
+        2,
+        996,
+        315
+      ],
+      "lienzo_original_px": [
+        1920,
+        1080
+      ],
+      "desplazamiento_px": [
+        782,
+        765
+      ],
+      "duracion_ms": 100,
+      "sha256_rgba": "a171af53b24cea79210d658337be38f7653f384a7a83469fdf592720e0d287e1"
+    },
+    {
+      "id": "Agua.13",
+      "indice": 13,
+      "pagina": 1,
+      "rect_atlas_px": [
+        1002,
+        2,
+        996,
+        315
+      ],
+      "lienzo_original_px": [
+        1920,
+        1080
+      ],
+      "desplazamiento_px": [
+        782,
+        765
+      ],
+      "duracion_ms": 100,
+      "sha256_rgba": "d085c8a67ffb05ce257fad9ccbe1fdd6c4ebe520f8d86c5faa9343ab425960f2"
+    },
+    {
+      "id": "Agua.14",
+      "indice": 14,
+      "pagina": 1,
+      "rect_atlas_px": [
+        2,
+        321,
+        996,
+        315
+      ],
+      "lienzo_original_px": [
+        1920,
+        1080
+      ],
+      "desplazamiento_px": [
+        782,
+        765
+      ],
+      "duracion_ms": 100,
+      "sha256_rgba": "d6fb7ef7740ba2ef1e07d40a57d132eb74b00f025a5e557a62180a64d0631241"
+    },
+    {
+      "id": "Agua.15",
+      "indice": 15,
+      "pagina": 1,
+      "rect_atlas_px": [
+        1002,
+        321,
+        996,
+        315
+      ],
+      "lienzo_original_px": [
+        1920,
+        1080
+      ],
+      "desplazamiento_px": [
+        782,
+        765
+      ],
+      "duracion_ms": 100,
+      "sha256_rgba": "0a546cda47ad2421c6d545cc31c4f9e4bbd952e4eb292e0e2b8ed1e8459dc871"
+    },
+    {
+      "id": "Agua.16",
+      "indice": 16,
+      "pagina": 1,
+      "rect_atlas_px": [
+        2,
+        640,
+        996,
+        315
+      ],
+      "lienzo_original_px": [
+        1920,
+        1080
+      ],
+      "desplazamiento_px": [
+        782,
+        765
+      ],
+      "duracion_ms": 100,
+      "sha256_rgba": "909e7662acca352700246457834b60d5ccc64f23c8a2cdfbdb0267b771e9d214"
+    },
+    {
+      "id": "Agua.17",
+      "indice": 17,
+      "pagina": 1,
+      "rect_atlas_px": [
+        1002,
+        640,
+        996,
+        315
+      ],
+      "lienzo_original_px": [
+        1920,
+        1080
+      ],
+      "desplazamiento_px": [
+        782,
+        765
+      ],
+      "duracion_ms": 100,
+      "sha256_rgba": "5cc9590ea2a99536cbb67f869a16b163b4bd27ba8db0e0b4b3df14640427fb43"
+    },
+    {
+      "id": "Agua.18",
+      "indice": 18,
+      "pagina": 1,
+      "rect_atlas_px": [
+        2,
+        959,
+        996,
+        315
+      ],
+      "lienzo_original_px": [
+        1920,
+        1080
+      ],
+      "desplazamiento_px": [
+        782,
+        765
+      ],
+      "duracion_ms": 100,
+      "sha256_rgba": "85aedd8f7ee85c02e389184121af8b0e9051aad13a5631fd2f3fb21bda902568"
+    },
+    {
+      "id": "Agua.19",
+      "indice": 19,
+      "pagina": 1,
+      "rect_atlas_px": [
+        1002,
+        959,
+        996,
+        315
+      ],
+      "lienzo_original_px": [
+        1920,
+        1080
+      ],
+      "desplazamiento_px": [
+        782,
+        765
+      ],
+      "duracion_ms": 100,
+      "sha256_rgba": "4a7de792fa3701589ccf117425841a732f8fad4223744ab00df850d689624675"
+    },
+    {
+      "id": "Agua.20",
+      "indice": 20,
+      "pagina": 1,
+      "rect_atlas_px": [
+        2,
+        1278,
+        996,
+        315
+      ],
+      "lienzo_original_px": [
+        1920,
+        1080
+      ],
+      "desplazamiento_px": [
+        782,
+        765
+      ],
+      "duracion_ms": 100,
+      "sha256_rgba": "41ff1952081fbe6a690313a574b88cad132b3f7defffca3fdc04a3507a52a9e1"
+    },
+    {
+      "id": "Agua.21",
+      "indice": 21,
+      "pagina": 1,
+      "rect_atlas_px": [
+        1002,
+        1278,
+        996,
+        315
+      ],
+      "lienzo_original_px": [
+        1920,
+        1080
+      ],
+      "desplazamiento_px": [
+        782,
+        765
+      ],
+      "duracion_ms": 100,
+      "sha256_rgba": "2967c66bfe56260236ae158f88f6300b52c27c47095e232e3d0ceff3a6b2acbd"
+    },
+    {
+      "id": "Agua.22",
+      "indice": 22,
+      "pagina": 1,
+      "rect_atlas_px": [
+        2,
+        1597,
+        996,
+        315
+      ],
+      "lienzo_original_px": [
+        1920,
+        1080
+      ],
+      "desplazamiento_px": [
+        782,
+        765
+      ],
+      "duracion_ms": 100,
+      "sha256_rgba": "740add6bf233afdad1323f91e1ea3d7827b410df21e42b34d090385d555d9bc3"
+    },
+    {
+      "id": "Agua.23",
+      "indice": 23,
+      "pagina": 1,
+      "rect_atlas_px": [
+        1002,
+        1597,
+        996,
+        315
+      ],
+      "lienzo_original_px": [
+        1920,
+        1080
+      ],
+      "desplazamiento_px": [
+        782,
+        765
+      ],
+      "duracion_ms": 100,
+      "sha256_rgba": "8ef29b6c2a9a3524de8888ef6c36538f106a8258519426653c2ceba70660fc56"
+    }
+  ]
+}

@@ -53,7 +53,7 @@ namespace NoSpark.Renacimiento.Unity
         }
         void DrawFinalMinimap(float w,float y=126){
             var s=host.Session;if(!s.FinalCampaign&&!s.FoundryExpedition)return;
-            if(s.ArchiveRun){if(FoundryExpeditionReview.RoomPlanSelected)DrawRoomPlanMini(s,w,y);else DrawCompactMinimap(s,w,y);return;}
+            if(s.ArchiveRun){if(FoundryExpeditionReview.RoomPlanSelected)DrawRoomPlanMini(s,w);else DrawCompactMinimap(s,w,y);return;}
             float x=w-245;float legendHeight=Mathf.Max(23,small.CalcHeight(new GUIContent("◆ M · ● vista · □ pendiente"),219));float headingHeight=Mathf.Max(23,small.CalcHeight(new GUIContent("Salidas locales · esquema"),219));Panel(new Rect(x,y,233,headingHeight+123+legendHeight+8));FinalLabel(new Rect(x+7,y+3,219,headingHeight),"Salidas locales · esquema");
             var center=new Vector2(x+116,y+headingHeight+62);var current=new Rect(center.x-27,center.y-15,54,30);var nodes=new List<Tuple<Connection,Rect>>();
             foreach(var e in s.Connections){if(e.From!=s.State.Temporary.Space||ExplorationMapView.Hidden(e,s)||!ExplorationMapView.Known(s,e.To))continue;

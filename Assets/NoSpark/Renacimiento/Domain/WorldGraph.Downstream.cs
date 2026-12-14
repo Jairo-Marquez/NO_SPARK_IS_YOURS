@@ -47,6 +47,7 @@ namespace NoSpark.Renacimiento
         // the sign of the point vector, determines the normal facing into the room.
         public static V DoorInward(Connection reverse)
         {
+            if (reverse.Inward.sqrMagnitude > 0) return reverse.Inward;
             if (Math.Abs(reverse.Door.y) >= (FoundryLayout(reverse.From) != null ? 5.65f : 3.55f))
                 return new V(0, -Math.Sign(reverse.Door.y));
             return new V(-Math.Sign(reverse.Door.x), 0);

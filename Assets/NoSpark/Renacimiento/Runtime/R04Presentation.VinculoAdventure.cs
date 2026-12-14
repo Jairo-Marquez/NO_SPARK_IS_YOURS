@@ -28,7 +28,7 @@ namespace NoSpark.Renacimiento.Unity
                     var outlet=Image("Salida al paso de servicio","NoSpark/Renacimiento/Art/Environment/pipe",new V(0,-2.8f),new V(.28f,1.2f),4);outlet.transform.localRotation=Quaternion.Euler(0,0,90);outlet.color=Copper;
                 }
             }
-            if(s.EnvironmentalWork){
+            if(s.EnvironmentalWork && !PaintedVentilation){
                 // Visible branch from the closure to the local service; its state follows preparation/commit.
                 for(int i=0;i<3;i++){
                     var pipe=Image("Rama del regulador · circuito local","NoSpark/Renacimiento/Art/Environment/pipe",new V(1.2f+i*.7f,3.95f),new V(.7f,.22f),6);circuitPipes.Add(pipe);

@@ -1,0 +1,11 @@
+{
+  "name": "NoSpark.Geometry5E.Tests",
+  "references": [
+    "NoSpark.Geometry5E",
+    "NoSpark.Renacimiento.Domain",
+    "NoSpark.Renacimiento.Runtime"
+  ],
+  "includePlatforms": ["Editor"],
+  "optionalUnityReferences": ["TestAssemblies"],
+  "autoReferenced": false
+}

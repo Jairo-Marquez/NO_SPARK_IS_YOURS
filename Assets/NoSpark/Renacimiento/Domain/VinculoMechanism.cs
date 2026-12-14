@@ -63,8 +63,16 @@ namespace NoSpark.Renacimiento
         public string TesaText=>FoundryCampaign?FoundryTesaText:VinculoNarrative?(State.AirRestored?"Ya llega aire. Puedo seguir con el remiendo. Déjame esta esquina.":"Quiero terminar este remiendo. La tela sigue húmeda; sin aire no puedo trabajar. El conducto llega del Lavadero."):State.AirRestored?"Ahora puedo seguir. Déjame esta esquina.":"La tela sigue húmeda. Sin aire no puedo terminarla. El conducto viene del Lavadero.";
         public bool VinculoInteractionAvailable=>Vinculo&&(
             TesaPresent&&V.Distance(Combat.Player.Position,TesaPosition)<1.05f||
-            State.Temporary.Space==WorldGraph.Regulator&&(
+            !FoundryExpedition&&State.Temporary.Space==WorldGraph.Regulator&&(
                 NearLatch||NearClosure));
+        const string VentilationRepairLabel="Restaurar ventilación";
+        bool ExpeditionVentilationReady => FoundryExpedition && RegulatorMechanism!=null &&
+            State.Restored && !State.AirRestored && Combat.Completed;
+        public (V position, string label) ExpeditionVentilationAction =>
+            ExpeditionVentilationReady ? (ServicePosition,VentilationRepairLabel) : default;
+        public bool NearExpeditionVentilation => ExpeditionVentilationReady &&
+            V.Distance(Combat.Player.Position,ServicePosition)<DoorUseRadius;
+
         bool NearLatch=>Combat.Player.Position.x>=-.65f&&V.Distance(Combat.Player.Position,VinculoMechanism.LatchPosition)<.8f;
         bool NearClosure=>Combat.Player.Position.x>=-.4f&&V.Distance(Combat.Player.Position,VinculoMechanism.ClosurePosition)<.65f;
         public string VinculoInteractionLabel=>TesaPresent?"E / X · Tesa":NearLatch?"E / X · Pestillo de retorno":"E / X · Cierre del regulador";
@@ -85,7 +93,13 @@ namespace NoSpark.Renacimiento
         void StepVinculo(float dt,FrameInput input)
         {
             if(!Vinculo)return;
-            if(RegulatorMechanism!=null){bool open=RegulatorMechanism.Open;RegulatorMechanism.Step(dt,Combat,WindReachesPanel());SyncVinculoPhysics();if(open!=RegulatorMechanism.Open)Emit("vinculo.panel",RegulatorMechanism.Open?"open":"closed");}
+            if(RegulatorMechanism!=null)
+            {
+                bool open=RegulatorMechanism.Open;
+                RegulatorMechanism.Step(dt,Combat,WindReachesPanel());
+                SyncVinculoPhysics();
+                if(open!=RegulatorMechanism.Open)Emit("vinculo.panel",RegulatorMechanism.Open?"open":"closed");
+            }
             if(!TesaPresent)return;
             if(VinculoNarrative){if(!NearTesa)tesaAttention=0;}
             else if(input.Move.sqrMagnitude>.001f||V.Distance(Combat.Player.Position,TesaPosition)>1.6f)tesaAttention=0;

@@ -1,0 +1,533 @@
+fileFormatVersion: 2
+guid: 994d9174f1006ef4281a496f73fea583
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 7192562031654419370
+    second: CascadaPulido_0
+  - first:
+      213: 3521940757897714092
+    second: CascadaPulido_1
+  - first:
+      213: 4731898407759648934
+    second: CascadaPulido_2
+  - first:
+      213: -4121854805451454191
+    second: CascadaPulido_3
+  - first:
+      213: 7017377823194615233
+    second: CascadaPulido_4
+  - first:
+      213: -8953442870826862577
+    second: CascadaPulido_5
+  - first:
+      213: 5276281721026874984
+    second: CascadaPulido_6
+  - first:
+      213: 1279400424606357949
+    second: CascadaPulido_7
+  - first:
+      213: 3919784356811919926
+    second: CascadaPulido_8
+  - first:
+      213: 7439601145369015551
+    second: CascadaPulido_9
+  - first:
+      213: -1284706739848040191
+    second: CascadaPulido_10
+  - first:
+      213: -577965798694339315
+    second: CascadaPulido_11
+  - first:
+      213: -3756630440224916844
+    second: CascadaPulido_12
+  - first:
+      213: -387721619071905112
+    second: CascadaPulido_13
+  - first:
+      213: -4404670876927058526
+    second: CascadaPulido_14
+  - first:
+      213: -7362781577733255023
+    second: CascadaPulido_15
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 0
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: CascadaPulido_0
+      rect:
+        serializedVersion: 2
+        x: 26
+        y: 386
+        width: 83
+        height: 124
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: aab39b95f0d11d360800000000000000
+      internalID: 7192562031654419370
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CascadaPulido_1
+      rect:
+        serializedVersion: 2
+        x: 154
+        y: 386
+        width: 83
+        height: 124
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ca99672957270e030800000000000000
+      internalID: 3521940757897714092
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CascadaPulido_2
+      rect:
+        serializedVersion: 2
+        x: 282
+        y: 386
+        width: 83
+        height: 124
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6a810cbf7841ba140800000000000000
+      internalID: 4731898407759648934
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CascadaPulido_3
+      rect:
+        serializedVersion: 2
+        x: 410
+        y: 386
+        width: 83
+        height: 124
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 119445994ea3cc6c0800000000000000
+      internalID: -4121854805451454191
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CascadaPulido_4
+      rect:
+        serializedVersion: 2
+        x: 26
+        y: 258
+        width: 82
+        height: 124
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1cd083653fbb26160800000000000000
+      internalID: 7017377823194615233
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CascadaPulido_5
+      rect:
+        serializedVersion: 2
+        x: 154
+        y: 258
+        width: 82
+        height: 124
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f087c97752bfeb380800000000000000
+      internalID: -8953442870826862577
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CascadaPulido_6
+      rect:
+        serializedVersion: 2
+        x: 282
+        y: 258
+        width: 83
+        height: 124
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 86e81b4354e193940800000000000000
+      internalID: 5276281721026874984
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CascadaPulido_7
+      rect:
+        serializedVersion: 2
+        x: 410
+        y: 258
+        width: 83
+        height: 124
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: db9552a58e751c110800000000000000
+      internalID: 1279400424606357949
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CascadaPulido_8
+      rect:
+        serializedVersion: 2
+        x: 26
+        y: 130
+        width: 83
+        height: 124
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 63258e7ca1fd56630800000000000000
+      internalID: 3919784356811919926
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CascadaPulido_9
+      rect:
+        serializedVersion: 2
+        x: 154
+        y: 130
+        width: 83
+        height: 124
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ff43f4433d5ce3760800000000000000
+      internalID: 7439601145369015551
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CascadaPulido_10
+      rect:
+        serializedVersion: 2
+        x: 282
+        y: 130
+        width: 83
+        height: 124
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 101becad60ecb2ee0800000000000000
+      internalID: -1284706739848040191
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CascadaPulido_11
+      rect:
+        serializedVersion: 2
+        x: 410
+        y: 130
+        width: 83
+        height: 124
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d0dbf741b27aaf7f0800000000000000
+      internalID: -577965798694339315
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CascadaPulido_12
+      rect:
+        serializedVersion: 2
+        x: 26
+        y: 2
+        width: 83
+        height: 124
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 49a79f1a484cddbc0800000000000000
+      internalID: -3756630440224916844
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CascadaPulido_13
+      rect:
+        serializedVersion: 2
+        x: 154
+        y: 2
+        width: 83
+        height: 124
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8a2da7fdd398e9af0800000000000000
+      internalID: -387721619071905112
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CascadaPulido_14
+      rect:
+        serializedVersion: 2
+        x: 282
+        y: 2
+        width: 83
+        height: 124
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2ad1144ac277fd2c0800000000000000
+      internalID: -4404670876927058526
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CascadaPulido_15
+      rect:
+        serializedVersion: 2
+        x: 410
+        y: 2
+        width: 83
+        height: 124
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1905b6c2a2522d990800000000000000
+      internalID: -7362781577733255023
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      CascadaPulido_0: 7192562031654419370
+      CascadaPulido_1: 3521940757897714092
+      CascadaPulido_10: -1284706739848040191
+      CascadaPulido_11: -577965798694339315
+      CascadaPulido_12: -3756630440224916844
+      CascadaPulido_13: -387721619071905112
+      CascadaPulido_14: -4404670876927058526
+      CascadaPulido_15: -7362781577733255023
+      CascadaPulido_2: 4731898407759648934
+      CascadaPulido_3: -4121854805451454191
+      CascadaPulido_4: 7017377823194615233
+      CascadaPulido_5: -8953442870826862577
+      CascadaPulido_6: 5276281721026874984
+      CascadaPulido_7: 1279400424606357949
+      CascadaPulido_8: 3919784356811919926
+      CascadaPulido_9: 7439601145369015551
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

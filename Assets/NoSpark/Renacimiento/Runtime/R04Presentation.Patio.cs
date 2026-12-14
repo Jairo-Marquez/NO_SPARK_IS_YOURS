@@ -64,7 +64,7 @@ namespace NoSpark.Renacimiento.Unity
             }
             foreach(var edge in host.Session.Connections)if(edge.From==host.Session.State.Temporary.Space&&!ExplorationMapView.Hidden(edge,host.Session)){
                 var v=Image("Umbral del Patio", TramaThreshold("patio","NoSpark/Renacimiento/PatioT061/umbral"), edge.Door,new V(1.5f,.4f),9);
-                if(edge.Door.y==0)v.transform.localRotation=Quaternion.Euler(0,0,90);
+                if(edge.Door.y==0||WorldGraph.ArrivalRoom(edge.To))v.transform.localRotation=Quaternion.Euler(0,0,90);
                 patioDoors.Add(Tuple.Create(v,edge.Id));
             }
             if(host.Session.FoundryExpedition)

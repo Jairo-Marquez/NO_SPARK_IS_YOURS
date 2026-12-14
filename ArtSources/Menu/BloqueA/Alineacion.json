@@ -1,0 +1,192 @@
+{
+  "pagina": "Bloque A · alineación de arte estático",
+  "origen_coordenadas": "esquina superior izquierda; X crece a la derecha, Y hacia abajo; valores en píxeles lógicos del panorama",
+  "lienzo_px": [
+    1920,
+    1080
+  ],
+  "rectangulos": "[x, y, ancho, alto]",
+  "reserva_izquierda": [
+    60,
+    125,
+    440,
+    620
+  ],
+  "puntos_visuales": {
+    "taller_de_tesa": [
+      1679,
+      335
+    ],
+    "fundicion": [
+      1058,
+      316
+    ]
+  },
+  "rueda": {
+    "recurso_existente": "Assets/NoSpark/Renacimiento/Resources/NoSpark/Renacimiento/TramaC03/wheel.png",
+    "pivote_normalizado": [
+      0.5,
+      0.5
+    ],
+    "rectangulo_c03": [
+      1184,
+      508,
+      248,
+      248
+    ],
+    "eje_c03": [
+      1308,
+      632
+    ],
+    "rectangulo_propuesto": [
+      1532,
+      502,
+      232,
+      232
+    ],
+    "eje_propuesto": [
+      1648,
+      618
+    ],
+    "radio_alfa_maximo_propuesto_px": 110.2,
+    "radio_marco_px": 116,
+    "evaluacion": "Encaje estático del PNG de C03 en la guía. Ajuste de tono opcional. El arte base conserva la piedra del alojamiento."
+  },
+  "agua": {
+    "recurso_existente": "Assets/NoSpark/Renacimiento/Resources/NoSpark/Renacimiento/TramaC03/flow.png",
+    "rectangulo_original": [
+      0,
+      0,
+      1920,
+      1080
+    ],
+    "limites_alfa_c03_lienzo_exclusivo": [
+      654,
+      708,
+      1256,
+      976
+    ],
+    "centros_alfa_c03_en_contorno_nuevo": 0,
+    "total_pixeles_alfa_c03": 5890,
+    "contorno_orientativo": [
+      [
+        1189,
+        769
+      ],
+      [
+        1349,
+        769
+      ],
+      [
+        1361,
+        798
+      ],
+      [
+        1387,
+        847
+      ],
+      [
+        1423,
+        891
+      ],
+      [
+        1482,
+        930
+      ],
+      [
+        1576,
+        977
+      ],
+      [
+        1662,
+        1026
+      ],
+      [
+        1773,
+        1079
+      ],
+      [
+        1005,
+        1079
+      ],
+      [
+        992,
+        1053
+      ],
+      [
+        969,
+        1030
+      ],
+      [
+        934,
+        1001
+      ],
+      [
+        908,
+        988
+      ],
+      [
+        903,
+        976
+      ],
+      [
+        913,
+        960
+      ],
+      [
+        961,
+        940
+      ],
+      [
+        1005,
+        912
+      ],
+      [
+        1071,
+        875
+      ],
+      [
+        1115,
+        839
+      ],
+      [
+        1155,
+        790
+      ]
+    ],
+    "umbral_de_compuerta": [
+      [
+        1189,
+        769
+      ],
+      [
+        1349,
+        769
+      ]
+    ],
+    "descarga_lateral_propuesta": [
+      [
+        1473,
+        743
+      ],
+      [
+        1445,
+        760
+      ],
+      [
+        1407,
+        791
+      ],
+      [
+        1387,
+        830
+      ]
+    ],
+    "evaluacion": "El recorrido de C03 no encaja en su posición actual. Redibujar la máscara y los reflejos para el canal nuevo. El polígono es una guía para localizar el lecho."
+  },
+  "estados_de_referencia": {
+    "nueva": "Cauce seco y rueda inmóvil",
+    "continuar_con_caudal": "Agua y rueda activa cuando el perfil confirma el caudal",
+    "movimiento_reducido_con_caudal": "Agua visible y rueda inmóvil"
+  }
+}

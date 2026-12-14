@@ -20,7 +20,7 @@ namespace NoSpark.Renacimiento.Unity
             if (!host.Session.TramaFoundry) return;
             string space = host.Session.State.Temporary.Space;
             string resource = DistrictReview.Resource(space);
-            if (resource != null && resource.StartsWith("lav-"))
+            if (resource != null && resource.StartsWith("lav-") && !PaintedLaundryEntry && !PaintedVentilation)
             {
                 for (int i = 0; i < 4; i++)
                     Image("Junta de los conductos del Lavadero", TramaArt + "conducto",

@@ -1,0 +1,561 @@
+{
+  "version": 1,
+  "id": "trama-menu-capas-ambientales-bloque-b",
+  "fecha": "2026-11-25",
+  "proyecto": "D:/Unity/NO SPARK IS YOURS",
+  "rama_inicial": "desarrollo/fundicion-base-saneada-20261124",
+  "head_inicial": "9d047af574ca6e7cfbbe9f1bdb54c084b8d485a1",
+  "estado_inicial_git": {
+    "modificados_sin_preparar": 37,
+    "sin_seguimiento": 49
+  },
+  "lienzo_px": [
+    1920,
+    1080
+  ],
+  "origen_rectangulos": "esquina superior izquierda [x,y,w,h]",
+  "dependencias": [
+    {
+      "ruta_proyecto": "ArtSources/Menu/BloqueA/Trama_Panorama_Menu.png",
+      "sha256": "a593c998fef5335131504f5d3865b8f6b11f5fdd92c338e3e323477e8383a4c0"
+    },
+    {
+      "ruta_proyecto": "Assets/NoSpark/Renacimiento/Resources/NoSpark/Renacimiento/TramaC03/wheel.png",
+      "sha256": "2997e64fe4d05154fa264f39398ceb489f78f26b326dc49b05b71dd250e39aea",
+      "sha256_meta": "198722a855c30611505fbc53f5a2cec79b31ad2e13b395abc4cf98fc67373a9c",
+      "uso": "reutilización directa con pivote 0,5/0,5"
+    }
+  ],
+  "archivos": [
+    {
+      "ruta": "ArtSources/Menu/BloqueB/Fuentes/Agua_Trama.aseprite",
+      "formato": "Aseprite RGBA8",
+      "dimensiones_px": [
+        1920,
+        1080
+      ],
+      "bytes": 2236966,
+      "sha256": "2264ac2cc81946adbcd2a695292d52cf251e8955d86aad8c09b132edf2710527",
+      "procedencia": "Fuente con 24 cuadros y cuatro capas editables. Arte de Bloque B trazado sobre el Bloque A.",
+      "rectangulo_logico_px": null,
+      "alineacion_detallada": null,
+      "importacion_futura": null
+    },
+    {
+      "ruta": "ArtSources/Menu/BloqueB/Fuentes/Bruma_y_vapor.aseprite",
+      "formato": "Aseprite RGBA8",
+      "dimensiones_px": [
+        1920,
+        1080
+      ],
+      "bytes": 205335,
+      "sha256": "2a6dc7ed77353d309004950ec9520cc6ac4fd9f180997d2dbbf9ced01f8b9c27",
+      "procedencia": "Fuente de 24 cuadros y dos capas editables con anclaje independiente.",
+      "rectangulo_logico_px": null,
+      "alineacion_detallada": null,
+      "importacion_futura": null
+    },
+    {
+      "ruta": "ArtSources/Menu/BloqueB/Fuentes/Iluminacion_Trama.aseprite",
+      "formato": "Aseprite RGBA8",
+      "dimensiones_px": [
+        1920,
+        1080
+      ],
+      "bytes": 47630,
+      "sha256": "49d7ebcb7e54085ae2899519d45e805f951f016c45c0aad03025dfcf295f4c7c",
+      "procedencia": "Fuente de un cuadro y tres capas editables.",
+      "rectangulo_logico_px": null,
+      "alineacion_detallada": null,
+      "importacion_futura": null
+    },
+    {
+      "ruta": "ArtSources/Menu/BloqueB/Agua/Agua_Atlas_01.png",
+      "formato": "PNG RGBA8",
+      "dimensiones_px": [
+        2000,
+        1914
+      ],
+      "bytes": 1087139,
+      "sha256": "f40cb361739a170459f825b2029dcfb8a67cce51cfe7634b85b211a55826e212",
+      "procedencia": "Secuencia de agua azul petróleo con máscara fija y reflejos dibujados. Segmento de 12 cuadros.",
+      "rectangulo_logico_px": null,
+      "alineacion_detallada": "Alineacion.json y ficha de Agua.json",
+      "importacion_futura": {
+        "textura": "Default / Texture2D",
+        "espacio_color": "sRGB",
+        "alfa_fuente": "Input Texture Alpha, recto",
+        "transparencia": "Alpha Is Transparency propuesto desactivado para muestreo puntual sin expansión RGB",
+        "npot": "None",
+        "mipmaps": false,
+        "filtro_referencia": "Point",
+        "wrap": "Clamp",
+        "max_size_px": 2048,
+        "compresion_referencia": "None",
+        "importado": false,
+        "ppu": null
+      }
+    },
+    {
+      "ruta": "ArtSources/Menu/BloqueB/Agua/Agua_Atlas_02.png",
+      "formato": "PNG RGBA8",
+      "dimensiones_px": [
+        2000,
+        1914
+      ],
+      "bytes": 1088462,
+      "sha256": "7dd04b8eb2994c635aeb3b340b37dbfdcfcb65e030a6636e3a1ea2ec5960a6fb",
+      "procedencia": "Secuencia de agua azul petróleo con máscara fija y reflejos dibujados. Segmento de 12 cuadros.",
+      "rectangulo_logico_px": null,
+      "alineacion_detallada": "Alineacion.json y ficha de Agua.json",
+      "importacion_futura": {
+        "textura": "Default / Texture2D",
+        "espacio_color": "sRGB",
+        "alfa_fuente": "Input Texture Alpha, recto",
+        "transparencia": "Alpha Is Transparency propuesto desactivado para muestreo puntual sin expansión RGB",
+        "npot": "None",
+        "mipmaps": false,
+        "filtro_referencia": "Point",
+        "wrap": "Clamp",
+        "max_size_px": 2048,
+        "compresion_referencia": "None",
+        "importado": false,
+        "ppu": null
+      }
+    },
+    {
+      "ruta": "ArtSources/Menu/BloqueB/Agua/Agua.json",
+      "formato": "JSON UTF-8",
+      "dimensiones_px": null,
+      "bytes": 11041,
+      "sha256": "dff23eb7ef9a4564d0b396556366012bc830388ae8b273fc6f9e41ceabb1d293",
+      "procedencia": "Alineación, atlas, cadencia y correspondencia con fuente editable.",
+      "rectangulo_logico_px": null,
+      "alineacion_detallada": null,
+      "importacion_futura": null
+    },
+    {
+      "ruta": "ArtSources/Menu/BloqueB/Agua/Agua_estatica_00.png",
+      "formato": "PNG RGBA8",
+      "dimensiones_px": [
+        996,
+        315
+      ],
+      "bytes": 97611,
+      "sha256": "c2b9b18d67e22f359c8e3ff591a085682b92ab5d5bf39a3b471757701a0f1e9d",
+      "procedencia": "Cuadro 00 del bucle para el estado con caudal y movimiento reducido.",
+      "rectangulo_logico_px": [
+        782,
+        765,
+        996,
+        315
+      ],
+      "alineacion_detallada": null,
+      "importacion_futura": {
+        "textura": "Default / Texture2D",
+        "espacio_color": "sRGB",
+        "alfa_fuente": "Input Texture Alpha, recto",
+        "transparencia": "Alpha Is Transparency propuesto desactivado para muestreo puntual sin expansión RGB",
+        "npot": "None",
+        "mipmaps": false,
+        "filtro_referencia": "Point",
+        "wrap": "Clamp",
+        "max_size_px": 2048,
+        "compresion_referencia": "None",
+        "importado": false,
+        "ppu": null
+      }
+    },
+    {
+      "ruta": "ArtSources/Menu/BloqueB/Agua/Mascara_cauce.png",
+      "formato": "PNG RGBA8",
+      "dimensiones_px": [
+        996,
+        315
+      ],
+      "bytes": 9473,
+      "sha256": "699214b20db26254f499f0741ca378090a1a058898e6d478349537befefefc9c",
+      "procedencia": "Superficie de control trazada entre los muros y peldaños visibles del panorama.",
+      "rectangulo_logico_px": [
+        782,
+        765,
+        996,
+        315
+      ],
+      "alineacion_detallada": null,
+      "importacion_futura": null
+    },
+    {
+      "ruta": "ArtSources/Menu/BloqueB/Vapor/Bruma_Atlas_01.png",
+      "formato": "PNG RGBA8",
+      "dimensiones_px": [
+        1438,
+        1584
+      ],
+      "bytes": 84103,
+      "sha256": "15ff3a1fd1ba9035970942069b965e528d972fb2b5108649d9b4435a1ef47401",
+      "procedencia": "Bruma azul suave localizada en los planos inferiores del acueducto y los tejados.",
+      "rectangulo_logico_px": null,
+      "alineacion_detallada": "Alineacion.json y ficha de Bruma.json",
+      "importacion_futura": {
+        "textura": "Default / Texture2D",
+        "espacio_color": "sRGB",
+        "alfa_fuente": "Input Texture Alpha, recto",
+        "transparencia": "Alpha Is Transparency propuesto desactivado para muestreo puntual sin expansión RGB",
+        "npot": "None",
+        "mipmaps": false,
+        "filtro_referencia": "Point",
+        "wrap": "Clamp",
+        "max_size_px": 2048,
+        "compresion_referencia": "None",
+        "importado": false,
+        "ppu": null
+      }
+    },
+    {
+      "ruta": "ArtSources/Menu/BloqueB/Vapor/Bruma_Atlas_02.png",
+      "formato": "PNG RGBA8",
+      "dimensiones_px": [
+        1438,
+        1584
+      ],
+      "bytes": 85110,
+      "sha256": "3e0c200936e89909ff66bf8a325541c26520f85a0d5c772c40836fcea6c60279",
+      "procedencia": "Bruma azul suave localizada en los planos inferiores del acueducto y los tejados.",
+      "rectangulo_logico_px": null,
+      "alineacion_detallada": "Alineacion.json y ficha de Bruma.json",
+      "importacion_futura": {
+        "textura": "Default / Texture2D",
+        "espacio_color": "sRGB",
+        "alfa_fuente": "Input Texture Alpha, recto",
+        "transparencia": "Alpha Is Transparency propuesto desactivado para muestreo puntual sin expansión RGB",
+        "npot": "None",
+        "mipmaps": false,
+        "filtro_referencia": "Point",
+        "wrap": "Clamp",
+        "max_size_px": 2048,
+        "compresion_referencia": "None",
+        "importado": false,
+        "ppu": null
+      }
+    },
+    {
+      "ruta": "ArtSources/Menu/BloqueB/Vapor/Bruma.json",
+      "formato": "JSON UTF-8",
+      "dimensiones_px": null,
+      "bytes": 10955,
+      "sha256": "2894acacab9041ca7f04161a5e99262f92e9261ff481e372fefc86c72ffe9bc7",
+      "procedencia": "Alineación, atlas, cadencia y correspondencia con fuente editable.",
+      "rectangulo_logico_px": null,
+      "alineacion_detallada": null,
+      "importacion_futura": null
+    },
+    {
+      "ruta": "ArtSources/Menu/BloqueB/Vapor/Vapor_tuberia_Atlas_01.png",
+      "formato": "PNG RGBA8",
+      "dimensiones_px": [
+        1128,
+        616
+      ],
+      "bytes": 53356,
+      "sha256": "1ce2481c300ecc33be0c201da5e23d30789d3702ca549dec70a5476537df103a",
+      "procedencia": "Vapor suave de una unión visible del conducto a la izquierda del alojamiento de la rueda.",
+      "rectangulo_logico_px": null,
+      "alineacion_detallada": "Alineacion.json y ficha de Vapor_tuberia.json",
+      "importacion_futura": {
+        "textura": "Default / Texture2D",
+        "espacio_color": "sRGB",
+        "alfa_fuente": "Input Texture Alpha, recto",
+        "transparencia": "Alpha Is Transparency propuesto desactivado para muestreo puntual sin expansión RGB",
+        "npot": "None",
+        "mipmaps": false,
+        "filtro_referencia": "Point",
+        "wrap": "Clamp",
+        "max_size_px": 2048,
+        "compresion_referencia": "None",
+        "importado": false,
+        "ppu": null
+      }
+    },
+    {
+      "ruta": "ArtSources/Menu/BloqueB/Vapor/Vapor_tuberia.json",
+      "formato": "JSON UTF-8",
+      "dimensiones_px": null,
+      "bytes": 10991,
+      "sha256": "b0890e55cf189b07fd4ae0015e0ceb6265e41b9874ec58b8ebdc839a2ea9cbba",
+      "procedencia": "Alineación, atlas, cadencia y correspondencia con fuente editable.",
+      "rectangulo_logico_px": null,
+      "alineacion_detallada": null,
+      "importacion_futura": null
+    },
+    {
+      "ruta": "ArtSources/Menu/BloqueB/Vapor/Bruma_estatica_00.png",
+      "formato": "PNG RGBA8",
+      "dimensiones_px": [
+        715,
+        260
+      ],
+      "bytes": 7411,
+      "sha256": "3688b5625cfebb686d7e7617bb47a4b5a640e1cd3ca622e790de0a4b124be5f4",
+      "procedencia": "Cuadro 00 de bruma para composición fija; intensidad de referencia reducida del 64 %.",
+      "rectangulo_logico_px": [
+        520,
+        410,
+        715,
+        260
+      ],
+      "alineacion_detallada": null,
+      "importacion_futura": {
+        "textura": "Default / Texture2D",
+        "espacio_color": "sRGB",
+        "alfa_fuente": "Input Texture Alpha, recto",
+        "transparencia": "Alpha Is Transparency propuesto desactivado para muestreo puntual sin expansión RGB",
+        "npot": "None",
+        "mipmaps": false,
+        "filtro_referencia": "Point",
+        "wrap": "Clamp",
+        "max_size_px": 2048,
+        "compresion_referencia": "None",
+        "importado": false,
+        "ppu": null
+      }
+    },
+    {
+      "ruta": "ArtSources/Menu/BloqueB/Iluminacion/Taller_Tesa.png",
+      "formato": "PNG RGBA8",
+      "dimensiones_px": [
+        358,
+        263
+      ],
+      "bytes": 30219,
+      "sha256": "a5fc770248684d4c1d95b6184724f32c0d585ebe82842b57ddc0d5acc7e0965d",
+      "procedencia": "Máscara de luminancia suave ajustada sobre la luz y material presentes en el fondo.",
+      "rectangulo_logico_px": [
+        1498,
+        208,
+        358,
+        263
+      ],
+      "alineacion_detallada": null,
+      "importacion_futura": {
+        "textura": "Default / Texture2D",
+        "espacio_color": "sRGB",
+        "alfa_fuente": "Input Texture Alpha, recto",
+        "transparencia": "Alpha Is Transparency propuesto desactivado para muestreo puntual sin expansión RGB",
+        "npot": "None",
+        "mipmaps": false,
+        "filtro_referencia": "Point",
+        "wrap": "Clamp",
+        "max_size_px": 2048,
+        "compresion_referencia": "None",
+        "importado": false,
+        "ppu": null
+      }
+    },
+    {
+      "ruta": "ArtSources/Menu/BloqueB/Iluminacion/Ventanas_arquitectonicas.png",
+      "formato": "PNG RGBA8",
+      "dimensiones_px": [
+        704,
+        355
+      ],
+      "bytes": 4233,
+      "sha256": "d83c8f35a02fc6da4bc66d5e0dfb877fce69c1f5fb1df23e916bbdfcf811104c",
+      "procedencia": "Máscara de luminancia suave ajustada sobre la luz y material presentes en el fondo.",
+      "rectangulo_logico_px": [
+        696,
+        263,
+        704,
+        355
+      ],
+      "alineacion_detallada": null,
+      "importacion_futura": {
+        "textura": "Default / Texture2D",
+        "espacio_color": "sRGB",
+        "alfa_fuente": "Input Texture Alpha, recto",
+        "transparencia": "Alpha Is Transparency propuesto desactivado para muestreo puntual sin expansión RGB",
+        "npot": "None",
+        "mipmaps": false,
+        "filtro_referencia": "Point",
+        "wrap": "Clamp",
+        "max_size_px": 2048,
+        "compresion_referencia": "None",
+        "importado": false,
+        "ppu": null
+      }
+    },
+    {
+      "ruta": "ArtSources/Menu/BloqueB/Iluminacion/Reflejo_azul.png",
+      "formato": "PNG RGBA8",
+      "dimensiones_px": [
+        522,
+        343
+      ],
+      "bytes": 16784,
+      "sha256": "f62f9c7eb9b0e8777ef49c772a78d97ba1c9f6b73bb4b91dca1f801716627617",
+      "procedencia": "Máscara de luminancia suave ajustada sobre la luz y material presentes en el fondo.",
+      "rectangulo_logico_px": [
+        960,
+        395,
+        522,
+        343
+      ],
+      "alineacion_detallada": null,
+      "importacion_futura": {
+        "textura": "Default / Texture2D",
+        "espacio_color": "sRGB",
+        "alfa_fuente": "Input Texture Alpha, recto",
+        "transparencia": "Alpha Is Transparency propuesto desactivado para muestreo puntual sin expansión RGB",
+        "npot": "None",
+        "mipmaps": false,
+        "filtro_referencia": "Point",
+        "wrap": "Clamp",
+        "max_size_px": 2048,
+        "compresion_referencia": "None",
+        "importado": false,
+        "ppu": null
+      }
+    },
+    {
+      "ruta": "ArtSources/Menu/BloqueB/Preview/Nueva_partida.png",
+      "formato": "PNG RGB8",
+      "dimensiones_px": [
+        1920,
+        1080
+      ],
+      "bytes": 2595102,
+      "sha256": "dd84b9bdabf955c8a3e927f00b21cf1f657b932e5be60ea35bd41d84816034dc",
+      "procedencia": "Composición offline. Canal seco; rueda detenida; fase de ambiente ilustrativa.",
+      "rectangulo_logico_px": null,
+      "alineacion_detallada": null,
+      "importacion_futura": null
+    },
+    {
+      "ruta": "ArtSources/Menu/BloqueB/Preview/Continuar_caudal.png",
+      "formato": "PNG RGB8",
+      "dimensiones_px": [
+        1920,
+        1080
+      ],
+      "bytes": 2454079,
+      "sha256": "c5f8cbdf06ccafc3fd6e5b5183c565c2dda03b2a54d53d1e0a9793dcaac637ee",
+      "procedencia": "Composición offline. Caudal confirmado simulado, agua 07 y rueda a 17° de la muestra.",
+      "rectangulo_logico_px": null,
+      "alineacion_detallada": null,
+      "importacion_futura": null
+    },
+    {
+      "ruta": "ArtSources/Menu/BloqueB/Preview/Continuar_movimiento_reducido.png",
+      "formato": "PNG RGB8",
+      "dimensiones_px": [
+        1920,
+        1080
+      ],
+      "bytes": 2449634,
+      "sha256": "f311595ac2ec379101f6b314094884e2bf3f17d62755a3ce4d5ff35da219c17d",
+      "procedencia": "Composición offline. Agua 00, rueda inmóvil, bruma fija y sin vapor.",
+      "rectangulo_logico_px": null,
+      "alineacion_detallada": null,
+      "importacion_futura": null
+    },
+    {
+      "ruta": "ArtSources/Menu/BloqueB/Preview/Comprobacion_rueda.png",
+      "formato": "PNG RGB8",
+      "dimensiones_px": [
+        1920,
+        1080
+      ],
+      "bytes": 2589636,
+      "sha256": "7d9a91dc92ab4b4bd8a9415e29e9a98db39f30c7ec9d3dede821f922a8fd291b",
+      "procedencia": "Composición offline de la rueda C03 original al 100 % de su color y sin rotación.",
+      "rectangulo_logico_px": null,
+      "alineacion_detallada": null,
+      "importacion_futura": null
+    },
+    {
+      "ruta": "ArtSources/Menu/BloqueB/Preview/Continuar_muestra_7s.png",
+      "formato": "APNG RGBA8, 72 cuadros",
+      "dimensiones_px": [
+        1920,
+        1080
+      ],
+      "bytes": 14888257,
+      "sha256": "381f7769e1d2063ce452db888872cb3b0256f03d0ce30a6900630d0ef25b4aea",
+      "procedencia": "Composición offline de 7,2 s a 10 cuadros/s. Una pasada para revisión. Tres ciclos de agua, un ciclo de bruma y vapor, rotación de la instancia de rueda (19°/s).",
+      "rectangulo_logico_px": null,
+      "alineacion_detallada": null,
+      "importacion_futura": null
+    },
+    {
+      "ruta": "ArtSources/Menu/BloqueB/Alineacion.json",
+      "formato": "JSON UTF-8",
+      "dimensiones_px": null,
+      "bytes": 5596,
+      "sha256": "4e184cb62b3aa0c447ba88531e421c4e255a21f7b2880f9f56a34856fdaeaf00",
+      "procedencia": "Alineación reproducible del montaje, estados, trazado manual de las dos orillas y anclas.",
+      "rectangulo_logico_px": null,
+      "alineacion_detallada": null,
+      "importacion_futura": null
+    },
+    {
+      "ruta": "ArtSources/Menu/BloqueB/INFORME.md",
+      "formato": "Markdown UTF-8",
+      "dimensiones_px": null,
+      "bytes": 5900,
+      "sha256": "555b06ca576e9a3cc881c24468100809258eaaffe8a8d228aebdbf9ad1c87b99",
+      "procedencia": "Informe de producción, inspección visual y verificación de exportaciones.",
+      "rectangulo_logico_px": null,
+      "alineacion_detallada": null,
+      "importacion_futura": null
+    }
+  ],
+  "fuentes": {
+    "formato": "Aseprite RGBA8, sRGB",
+    "especificacion": "https://raw.githubusercontent.com/aseprite/aseprite/main/docs/ase-file-specs.md",
+    "validacion": "Estructura, compresión, celdas y duración cotejadas por lectura binaria. Sin apertura del editor Aseprite local."
+  },
+  "verificacion": {
+    "cuadros_atlas_cotejados": 72,
+    "cels_fuentes_cotejados": 147,
+    "agua": {
+      "pixeles_silueta": 167988,
+      "pixeles_parciales": 2868,
+      "pixeles_fuera_todos_cuadros": 0,
+      "pixeles_alfa_variable_todos_cuadros": 0,
+      "rgba_residual_en_transparencia": 0,
+      "caso_negativo_detectado": true,
+      "delta_medio_union_0_255": 1.756,
+      "delta_medio_min_interno_0_255": 1.733,
+      "delta_medio_max_interno_0_255": 1.905,
+      "pico_union_0_255": 43
+    },
+    "bruma": {
+      "alfa_max": 17,
+      "delta_union_rgba_premultiplicado": 0.226,
+      "delta_interno_min": 0.14,
+      "delta_interno_max": 0.232
+    },
+    "vapor": {
+      "alfa_max": 39,
+      "delta_union_rgba_premultiplicado": 1.001,
+      "delta_interno_min": 0.633,
+      "delta_interno_max": 1.113
+    },
+    "luces_alfa_max": [
+      34,
+      23,
+      13
+    ],
+    "rueda_radio_render_max_px": 110.96,
+    "composiciones": {
+      "nueva_pixeles_con_agua": 0,
+      "continuar_pixeles_con_agua": 167837,
+      "continuar_reducido_pixeles_con_agua": 167836,
+      "rueda_misma_pose_nueva_y_reducido": true,
+      "preview_fotogramas": 72,
+      "preview_ms": 7200,
+      "preview_fotogramas_decodificados": 72
+    }
+  },
+  "nota_hash": "Las entradas inventarían los archivos de entrega. El manifiesto carece de un hash propio interno."
+}

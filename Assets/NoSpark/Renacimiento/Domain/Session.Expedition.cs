@@ -23,8 +23,8 @@ namespace NoSpark.Renacimiento
         public bool LoomChoicePending { get; private set; }
         public bool ExpeditionLoomRepaired => WorldGraph.Has(State.Restorations, WorldGraph.ExpeditionLoom);
         bool CanChooseExpeditionLoom => State.Temporary.Space == WorldGraph.FoundryRegulation &&
-            State.Temporary.TwinNeedle && State.Temporary.TwinNeedleUsed &&
-            !State.Temporary.LoomDecisionMade && !ExpeditionLoomRepaired;
+            !ExpeditionLoomRepaired && (SpareAtLoom || State.Temporary.TwinNeedle &&
+            State.Temporary.TwinNeedleUsed && (ClosingEdition || !State.Temporary.LoomDecisionMade));
 
         bool ExpeditionRouteOpen(string destination) =>
             RouteOpen(WorldGraph.Edge(State.Temporary.Space, destination, true));
@@ -38,10 +38,10 @@ namespace NoSpark.Renacimiento
                 ? snapshot.SecondOvensCleared
                 : WorldGraph.Has(snapshot.ClearedSpaces, space);
 
-        public bool SecondNeedleOfferAvailable => FoundryExpedition && State.ExpeditionCount >= 2 &&
+        public bool SecondNeedleOfferAvailable => FoundryExpedition && !RandomPowerOffers && State.ExpeditionCount >= 2 &&
             State.Temporary.Space == WorldGraph.FoundryEntry &&
             !State.Temporary.BounceNeedle && !State.Temporary.PiercingNeedle;
-        public bool PressureBounceOfferAvailable => FoundryExpedition && State.ExpeditionCount != 2 &&
+        public bool PressureBounceOfferAvailable => FoundryExpedition && !RandomPowerOffers && State.ExpeditionCount != 2 &&
             State.Temporary.Space == WorldGraph.FoundryPressure &&
             !State.Temporary.BounceNeedle && !State.Temporary.PiercingNeedle;
         readonly string expeditionKey;
@@ -50,11 +50,14 @@ namespace NoSpark.Renacimiento
         static bool HasVentilationReward(SaveData data) =>
             data.VentilationReward == VentilationFind.SpoolTaken || data.VentilationReward == VentilationFind.EchoTaken;
 
-        public bool SpoolOfferAvailable => FoundryExpedition &&
+        public bool SpoolOfferAvailable => FoundryExpedition && !RandomPowerOffers &&
             State.Temporary.Space == WorldGraph.Regulator && State.VentilationReward == VentilationFind.Spool;
-        public bool EchoOfferAvailable => FoundryExpedition &&
+        public bool EchoOfferAvailable => FoundryExpedition && !RandomPowerOffers &&
             State.Temporary.Space == WorldGraph.Regulator && State.VentilationReward == VentilationFind.Echo;
-        public bool EchoNeedleEquipped => FoundryExpedition && State.VentilationReward == VentilationFind.EchoTaken;
+        public bool EchoNeedleEquipped => FoundryExpedition &&
+            (State.Temporary.EchoNeedle || State.VentilationReward == VentilationFind.EchoTaken);
+        public bool GuidedTwinOfferAvailable => FoundryExpedition && !RandomPowerOffers &&
+            State.Temporary.Space == WorldGraph.FoundryStore && !State.Temporary.TwinNeedle;
         public bool CanalFlowRestored => FoundryExpedition && State.ExpeditionCanalFlow;
         public bool CanalWheelInteractionAvailable => FoundryExpedition && State.Temporary.Space == WorldGraph.Canal &&
             Combat.Completed && !CanalFlowRestored && V.Distance(Combat.Player.Position,CanalWheelPosition)<1.1f;
@@ -63,7 +66,7 @@ namespace NoSpark.Renacimiento
 
         bool PrepareVentilationFind(SaveData data)
         {
-            if (!FoundryExpedition || data.VentilationReward != VentilationFind.None ||
+            if (!FoundryExpedition || UsesPowerOffers(data) || data.VentilationReward != VentilationFind.None ||
                 !data.TesaSupportRestored || data.ExpeditionCount < 1) return false;
 
             if (data.Temporary.SplinterSpool)
@@ -88,7 +91,7 @@ namespace NoSpark.Renacimiento
             }
             return true;
         }
-        public bool LastEmberOffered => FoundryExpedition && !State.Temporary.CursedEmber &&
+        public bool LastEmberOffered => FoundryExpedition && !RandomPowerOffers && !State.Temporary.CursedEmber &&
             State.Temporary.Space == (State.ExpeditionCount % 2 == 0 ? WorldGraph.FoundryRegulation : WorldGraph.FoundryOvens);
         public bool LastEmberOfferInRange => LastEmberOffered &&
             V.Distance(Combat.Player.Position, LastEmberPosition) < 1.1f;
@@ -101,16 +104,16 @@ namespace NoSpark.Renacimiento
                 if (ArchiveInteractionAvailable||DownstreamInteractionAvailable) return true;
                 string room = State.Temporary.Space;
                 if (room == WorldGraph.Canal) return CanalWheelInteractionAvailable;
+                if (AtLoom || PowerOfferAvailable && PowerOfferInRange(LocalPowerSite)) return true;
                 if (SpoolOfferAvailable || EchoOfferAvailable) return NearVentilationOffer;
-                if (room == WorldGraph.FoundryStore && !State.Temporary.TwinNeedle)
+                if (GuidedTwinOfferAvailable)
                     return V.Distance(Combat.Player.Position, TwinPosition) < 1.1f;
                 if (SecondNeedleOfferAvailable)
                     return V.Distance(Combat.Player.Position, SecondBouncePosition) < 1.1f || V.Distance(Combat.Player.Position, PiercingPosition) < 1.1f;
                 if (PressureBounceOfferAvailable)
                     return V.Distance(Combat.Player.Position, BouncePosition) < 1.1f;
                 if (LastEmberOffered) return LastEmberOfferInRange;
-                if (CanChooseExpeditionLoom) return V.Distance(Combat.Player.Position, LoomPosition) < 1.1f;
-                return false;
+                    return false;
             }
         }
 
@@ -118,14 +121,15 @@ namespace NoSpark.Renacimiento
         {
             get
             {
-                if (LoomChoicePending) return "Instalar o conservar la Aguja Gemela";
+                if (LoomChoicePending || AtLoom) return "E / X · instalar Aguja Gemela";
                 if (ArchiveInteractionAvailable) return ArchiveToolContext;
                 if (DownstreamInteractionAvailable) return DownstreamInteraction;
                 string room = State.Temporary.Space;
                 if (room == WorldGraph.Canal && CanalWheelInteractionAvailable) return "E · asegurar la rueda de distribución";
+                if (PowerOfferAvailable && PowerOfferInRange(LocalPowerSite)) return TramaOrientationEdition?"E / X · examinar equipo":"E / X · ver oferta de poderes";
                 if (SpoolOfferAvailable) return "E · recoger Carrete astillado";
                 if (EchoOfferAvailable) return "E · recoger Aguja de Eco";
-                if (room == WorldGraph.FoundryStore && !State.Temporary.TwinNeedle) return "E \u00B7 recoger Aguja Gemela";
+                if (GuidedTwinOfferAvailable) return "E \u00B7 recoger Aguja Gemela";
                 if (SecondNeedleOfferAvailable)
                     return V.Distance(Combat.Player.Position, SecondBouncePosition) < 1.1f ? "E \u00B7 elegir Rebote" : "E \u00B7 elegir Aguja Perforante";
                 if (PressureBounceOfferAvailable) return "E \u00B7 recoger Rebote";
@@ -140,9 +144,11 @@ namespace NoSpark.Renacimiento
             get
             {
                 if (!ArchiveRun) return null;
+                if (WorksDestination != null) return WorksExit;
                 string room = State.Temporary.Space;
-                string destination = null;
-                switch (room)
+                if(PathsEdition&&State.Temporary.Space==WorldGraph.PathsJunction) return null;
+                string destination = RefugeDestination()??AtrioDestination()??VigiliaDestination()??PathsDestination()??CisternDestination()??WindDestination();
+                if (destination == null) switch (room)
                 {
                     case StableIds.Bank:
                         if (ArchiveFinished) break;
@@ -172,7 +178,7 @@ namespace NoSpark.Renacimiento
                         destination = WorldGraph.EchoWorkshop;
                         break;
                     case WorldGraph.EchoWorkshop:
-                        if (State.ArchiveSpool || ArchiveRestoredReader) destination = WorldGraph.EchoDepot;
+                        if (ArchiveRestoredReader || !ClosingEdition && State.ArchiveSpool) destination = WorldGraph.EchoDepot;
                         break;
                     case WorldGraph.EchoDepot:
                         if (ArchiveFinished) destination = WorldGraph.Delivery;
@@ -191,10 +197,10 @@ namespace NoSpark.Renacimiento
                         destination = WorldGraph.DispatchDock;
                         break;
                     case WorldGraph.DispatchDock:
-                        if (DispatchComplete) destination = ReturnDecisionMade ? WorldGraph.DistributionRoom : WorldGraph.ReturnWorkshop;
+                        if (DispatchComplete) destination = (ClosingEdition ? ReturnGateInstalled : ReturnDecisionMade) ? WorldGraph.DistributionRoom : WorldGraph.ReturnWorkshop;
                         break;
                     case WorldGraph.ReturnWorkshop:
-                        if (ReturnDecisionMade) destination = WorldGraph.Has(State.ClearedSpaces,WorldGraph.ReturnSluice)
+                        if (ReturnGateInstalled || !ClosingEdition && ReturnDecisionMade) destination = WorldGraph.Has(State.ClearedSpaces,WorldGraph.ReturnSluice)
                             ? WorldGraph.DispatchDock : WorldGraph.ReturnSluice;
                         break;
                     case WorldGraph.ReturnSluice:
@@ -208,7 +214,7 @@ namespace NoSpark.Renacimiento
                     case WorldGraph.Passage: destination = StableIds.Beyond; break;
                     case WorldGraph.FoundryEntry: destination = WorldGraph.FoundryStore; break;
                     case WorldGraph.FoundryStore:
-                        if (State.Temporary.TwinNeedle) destination = WorldGraph.FoundryPressure;
+                        if (State.Temporary.TwinNeedle || RandomPowerOffers) destination = WorldGraph.FoundryPressure;
                         break;
                     case WorldGraph.FoundryPressure: destination = WorldGraph.FoundryOvens; break;
                     case WorldGraph.FoundryOvens: destination = WorldGraph.FoundryRegulation; break;
@@ -222,8 +228,16 @@ namespace NoSpark.Renacimiento
             }
         }
 
+        public static string PatioDoorDirection(Connection edge)
+        {
+            if (edge.From != WorldGraph.Delivery) return null;
+            if (edge.Id == WorldGraph.ArchiveEntry) return "Noroeste";
+            if (edge.To == WorldGraph.AtrioBridge) return "Noreste";
+            return null;
+        }
+
         public string ExpeditionDoorLabel(Connection edge) =>
-            (ArchiveRun && edge.Id == WorldGraph.ArchiveEntry ? "Noroeste" : WorldGraph.Direction(edge)) + " · " + DoorDestination(edge);
+            (PatioDoorDirection(edge) ?? WorldGraph.Direction(edge)) + " · " + DoorDestination(edge);
 
         public string ExpeditionDoorPrerequisite(Connection edge) =>
             ArchiveRun && edge.Id == WorldGraph.ArchiveEntry && !State.Irrigated
@@ -246,7 +260,7 @@ namespace NoSpark.Renacimiento
                 case "fichas.regreso": return step + ". El precinto ya muestra el regreso al Patio de sobres.";
                 case "fichas.camara": return step + (ArchiveRestoredReader
                     ? ". El lector ya marca los sobres."
-                    : ". Puedes instalar el Carrete en el lector o llevar su rebote a la Cámara.");
+                    : ". Instala el Carrete de latón en el lector. Mantendrás Rebote en la incursión.");
                 default: return step;
             }
         }
@@ -299,7 +313,8 @@ namespace NoSpark.Renacimiento
                 {
                     if (!ExpeditionRouteOpen(WorldGraph.FoundryEntry))
                         return "Recupera la ventilación al este para abrir el paso norte a la Fundición.";
-                    return HasVentilationOffer(State)
+                    return HasVentilationOffer(State) || RandomPowerOffers && State.TesaSupportRestored &&
+                        CanBrowsePowerOffer(ExpeditionOfferSite.Ventilation)
                         ? "Fundición al norte. El desvío de Ventilación está al este."
                         : "Cruza la puerta norte hacia la Fundición.";
                 }
@@ -308,16 +323,33 @@ namespace NoSpark.Renacimiento
                 if (EchoOfferAvailable)
                     return "Aguja de Eco. El primer impacto dañino de cada descarga deja una marca. Un instante después, golpea a los enemigos cercanos.";
                 if (room == WorldGraph.Regulator)
-                    return "Vuelve al oeste hacia la Galería. Desde allí, la Fundición queda al norte.";
+                {
+                    if (PowerOfferAvailable) return "Puedes consultar la oferta de poderes del desvío de Ventilación. Fundición queda al norte de Galería.";
+                    return State.AirRestored ? "Vuelve al oeste hacia la Galería. Desde allí, la Fundición queda al norte."
+                        : Combat.Completed ? "Acércate al control del aire para restaurar la ventilación."
+                        : "Despeja Ventilación para acceder al control del aire.";
+                }
                 if (room == WorldGraph.FoundryEntry)
+                {
+                    if (RandomPowerOffers) return PowerOfferAvailable
+                        ? "Consulta la oferta de poderes o cruza al este hacia el almacén."
+                        : "Cruza al este hacia el almacén.";
                     return SecondNeedleOfferAvailable
                         ? "Elige Rebote o Aguja Perforante antes del almacén."
                         : "Cruza la puerta este hacia el almacén. Allí espera la Aguja Gemela.";
+                }
+                if (Combat.RepertoryEncounter && !Combat.Completed)
+                    return room == WorldGraph.FoundryStore ? "Horquilla · cambia el paso cuando la tenaza marque el suelo." :
+                        State.ExpeditionCount == 3 ? "Condensador · cruza por la franja que acaba de descargar." :
+                        "Bobinador · corta el traslado para que Lanzadera pierda su nuevo ángulo.";
                 if (room == WorldGraph.FoundryStore)
                 {
-                    if (!State.Temporary.TwinNeedle)
+                    if (GuidedTwinOfferAvailable)
                         return "Busca la Aguja Gemela y equ\u00EDpala con E. Caminar encima no la acepta.";
                     if (!Combat.Completed) return "Despeja el almacén para abrir el paso a Presión.";
+                    if (RandomPowerOffers) return PowerOfferAvailable
+                        ? "Consulta la oferta de poderes o sigue al este hacia Presión."
+                        : "Sigue al este hacia Presión.";
                     return State.ExpeditionCount >= 2
                         ? "La Aguja Gemela abre dos trayectorias. Sigue al este hacia los corredores de presi\u00F3n."
                         : "La Aguja Gemela abre dos trayectorias. Sigue al este y busca una pared para el Rebote.";
@@ -326,28 +358,34 @@ namespace NoSpark.Renacimiento
                 {
                     if (Combat.Completed)
                         return PressureBounceOfferAvailable
-                            ? "Hornos al este. Puedes recoger Rebote junto al carro antes de cruzar."
+                            ? "Hornos al este. Puedes recoger Rebote junto al mamparo antes de cruzar."
                             : "El corredor queda libre. Sigue al este hacia Hornos.";
+                    if (Combat.RenacerEncounter)
+                        return "Esquiva los abanicos entre mamparos. Flanquea al Portero y despeja la salida este.";
                     if (RepeatPressure)
                         return "Despeja Presión. Al acabar el combate se abre la salida este hacia Hornos.";
                     if (TramaFoundry) return "El Portero cubre el frente. Despeja Presión para abrir la salida este.";
                     if (State.Temporary.PiercingNeedle) return "Busca una l\u00EDnea que atraviese a dos enemigos.";
                     return State.Temporary.BounceNeedle
                         ? "Cada aguja rebota una vez. Prueba la pared norte antes de seguir."
-                        : "El Rebote est\u00E1 junto al carro. Confirma con E para recogerlo.";
+                        : "El Rebote est\u00E1 junto al mamparo. Confirma con E para recogerlo.";
                 }
                 if (room == WorldGraph.FoundryOvens)
                     return Combat.Completed && ExpeditionRouteOpen(WorldGraph.FoundryRegulation)
                         ? "El paso está abierto. Cruza al este hacia Regulación."
-                        : "Despeja Hornos para abrir la puerta este hacia Regulación.";
+                        : Combat.RenacerEncounter
+                            ? "Busca el hueco del anillo. Ataca al Fuelle después del vapor y despeja los refuerzos."
+                            : "Despeja Hornos para abrir la puerta este hacia Regulación.";
                 if (room == WorldGraph.FoundryRegulation)
                 {
                     if (LoomChoicePending)
-                        return "Conserva el doble disparo o deja Gemela para poner en marcha dos lanzaderas en el telar.";
+                        return "Instala la Gemela para mover las dos lanzaderas. Tu doble disparo dura hasta el fin de la expedición.";
+                    if (Combat.RegulationEncounter && !Combat.Completed)
+                        return "Sal del trazo de la Prensa. Su apertura te deja cruzar o atacar a un apoyo.";
                     if (!Combat.Completed || !ExpeditionRouteOpen(WorldGraph.FoundryMain))
                         return "Despeja Regulación para abrir la puerta este hacia la cámara principal.";
                     if (CanChooseExpeditionLoom)
-                        return "Cámara principal al este. Puedes acercarte al telar y pulsar E para decidir sobre Gemela.";
+                        return "Cámara principal al este. E / X junto al telar para instalar la Gemela.";
                     return "Cámara principal al este. El atajo sur vuelve a la entrada de Fundición.";
                 }
                 if (room == WorldGraph.FoundryMain)
@@ -374,26 +412,39 @@ namespace NoSpark.Renacimiento
         void ApplyExpeditionLoadout()
         {
             var item = State.Temporary;
-            Combat.ConfigureExpedition(item.TwinNeedle,item.BounceNeedle||ReturnBounce||InsideArchive&&State.ArchiveSpool&&!item.PiercingNeedle,item.PiercingNeedle,item.CursedEmber,item.SplinterSpool,EchoNeedleEquipped);
+            Combat.ConfigureExpedition(item.TwinNeedle,item.BounceNeedle||ReturnBounce||InsideArchive&&(State.ArchiveSpool||item.ReaderBounce)&&!item.PiercingNeedle,
+                item.PiercingNeedle,item.CursedEmber,item.SplinterSpool,EchoNeedleEquipped,acquiredBounce:item.BounceNeedle);
+            Combat.ConfigureAtrioPowers(AtrioEdition&&item.Mampara,AtrioEdition&&item.Lastre);
         }
 
         void BeginExpedition(SaveData next)
         {
+            if (expeditionPowerOffers && next.Temporary.ExpeditionNumber > 0 &&
+                next.Temporary.ExpeditionNumber == next.ExpeditionCount) return;
             next.ExpeditionCount++;
+            if (expeditionPowerOffers) next.Temporary.ExpeditionNumber = next.ExpeditionCount;
             // Start the second-visit encounter once, keeping the clear during return trips.
             if (next.ExpeditionCount == 2)
                 next.ClearedSpaces = Array.FindAll(next.ClearedSpaces, id => id != WorldGraph.FoundryPressure);
+            if (repertory && (next.ExpeditionCount == 3 || next.ExpeditionCount == 4))
+                next.ClearedSpaces = Array.FindAll(next.ClearedSpaces, id => !CombatWorld.RepertoryRoom(id,next.ExpeditionCount));
         }
 
         public void ResolveLoomChoice(bool install)
         {
             if (!FoundryExpedition || !LoomChoicePending || disposed || Paused || Defeated) return;
+            if (ClosingEdition && (!install || !AtLoom))
+            {
+                LoomChoicePending = false;
+                Emit("loom.cancelled");
+                return;
+            }
             var d = State.Copy();
             d.Temporary.Integrity = Combat.Integrity.Value;
             d.Temporary.LoomDecisionMade = true;
             if (install)
             {
-                d.Temporary.TwinNeedle = false;
+                if (!ClosingEdition) d.Temporary.TwinNeedle = false;
                 d.Restorations = WorldGraph.Add(d.Restorations, WorldGraph.ExpeditionLoom);
             }
             if (!Commit(d)) return;
@@ -401,6 +452,14 @@ namespace NoSpark.Renacimiento
             ApplyExpeditionLoadout();
             Emit("loom.choice.confirmed", install ? "installed" : "kept");
         }
+
+        bool PendingFoundryWork => State.Temporary.Space switch
+        {
+            WorldGraph.FoundryOvens => !WorldGraph.Has(State.Restorations, WorldGraph.Draft),
+            WorldGraph.FoundryRegulation => !WorldGraph.Has(State.Restorations, WorldGraph.Circuit),
+            WorldGraph.FoundryMain => !State.HeatRestored,
+            _ => false
+        };
 
         void StepExpedition(bool wasWorking)
         {
@@ -417,7 +476,16 @@ namespace NoSpark.Renacimiento
                 d.UnlockedRoutes = WorldGraph.Add(d.UnlockedRoutes, route);
                 if (room == WorldGraph.FoundryRegulation) d.UnlockedRoutes = WorldGraph.Add(d.UnlockedRoutes, WorldGraph.InternalShortcut);
                 if (room == WorldGraph.FoundryMain) d.Restorations = WorldGraph.Add(d.Restorations, WorldGraph.ExpeditionCeramic);
-                if (Commit(d)) Emit("expedition.reward", id);
+                if (ClosingEdition && !completedReported)
+                {
+                    PrepareRelicClear(d, false);
+                    if (!Commit(d, true)) return;
+                    ApplyRelicClear();
+                    completedReported = true;
+                    Emit("expedition.reward", id);
+                    Emit("encounter.complete", room, amount: Combat.Elapsed);
+                }
+                else if (Commit(d)) Emit("expedition.reward", id);
             }
         }
 
@@ -438,6 +506,8 @@ namespace NoSpark.Renacimiento
                 return true;
             }
 
+            if (TryOpenPowerOffer(out handled)) return true;
+
             if (NearVentilationOffer)
             {
                 bool spool = SpoolOfferAvailable;
@@ -451,7 +521,7 @@ namespace NoSpark.Renacimiento
                 return true;
             }
 
-            if (room == WorldGraph.FoundryStore && !State.Temporary.TwinNeedle && V.Distance(Combat.Player.Position, TwinPosition) < 1.1f)
+            if (GuidedTwinOfferAvailable && V.Distance(Combat.Player.Position, TwinPosition) < 1.1f)
             {
                 var d = State.Copy();
                 d.Temporary.TwinNeedle = true;
@@ -492,11 +562,46 @@ namespace NoSpark.Renacimiento
                 handled = true; Emit("expedition.item", "Ultima Brasa"); return true;
             }
 
-            if (CanChooseExpeditionLoom && V.Distance(Combat.Player.Position, LoomPosition) < 1.1f)
+            if (AtLoom)
             {
-                LoomChoicePending = true; handled = true; Emit("loom.choice", "Instalar o conservar la Aguja Gemela"); return true;
+                LoomChoicePending = true; handled = true; Emit("loom.choice", "Instalar Aguja Gemela"); return true;
             }
             return false;
+        }
+
+        readonly bool FoundryIncursionR28;
+        bool foundryDefeatSaveAttempted;
+        public bool FoundryRestartPending => FoundryIncursionR28 && Defeated && FoundryIncursionRoom(State.Temporary.Space);
+
+        static bool FoundryIncursionRoom(string room) => WorldGraph.C08Sector(room)==FoundrySector.Foundry;
+
+        SaveData RetrySnapshot()
+        {
+            var next = State.Copy();
+            if (FoundryIncursionR28 && FoundryIncursionRoom(next.Temporary.Space))
+            {
+                next.Checkpoint = WorldGraph.FoundryEntry;
+                next.DiscoveredSpaces = WorldGraph.Add(next.DiscoveredSpaces, WorldGraph.FoundryEntry);
+                next.ClearedSpaces = Array.FindAll(next.ClearedSpaces, room => !FoundryIncursionRoom(room));
+                next.SecondOvensCleared = false;
+                next.Temporary.PowerOffers = null;
+            }
+            next.Temporary.Space = next.Checkpoint;
+            next.Temporary.Integrity = 100;
+            next.Temporary.EncounterCleared = RoomCleared(next, next.Checkpoint);
+            if (FoundryExpedition) ClearExpeditionItems(next);
+            return next;
+        }
+
+        bool PersistFoundryDefeat()
+        {
+            if (!FoundryRestartPending) return false;
+            if (foundryDefeatSaveAttempted || State.Temporary.Integrity <= 0) return true;
+            foundryDefeatSaveAttempted = true;
+            var defeated = State.Copy();
+            defeated.Temporary.Integrity = 0;
+            Commit(defeated);
+            return true;
         }
 
         void ClearExpeditionItems(SaveData d)
@@ -506,6 +611,9 @@ namespace NoSpark.Renacimiento
             d.Temporary.PiercingNeedle = false;
             d.Temporary.CursedEmber = false;
             d.Temporary.SplinterSpool = false;
+            d.Temporary.EchoNeedle = false;
+            d.Temporary.Mampara = false;
+            d.Temporary.Lastre = false;
             if (HasVentilationReward(d)) d.VentilationReward = VentilationFind.Spent;
             d.Temporary.TwinNeedleUsed = false;
             d.Temporary.LoomDecisionMade = false;
@@ -513,7 +621,6 @@ namespace NoSpark.Renacimiento
 
         void PersistVentilationDefeat()
         {
-            if (!HasVentilationReward(State)) return;
             var d = State.Copy();
             d.Temporary.Integrity = 0;
             ClearExpeditionItems(d);

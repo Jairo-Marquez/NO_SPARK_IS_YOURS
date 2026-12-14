@@ -1,0 +1,949 @@
+fileFormatVersion: 2
+guid: 8517b83db5ed2af4cbcb96b425d15150
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -7918829760262327759
+    second: r04_lacrador_0
+  - first:
+      213: -5484024536956420066
+    second: r04_lacrador_1
+  - first:
+      213: -6106669380542465472
+    second: r04_lacrador_2
+  - first:
+      213: -3201186889509741548
+    second: r04_lacrador_3
+  - first:
+      213: -4768554025355501200
+    second: r04_lacrador_4
+  - first:
+      213: -1355803307902328028
+    second: r04_lacrador_5
+  - first:
+      213: -4983466695598584210
+    second: r04_lacrador_6
+  - first:
+      213: -6025806344126203802
+    second: r04_lacrador_7
+  - first:
+      213: 60660720049076532
+    second: r04_lacrador_8
+  - first:
+      213: -1734109374113959847
+    second: r04_lacrador_9
+  - first:
+      213: -8248405161399125603
+    second: r04_lacrador_10
+  - first:
+      213: -251664499860421121
+    second: r04_lacrador_11
+  - first:
+      213: -6607043184932458936
+    second: r04_lacrador_12
+  - first:
+      213: -8672294202259594132
+    second: r04_lacrador_13
+  - first:
+      213: 5327227624622253795
+    second: r04_lacrador_14
+  - first:
+      213: 6528266400109299126
+    second: r04_lacrador_15
+  - first:
+      213: 4227501909609686321
+    second: r04_lacrador_16
+  - first:
+      213: -7702540316301687934
+    second: r04_lacrador_17
+  - first:
+      213: 568106656038480642
+    second: r04_lacrador_18
+  - first:
+      213: 690599408058638251
+    second: r04_lacrador_19
+  - first:
+      213: -2952768760429134191
+    second: r04_lacrador_20
+  - first:
+      213: 9118736600919566082
+    second: r04_lacrador_21
+  - first:
+      213: -474287241446395294
+    second: r04_lacrador_22
+  - first:
+      213: 3186936207925024884
+    second: r04_lacrador_23
+  - first:
+      213: 1331009086866309242
+    second: r04_lacrador_24
+  - first:
+      213: -3388620625775992493
+    second: r04_lacrador_25
+  - first:
+      213: 1351193858029851522
+    second: r04_lacrador_26
+  - first:
+      213: -150953842474875079
+    second: r04_lacrador_27
+  - first:
+      213: -6623196365425746863
+    second: r04_lacrador_28
+  - first:
+      213: 9128992700263040391
+    second: r04_lacrador_29
+  - first:
+      213: -4764667736959476593
+    second: r04_lacrador_30
+  - first:
+      213: 1572933207219961229
+    second: r04_lacrador_31
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: r04_lacrador_0
+      rect:
+        serializedVersion: 2
+        x: 9
+        y: 201
+        width: 44
+        height: 44
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 132b5cee94aaa1290800000000000000
+      internalID: -7918829760262327759
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: r04_lacrador_1
+      rect:
+        serializedVersion: 2
+        x: 73
+        y: 201
+        width: 44
+        height: 46
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e10cf2f3db4d4e3b0800000000000000
+      internalID: -5484024536956420066
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: r04_lacrador_2
+      rect:
+        serializedVersion: 2
+        x: 137
+        y: 201
+        width: 44
+        height: 43
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 04af20c8d80c04ba0800000000000000
+      internalID: -6106669380542465472
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: r04_lacrador_3
+      rect:
+        serializedVersion: 2
+        x: 201
+        y: 201
+        width: 44
+        height: 49
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 41c522f0c791393d0800000000000000
+      internalID: -3201186889509741548
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: r04_lacrador_4
+      rect:
+        serializedVersion: 2
+        x: 265
+        y: 201
+        width: 44
+        height: 52
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0712d6af061b2ddb0800000000000000
+      internalID: -4768554025355501200
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: r04_lacrador_5
+      rect:
+        serializedVersion: 2
+        x: 329
+        y: 201
+        width: 44
+        height: 41
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 423ae2723183f2de0800000000000000
+      internalID: -1355803307902328028
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: r04_lacrador_6
+      rect:
+        serializedVersion: 2
+        x: 393
+        y: 201
+        width: 44
+        height: 43
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e6e4bd2a17b27dab0800000000000000
+      internalID: -4983466695598584210
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: r04_lacrador_7
+      rect:
+        serializedVersion: 2
+        x: 457
+        y: 201
+        width: 44
+        height: 45
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 668ff0d5e09006ca0800000000000000
+      internalID: -6025806344126203802
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: r04_lacrador_8
+      rect:
+        serializedVersion: 2
+        x: 11
+        y: 135
+        width: 39
+        height: 48
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 439385e7a9287d000800000000000000
+      internalID: 60660720049076532
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: r04_lacrador_9
+      rect:
+        serializedVersion: 2
+        x: 75
+        y: 135
+        width: 39
+        height: 50
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 950334246b43fe7e0800000000000000
+      internalID: -1734109374113959847
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: r04_lacrador_10
+      rect:
+        serializedVersion: 2
+        x: 139
+        y: 135
+        width: 39
+        height: 47
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d997e472537c78d80800000000000000
+      internalID: -8248405161399125603
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: r04_lacrador_11
+      rect:
+        serializedVersion: 2
+        x: 203
+        y: 135
+        width: 39
+        height: 53
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ff54e338878e18cf0800000000000000
+      internalID: -251664499860421121
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: r04_lacrador_12
+      rect:
+        serializedVersion: 2
+        x: 267
+        y: 135
+        width: 39
+        height: 56
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 84e6f6a9a311f44a0800000000000000
+      internalID: -6607043184932458936
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: r04_lacrador_13
+      rect:
+        serializedVersion: 2
+        x: 331
+        y: 135
+        width: 39
+        height: 45
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c6423aeee52d5a780800000000000000
+      internalID: -8672294202259594132
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: r04_lacrador_14
+      rect:
+        serializedVersion: 2
+        x: 395
+        y: 135
+        width: 39
+        height: 47
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3e6e14bbc4d1ee940800000000000000
+      internalID: 5327227624622253795
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: r04_lacrador_15
+      rect:
+        serializedVersion: 2
+        x: 459
+        y: 135
+        width: 39
+        height: 49
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6b502a1e3bf099a50800000000000000
+      internalID: 6528266400109299126
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: r04_lacrador_16
+      rect:
+        serializedVersion: 2
+        x: 11
+        y: 74
+        width: 41
+        height: 39
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1352299a69a1baa30800000000000000
+      internalID: 4227501909609686321
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: r04_lacrador_17
+      rect:
+        serializedVersion: 2
+        x: 75
+        y: 74
+        width: 41
+        height: 41
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 28386b264641b1590800000000000000
+      internalID: -7702540316301687934
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: r04_lacrador_18
+      rect:
+        serializedVersion: 2
+        x: 139
+        y: 74
+        width: 41
+        height: 38
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 20b65b36ef152e700800000000000000
+      internalID: 568106656038480642
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: r04_lacrador_19
+      rect:
+        serializedVersion: 2
+        x: 203
+        y: 74
+        width: 41
+        height: 43
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: baf1e6fa080859900800000000000000
+      internalID: 690599408058638251
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: r04_lacrador_20
+      rect:
+        serializedVersion: 2
+        x: 267
+        y: 74
+        width: 41
+        height: 46
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 19e30c2f478a507d0800000000000000
+      internalID: -2952768760429134191
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: r04_lacrador_21
+      rect:
+        serializedVersion: 2
+        x: 331
+        y: 74
+        width: 41
+        height: 36
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 207e92a10a24c8e70800000000000000
+      internalID: 9118736600919566082
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: r04_lacrador_22
+      rect:
+        serializedVersion: 2
+        x: 395
+        y: 74
+        width: 41
+        height: 38
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 262761c444efa69f0800000000000000
+      internalID: -474287241446395294
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: r04_lacrador_23
+      rect:
+        serializedVersion: 2
+        x: 459
+        y: 74
+        width: 41
+        height: 40
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 478933398954a3c20800000000000000
+      internalID: 3186936207925024884
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: r04_lacrador_24
+      rect:
+        serializedVersion: 2
+        x: 14
+        y: 7
+        width: 39
+        height: 48
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a70cb7766b1b87210800000000000000
+      internalID: 1331009086866309242
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: r04_lacrador_25
+      rect:
+        serializedVersion: 2
+        x: 78
+        y: 7
+        width: 39
+        height: 50
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3516f0a9e7339f0d0800000000000000
+      internalID: -3388620625775992493
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: r04_lacrador_26
+      rect:
+        serializedVersion: 2
+        x: 142
+        y: 7
+        width: 39
+        height: 47
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2831f8aa7a760c210800000000000000
+      internalID: 1351193858029851522
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: r04_lacrador_27
+      rect:
+        serializedVersion: 2
+        x: 206
+        y: 7
+        width: 39
+        height: 53
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9370ec1b744b7edf0800000000000000
+      internalID: -150953842474875079
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: r04_lacrador_28
+      rect:
+        serializedVersion: 2
+        x: 270
+        y: 7
+        width: 39
+        height: 56
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 15cd3213ffda514a0800000000000000
+      internalID: -6623196365425746863
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: r04_lacrador_29
+      rect:
+        serializedVersion: 2
+        x: 334
+        y: 7
+        width: 39
+        height: 45
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 78500505e72b0be70800000000000000
+      internalID: 9128992700263040391
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: r04_lacrador_30
+      rect:
+        serializedVersion: 2
+        x: 398
+        y: 7
+        width: 39
+        height: 47
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f8c14c100ff70edb0800000000000000
+      internalID: -4764667736959476593
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: r04_lacrador_31
+      rect:
+        serializedVersion: 2
+        x: 462
+        y: 7
+        width: 39
+        height: 49
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d8df2cf0b6e24d510800000000000000
+      internalID: 1572933207219961229
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      r04_lacrador_0: -7918829760262327759
+      r04_lacrador_1: -5484024536956420066
+      r04_lacrador_10: -8248405161399125603
+      r04_lacrador_11: -251664499860421121
+      r04_lacrador_12: -6607043184932458936
+      r04_lacrador_13: -8672294202259594132
+      r04_lacrador_14: 5327227624622253795
+      r04_lacrador_15: 6528266400109299126
+      r04_lacrador_16: 4227501909609686321
+      r04_lacrador_17: -7702540316301687934
+      r04_lacrador_18: 568106656038480642
+      r04_lacrador_19: 690599408058638251
+      r04_lacrador_2: -6106669380542465472
+      r04_lacrador_20: -2952768760429134191
+      r04_lacrador_21: 9118736600919566082
+      r04_lacrador_22: -474287241446395294
+      r04_lacrador_23: 3186936207925024884
+      r04_lacrador_24: 1331009086866309242
+      r04_lacrador_25: -3388620625775992493
+      r04_lacrador_26: 1351193858029851522
+      r04_lacrador_27: -150953842474875079
+      r04_lacrador_28: -6623196365425746863
+      r04_lacrador_29: 9128992700263040391
+      r04_lacrador_3: -3201186889509741548
+      r04_lacrador_30: -4764667736959476593
+      r04_lacrador_31: 1572933207219961229
+      r04_lacrador_4: -4768554025355501200
+      r04_lacrador_5: -1355803307902328028
+      r04_lacrador_6: -4983466695598584210
+      r04_lacrador_7: -6025806344126203802
+      r04_lacrador_8: 60660720049076532
+      r04_lacrador_9: -1734109374113959847
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

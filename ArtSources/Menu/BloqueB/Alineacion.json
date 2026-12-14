@@ -1,0 +1,322 @@
+{
+  "version": 1,
+  "id": "trama-menu-bloque-b",
+  "lienzo_px": [
+    1920,
+    1080
+  ],
+  "origen": "esquina superior izquierda; rectángulos en píxeles [x,y,ancho,alto]; pivotes en coordenadas normalizadas",
+  "base": {
+    "ruta_proyecto": "ArtSources/Menu/BloqueA/Trama_Panorama_Menu.png",
+    "sha256": "a593c998fef5335131504f5d3865b8f6b11f5fdd92c338e3e323477e8383a4c0"
+  },
+  "orden": [
+    "panorama",
+    "bruma",
+    "vapor localizado",
+    "rueda",
+    "iluminación",
+    "agua"
+  ],
+  "agua": {
+    "rectangulo_logico_px": [
+      782,
+      765,
+      996,
+      315
+    ],
+    "mascara": "Agua/Mascara_cauce.png",
+    "estatica": "Agua/Agua_estatica_00.png",
+    "bucle": "Agua/Agua.json",
+    "lineas_orilla_formato": "[y,x], interpolación lineal entre puntos",
+    "orilla_izquierda": [
+      [
+        768,
+        1188
+      ],
+      [
+        778,
+        1145
+      ],
+      [
+        794,
+        1110
+      ],
+      [
+        804,
+        1084
+      ],
+      [
+        822,
+        1042
+      ],
+      [
+        838,
+        1028
+      ],
+      [
+        850,
+        998
+      ],
+      [
+        867,
+        958
+      ],
+      [
+        883,
+        933
+      ],
+      [
+        898,
+        920
+      ],
+      [
+        916,
+        858
+      ],
+      [
+        930,
+        828
+      ],
+      [
+        943,
+        801
+      ],
+      [
+        954,
+        786
+      ],
+      [
+        965,
+        800
+      ],
+      [
+        978,
+        841
+      ],
+      [
+        993,
+        886
+      ],
+      [
+        1006,
+        905
+      ],
+      [
+        1022,
+        953
+      ],
+      [
+        1037,
+        978
+      ],
+      [
+        1051,
+        1000
+      ],
+      [
+        1065,
+        1060
+      ],
+      [
+        1080,
+        1092
+      ]
+    ],
+    "orilla_derecha": [
+      [
+        768,
+        1336
+      ],
+      [
+        783,
+        1338
+      ],
+      [
+        799,
+        1342
+      ],
+      [
+        816,
+        1352
+      ],
+      [
+        831,
+        1362
+      ],
+      [
+        851,
+        1381
+      ],
+      [
+        871,
+        1395
+      ],
+      [
+        885,
+        1410
+      ],
+      [
+        902,
+        1440
+      ],
+      [
+        918,
+        1456
+      ],
+      [
+        934,
+        1491
+      ],
+      [
+        951,
+        1514
+      ],
+      [
+        967,
+        1543
+      ],
+      [
+        985,
+        1575
+      ],
+      [
+        1003,
+        1602
+      ],
+      [
+        1020,
+        1639
+      ],
+      [
+        1040,
+        1685
+      ],
+      [
+        1060,
+        1727
+      ],
+      [
+        1080,
+        1774
+      ]
+    ],
+    "transicion_borde_px_aprox": 4,
+    "altura_de_inicio_px": 768,
+    "espacio_de_color": "sRGB",
+    "alfa": "recto"
+  },
+  "rueda": {
+    "ruta_proyecto": "Assets/NoSpark/Renacimiento/Resources/NoSpark/Renacimiento/TramaC03/wheel.png",
+    "sha256": "2997e64fe4d05154fa264f39398ceb489f78f26b326dc49b05b71dd250e39aea",
+    "rectangulo_logico_px": [
+      1532,
+      502,
+      232,
+      232
+    ],
+    "eje_px": [
+      1648,
+      618
+    ],
+    "pivote_normalizado": [
+      0.5,
+      0.5
+    ],
+    "tinte_rgb_preview": [
+      0.88,
+      0.91,
+      0.98
+    ],
+    "comprobacion_original": "Preview/Comprobacion_rueda.png"
+  },
+  "atmosfera": {
+    "bruma": {
+      "rectangulo_logico_px": [
+        520,
+        410,
+        715,
+        260
+      ],
+      "secuencia": "Vapor/Bruma.json",
+      "estatica": "Vapor/Bruma_estatica_00.png",
+      "intensidad_referencia_reducido": 0.64
+    },
+    "vapor_tuberia": {
+      "rectangulo_logico_px": [
+        1250,
+        388,
+        184,
+        150
+      ],
+      "secuencia": "Vapor/Vapor_tuberia.json",
+      "salida_aproximada_px": [
+        1397,
+        490
+      ],
+      "movimiento_reducido": "oculto"
+    }
+  },
+  "luces": [
+    {
+      "ruta": "Iluminacion/Taller_Tesa.png",
+      "rectangulo_logico_px": [
+        1498,
+        208,
+        358,
+        263
+      ],
+      "alfa_max": 34,
+      "mezcla_previa": "sobre el fondo, con alfa recto; valores de intensidad de la muestra 0,915 a 1,085"
+    },
+    {
+      "ruta": "Iluminacion/Ventanas_arquitectonicas.png",
+      "rectangulo_logico_px": [
+        696,
+        263,
+        704,
+        355
+      ],
+      "alfa_max": 23,
+      "mezcla_previa": "sobre el fondo, con alfa recto; valores de intensidad de la muestra 0,915 a 1,085"
+    },
+    {
+      "ruta": "Iluminacion/Reflejo_azul.png",
+      "rectangulo_logico_px": [
+        960,
+        395,
+        522,
+        343
+      ],
+      "alfa_max": 13,
+      "mezcla_previa": "sobre el fondo, con alfa recto; valores de intensidad de la muestra 0,915 a 1,085"
+    }
+  ],
+  "referencias": [
+    {
+      "estado": "Nueva partida",
+      "ruta": "Preview/Nueva_partida.png",
+      "caudal": false,
+      "rueda": "posición de reposo",
+      "agua": "ausente"
+    },
+    {
+      "estado": "Continuar con caudal confirmado",
+      "ruta": "Preview/Continuar_caudal.png",
+      "caudal": true,
+      "rueda": "fase ilustrativa de 17°",
+      "agua": "cuadro 07",
+      "muestra": "Preview/Continuar_muestra_7s.png"
+    },
+    {
+      "estado": "Continuar con caudal y movimiento reducido",
+      "ruta": "Preview/Continuar_movimiento_reducido.png",
+      "caudal": true,
+      "rueda": "posición de reposo",
+      "agua": "cuadro fijo 00",
+      "atmosfera": "bruma fija; vapor ausente; intensidad de luces fija"
+    }
+  ],
+  "perfil_sin_caudal": "conserva el cauce seco y la rueda en reposo",
+  "nota": "Composiciones offline. Ningún estado fue leído de una partida."
+}

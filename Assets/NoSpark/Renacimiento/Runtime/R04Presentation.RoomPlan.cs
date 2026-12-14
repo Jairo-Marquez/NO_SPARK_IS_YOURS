@@ -10,12 +10,17 @@ namespace NoSpark.Renacimiento.Unity
         {
             public readonly string Name;
             public readonly Vector2 WorldSlot;
+            public readonly Color Accent;
             public readonly (string room, Vector2 slot)[] Rooms;
             public readonly Vector2 Min, Max;
 
-            public RoomPlan(string name, int worldX, int worldY, params (string room, int x, int y)[] rooms)
+            public RoomPlan(int worldX, int worldY, Color accent, params (string room, int x, int y)[] rooms)
+                : this(null,worldX,worldY,accent,rooms) { }
+
+            public RoomPlan(string name, int worldX, int worldY, Color accent, params (string room, int x, int y)[] rooms)
             {
-                Name = name;
+                Name = name ?? (WorldGraph.RefugeSpace(rooms[0].room) ? "Red de refugios" : WorldGraph.C08SectorName(WorldGraph.C08Sector(rooms[0].room)));
+                Accent = accent;
                 WorldSlot = new Vector2(worldX,worldY);
                 Rooms = Array.ConvertAll(rooms, r => (r.room, new Vector2(r.x, r.y)));
                 Min = Max = Rooms[0].slot;
@@ -37,17 +42,17 @@ namespace NoSpark.Renacimiento.Unity
 
         static readonly RoomPlan[] RoomPlans =
         {
-            new RoomPlan("Patio y Lavadero", 0,1, (StableIds.Bank,0,1), (StableIds.Encounter,1,1),
+            new RoomPlan(0,1, new Color(.79f,.56f,.37f), (StableIds.Bank,0,1), (StableIds.Encounter,1,1),
                 (StableIds.Beyond,2,1), (WorldGraph.Regulator,3,1), (WorldGraph.Passage,1,0)),
-            new RoomPlan("Fundición", 0,0, (WorldGraph.FoundryEntry,0,0), (WorldGraph.FoundryStore,1,0),
+            new RoomPlan(0,0, new Color(.88f,.49f,.32f), (WorldGraph.FoundryEntry,0,0), (WorldGraph.FoundryStore,1,0),
                 (WorldGraph.FoundryPressure,2,0), (WorldGraph.FoundryOvens,3,0),
                 (WorldGraph.FoundryRegulation,4,0), (WorldGraph.FoundryMain,5,0)),
-            new RoomPlan("Canal", 1,1, (WorldGraph.Canal,0,0)),
-            new RoomPlan("Vivero", 2,1, (WorldGraph.Delivery,0,1), (WorldGraph.Beds,1,1),
+            new RoomPlan(1,1, new Color(.41f,.70f,.78f), (WorldGraph.Canal,0,0)),
+            new RoomPlan(2,1, new Color(.66f,.76f,.44f), (WorldGraph.Delivery,0,1), (WorldGraph.Beds,1,1),
                 (WorldGraph.Head,2,1), (WorldGraph.Grafts,1,0)),
-            new RoomPlan("Casa de las Fichas", 2,0, (WorldGraph.EchoTurns,0,0),
+            new RoomPlan(2,0, new Color(.80f,.73f,.54f), (WorldGraph.EchoTurns,0,0),
                 (WorldGraph.EchoWorkshop,1,0), (WorldGraph.EchoDepot,2,0)),
-            new RoomPlan("Reparto y retorno", 3,1, (WorldGraph.FirstDeliveryHall,0,2),
+            new RoomPlan(3,1, new Color(.76f,.57f,.64f), (WorldGraph.FirstDeliveryHall,0,2),
                 (WorldGraph.FirstDeliveryAntechamber,1,2), (WorldGraph.DistributionRoom,1,1),
                 (WorldGraph.DispatchWalk,1,0), (WorldGraph.DispatchDock,2,1),
                 (WorldGraph.ReturnWorkshop,3,1), (WorldGraph.ReturnSluice,4,1)),
@@ -55,30 +60,110 @@ namespace NoSpark.Renacimiento.Unity
 
         static readonly Color PlanLine = new Color(.34f,.51f,.55f);
         static readonly Color PlanClosed = new Color(.92f,.55f,.45f);
+        static readonly Color PlanPermit = new Color(.59f,.70f,.73f);
         static readonly Color PlanQuiet = new Color(.65f,.73f,.71f);
         static readonly Color ChartGround = new Color(.058f,.095f,.099f);
         static readonly Color ChartInk = new Color(.68f,.76f,.74f);
         static readonly Color ChartGold = new Color(1f,.77f,.43f);
         static readonly Color ChartMint = new Color(.63f,.89f,.85f);
 
-        RoomPlan viewedPlan, focusedZone;
+        RoomPlan focusedZone;
+        bool observedLavaderoEntry, observedGallery;
+        Vector2 worldOffset, worldPress, worldCell, worldMiddle;
+        int worldZoom;
+        bool worldDragging, worldDragged;
         bool planWorld;
-        Font planHeadingFont;
         Connection planDoor;
         Connection hoveredDoor;
+        Connection resolvedHoverDoor;
         GUIStyle planNodeText, planCurrentText, planHeading, planDetail, planBadgeText, planBadgeState, planMiniObjective,
             planRight, planZoneName, planEyebrow;
 
+        static readonly RoomPlan ArrivalPlan = new RoomPlan(0,1,new Color(.79f,.56f,.37f),
+            (StableIds.Bank,0,1),(StableIds.Encounter,1,1),(StableIds.Beyond,2,1),(WorldGraph.Regulator,3,1),
+            (WorldGraph.Passage,1,0),(WorldGraph.ArrivalPassage,-3,1),(WorldGraph.ArrivalGallery,-2,1),
+            (WorldGraph.ArrivalWater,-1,1));
+        static readonly RoomPlan[] PlansWithArrival = Array.ConvertAll(RoomPlans,plan => plan==RoomPlans[0]?ArrivalPlan:plan);
+        static readonly RoomPlan RescuePlan = new RoomPlan(0,1,new Color(.79f,.56f,.37f),
+            (StableIds.Bank,0,1),(StableIds.Encounter,1,1),(StableIds.Beyond,2,1),(WorldGraph.Regulator,3,1),
+            (WorldGraph.Passage,1,0),(WorldGraph.ArrivalPassage,-4,1),(WorldGraph.ArrivalGallery,-3,1),
+            (WorldGraph.ArrivalWater,-2,1),(WorldGraph.RescueRefuge,-1,1),(WorldGraph.RescueDungeon,-1,2));
+        static readonly RoomPlan[] PlansWithRescue = Array.ConvertAll(RoomPlans,plan => plan==RoomPlans[0]?RescuePlan:plan);
+        static readonly RoomPlan ExpandedRescuePlan = new RoomPlan(0,1,new Color(.79f,.56f,.37f),
+            (StableIds.Bank,0,1),(StableIds.Encounter,1,1),(StableIds.Beyond,2,1),(WorldGraph.Regulator,3,1),
+            (WorldGraph.Passage,1,0),(WorldGraph.ArrivalPassage,-4,1),(WorldGraph.ArrivalGallery,-3,1),
+            (WorldGraph.ArrivalWater,-2,1),(WorldGraph.RescueRefuge,-1,1),(WorldGraph.RescueDungeon,-1,2),
+            (WorldGraph.RescueCrossing,-2,2),(WorldGraph.RescueCell,-3,2));
+        static readonly RoomPlan GalleryEntryPlan = new RoomPlan(0,1,new Color(.79f,.56f,.37f),
+            (StableIds.Bank,0,1),(StableIds.Encounter,1,1),(StableIds.Beyond,2,1),(WorldGraph.Regulator,3,1),
+            (WorldGraph.Passage,1,0),(WorldGraph.ArrivalGallery,-3,1),
+            (WorldGraph.ArrivalWater,-2,1),(WorldGraph.RescueRefuge,-1,1),(WorldGraph.RescueDungeon,-1,2),
+            (WorldGraph.RescueCrossing,-2,2),(WorldGraph.RescueCell,-3,2));
+        static readonly RoomPlan[] PlansExpandedRescue=Array.ConvertAll(RoomPlans,p=>p==RoomPlans[0]?ExpandedRescuePlan:p);
+        static readonly RoomPlan WindPlan=new RoomPlan(4,1,new Color(.57f,.80f,.83f),
+            (WorldGraph.WindEscarpment,0,1),(WorldGraph.WindCourt,1,1),(WorldGraph.WindLookout,1,0),
+            (WorldGraph.WindPortal,2,1),(WorldGraph.WindGallery,3,1),(WorldGraph.WindSails,4,1),
+            (WorldGraph.WindCounterweight,4,2));
+        static readonly RoomPlan[] PlansWithWind=System.Linq.Enumerable.ToArray(
+            System.Linq.Enumerable.Append(PlansExpandedRescue,WindPlan));
+        static readonly RoomPlan CisternPlan=new RoomPlan(5,2,new Color(.53f,.79f,.66f),
+            (WorldGraph.CisternTrail,0,1),(WorldGraph.CisternRefuge,1,1),(WorldGraph.CisternDrying,1,0),
+            (WorldGraph.CisternArch,2,1),(WorldGraph.CisternVessels,3,1),(WorldGraph.CisternWell,4,1),
+            (WorldGraph.CisternSpillway,5,1),(WorldGraph.CisternGallery,4,2));
+        static readonly RoomPlan[] PlansWithCisterns=System.Linq.Enumerable.ToArray(
+            System.Linq.Enumerable.Append(PlansWithWind,CisternPlan));
         static RoomPlan PlanFor(string room) => Array.Find(RoomPlans, plan => plan.TrySlot(room, out _));
+        static readonly RoomPlan PathsPlan=new RoomPlan("Los caminos de Trama",6,3,new Color(.78f,.68f,.40f),
+            (WorldGraph.PathsJunction,0,1),(WorldGraph.PathsMarks,1,0),(WorldGraph.PathsEntry,2,0),
+            (WorldGraph.PathsRun,3,0),(WorldGraph.PathsBoss,4,0),(WorldGraph.PathsOverlook,5,0),
+            (WorldGraph.PathsOrchard,1,2),(WorldGraph.PathsGlass,1,1),(WorldGraph.PathsSeedroom,2,2),
+            (WorldGraph.PathsTerrace,3,2));
+        static readonly RoomPlan[] PlansWithPaths=System.Linq.Enumerable.ToArray(System.Linq.Enumerable.Append(PlansWithCisterns,PathsPlan));
+
+        static readonly RoomPlan VigiliaPlan=new RoomPlan("Los Dinteles de Vigilia",8,3,new Color(.69f,.83f,.73f),
+            (WorldGraph.VigiliaEaves,0,0),(WorldGraph.VigiliaAsh,0,2),(WorldGraph.VigiliaAtrium,1,1),
+            (WorldGraph.VigiliaBench,2,1),(WorldGraph.VigiliaPlatform,3,1),(WorldGraph.VigiliaMarkers,4,1),
+            (WorldGraph.VigiliaRest,5,1),(WorldGraph.VigiliaSide,5,0),(WorldGraph.VigiliaBoss,6,1),
+            (WorldGraph.VigiliaExit,7,1));
+        static readonly RoomPlan[] PlansWithVigilia=System.Linq.Enumerable.ToArray(System.Linq.Enumerable.Append(PlansWithPaths,VigiliaPlan));
+
+        static readonly RoomPlan AtrioPlan=new RoomPlan("Atrio de las Dos Torres",8,4,new Color(.87f,.76f,.56f),
+            (WorldGraph.AtrioBridge,0,0),(WorldGraph.AtrioWalk,0,2),(WorldGraph.AtrioSquare,2,1),
+            (WorldGraph.AtrioPorch,2,0),(WorldGraph.AtrioTable,3,0),(WorldGraph.AtrioTower,3,1),
+            (WorldGraph.AtrioGuides,4,1),(WorldGraph.AtrioPit,5,1),(WorldGraph.AtrioBoss,6,1),
+            (WorldGraph.AtrioUpper,7,0),(WorldGraph.AtrioWells,3,2),(WorldGraph.AtrioSeals,4,2));
+        static readonly RoomPlan[] PlansWithAtrio=System.Linq.Enumerable.ToArray(System.Linq.Enumerable.Append(PlansWithVigilia,AtrioPlan));
+
+        static readonly RoomPlan RefugePlan = new RoomPlan(7,5,new Color(.75f,.87f,.62f),
+            (WorldGraph.RefugeSewing,0,0),(WorldGraph.RefugeLaundry,1,0),
+            (WorldGraph.RefugeShade,0,1),(WorldGraph.RefugeGarden,1,1),
+            (WorldGraph.RefugeKeys,0,2),(WorldGraph.RefugeSluice,1,2),
+            (WorldGraph.RefugeSignal,0,3),(WorldGraph.RefugeBridge,1,3));
+        static readonly RoomPlan[] PlansWithRefuges = System.Linq.Enumerable.ToArray(System.Linq.Enumerable.Append(PlansWithAtrio,RefugePlan));
+
+        static readonly System.Collections.Generic.Dictionary<RoomPlan[],RoomPlan[]> GalleryPlans = new();
+        static RoomPlan[] AtlasPlans(GameSession session)
+        {
+            var plans=EditionPlans(session);
+            if(!session.State.StartsInGallery)return plans;
+            if(!GalleryPlans.TryGetValue(plans,out var filtered))
+            {
+                filtered=Array.ConvertAll(plans,p=>p==ExpandedRescuePlan?GalleryEntryPlan:p);
+                GalleryPlans.Add(plans,filtered);
+            }
+            return filtered;
+        }
+        static RoomPlan[] EditionPlans(GameSession session) => session.RefugeEdition?PlansWithRefuges:session.AtrioEdition?PlansWithAtrio:session.VigiliaEdition?PlansWithVigilia:session.PathsEdition?PlansWithPaths:session.CisternEdition?PlansWithCisterns:session.WindEdition?PlansWithWind:session.ExpandedRescue ? PlansExpandedRescue : session.RescueActive ? PlansWithRescue :
+            session.ArrivalActive ? PlansWithArrival : RoomPlans;
+        static RoomPlan AtlasPlanFor(GameSession session,string room) => Array.Find(AtlasPlans(session),plan=>plan.TrySlot(room,out _));
 
         void PlanStyles()
         {
             if (planNodeText != null) return;
-            planNodeText = new GUIStyle(small) { fontSize = 19, alignment = TextAnchor.MiddleCenter, wordWrap = true };
-            planCurrentText = new GUIStyle(planNodeText) { fontSize = 22, fontStyle = FontStyle.Bold };
+            planNodeText = new GUIStyle(small) { fontSize = 16, alignment = TextAnchor.MiddleCenter, wordWrap = true };
+            planCurrentText = new GUIStyle(planNodeText) { fontSize = 17, fontStyle = FontStyle.Bold };
             planHeading = new GUIStyle(title) { fontSize = 41, fontStyle = FontStyle.Normal };
-            planHeadingFont = Font.CreateDynamicFontFromOSFont("Georgia",41);
-            if (planHeadingFont) planHeading.font = planHeadingFont;
+            planHeading.font = Resources.Load<Font>("NoSpark/Renacimiento/MenuAtardecer/DejaVuSerif");
             planEyebrow = new GUIStyle(small) { fontSize = 13, fontStyle = FontStyle.Bold };
             planEyebrow.normal.textColor = ChartInk;
             planDetail = new GUIStyle(small) { fontSize = 17, alignment = TextAnchor.MiddleCenter, wordWrap = true };
@@ -86,7 +171,7 @@ namespace NoSpark.Renacimiento.Unity
             planBadgeState = new GUIStyle(planBadgeText) { fontSize = 13 };
             planRight = new GUIStyle(small) { alignment = TextAnchor.MiddleRight };
             planRight.normal.textColor = ChartInk;
-            planZoneName = new GUIStyle(planNodeText) { alignment = TextAnchor.MiddleCenter, fontSize = 20 };
+            planZoneName = new GUIStyle(planNodeText) { alignment = TextAnchor.MiddleCenter, fontSize = 17, wordWrap = false };
             planMiniObjective = new GUIStyle(small) { fontSize = 13, alignment = TextAnchor.MiddleCenter, wordWrap = true };
             planMiniObjective.normal.textColor = Warm;
         }
@@ -95,6 +180,13 @@ namespace NoSpark.Renacimiento.Unity
         {
             switch (room)
             {
+                case WorldGraph.ArrivalPassage:
+                case WorldGraph.ArrivalGallery:
+                case WorldGraph.ArrivalWater:
+                case WorldGraph.RescueRefuge:
+                case WorldGraph.RescueDungeon:
+                case WorldGraph.RescueCrossing:
+                case WorldGraph.RescueCell: return WorldGraph.Label(room);
                 case StableIds.Bank: return "Patio del Nudo";
                 case StableIds.Encounter: return "Entrada del Lavadero";
                 case StableIds.Beyond: return "Galería";
@@ -117,6 +209,61 @@ namespace NoSpark.Renacimiento.Unity
                 case WorldGraph.FoundryPressure: return "Presión";
                 case WorldGraph.FoundryOvens: return "Hornos";
                 case WorldGraph.FoundryRegulation: return "Regulación";
+                case WorldGraph.RefugeSewing: return "Costurero";
+                case WorldGraph.RefugeLaundry: return "Tendedero";
+                case WorldGraph.RefugeShade: return "Umbráculo";
+                case WorldGraph.RefugeGarden: return "Huerto";
+                case WorldGraph.RefugeKeys: return "Llaves";
+                case WorldGraph.RefugeSluice: return "Esclusa";
+                case WorldGraph.RefugeSignal: return "Caseta";
+                case WorldGraph.RefugeBridge: return "Pasarela";
+                case WorldGraph.AtrioBridge: return "Arribo";
+                case WorldGraph.AtrioWalk: return "Paseo";
+                case WorldGraph.AtrioSquare: return "Plaza";
+                case WorldGraph.AtrioPorch: return "Alojamientos";
+                case WorldGraph.AtrioTable: return "Mesa";
+                case WorldGraph.AtrioTower: return "Torre Baja";
+                case WorldGraph.AtrioGuides: return "Guías";
+                case WorldGraph.AtrioPit: return "Izado";
+                case WorldGraph.AtrioBoss: return "Alzador";
+                case WorldGraph.AtrioUpper: return "Paso Alto";
+                case WorldGraph.AtrioWells: return "Pozos";
+                case WorldGraph.AtrioSeals: return "Sellos";
+                case WorldGraph.VigiliaEaves: return "Alar";
+                case WorldGraph.VigiliaAsh: return "Ceniza";
+                case WorldGraph.VigiliaAtrium: return "Dos puertas";
+                case WorldGraph.VigiliaBench: return "Espejos";
+                case WorldGraph.VigiliaPlatform: return "Carga";
+                case WorldGraph.VigiliaMarkers: return "Marcadores";
+                case WorldGraph.VigiliaRest: return "Llaves";
+                case WorldGraph.VigiliaSide: return "Turnos";
+                case WorldGraph.VigiliaBoss: return "Bisagra";
+                case WorldGraph.VigiliaExit: return "Deriva";
+                case WorldGraph.PathsJunction: return "Cruce";
+                case WorldGraph.PathsMarks: return "Mojonera";
+                case WorldGraph.PathsEntry: return "Cal";
+                case WorldGraph.PathsRun: return "Cortes";
+                case WorldGraph.PathsBoss: return "Deslinde";
+                case WorldGraph.PathsOverlook: return "Cornisa";
+                case WorldGraph.PathsOrchard: return "Huertos";
+                case WorldGraph.PathsGlass: return "Lucernas";
+                case WorldGraph.PathsSeedroom: return "Semillero";
+                case WorldGraph.PathsTerrace: return "Plantones";
+                case WorldGraph.CisternTrail: return "Acequia";
+                case WorldGraph.CisternRefuge: return "Cálices";
+                case WorldGraph.CisternDrying: return "Secadero";
+                case WorldGraph.CisternArch: return "Aforos";
+                case WorldGraph.CisternVessels: return "Vasos";
+                case WorldGraph.CisternWell: return "Pozo";
+                case WorldGraph.CisternSpillway: return "Rebosadero";
+                case WorldGraph.CisternGallery: return "Retorno";
+                case WorldGraph.WindEscarpment: return "Escarpa";
+                case WorldGraph.WindCourt: return "Veletas";
+                case WorldGraph.WindLookout: return "Mirador";
+                case WorldGraph.WindPortal: return "Portal";
+                case WorldGraph.WindGallery: return "Ojetes";
+                case WorldGraph.WindSails: return "Velas";
+                case WorldGraph.WindCounterweight: return "Contrapeso";
                 default:
                     string name = WorldGraph.Label(room);
                     int district = name.LastIndexOf('·');
@@ -134,23 +281,20 @@ namespace NoSpark.Renacimiento.Unity
 
         static string PlanDirection(Connection edge)
         {
-            if (edge.Id == WorldGraph.ArchiveEntry) return "Noroeste";
+            string patioDirection = GameSession.PatioDoorDirection(edge);
+            if (patioDirection != null) return patioDirection;
             Vector2 normal = PlanNormal(edge);
             return normal.y < 0 ? "Norte" : normal.y > 0 ? "Sur" : normal.x < 0 ? "Oeste" : "Este";
         }
 
         internal static string RoomPlanDoorLabel(Connection edge) =>
-            PlanDirection(edge) + " → " + (edge.Id == WorldGraph.ArchiveEntry ? WorldGraph.ArchiveName : PlanName(edge.To));
+            PlanDirection(edge) + " → " + (edge.Id == WorldGraph.ArchiveEntry ? WorldGraph.ArchiveName : ChartName(edge.To));
 
-        internal static Connection RoomPlanObjective(GameSession s)
-        {
-            if (s.State.Temporary.Space == WorldGraph.DistributionRoom && s.DistributionReady && !s.DispatchComplete)
-            {
-                var direct = Array.Find(s.Connections, e => e.Id == WorldGraph.DispatchDirect);
-                return direct != null && NavigationDoorOpen(s,direct) ? direct : null;
-            }
-            return s.ExpeditionNextDoor;
-        }
+        internal static Connection RoomPlanObjective(GameSession s) => ExplorationMapView.UsefulExit(s);
+
+        static bool PlanUsefulExit(GameSession s, Connection edge, Connection next) =>
+            edge == next || ExplorationMapView.DispatchChoices(s) &&
+            (edge.Id == WorldGraph.DispatchDirect || edge.Id == WorldGraph.DispatchDetour) && NavigationDoorOpen(s,edge);
 
         static bool PlanVisited(GameSession s, string room) =>
             room == s.State.Temporary.Space || ExplorationMapView.Visited(s,room);
@@ -158,8 +302,8 @@ namespace NoSpark.Renacimiento.Unity
         static bool PlanKnown(GameSession s, string room) =>
             PlanVisited(s,room) || ExplorationMapView.Known(s,room);
 
-        static Vector2 DisplayPlanSlot(string room, Vector2 slot, bool mini) =>
-            !mini && room == WorldGraph.Passage ? new Vector2(.247f,0) : slot;
+        static Vector2 DisplayPlanSlot(string room, Vector2 slot) =>
+            room == WorldGraph.Passage ? new Vector2(.247f,0) : slot;
 
         static Vector2 VisiblePlanCenter(GameSession s, RoomPlan plan)
         {
@@ -168,7 +312,7 @@ namespace NoSpark.Renacimiento.Unity
             foreach (var node in plan.Rooms)
             {
                 if (!PlanKnown(s,node.room)) continue;
-                Vector2 slot = DisplayPlanSlot(node.room,node.slot,false);
+                Vector2 slot = DisplayPlanSlot(node.room,node.slot);
                 min = Vector2.Min(min,slot);
                 max = Vector2.Max(max,slot);
             }
@@ -178,43 +322,87 @@ namespace NoSpark.Renacimiento.Unity
         static bool PlanDoorVisible(GameSession s, Connection edge) =>
             PlanVisited(s,edge.From) && !ExplorationMapView.Hidden(edge,s);
 
-        static Rect PlanRoomRect(Vector2 origin, Vector2 cell, Vector2 slot)
-        {
-            Vector2 size = new Vector2(cell.x*.84f,cell.y*.70f);
-            return new Rect(origin+Vector2.Scale(slot,cell)-size*.5f,size);
-        }
-
         static Rect DisplayPlanRect(Vector2 origin, Vector2 cell, string room, Vector2 slot, bool mini)
         {
-            if (mini) return PlanRoomRect(origin,cell,slot);
-            Vector2 size = new Vector2(cell.x*.78f,cell.y*.71f);
-            return new Rect(origin+Vector2.Scale(DisplayPlanSlot(room,slot,false),cell)-size*.5f,size);
+            Vector2 size = new Vector2(cell.x*(mini ? .78f : .76f),cell.y*(mini ? .69f : .68f));
+            return new Rect(origin+Vector2.Scale(DisplayPlanSlot(room,slot),cell)-size*.5f,size);
+        }
+
+        static Vector2 PlanPoint(Rect rect, string room, V position)
+        {
+            var footprint = WorldGraph.ArchiveFootprint(room) ?? WorldGraph.WindFootprint(room) ?? WorldGraph.CisternFootprint(room) ?? WorldGraph.PathsFootprint(room) ?? WorldGraph.VigiliaFootprint(room) ?? WorldGraph.AtrioFootprint(room) ?? WorldGraph.RefugeFootprint(room);
+            if (footprint != null) return FootprintPlanPoint(rect,footprint,position);
+            V floor = RoomFootprints.Floor(WorldGraph.FoundryLayout(room) != null);
+            var point = ExpeditionPlanPoint(rect,position,floor.x*.5f,floor.y*.5f);
+            return new Vector2(Mathf.Clamp(point.x,rect.xMin+4,rect.xMax-4),
+                Mathf.Clamp(point.y,rect.yMin+4,rect.yMax-4));
         }
 
         static Vector2 PlanThreshold(Rect rect, Connection edge, Vector2 normal)
         {
-            bool large = WorldGraph.FoundryLayout(edge.From) != null;
-            return normal.y != 0
-                ? new Vector2(rect.center.x+rect.width*.45f*edge.Door.x/(large ? 11.7f : 8.1f), normal.y<0 ? rect.yMin : rect.yMax)
-                : new Vector2(normal.x<0 ? rect.xMin : rect.xMax,rect.center.y-rect.height*.43f*edge.Door.y/(large ? 5.7f : 3.6f));
+            var footprint = (edge.Id.StartsWith("rescate-ampliado.",StringComparison.Ordinal) ? WorldGraph.ExpandedRescueFootprint(edge.From) :
+                edge.Id.StartsWith("rescate.",StringComparison.Ordinal) ? WorldGraph.RescueFootprint(edge.From) : null)
+                ?? WorldGraph.ArchiveFootprint(edge.From) ?? WorldGraph.WindFootprint(edge.From) ?? WorldGraph.CisternFootprint(edge.From) ?? WorldGraph.PathsFootprint(edge.From) ?? WorldGraph.VigiliaFootprint(edge.From) ?? WorldGraph.AtrioFootprint(edge.From) ?? WorldGraph.RefugeFootprint(edge.From);
+            if (footprint != null) return FootprintPlanPoint(rect,footprint,edge.Threshold);
+            Vector2 point = PlanPoint(rect,edge.From,edge.Door);
+            return normal.y != 0 ? new Vector2(point.x,normal.y < 0 ? rect.yMin : rect.yMax)
+                : new Vector2(normal.x < 0 ? rect.xMin : rect.xMax,point.y);
+        }
+
+        static Vector2 FootprintPlanPoint(Rect rect, RoomFootprint footprint, V position)
+        {
+            V half = RoomFootprints.Size(footprint.Bounds)*.5f;
+            return ExpeditionPlanPoint(rect,position-RoomFootprints.Center(footprint.Bounds),half.x,half.y);
+        }
+
+        static Rect FootprintPlanBox(Rect rect, RoomFootprint footprint, Box box)
+        {
+            Vector2 top = FootprintPlanPoint(rect,footprint,new V(box.xMin,box.yMax));
+            Vector2 bottom = FootprintPlanPoint(rect,footprint,new V(box.xMax,box.yMin));
+            return Rect.MinMaxRect(top.x,top.y,bottom.x,bottom.y);
+        }
+
+        static void DrawPlanFootprint(Rect rect, RoomFootprint footprint, Color fill, Color outline, float weight)
+        {
+            foreach (var tile in footprint.Floors)
+                ExpeditionMapFill(FootprintPlanBox(rect,footprint,tile),fill);
+            foreach (var edge in footprint.Perimeter)
+                PlanStroke(FootprintPlanPoint(rect,footprint,edge.Start),
+                    FootprintPlanPoint(rect,footprint,edge.End),outline,weight);
         }
 
         static bool PlanStraight(Connection edge, Connection reverse, Vector2 a, Vector2 b) =>
             WorldGraph.TransitionKind(edge) == "puerta" && WorldGraph.TransitionKind(reverse) == "puerta" &&
             b-a == PlanNormal(edge) && PlanNormal(reverse) == -PlanNormal(edge);
 
-        static Color PlanDoorTint(GameSession s, Connection edge, Connection objective) =>
-            edge == objective ? Warm : NavigationDoorOpen(s,edge) ? PlanLine : PlanClosed;
+        static Color PlanPassageTint(ExplorationMapView.PassageState state)
+        {
+            switch (state)
+            {
+                case ExplorationMapView.PassageState.LocalOpen: return ChartMint;
+                case ExplorationMapView.PassageState.Permitted: return PlanPermit;
+                default: return PlanClosed;
+            }
+        }
 
         static string PlanPassageType(Connection edge, bool straight)
         {
+            if (PlanIrrigationShortcut(edge)) return "Atajo";
             if (edge.RequiredRoute == WorldGraph.GraftPass) return "Escalera";
-            switch (WorldGraph.TransitionKind(edge))
+            string kind = WorldGraph.TransitionKind(edge);
+            return kind == "puerta" ? straight ? "Puerta" : "Paso" : char.ToUpperInvariant(kind[0])+kind.Substring(1);
+        }
+
+        static string PlanPassageReading(GameSession s, Connection edge)
+        {
+            switch (ExplorationMapView.Passage(s,edge))
             {
-                case "escalera": return "Escalera";
-                case "atajo": return "Atajo";
-                case "giro": return "Giro";
-                default: return straight ? "Puerta" : "Paso";
+                case ExplorationMapView.PassageState.Conditioned: return "Cerrado · "+ExplorationMapView.Requirement(edge);
+                case ExplorationMapView.PassageState.CombatBlocked:
+                case ExplorationMapView.PassageState.TemporarilyBlocked:
+                    return "Permiso confirmado · "+ExpeditionDoorBlock(s,edge);
+                case ExplorationMapView.PassageState.Permitted: return "Permiso confirmado · comprueba al llegar";
+                default: return PassageAvailableReading(s.ArchiveDoorPrompt(edge));
             }
         }
 
@@ -239,44 +427,55 @@ namespace NoSpark.Renacimiento.Unity
             }
         }
 
-        static void PaintPlanDoor(Vector2 point, Vector2 normal, string type, Color tint, bool open, bool next, bool focus, bool mini)
+        static void PlanDiamond(Vector2 p, float size, float weight, Color tint)
         {
-            float unit = mini ? 4 : 7;
+            var x = Vector2.right*size;
+            var y = Vector2.up*size;
+            PlanStroke(p-x,p+y,tint,weight);
+            PlanStroke(p+y,p+x,tint,weight);
+            PlanStroke(p+x,p-y,tint,weight);
+            PlanStroke(p-y,p-x,tint,weight);
+        }
+
+        static void PlanArrow(Vector2 point, Vector2 direction, float size, Color tint, float weight)
+        {
+            Vector2 tail = point-direction*size;
+            Vector2 side = new Vector2(-direction.y,direction.x)*size*.72f;
+            PlanStroke(tail+side,point,tint,weight);
+            PlanStroke(tail-side,point,tint,weight);
+        }
+
+        static void PaintPlanDoor(Vector2 point, Vector2 normal, string type,
+            ExplorationMapView.PassageState state, bool next, bool focus, bool mini)
+        {
+            Color tint = next ? ChartGold : PlanPassageTint(state);
+            float unit = mini ? 3.6f : 6;
             var tangent = new Vector2(-normal.y,normal.x);
             Vector2 mark = point+normal*unit;
             if (next || focus)
-                ExpeditionMapFill(new Rect(point.x-unit*1.4f,point.y-unit*1.4f,unit*2.8f,unit*2.8f),
-                    next ? new Color(.38f,.25f,.12f) : new Color(.17f,.32f,.37f));
-            PlanStroke(point-tangent*unit*.65f,point+tangent*unit*.65f,tint,next?4:2);
-            if (!open)
+                ExpeditionMapFill(new Rect(point.x-unit*1.2f,point.y-unit*1.2f,unit*2.4f,unit*2.4f),
+                    next ? new Color(.38f,.25f,.12f) : new Color(.21f,.34f,.36f));
+            PlanStroke(point-tangent*unit*.71f,point+tangent*unit*.71f,tint,next?3:2);
+            switch (state)
             {
-                Vector2 a = normal*unit*.52f, b = tangent*unit*.52f;
-                PlanStroke(mark-a-b,mark+a+b,tint,2);
-                PlanStroke(mark-a+b,mark+a-b,tint,2);
+                case ExplorationMapView.PassageState.Conditioned:
+                    PlanStroke(mark+(normal+tangent)*unit*.54f,mark-(normal+tangent)*unit*.54f,tint,1.6f);
+                    PlanStroke(mark+(normal-tangent)*unit*.54f,mark-(normal-tangent)*unit*.54f,tint,1.6f);
+                    return;
+                case ExplorationMapView.PassageState.CombatBlocked:
+                case ExplorationMapView.PassageState.TemporarilyBlocked:
+                    PlanStroke(mark-tangent*unit*.70f,mark+tangent*unit*.70f,tint,2);
+                    return;
             }
-            else if (next || type == "Giro" || type == "Paso")
-            {
-                Vector2 tip = mark+normal*unit*.55f;
-                PlanStroke(point,tip,tint,2);
-                PlanStroke(tip,mark+tangent*unit*.55f,tint,2);
-                PlanStroke(tip,mark-tangent*unit*.55f,tint,2);
-            }
+            if (type == "Atajo") PlanDiamond(mark,unit*.60f,1.4f,tint);
             else if (type == "Escalera")
             {
-                for (int i=1;i<=3;i++)
-                {
-                    Vector2 step = point+normal*(unit*.47f*i);
-                    PlanStroke(step-tangent*unit*.55f,step+tangent*unit*.55f,tint,1.5f);
-                }
+                PlanStroke(mark-tangent*unit*.62f,mark+tangent*unit*.62f,tint,1);
+                Vector2 end = mark+normal*unit*.55f;
+                PlanStroke(end-tangent*unit*.52f,end+tangent*unit*.52f,tint,1);
             }
-            else if (type == "Atajo")
-            {
-                Vector2 a = normal*unit*.75f, b = tangent*unit*.61f;
-                PlanStroke(mark-a,mark+b,tint,1.5f);
-                PlanStroke(mark+b,mark+a,tint,1.5f);
-                PlanStroke(mark+a,mark-b,tint,1.5f);
-                PlanStroke(mark-b,mark-a,tint,1.5f);
-            }
+            else if (next || type != "Puerta" || state == ExplorationMapView.PassageState.LocalOpen)
+                PlanArrow(mark+normal*unit*.50f,normal,unit,tint,state == ExplorationMapView.PassageState.LocalOpen ? 2.2f : 1.3f);
         }
 
         static Connection PlanReverse(GameSession s, Connection edge) =>
@@ -290,26 +489,40 @@ namespace NoSpark.Renacimiento.Unity
                 plan.TrySlot(edge.To,out targetSlot) && PlanKnown(s,edge.To) && PlanStraight(edge,reverse,slot,targetSlot);
         }
 
-        static bool PlanValvePending(GameSession s) => s.State.Temporary.Space == WorldGraph.Head &&
-            s.Combat.Completed && !s.State.Irrigated;
-
         static bool PlanIrrigationShortcut(Connection edge) =>
             edge.Id == "vivero.retorno" || edge.Id == "vivero.retorno.vuelta";
 
-        static bool PlanServiceLink(Connection edge) =>
-            edge.Id == "patio.paso" || edge.Id == "paso.patio";
-
-        void DrawPlanValve(Rect room)
+        void DrawPlanMiga(Vector2 point, bool mini)
         {
-            Vector2 point = ExpeditionPlanPoint(room,GameSession.IrrigationValve,11.7f,5.7f);
-            Vector2 north = point+new Vector2(0,-9), east = point+new Vector2(9,0);
-            Vector2 south = point+new Vector2(0,9), west = point+new Vector2(-9,0);
-            PlanStroke(north,east,Warm,3);
-            PlanStroke(east,south,Warm,3);
-            PlanStroke(south,west,Warm,3);
-            PlanStroke(west,north,Warm,3);
-            planDetail.normal.textColor = Warm;
-            GUI.Label(new Rect(room.x+4,room.yMax-34,room.width-8,30),"Válvula de riego",planDetail);
+            var sprite = cat[2,0];
+            float size = mini ? 15 : 26;
+            var box = new Rect(point.x-size*.5f,point.y-size*.76f,size,size);
+            ExpeditionMapFill(new Rect(point.x-size*.34f,point.y-size*.34f,size*.68f,size*.68f),ChartGround);
+            if (sprite)
+            {
+                Rect pixels = sprite.rect;
+                var uv = new Rect(pixels.x/sprite.texture.width,pixels.y/sprite.texture.height,
+                    pixels.width/sprite.texture.width,pixels.height/sprite.texture.height);
+                GUI.DrawTextureWithTexCoords(box,sprite.texture,uv);
+            }
+            else PlanDiamond(point,size*.34f,2,ChartMint);
+            PlanStroke(point+new Vector2(-size*.21f,size*.27f),point+new Vector2(size*.21f,size*.27f),ChartMint,mini ? 2 : 3);
+        }
+
+        static void DrawPlanAction(Rect rect, string room, (V position, string label, bool active) action, bool mini)
+        {
+            if (action.label == null) return;
+            Vector2 point = PlanPoint(rect,room,action.position);
+            float size = mini ? 4 : 7;
+            if (room == WorldGraph.Delivery)
+            {
+                Vector2 table = PlanPoint(rect,room,ArchiveReturnTablePosition);
+                float tableSize = mini ? 3 : 4;
+                ExpeditionMapFill(new Rect(table.x-tableSize,table.y-tableSize*.5f,tableSize*2,tableSize),
+                    new Color(.68f,.55f,.39f));
+            }
+            if (action.active) PlanDiamond(point,size,mini ? 1.8f : 2.5f,ChartGold);
+            else ExpeditionMapFrame(new Rect(point.x-size*.5f,point.y-size*.5f,size,size),PlanQuiet,1.5f);
         }
 
         void DrawPlanServiceLink(GameSession s, RoomPlan plan, Vector2 origin, Vector2 cell)
@@ -324,8 +537,7 @@ namespace NoSpark.Renacimiento.Unity
             Rect passageRoom = DisplayPlanRect(origin,cell,edge.To,passage,false);
             Vector2 a = PlanThreshold(patioRoom,edge,PlanNormal(edge));
             Vector2 b = PlanThreshold(passageRoom,reverse,PlanNormal(reverse));
-            bool open = NavigationDoorOpen(s,edge) && NavigationDoorOpen(s,reverse);
-            Color tint = open ? PlanLine : PlanClosed;
+            Color tint = PlanLine;
             if ((b.y-a.y)*PlanNormal(edge).y <= 0 || PlanNormal(edge) != -PlanNormal(reverse)) return;
             var mid = new Vector2((a.x+b.x)*.5f,(a.y+b.y)*.5f);
             PlanStroke(a,mid,new Color(.15f,.24f,.25f),12);
@@ -334,16 +546,16 @@ namespace NoSpark.Renacimiento.Unity
             PlanStroke(mid,b,tint,3);
         }
 
-        void DrawRoomPlanGeometry(GameSession s, RoomPlan plan, Rect viewport, Vector2 cell, bool mini, Connection objective)
+        void DrawRoomPlanGeometry(GameSession s, RoomPlan plan, Rect viewport, Vector2 cell, bool mini,
+            Connection objective, string destination, (V position, string label, bool active) action)
         {
             string current = s.State.Temporary.Space;
             plan.TrySlot(current,out Vector2 migaSlot);
-            Vector2 middle = mini ? migaSlot : VisiblePlanCenter(s,plan);
-            Vector2 origin = viewport.size*.5f-Vector2.Scale(middle,cell)+(mini ? Vector2.zero : new Vector2(0,-23));
+            Vector2 middle = mini ? DisplayPlanSlot(current,migaSlot) : VisiblePlanCenter(s,plan);
+            Vector2 origin = viewport.size*.5f-Vector2.Scale(middle,cell);
             GUI.BeginGroup(viewport);
-            bool interactive = !mini && Event.current != null;
-            Vector2 cursor = interactive ? Event.current.mousePosition : default;
-            bool inPlan = interactive && new Rect(Vector2.zero,viewport.size).Contains(cursor);
+            Vector2 cursor = Event.current.mousePosition;
+            float nearestDoor = 15*15;
             if (!mini) DrawPlanServiceLink(s,plan,origin,cell);
             foreach (var edge in s.Connections)
             {
@@ -356,47 +568,39 @@ namespace NoSpark.Renacimiento.Unity
                 Rect to = DisplayPlanRect(origin,cell,edge.To,other,mini);
                 Vector2 a = PlanThreshold(from,edge,normal);
                 Vector2 b = PlanThreshold(to,reverse,-normal);
-                bool next = edge == objective || reverse == objective;
-                Color tint = next ? (mini ? Warm : ChartGold)
-                    : NavigationDoorOpen(s,edge) && NavigationDoorOpen(s,reverse) ? PlanLine : PlanClosed;
-                if (!mini) PlanStroke(a,b,new Color(.15f,.24f,.25f),12);
-                PlanStroke(a,b,tint,mini ? 1.5f : 3);
-                if (!mini && next)
-                {
-                    Vector2 direction = (edge==objective ? b-a : a-b).normalized;
-                    Vector2 tip = (a+b)*.5f+direction*5;
-                    Vector2 side = new Vector2(-direction.y,direction.x)*7;
-                    PlanStroke(tip-direction*7+side,tip,tint,2);
-                    PlanStroke(tip-direction*7-side,tip,tint,2);
-                }
+                PlanStroke(a,b,PlanLine,mini ? 1 : 2);
             }
             foreach (var node in plan.Rooms)
             {
                 if (!PlanKnown(s,node.room)) continue;
                 Rect room = DisplayPlanRect(origin,cell,node.room,node.slot,mini);
                 bool here = node.room == current, visited = PlanVisited(s,node.room);
-                bool destination = !mini && objective?.To == node.room;
-                Color border = here ? (mini ? Cyan : ChartMint) : destination ? ChartGold : visited ? PlanLine : new Color(.22f,.32f,.35f);
-                Color fill = here ? new Color(.11f,.23f,.26f) : visited ? new Color(.105f,.17f,.20f) : ChartGround;
-                if (mini && !visited) fill = new Color(.055f,.09f,.11f);
-                ExpeditionMapFill(room,fill);
-                ExpeditionMapFrame(room,border,here || destination ? (mini ? 1.7f : 2) : 1);
-                if (!mini)
+                bool goal = !here && node.room == destination;
+                Color border = here ? ChartMint : goal ? ChartGold : visited ? plan.Accent : PlanLine;
+                Color fill = here ? new Color(.10f,.20f,.21f) : visited ? Color.Lerp(ChartGround,plan.Accent,.12f) : ChartGround;
+                var footprint = WorldGraph.ArchiveFootprint(node.room) ?? WorldGraph.WindFootprint(node.room) ?? WorldGraph.CisternFootprint(node.room) ?? WorldGraph.PathsFootprint(node.room) ?? WorldGraph.VigiliaFootprint(node.room) ?? WorldGraph.AtrioFootprint(node.room) ?? WorldGraph.RefugeFootprint(node.room);
+                if (footprint != null)
+                    DrawPlanFootprint(room,footprint,fill,border,here || goal ? 2 : 1);
+                else
                 {
-                    ExpeditionMapFrame(new Rect(room.x+5,room.y+5,room.width-10,room.height-10),
-                        new Color(border.r,border.g,border.b,.28f),1);
-                    DrawChartRoomName(s,node.room,room,here,visited,destination);
+                    ExpeditionMapFill(room,fill);
+                    ExpeditionMapFrame(room,border,here || goal ? 2 : 1);
+                    if (!mini && visited)
+                        ExpeditionMapFrame(new Rect(room.x+4,room.y+4,room.width-8,room.height-8),
+                            new Color(border.r,border.g,border.b,.23f),1);
                 }
+                if (goal) PlanDiamond(new Vector2(room.x+9,room.y+10),mini ? 2.5f : 4,1.4f,ChartGold);
                 if (here)
                 {
-                    bool large = WorldGraph.FoundryLayout(current) != null;
-                    V p = s.Combat.Player.Position;
-                    Vector2 dot = room.center+new Vector2(
-                        Mathf.Clamp(p.x/(large?11.7f:8.1f),-.95f,.95f)*room.width*.38f,
-                        Mathf.Clamp(-p.y/(large?5.7f:3.6f),-.95f,.95f)*room.height*.27f);
-                    float size = mini ? 7 : 11;
-                    if (mini) ExpeditionMapFill(new Rect(dot.x-size*.5f,dot.y-size*.5f,size,size),Cyan);
-                    else if (PlanValvePending(s)) DrawPlanValve(room);
+                    DrawPlanAction(room,current,action,mini);
+                    DrawPlanMiga(PlanPoint(room,current,s.Combat.Player.Position),mini);
+                }
+                else if (!mini)
+                {
+                    var name = goal ? planCurrentText : planNodeText;
+                    name.normal.textColor = goal ? ChartGold : visited ? text.normal.textColor : ChartInk;
+                    var nameArea = new Rect(room.x+9,room.center.y-23,room.width-18,46);
+                    GUI.Label(nameArea,ChartName(node.room),name);
                 }
             }
             foreach (var edge in s.Connections)
@@ -404,389 +608,731 @@ namespace NoSpark.Renacimiento.Unity
                 if (!PlanDoorVisible(s,edge) || !plan.TrySlot(edge.From,out var slot)) continue;
                 var normal = PlanNormal(edge);
                 var point = PlanThreshold(DisplayPlanRect(origin,cell,edge.From,slot,mini),edge,normal);
-                string type = PlanPassageType(edge,PlanLink(s,plan,edge,slot,out _));
-                if (!mini && PlanIrrigationShortcut(edge)) type = "Atajo";
-                var target = new Rect(point.x-9+normal.x*8,point.y-9+normal.y*8,18,18);
-                if (inPlan && target.Contains(cursor))
+                if (!mini && new Rect(Vector2.zero,viewport.size).Contains(cursor))
                 {
-                    hoveredDoor = edge;
-                    if (Event.current.type == EventType.MouseDown && Event.current.button == 0)
+                    float distance = (cursor-point-normal*3).sqrMagnitude;
+                    if (distance < nearestDoor)
                     {
-                        planDoor = edge;
-                        Event.current.Use();
+                        nearestDoor = distance;
+                        hoveredDoor = edge;
                     }
                 }
-                PaintPlanDoor(point,normal,type,PlanDoorTint(s,edge,objective),
-                    NavigationDoorOpen(s,edge),edge==objective,!mini && (edge==planDoor || edge==hoveredDoor),mini);
-                if (!mini) DrawChartThreshold(s,plan,edge,point,normal,type,edge == objective);
+                string type = PlanPassageType(edge,PlanLink(s,plan,edge,slot,out _));
+                bool next = PlanUsefulExit(s,edge,objective);
+                bool focus = !mini && (edge==planDoor || edge==resolvedHoverDoor);
+                PaintPlanDoor(point,normal,type,ExplorationMapView.Passage(s,edge),next,focus,mini);
             }
-            if (!mini) DrawPlanPassages(s,plan,viewport.size,origin,cell,objective);
+            if (!mini)
+            {
+                resolvedHoverDoor = hoveredDoor;
+                if (Event.current.type == EventType.MouseDown && Event.current.button == 0 &&
+                    new Rect(Vector2.zero,viewport.size).Contains(cursor))
+                {
+                    planDoor = hoveredDoor;
+                    if (hoveredDoor != null) Event.current.Use();
+                }
+            }
             GUI.EndGroup();
         }
 
-        void DrawChartRoomName(GameSession s, string id, Rect room, bool here, bool visited, bool destination)
+        void ObserveAtlasArrival(string room)
         {
-            string icon = here ? "⊙" : id == WorldGraph.Passage ? "⌁" : id == StableIds.Bank ? "⁙" :
-                id == StableIds.Encounter ? "⌂" : id == StableIds.Beyond ? "≡" : "▫";
-            planDetail.normal.textColor = here ? ChartMint : ChartInk;
-            GUI.Label(new Rect(room.x,room.y+7,room.width,28),icon,planDetail);
-            bool valve = here && PlanValvePending(s);
-            var name = here || destination ? planCurrentText : planNodeText;
-            name.normal.textColor = here ? new Color(.91f,.97f,.92f) : visited ? text.normal.textColor : ChartInk;
-            string label = ChartName(id);
-            Rect nameBox = new Rect(room.x+5,room.y+28,room.width-10,here ? 46 : 58);
-            if (valve) nameBox = new Rect(room.x+5,room.y+42,room.width-10,34);
-            GUI.Label(nameBox,label,name);
-            if (here && !valve)
-            {
-                planDetail.normal.textColor = ChartMint;
-                GUI.Label(new Rect(room.x+5,room.yMax-33,room.width-10,25),"Miga está aquí",planDetail);
-            }
+            observedLavaderoEntry |= room == StableIds.Encounter;
+            observedGallery |= room == StableIds.Beyond;
         }
 
-        void DrawChartThreshold(GameSession s, RoomPlan plan, Connection edge, Vector2 point, Vector2 normal,
-            string type, bool next)
-        {
-            bool open = NavigationDoorOpen(s,edge);
-            Color tint = next ? ChartGold : open ? PlanLine : PlanClosed;
-            if (type == "Puerta" || PlanServiceLink(edge) && open)
-            {
-                Vector2 size = normal.x == 0 ? new Vector2(22,7) : new Vector2(7,22);
-                Rect door = new Rect(point-size*.5f,size);
-                ExpeditionMapFill(door,ChartGround);
-                ExpeditionMapFrame(door,tint,1);
-            }
-            if (next || plan.TrySlot(edge.To,out _) || (edge.Id != "patio.canal" && edge.To != WorldGraph.Grafts)) return;
-            string label = normal.x < 0 ? "← "+PlanName(edge.To) : "↑ "+PlanName(edge.To);
-            Vector2 end = point+normal*(normal.x < 0 ? 34 : 24);
-            if (normal.x < 0) PlanStroke(point+normal*4,end,tint,3);
-            planBadgeText.normal.textColor = ChartInk;
-            Rect caption = normal.x < 0 ? new Rect(end.x-67,end.y-13,65,26) : new Rect(end.x-97,end.y-23,194,24);
-            GUI.Label(caption,label,planBadgeText);
-        }
+        bool AtlasVisited(GameSession s, string room) =>
+            ExplorationMapView.C08Visited(s,room) || room == StableIds.Encounter && observedLavaderoEntry ||
+            room == StableIds.Beyond && observedGallery;
 
-        void DrawPlanPassages(GameSession s, RoomPlan plan, Vector2 area, Vector2 origin, Vector2 cell, Connection objective)
-        {
-            var focused = hoveredDoor ?? planDoor;
-            var occupied = new List<Rect>();
-            foreach (var node in plan.Rooms)
-                if (PlanKnown(s,node.room)) occupied.Add(DisplayPlanRect(origin,cell,node.room,node.slot,false));
-            if (objective != null && plan.TrySlot(objective.From,out var next))
-                DrawPlanPassage(s,objective,next,area,origin,cell,PlanLink(s,plan,objective,next,out _),true,
-                    focused==objective,occupied);
-            foreach (var edge in s.Connections)
-            {
-                if (edge == objective || edge == focused || edge.From != s.State.Temporary.Space || !PlanDoorVisible(s,edge)) continue;
-                if (!plan.TrySlot(edge.From,out var slot)) continue;
-                bool straight = PlanLink(s,plan,edge,slot,out _);
-                bool important = edge.Id == "regulador.galeria" || PlanValvePending(s) && edge.To == WorldGraph.Beds;
-                if (!important && (straight || !plan.TrySlot(edge.To,out _) || !PlanKnown(s,edge.To))) continue;
-                DrawPlanPassage(s,edge,slot,area,origin,cell,straight,false,false,occupied);
-            }
-            if (focused != null && focused != objective && plan.TrySlot(focused.From,out var from))
-                DrawPlanPassage(s,focused,from,area,origin,cell,PlanLink(s,plan,focused,from,out _),
-                    focused==objective,true,occupied);
-        }
+        bool AtlasPassageKnown(GameSession s, Connection edge) =>
+            AtlasVisited(s,edge.From) && AtlasVisited(s,edge.To) && !ExplorationMapView.Hidden(edge,s);
 
-        void DrawPlanPassage(GameSession s, Connection edge, Vector2 slot, Vector2 area, Vector2 origin, Vector2 cell,
-            bool straight, bool objective, bool focused, List<Rect> occupied)
-        {
-            Rect room = DisplayPlanRect(origin,cell,edge.From,slot,false);
-            Vector2 normal = PlanNormal(edge);
-            Vector2 point = PlanThreshold(room,edge,normal);
-            bool open = NavigationDoorOpen(s,edge);
-            string type = PlanIrrigationShortcut(edge) ? "Atajo" : PlanPassageType(edge,straight);
-            string label = "Salida "+PlanDirection(edge).ToLowerInvariant()+" · "+ChartName(edge.To);
-            bool feminine = type == "Escalera" || type == "Puerta";
-            string state = open ? (feminine ? "Abierta" : "Abierto") : (feminine ? "Cerrada" : "Cerrado");
-            string detail = type+" · "+state;
-            if (!open && edge.RequiredRoute==WorldGraph.Irrigation) detail += " · falta riego";
-            float width = Mathf.Max(planBadgeText.CalcSize(new GUIContent(label)).x,
-                planBadgeState.CalcSize(new GUIContent(detail)).x)+18;
-            const float height = 47;
-            Vector2 center = point+normal*(20+(normal.x!=0 ? width : height)*.5f);
-            // A focused ordinary link uses the clear space above the short connector.
-            if (straight && normal.x!=0) center = new Vector2(point.x+normal.x*cell.x*.08f,room.yMin-30);
-            Rect card = new Rect(Mathf.Clamp(center.x-width*.5f,8,area.x-width-8),
-                Mathf.Clamp(center.y-height*.5f,8,area.y-height-8),width,height);
-            card = PlacePlanBadge(card,area,occupied);
-            occupied.Add(card);
-            Color tint = objective ? ChartGold : open ? PlanLine : PlanClosed;
-            if (straight && normal.x!=0)
-            {
-                // Anchor the label to the connector instead of a nearby room outline.
-                Vector2 start = point+normal*15;
-                var elbow = new Vector2(start.x,card.yMax+5);
-                PlanStroke(start,elbow,tint,1);
-                float x = Mathf.Clamp(start.x,card.xMin+5,card.xMax-5);
-                PlanStroke(elbow,new Vector2(x,elbow.y),tint,1);
-                PlanStroke(new Vector2(x,elbow.y),new Vector2(x,card.yMax),tint,1);
-            }
-            else if (normal.x==0)
-            {
-                Vector2 start = point+normal*13;
-                float end = normal.y<0 ? card.yMax : card.yMin;
-                float x = Mathf.Clamp(start.x,card.xMin+5,card.xMax-5);
-                var bend = new Vector2(x,start.y);
-                if (Mathf.Abs(x-start.x)>.5f) PlanStroke(start,bend,tint,1);
-                if ((end-start.y)*normal.y>0) PlanStroke(bend,new Vector2(x,end),tint,1);
-            }
-            ExpeditionMapFill(card,objective ? new Color(.25f,.17f,.10f) : ChartGround);
-            ExpeditionMapFrame(card,tint,focused ? 2 : 1);
-            planBadgeText.normal.textColor = objective ? ChartGold : text.normal.textColor;
-            planBadgeState.normal.textColor = open ? PlanQuiet : PlanClosed;
-            GUI.Label(new Rect(card.x+3,card.y+2,card.width-6,24),label,planBadgeText);
-            GUI.Label(new Rect(card.x+3,card.y+25,card.width-6,19),detail,planBadgeState);
-        }
-
-        static Rect PlacePlanBadge(Rect preferred, Vector2 area, List<Rect> occupied)
-        {
-            if (!occupied.Exists(r => r.Overlaps(preferred))) return preferred;
-            Rect best = preferred;
-            float distance = float.PositiveInfinity;
-            foreach (var room in occupied)
-            {
-                Rect left = preferred, right = preferred;
-                left.x = room.xMin-preferred.width-6;
-                right.x = room.xMax+6;
-                foreach (var candidate in new[]{left,right})
-                {
-                    float dx = Mathf.Abs(candidate.x-preferred.x);
-                    if (dx>=distance || candidate.xMin<8 || candidate.xMax>area.x-8 || occupied.Exists(r => r.Overlaps(candidate))) continue;
-                    best = candidate;
-                    distance = dx;
-                }
-            }
-            return best;
-        }
+        RoomPlan[] DiscoveredPlans(GameSession s) =>
+            Array.FindAll(AtlasPlans(s),plan => Array.Exists(plan.Rooms,node => AtlasVisited(s,node.room)));
 
         void ResetRoomPlan()
         {
             planWorld = false;
-            viewedPlan = focusedZone = null;
+            focusedZone = null;
             planDoor = null;
-            hoveredDoor = null;
+            hoveredDoor = resolvedHoverDoor = null;
+            worldOffset = Vector2.zero;
+            worldZoom = AtlasDefaultMagnification;
+            worldDragging = worldDragged = false;
+            ResetZoneAtlas();
         }
-
-        static RoomPlan[] DiscoveredPlans(GameSession s) =>
-            Array.FindAll(RoomPlans,plan => Array.Exists(plan.Rooms,node => PlanVisited(s,node.room)));
 
         void TogglePlanWorld(GameSession s)
         {
             planWorld = !planWorld;
-            if (planWorld) focusedZone = viewedPlan ?? PlanFor(s.State.Temporary.Space);
+            atlasDragging = worldDragging = false;
+            if (planWorld && focusedZone == null) focusedZone = AtlasPlanFor(s,s.State.Temporary.Space);
         }
 
-        void OpenPlanZone(RoomPlan plan)
+        void SetWorldZoom(int zoom)
         {
-            if (plan == null) return;
-            viewedPlan = plan;
-            planDoor = hoveredDoor = null;
-            planWorld = false;
+            worldOffset *= AtlasMagnifications[zoom]/AtlasMagnifications[worldZoom];
+            worldZoom = zoom;
+        }
+
+        void CenterPlanWorld(RoomPlan zone)
+        {
+            if (zone == null) return;
+            SetWorldZoom(AtlasDefaultMagnification);
+            worldOffset = Vector2.Scale(zone.WorldSlot-worldMiddle,worldCell*AtlasMagnifications[worldZoom]);
+            focusedZone = zone;
         }
 
         void HandleRoomPlanInput()
         {
             var input = host.Input;
             var s = host.Session;
-            if (input.MapOverview)
+            var actual = AtlasPlanFor(s,s.State.Temporary.Space);
+            if (input.MapToggle || input.MapOverview)
             {
                 TogglePlanWorld(s);
                 return;
             }
-            if (input.UIConfirm)
-            {
-                if (planWorld) OpenPlanZone(focusedZone);
-                else SetMap(false);
-                return;
-            }
-            int direction = input.UINext ? 1 : input.UIPrevious ? -1 : 0;
-            if (direction == 0) return;
+
             if (!planWorld)
             {
-                if (viewedPlan == null || viewedPlan == PlanFor(s.State.Temporary.Space)) CycleRoomPlan(s,direction);
+                if (input.AtlasCenter) CenterZoneAtlas();
+                else HandleZoneAtlasInput(s,actual);
                 return;
             }
+
+            if (input.AtlasCenter)
+            {
+                CenterPlanWorld(actual);
+                return;
+            }
+
+            SetWorldZoom(Mathf.Clamp(worldZoom+input.AtlasZoom,0,AtlasMagnifications.Length-1));
+            Vector2 pan = input.AtlasPan;
+            worldOffset += new Vector2(pan.x,-pan.y) * (360*Time.unscaledDeltaTime);
+            int direction = input.UINext ? 1 : input.UIPrevious ? -1 : input.UIAdjust;
+            if (input.UIConfirm && focusedZone != null)
+            {
+                worldOffset = Vector2.Scale(focusedZone.WorldSlot-worldMiddle,worldCell*AtlasMagnifications[worldZoom]);
+                return;
+            }
+            if (direction == 0) return;
             var zones = DiscoveredPlans(s);
             if (zones.Length == 0) return;
             int index = Array.IndexOf(zones,focusedZone);
             focusedZone = zones[index < 0 ? 0 : (index+direction+zones.Length)%zones.Length];
         }
 
-        void CycleRoomPlan(GameSession s, int direction)
-        {
-            var doors = Array.FindAll(s.Connections, edge => edge.From == s.State.Temporary.Space && PlanDoorVisible(s,edge));
-            if (doors.Length == 0) return;
-            int index = Array.IndexOf(doors,planDoor);
-            planDoor = doors[index<0 ? 0 : (index+direction+doors.Length)%doors.Length];
-        }
-
         void DrawRoomPlan(float width, float height)
         {
             var s = host.Session;
-            string current = s.State.Temporary.Space;
-            var realPlan = PlanFor(current);
-            var plan = viewedPlan ?? realPlan;
+            var plan = AtlasPlanFor(s,s.State.Temporary.Space);
             if (plan == null) return;
             PlanStyles();
-            var objective = plan == realPlan ? RoomPlanObjective(s) : null;
+            AtlasStyles();
             hoveredDoor = null;
-            ExpeditionMapFill(new Rect(0,0,width,height),new Color(.042f,.068f,.074f));
-            var screen = new Rect(50,29,width-100,height-66);
-            ExpeditionMapFill(screen,ChartGround);
-            ExpeditionMapFrame(screen,new Color(.45f,.41f,.32f),1);
-            ExpeditionMapFrame(new Rect(screen.x+8,screen.y+8,screen.width-16,screen.height-16),new Color(.19f,.26f,.26f),1);
-            var inset = screen.x+43;
-            GUI.Label(new Rect(inset+4,screen.y+27,340,22),planWorld ? "MAPA DEL MUNDO" : "MAPA DE ZONA",planEyebrow);
-            GUI.Label(new Rect(inset+3,screen.y+43,screen.width-340,56),planWorld ? "Zonas descubiertas" : plan.Name,planHeading);
-            if (DrawPlanControl(screen.xMax-290,screen.y+52,"Tab",planWorld ? "Zona" : "Mundo")) TogglePlanWorld(s);
-            if (DrawPlanControl(screen.xMax-140,screen.y+52,"M","Cerrar"))
+
+            ExpeditionMapFill(new Rect(0,0,width,height),new Color(.037f,.047f,.047f));
+            var screen = new Rect(37,25,width-74,height-50);
+            PaintAtlasPage(screen,planWorld);
+            float inset = screen.x+30;
+            bool pad = host.Input.Gamepad;
+            if (DrawPlanControl(screen.xMax-275,screen.y+43,pad ? "View" : "M",planWorld ? "Sector" : "Trama"))
+                TogglePlanWorld(s);
+            if (DrawPlanControl(screen.xMax-131,screen.y+43,pad ? "B" : "Esc","Cerrar"))
             {
                 SetMap(false);
                 return;
             }
-            if (!planWorld) plan = viewedPlan ?? realPlan;
-            PlanStroke(new Vector2(inset,139),new Vector2(width-inset,139),new Color(.25f,.33f,.32f),1);
-            var field = new Rect(inset,157,width-inset*2,height-279);
-            DrawChartField(field);
+            planEyebrow.normal.textColor = planWorld ? ChartGold : ChartMint;
+            GUI.Label(new Rect(inset+3,screen.y+14,390,21),planWorld ? "MAPA GENERAL" : "SECTOR ACTUAL",planEyebrow);
+            GUI.Label(new Rect(inset,screen.y+33,screen.width-370,57),planWorld ? "Trama" : plan.Name,planHeading);
+            Color rule = planWorld ? ChartGold : plan.Accent;
+            PlanStroke(new Vector2(inset,122),new Vector2(width-inset,122),rule,1);
+            PlanDiamond(new Vector2(inset,122),3,1,rule);
+            PlanDiamond(new Vector2(width-inset,122),3,1,rule);
+            var field = new Rect(inset,137,width-inset*2,height-239);
             if (planWorld)
             {
-                DrawPlanWorld(s,realPlan,field);
-                GUI.Label(new Rect(inset+3,field.yMax+18,440,33),"↑ ↓  Seleccionar    ·    Enter  Acercar",small);
-            }
-            else
-            {
-                var span = plan.Max-plan.Min;
-                Vector2 cell = new Vector2(Mathf.Min(235,(field.width-140)/(span.x+1)),
-                    Mathf.Min(148,(field.height-138)/(span.y+1)));
-                DrawRoomPlanGeometry(s,plan,field,cell,false,objective);
-                DrawPlanLegend(inset,field.yMax+32);
-                if (plan == realPlan && objective == null && !PlanValvePending(s))
+                DrawPlanWorld(s,plan,field);
+                if (s.VigiliaEdition && s.State.VigiliaMapMarked)
                 {
-                    planDetail.normal.textColor = ChartInk;
-                    GUI.Label(new Rect(field.x+15,field.yMax-45,field.width-30,35),s.Objective,planDetail);
+                    var note = new Rect(field.xMax-284,field.yMax-70,272,58);
+                    Panel(note);
+                    GUI.Label(new Rect(note.x+12,note.y+6,248,22),WorldGraph.VigiliaDestination,small);
+                    GUI.Label(new Rect(note.x+12,note.y+30,248,20),"Ruta documentada por Sira",small);
                 }
+                DrawAtlasControls(field,pad ? "LB / RB  Zoom   ·   Stick izquierdo  Mover   ·   Y  Centrar   ·   Cruceta  Sector   ·   A  Centrar selección"
+                    : "Rueda / + −  Zoom   ·   Arrastra / WASD  Mover   ·   C  Centrar   ·   Flechas  Sector   ·   Enter  Centrar selección");
+                return;
             }
-            GUI.Label(new Rect(width-inset-400,field.yMax+17,394,33),
-                planWorld || plan != realPlan ? "Miga · "+ChartName(current) : PlanValvePending(s) ? "Objetivo · Abrir la válvula" : "",
-                planRight);
+
+            var action = ExplorationMapView.InteriorAction(s);
+            var objective = action.active ? null : s.ExpeditionNextDoor;
+            string destination = ExplorationMapView.ObjectiveDestination(s,objective,action.active);
+            DrawZoneAtlas(s,plan,field,objective,destination,action);
         }
 
         bool DrawPlanControl(float x, float y, string key, string action)
         {
-            var box = new Rect(x,y,key.Length>1 ? 40 : 31,27);
-            var target = new Rect(x,y,116,27);
+            var box = new Rect(x,y,key.Length>1 ? 45 : 31,27);
+            var target = new Rect(x,y,120,28);
             bool pressed = GUI.Button(target,GUIContent.none,GUIStyle.none);
-            ExpeditionMapFill(box,new Color(.10f,.15f,.16f));
-            ExpeditionMapFrame(box,PlanLine,1);
+            ExpeditionMapFill(box,new Color(.12f,.15f,.14f));
+            ExpeditionMapFrame(box,planWorld ? AtlasCopper : PlanLine,1);
             planBadgeState.normal.textColor = text.normal.textColor;
             GUI.Label(box,key,planBadgeState);
-            GUI.Label(new Rect(box.xMax+8,y+1,74,28),action,small);
+            GUI.Label(new Rect(box.xMax+9,y+1,74,28),action,small);
             return pressed;
-        }
-
-        void DrawChartField(Rect field)
-        {
-            ExpeditionMapFill(field,new Color(.050f,.085f,.091f));
-            ExpeditionMapFrame(field,new Color(.22f,.29f,.29f),1);
-            if (Event.current.type == EventType.Repaint)
-            {
-                var dot = new Color(.16f,.22f,.22f);
-                for (float x=field.x+25;x<field.xMax-12;x+=26)
-                    for (float y=field.y+23;y<field.yMax-8;y+=26)
-                        ExpeditionMapFill(new Rect(x,y,1,1),dot);
-            }
-            planDetail.normal.textColor = ChartInk;
-            GUI.Label(new Rect(field.xMax-58,field.y+19,41,30),"N",planDetail);
-            GUI.Label(new Rect(field.xMax-58,field.y+42,41,29),"↑",planDetail);
-        }
-
-        void DrawPlanLegend(float x, float y)
-        {
-            ExpeditionMapFill(new Rect(x+5,y-2,16,13),new Color(.11f,.23f,.26f));
-            ExpeditionMapFrame(new Rect(x+5,y-2,16,13),ChartMint,2);
-            GUI.Label(new Rect(x+29,y-7,125,28),"Sala actual",small);
-            ExpeditionMapFrame(new Rect(x+157,y-2,16,13),PlanLine,1);
-            GUI.Label(new Rect(x+182,y-7,170,28),"Conocida sin visitar",small);
-            PlanStroke(new Vector2(x+354,y+4),new Vector2(x+372,y+4),ChartGold,3);
-            GUI.Label(new Rect(x+380,y-7,148,28),"Siguiente paso",small);
         }
 
         void DrawPlanWorld(GameSession s, RoomPlan actual, Rect field)
         {
             var zones = DiscoveredPlans(s);
             if (zones.Length == 0) return;
-            var min = zones[0].WorldSlot;
+            DrawAtlasField(field,true);
+            DrawWorldPointer(field);
+            bool silhouettes = FoundryExpeditionReview.RenacerR05Selected;
+            var layout = silhouettes ? AtlasPlans(s) : zones;
+            var min = layout[0].WorldSlot;
             var max = min;
-            foreach (var zone in zones)
+            foreach (var zone in layout)
             {
                 min = Vector2.Min(min,zone.WorldSlot);
                 max = Vector2.Max(max,zone.WorldSlot);
             }
-            var cell = new Vector2(Mathf.Min(226,(field.width-100)/(max.x-min.x+1)),132);
-            Vector2 origin = field.center-Vector2.Scale((min+max)*.5f,cell)-new Vector2(0,16);
+
+            float zoom = AtlasMagnifications[worldZoom];
+            worldCell = new Vector2(Mathf.Min(268,(field.width-84)/(max.x-min.x+1)),152);
+            var cell = worldCell*zoom;
+            worldMiddle = (min+max)*.5f;
+            var limit = Vector2.Scale((max-min)*.5f+Vector2.one*.65f,cell);
+            worldOffset = new Vector2(Mathf.Clamp(worldOffset.x,-limit.x,limit.x),Mathf.Clamp(worldOffset.y,-limit.y,limit.y));
+            Vector2 origin = field.size*.5f-Vector2.Scale(worldMiddle,cell)-worldOffset;
             var cards = new Dictionary<RoomPlan,Rect>();
-            foreach (var zone in zones)
+            foreach (var zone in layout)
             {
-                Vector2 size = new Vector2(cell.x*.82f,78);
+                Vector2 size = new Vector2(cell.x*.79f,91*zoom);
                 cards.Add(zone,new Rect(origin+Vector2.Scale(zone.WorldSlot,cell)-size*.5f,size));
             }
-            // A pair of zones may share several doors. One open discovered door keeps its line open.
-            var links = new Dictionary<(RoomPlan from, RoomPlan to),bool>();
-            foreach (var edge in s.Connections)
+
+            GUI.BeginGroup(field);
+            if (silhouettes)
+                foreach (var zone in layout)
+                    if (Array.IndexOf(zones,zone)<0)
+                        DrawAtlasSilhouette(cards[zone]);
+            foreach (var link in AtlasSectorLinks(s))
             {
-                if (!PlanDoorVisible(s,edge)) continue;
-                var from = PlanFor(edge.From);
-                var to = PlanFor(edge.To);
-                if (from == null || to == null || from == to || !cards.ContainsKey(from) || !cards.ContainsKey(to)) continue;
-                var pair = Array.IndexOf(RoomPlans,from)<Array.IndexOf(RoomPlans,to) ? (from,to) : (to,from);
-                links.TryGetValue(pair,out bool open);
-                links[pair] = open || NavigationDoorOpen(s,edge);
-            }
-            foreach (var link in links)
-            {
-                Rect from = cards[link.Key.from];
-                Rect to = cards[link.Key.to];
-                Color color = link.Value ? PlanLine : PlanClosed;
-                if (Mathf.Abs(from.center.x-to.center.x)>cell.x*1.5f)
+                Rect from = cards[link.Key.from], to = cards[link.Key.to];
+                bool separated = Mathf.Abs(from.center.x-to.center.x)>cell.x*1.5f;
+                Vector2 axis = (to.center-from.center).normalized;
+                Vector2 lane = new Vector2(axis.y,-axis.x)*5;
+                Vector2 a = from.center+lane, b = to.center+lane;
+                Vector2 badge;
+                if (separated)
                 {
-                    float lane = Mathf.Max(from.yMax,to.yMax)+34;
-                    Vector2 a = new Vector2(from.center.x,from.yMax);
-                    Vector2 b = new Vector2(to.center.x,to.yMax);
-                    NavigationLine(a,new Vector2(a.x,lane),color,!link.Value);
-                    NavigationLine(new Vector2(a.x,lane),new Vector2(b.x,lane),color,!link.Value);
-                    NavigationLine(new Vector2(b.x,lane),b,color,!link.Value);
+                    float y = Mathf.Max(from.yMax,to.yMax)+24-axis.x*5;
+                    Vector2 left = new Vector2(a.x,y), right = new Vector2(b.x,y);
+                    DrawWorldLeg(a,left,link.Value);
+                    DrawWorldLeg(left,right,link.Value);
+                    DrawWorldLeg(right,b,link.Value);
+                    badge = (left+right)*.5f;
                 }
-                else NavigationLine(from.center,to.center,color,!link.Value);
+                else
+                {
+                    DrawWorldLeg(a,b,link.Value);
+                    badge = (a+b)*.5f;
+                }
+                DrawWorldStates(badge,axis,link.Value);
             }
             foreach (var zone in zones)
             {
-                var card = cards[zone];
-                bool here = zone == actual;
-                if (GUI.Button(card,GUIContent.none,GUIStyle.none)) OpenPlanZone(zone);
-                ExpeditionMapFill(card,here ? new Color(.11f,.23f,.26f) : new Color(.095f,.15f,.17f));
-                ExpeditionMapFrame(card,zone == focusedZone ? ChartGold : here ? ChartMint : PlanLine,zone == focusedZone || here ? 2 : 1);
-                planZoneName.normal.textColor = here ? ChartMint : text.normal.textColor;
-                GUI.Label(new Rect(card.x+6,card.y+8,card.width-12,here ? 36 : 62),zone.Name,planZoneName);
-                if (!here) continue;
-                planDetail.normal.textColor = ChartMint;
-                GUI.Label(new Rect(card.x+6,card.y+46,card.width-12,26),"⊙  Miga está aquí",planDetail);
+                Rect card = cards[zone];
+                bool isNew = s.RenacerExpansion && Array.Exists(zone.Rooms,node=>CombatWorld.RenacerNewRoom(node.room) &&
+                    (!silhouettes || AtlasVisited(s,node.room)));
+                DrawSectorCard(card,zone,zone == actual,zoom,isNew);
+            }
+            GUI.EndGroup();
+            if (Event.current.rawType == EventType.MouseUp && worldDragging)
+            {
+                worldDragging = false;
+                Event.current.Use();
+            }
+
+            DrawAtlasTools(field,true);
+            planDetail.normal.textColor = ChartMint;
+            GUI.Label(new Rect(field.x+field.width*.60f,field.yMax+8,field.width*.40f-5,27),"Miga · "+actual.Name,planDetail);
+            atlasRow.normal.textColor = ChartInk;
+            GUI.Label(new Rect(field.x+5,field.yMax+8,field.width*.60f-10,27),
+                "→  Ruta habilitada en ese sentido   ·   ×  Condición pendiente   ·   ═  Bloqueo local",atlasRow);
+        }
+
+        Dictionary<(RoomPlan from, RoomPlan to),int> AtlasSectorLinks(GameSession s)
+        {
+            var links = new Dictionary<(RoomPlan from, RoomPlan to),int>();
+            foreach (var edge in s.Connections)
+            {
+                if (!AtlasPassageKnown(s,edge)) continue;
+                var from = AtlasPlanFor(s,edge.From);
+                var to = AtlasPlanFor(s,edge.To);
+                if (from == null || to == null || from == to) continue;
+                var direction = (from,to);
+                links.TryGetValue(direction,out int states);
+                links[direction] = states | 1 << (int)ExplorationMapView.Passage(s,edge);
+            }
+            return links;
+        }
+
+        void DrawSectorCard(Rect card, RoomPlan zone, bool here, float zoom, bool isNew)
+        {
+            if (Event.current.type == EventType.MouseUp && worldDragging && !worldDragged &&
+                card.Contains(Event.current.mousePosition)) focusedZone = zone;
+            Color border = here ? ChartMint : zone == focusedZone ? ChartGold : Color.Lerp(AtlasCopper,zone.Accent,.5f);
+            ExpeditionMapFill(new Rect(card.x+4,card.y+5,card.width,card.height),new Color(.054f,.048f,.041f));
+            ExpeditionMapFill(card,Color.Lerp(new Color(.16f,.126f,.095f),zone.Accent,here ? .20f : .12f));
+            ExpeditionMapFrame(card,border,here ? 2 : 1);
+            var inner = new Rect(card.x+5,card.y+5,card.width-10,card.height-10);
+            ExpeditionMapFrame(inner,new Color(border.r,border.g,border.b,.36f),1);
+            float symbolY = card.y + Mathf.Clamp(card.height*.25f,17,28);
+            float symbolX = isNew ? card.x+16 : card.center.x;
+            if (here) DrawAtlasMiga(new Vector2(symbolX,symbolY));
+            else PlanDiamond(new Vector2(symbolX,symbolY),4,1,border);
+            if (isNew)
+            {
+                float width = Mathf.Min(49,card.width-31);
+                DrawAtlasNewBadge(new Rect(card.xMax-width-3,symbolY-7,width,14));
+            }
+
+            planZoneName.normal.textColor = here ? ChartMint : text.normal.textColor;
+            var label = Rect.MinMaxRect(card.x+4,symbolY+(here ? 14 : 9),card.xMax-4,card.yMax-4);
+            DrawSectorTitle(label,zone.Name,zoom);
+        }
+
+        void DrawSectorTitle(Rect label, string title, float zoom)
+        {
+            // Explicit lines keep the same final wrap at measurement and draw time.
+            var words = title.Split(' ');
+            var lines = new List<string>(3);
+            var content = new GUIContent();
+            float lineHeight = 0;
+            int maxSize = Mathf.RoundToInt(Mathf.Clamp(18*zoom,12,26));
+            for (int size=maxSize; size>=5; size--)
+            {
+                planZoneName.fontSize = size;
+                content.text = "Ág";
+                lineHeight = Mathf.Ceil(planZoneName.CalcSize(content).y);
+                lines.Clear();
+                string line = "";
+                bool fits = true;
+                foreach (string word in words)
+                {
+                    content.text = word;
+                    if (planZoneName.CalcSize(content).x > label.width-2)
+                    {
+                        fits = false;
+                        break;
+                    }
+                    content.text = line.Length == 0 ? word : line+" "+word;
+                    if (planZoneName.CalcSize(content).x <= label.width-2)
+                    {
+                        line = content.text;
+                        continue;
+                    }
+                    lines.Add(line);
+                    line = word;
+                }
+                if (!fits) continue;
+                lines.Add(line);
+                if (lineHeight*lines.Count <= label.height-1) break;
+            }
+            float y = label.center.y-lineHeight*lines.Count*.5f;
+            foreach (string line in lines)
+            {
+                GUI.Label(new Rect(label.x,y,label.width,lineHeight),line,planZoneName);
+                y += lineHeight;
             }
         }
 
-        void DrawRoomPlanMini(GameSession s, float width, float top)
+        GUIStyle atlasNewBadge;
+        void DrawAtlasNewBadge(Rect label)
         {
-            var plan = PlanFor(s.State.Temporary.Space);
+            atlasNewBadge ??= new GUIStyle(planBadgeState){fontStyle=FontStyle.Bold};
+            atlasNewBadge.fontSize = label.width < 34 ? 7 : 10;
+            atlasNewBadge.normal.textColor = ChartGold;
+            Panel(label);
+            GUI.Label(label,"NUEVO",atlasNewBadge);
+        }
+
+        void DrawWorldPointer(Rect field)
+        {
+            var evt = Event.current;
+            Vector2 point = evt.mousePosition;
+            if (evt.type == EventType.ScrollWheel && field.Contains(point))
+            {
+                int next = Mathf.Clamp(worldZoom+(evt.delta.y<0 ? 1 : -1),0,AtlasMagnifications.Length-1);
+                float ratio = AtlasMagnifications[next]/AtlasMagnifications[worldZoom];
+                worldOffset = (point-field.center+worldOffset)*ratio-(point-field.center);
+                worldZoom = next;
+                evt.Use();
+            }
+            else if (evt.type == EventType.MouseDown && evt.button == 0 && field.Contains(point)
+                && !new Rect(field.x+8,field.y+8,AtlasToolsWidth,29).Contains(point))
+            {
+                worldPress = point;
+                worldDragging = true;
+                worldDragged = false;
+                evt.Use();
+            }
+            else if (evt.type == EventType.MouseDrag && worldDragging)
+            {
+                worldDragged |= (point-worldPress).sqrMagnitude>16;
+                if (worldDragged) worldOffset -= evt.delta;
+                evt.Use();
+            }
+        }
+
+        static bool HasPassageState(int states, ExplorationMapView.PassageState state) => (states & 1 << (int)state) != 0;
+
+        static void DrawWorldLeg(Vector2 from, Vector2 to, int states)
+        {
+            bool usable = HasPassageState(states,ExplorationMapView.PassageState.LocalOpen) ||
+                HasPassageState(states,ExplorationMapView.PassageState.Permitted);
+            if (usable) PlanStroke(from,to,PlanPermit,2);
+            else AtlasDashedStroke(from,to,PlanClosed);
+        }
+
+        static void DrawWorldStates(Vector2 center, Vector2 direction, int states)
+        {
+            bool local = HasPassageState(states,ExplorationMapView.PassageState.LocalOpen);
+            bool permitted = HasPassageState(states,ExplorationMapView.PassageState.Permitted);
+            Vector2 side = new Vector2(-direction.y,direction.x);
+            if (local || permitted) PlanArrow(center+direction*3,direction,5,local ? ChartMint : PlanPermit,1.6f);
+            if (HasPassageState(states,ExplorationMapView.PassageState.Conditioned))
+            {
+                Vector2 p = center-direction*11;
+                PlanStroke(p+(direction+side)*2,p-(direction+side)*2,PlanClosed,1.5f);
+                PlanStroke(p+(direction-side)*2,p-(direction-side)*2,PlanClosed,1.5f);
+            }
+            if (HasPassageState(states,ExplorationMapView.PassageState.CombatBlocked) ||
+                HasPassageState(states,ExplorationMapView.PassageState.TemporarilyBlocked))
+            {
+                Vector2 p = center+direction*10;
+                PlanStroke(p+side*3,p-side*3,PlanClosed,1.5f);
+                PlanStroke(p+direction*3+side*3,p+direction*3-side*3,PlanClosed,1.5f);
+            }
+        }
+
+        const float RoomPlanMiniTop = 126;
+        static Rect RoomPlanMiniRect(float width, float height) => new Rect(width-207,RoomPlanMiniTop,191,height);
+
+        void DrawRoomPlanMini(GameSession s, float width, Rect? displayRect = null)
+        {
+            string room = s.State.Temporary.Space;
+            // Arrival and rescue HUD policy remains distinct from the field atlas.
+            var plan = s.CisternEdition && WorldGraph.CisternSpace(room) ? AtlasPlanFor(s,room) :
+                s.InRefuge ? RefugePlan : s.InAtrio ? AtrioPlan : s.InVigilia ? VigiliaPlan :
+                s.InPathsRegion ? PathsPlan : s.InWindRegion ? WindPlan : PlanFor(room);
             if (plan == null) return;
             PlanStyles();
-            var objective = RoomPlanObjective(s);
-            var frame = new Rect(width-196,top,180,objective==null ? 108 : 141);
-            ExpeditionMapFill(frame,new Color(.028f,.054f,.067f,.85f));
-            ExpeditionMapFrame(frame,PlanLine,1);
-            DrawRoomPlanGeometry(s,plan,new Rect(frame.x+1,frame.y+1,frame.width-2,106),
-                new Vector2(64,50),true,objective);
-            if (objective != null)
-                GUI.Label(new Rect(frame.x+4,frame.yMax-34,frame.width-8,33),RoomPlanDoorLabel(objective),planMiniObjective);
+            var action = ExplorationMapView.InteriorAction(s);
+            var objective = action.active ? null : s.ExpeditionNextDoor;
+            string destination = ExplorationMapView.ObjectiveDestination(s,objective,action.active);
+            string actionCaption = !s.TramaOrientationEdition || action.active || objective == null ? action.label : null;
+            string caption = actionCaption ?? (ExplorationMapView.DispatchChoices(s) ? "Este: muelle · Norte: Pasarela"
+                : objective != null ? RoomPlanDoorLabel(objective) : null);
+            var frame = displayRect ?? RoomPlanMiniRect(width,caption==null ? 117 : 147);
+            if (displayRect.HasValue) DrawFieldPlate(frame,plan.Accent);
+            else
+            {
+                ExpeditionMapFill(frame,new Color(.028f,.054f,.067f,.91f));
+                ExpeditionMapFrame(frame,plan.Accent,1);
+            }
+            planBadgeState.normal.textColor = ChartMint;
+            GUI.Label(new Rect(frame.x,frame.y+2,frame.width,22),ChartName(s.State.Temporary.Space),planBadgeState);
+            DrawRoomPlanGeometry(s,plan,new Rect(frame.x+1,frame.y+24,frame.width-2,89),
+                new Vector2(71,49),true,objective,destination,action);
+            if (caption != null)
+            {
+                planMiniObjective.normal.textColor = actionCaption != null && !action.active ? PlanQuiet : ChartGold;
+                GUI.Label(new Rect(frame.x+4,frame.yMax-34,frame.width-8,31),caption,planMiniObjective);
+            }
+        }
+
+        static bool ProductionFieldHud(GameSession s) =>
+            s.TramaOrientationEdition && FoundryExpeditionReview.RoomPlanSelected;
+
+        bool FieldHudActive(GameSession s) =>
+            !map && !bank && !s.Paused && !s.Defeated && !s.TesaReading &&
+            !s.LoomChoicePending && s.PendingArchivePrompt == ArchivePrompt.None &&
+            s.OpenPowerOffer == ExpeditionOfferSite.None;
+
+        Vector2 HudWorldPoint(V world, float height, float scale)
+        {
+            var point = host.View.WorldToScreenPoint(UnityPhysics.ToUnity(world));
+            return new Vector2(point.x / scale, height - point.y / scale);
+        }
+
+        Rect FieldMiniRect(float width, float height, Vector2 player)
+        {
+            var top = new Rect(width-207,46,191,147);
+            var clearance = new Rect(player.x-32,player.y-45,64,82);
+            if (PaintedDispatchWalk || PaintedDispatchDock)
+            {
+                var lower = new Rect(width-207,height-232,191,147);
+                if (lower.Overlaps(clearance) || FieldMapButton(lower).Overlaps(clearance))
+                    lower.x = 16;
+                return lower;
+            }
+            if (top.Overlaps(clearance) || FieldMapButton(top).Overlaps(clearance))
+                top.y = height-232;
+            return top;
+        }
+
+        static Rect FieldMapButton(Rect mini) => new Rect(mini.xMax-146,mini.y-35,146,32);
+
+        // Reuse the menu's brass and plum artwork. Don't stretch the corner inlays with the panel.
+        Texture2D fieldBrass;
+        GUIStyle fieldKey, fieldHeading, fieldHelp;
+        static readonly Color FieldGold = new Color(.99f,.79f,.49f);
+        static readonly Color FieldIvory = new Color(1f,.94f,.83f);
+        static readonly Color FieldCopper = new Color(.71f,.47f,.28f);
+
+        void FieldStyles()
+        {
+            if (fieldKey != null) return;
+            PlanStyles();
+            fieldBrass = Resources.Load<Texture2D>(TramaMenuScenery.Root+"LatonAcabado");
+            fieldKey = new GUIStyle(small) { alignment=TextAnchor.MiddleCenter, wordWrap=false,
+                clipping=TextClipping.Clip, fontStyle=FontStyle.Bold, padding=new RectOffset() };
+            fieldHeading = new GUIStyle(planHeading) { alignment=TextAnchor.MiddleLeft, wordWrap=false, fontSize=21 };
+            fieldHelp = new GUIStyle(small) { alignment=TextAnchor.MiddleLeft, fontSize=17 };
+        }
+
+        void DrawFieldPlate(Rect area, Color accent)
+        {
+            FieldStyles();
+            if (Event.current.type != EventType.Repaint) return;
+            if (ReviewProfiles.HighContrast)
+            {
+                ExpeditionMapFill(area,Color.black);
+                ExpeditionMapFrame(area,Color.white,1);
+                return;
+            }
+            ExpeditionMapFill(new Rect(area.x+1,area.y+3,area.width,area.height),new Color(0,0,0,.29f));
+            ExpeditionMapFill(area,new Color(.064f,.043f,.088f,.94f));
+            if (fieldBrass)
+            {
+                Color old=GUI.color;
+                GUI.color=new Color(1,1,1,.62f);
+                GUI.DrawTextureWithTexCoords(area,fieldBrass,new Rect(.025f,.026f,.95f,.214f));
+                GUI.color=old;
+            }
+            ExpeditionMapFrame(area,new Color(accent.r,accent.g,accent.b,.75f),1);
+            if (!fieldBrass) return;
+            const float uv = 48f/512;
+            float side=Mathf.Min(16,area.height*.38f);
+            for(int i=0;i<4;i++)
+            {
+                float x=(i&1)==0?area.x:area.xMax-side;
+                float y=i<2?area.y:area.yMax-side;
+                GUI.DrawTextureWithTexCoords(new Rect(x,y,side,side),fieldBrass,new Rect(i*uv,.5f-uv,uv,uv));
+            }
+        }
+
+        bool FieldButton(Rect area,string caption,bool selected=false)
+        {
+            FieldStyles();
+            bool active=selected || (!host.Input.Gamepad && area.Contains(Event.current.mousePosition));
+            bool pressed=GUI.Button(area,GUIContent.none,GUIStyle.none);
+            if (fieldBrass && !ReviewProfiles.HighContrast)
+                GUI.DrawTextureWithTexCoords(area,fieldBrass,new Rect(0,active?.5f:.75f,1,.25f));
+            else DrawFieldPlate(area,FieldGold);
+            fieldKey.fontSize=Mathf.RoundToInt((area.height<42 ? 15 : 17)*ReviewProfiles.TextScale);
+            var content=new GUIContent(caption);
+            var label=new Rect(area.x+16,area.y,area.width-32,area.height);
+            while(fieldKey.fontSize>12 && fieldKey.CalcSize(content).x>label.width) fieldKey.fontSize--;
+            fieldKey.normal.textColor=active||ReviewProfiles.HighContrast?Color.white:FieldGold;
+            GUI.Label(label,content,fieldKey);
+            if (active)
+            {
+                ExpeditionMapFrame(area,ReviewProfiles.HighContrast?Color.white:FieldGold,2);
+                ExpeditionMapFrame(new Rect(area.x+4,area.y+4,area.width-8,area.height-8),FieldCopper,1);
+            }
+            return pressed;
+        }
+
+        void DrawFieldPause(float width,float height)
+        {
+            bool pad=host.Input.Gamepad;
+            float left=(width-612)*.5f, top=(height-392)*.5f;
+            DrawFieldPlate(new Rect(left,top,612,392),FieldCopper);
+            fieldHeading.normal.textColor=ReviewProfiles.HighContrast?Color.white:FieldGold;
+            GUI.Label(new Rect(left+32,top+18,520,36),"En pausa",fieldHeading);
+            GUI.Label(new Rect(left+305,top+19,290,36),"Vida   "+host.Session.Combat.Integrity.Value.ToString("G7")+" / 100",text);
+            if(FieldButton(new Rect(left+22,top+59,568,60),pad?"Continuar  ·  Start":"Continuar  ·  Esc",pauseChoice==0))
+                host.ResumeFromUI();
+            fieldHelp.normal.textColor=ReviewProfiles.HighContrast?Color.white:FieldIvory;
+            GUI.Label(new Rect(left+36,top+133,202,32),"Volumen general",fieldHelp);
+            ReviewProfiles.Master=GUI.HorizontalSlider(new Rect(left+241,top+144,328,22),ReviewProfiles.Master,0,1);
+            ExpeditionMapFill(new Rect(left+36,top+181,540,1),FieldCopper);
+            string move=ReviewProfiles.ArrowMovement?"Flechas":"WASD";
+            GUI.Label(new Rect(left+36,top+199,256,32),pad?"Stick izquierdo  ·  Moverse":move+"  ·  Moverse",fieldHelp);
+            GUI.Label(new Rect(left+310,top+199,277,32),pad?"X  ·  Hablar o cruzar":"E  ·  Hablar o cruzar",fieldHelp);
+            GUI.Label(new Rect(left+36,top+232,256,32),pad?"Stick derecho  ·  Apuntar":"Ratón  ·  Apuntar",fieldHelp);
+            GUI.Label(new Rect(left+310,top+232,277,32),pad?"RT  ·  Usar la aguja":"Clic izquierdo  ·  Usar la aguja",fieldHelp);
+            GUI.Label(new Rect(left+36,top+265,256,32),pad?"View  ·  Mapa":"M  ·  Mapa",fieldHelp);
+            GUI.Label(new Rect(left+310,top+265,277,32),pad?"A  ·  Confirmar":"Intro  ·  Confirmar",fieldHelp);
+            if(FieldButton(new Rect(left+22,top+308,568,60),"Volver al menú  ·  Se conserva el progreso confirmado",pauseChoice==1))
+                ChoosePauseMenuFromPointer();
+        }
+
+        bool FieldTextClear(Rect slot, Rect player, Rect mini, GameSession s, float height, float scale)
+        {
+            if (slot.Overlaps(player) || slot.Overlaps(mini) || slot.Overlaps(FieldMapButton(mini))) return false;
+            foreach(var actor in s.Combat.Enemies)
+            {
+                if(!actor.Alive) continue;
+                var point=HudWorldPoint(actor.Position,height,scale);
+                if(slot.Overlaps(new Rect(point.x-58,point.y-58,116,116)))return false;
+                if(actor.AttackState==1)
+                {
+                    point=HudWorldPoint(actor.AttackPoint,height,scale);
+                    if(slot.Overlaps(new Rect(point.x-40,point.y-40,80,80)))return false;
+                }
+            }
+            V? focus = s.State.Temporary.Space switch
+            {
+                StableIds.Bank => GameSession.TesaPosition,
+                WorldGraph.Canal => GameSession.CanalWheelPosition,
+                WorldGraph.Head => GameSession.IrrigationValve,
+                WorldGraph.EchoWorkshop => GameSession.ArchiveReaderPosition,
+                _ => null
+            };
+            if (focus.HasValue)
+            {
+                var anchored = HudWorldPoint(focus.Value,height,scale);
+                if (slot.Overlaps(new Rect(anchored.x-42,anchored.y-35,84,70))) return false;
+            }
+            foreach (var edge in s.Connections)
+            {
+                if (edge.From != s.State.Temporary.Space || ExplorationMapView.Hidden(edge,s)) continue;
+                var door = HudWorldPoint(edge.Door,height,scale);
+                bool readingArch = edge.From == WorldGraph.EchoDepot && edge.To == WorldGraph.EchoWorkshop;
+                var opening = readingArch
+                    ? new Rect(door.x-48,door.y-84,105,124)
+                    : new Rect(door.x-25,door.y-22,50,44);
+                if (slot.Overlaps(opening)) return false;
+            }
+            return true;
+        }
+
+        GUIStyle fieldBody, fieldAction, fieldVitals;
+
+        void DrawProductionFieldHud(GameSession s, float width, float height, float scale)
+        {
+            fieldBody ??= new GUIStyle(small);
+            fieldAction ??= new GUIStyle(small){fontStyle=FontStyle.Bold};
+            fieldVitals ??= new GUIStyle(text){fontStyle=FontStyle.Bold,wordWrap=false,clipping=TextClipping.Overflow};
+            fieldBody.fontSize = fieldAction.fontSize = Mathf.RoundToInt(16*ReviewProfiles.TextScale);
+            fieldVitals.fontSize = Mathf.RoundToInt(19*ReviewProfiles.TextScale);
+            fieldBody.normal.textColor = fieldVitals.normal.textColor = ReviewProfiles.HighContrast ? Color.white : new Color(.93f,.88f,.77f);
+            var c = s.Combat;
+            var player = HudWorldPoint(c.Player.Position,height,scale);
+            var clearance = new Rect(player.x-36,player.y-47,72,88);
+            var mini = FieldMiniRect(width,height,player);
+            var status = new Rect(16,14,312,81);
+            string needle = !s.HasNeedle ? "Sin arma" :
+                s.RescueLoanInUse ? "Aguja básica · prestada" : ExpeditionPowerLabel(s);
+            if (s.State.Temporary.SplinterSpool) needle += " · Carrete";
+            if (s.EchoNeedleEquipped) needle += " · Eco";
+            var equipment = new GUIContent(needle);
+            status.height = Mathf.Max(81,52+fieldBody.CalcHeight(equipment,280))+
+                (c.Integrity.Value<=100f/9 || clock<lifeUntil || previousLife!=c.Integrity.Value ? 30 : 0);
+            if (!FieldTextClear(status,clearance,mini,s,height,scale))
+                status.y = height-status.height-14;
+            if (!FieldTextClear(status,clearance,mini,s,height,scale))
+                status.x = 318;
+            DrawNine(status,c.Integrity.Value,needle);
+
+            DrawRoomPlanMini(s,width,mini);
+            if (FieldButton(FieldMapButton(mini),host.Input.Gamepad ? "Mapa · View" : "Mapa · M"))
+                SetMap(true);
+
+            string objective = s.Error!="" ? "No se confirmó el progreso. Reintenta cuando se resuelva el error." : s.Objective;
+            if (s.Error == "" && HasExpeditionPaint(WorldGraph.ReturnWorkshop) && !c.Completed)
+                objective = "Recupera el carrete. Sal de la cruz anunciada y alcanza la leva abierta.";
+            string context = ExpeditionContext(s);
+            string notice = FieldIndexNotice() ?? (downstreamMessageTime>0 ? downstreamMessage :
+                archiveNotice!=null && clock<archiveNoticeUntil ? archiveNotice :
+                expansionMessageLeft>0 ? expansionMessage : feedbackLeft>0 ? feedback : "");
+            if (notice == objective || notice == context) notice = "";
+            // Keep the boss cue in the panel that already avoids Miga and doorways.
+            if (campanaMarkers && c.RedesignedCampana != null)
+            {
+                var bell = CampanaHud(c);
+                notice = bell.title + " · " + bell.state;
+            }
+
+            float cardWidth = Mathf.Min(740,width-64);
+            var goal = new GUIContent(objective);
+            var action = new GUIContent(context);
+            var message = new GUIContent(notice);
+            float goalH = Mathf.Max(23,fieldBody.CalcHeight(goal,cardWidth-32));
+            float actionH = string.IsNullOrEmpty(context) ? 0 : Mathf.Max(22,fieldAction.CalcHeight(action,cardWidth-32));
+            float messageH = string.IsNullOrEmpty(notice) ? 0 : Mathf.Max(22,fieldBody.CalcHeight(message,cardWidth-32));
+            float cardH = 17+goalH+actionH+messageH;
+            var card = new Rect((width-cardWidth)*.5f,height-cardH-14,cardWidth,cardH);
+            if (!FieldTextClear(card,clearance,mini,s,height,scale))
+            {
+                card.x = 16;
+                if (!FieldTextClear(card,clearance,mini,s,height,scale))
+                {
+                    card.x = width-cardWidth-16;
+                    if (!FieldTextClear(card,clearance,mini,s,height,scale))
+                    {
+                        card.x = (width-cardWidth)*.5f;
+                        card.y = Mathf.Max(status.yMax+8,95);
+                        if (!FieldTextClear(card,clearance,mini,s,height,scale))
+                            card.y = player.y < height*.5f ? height-cardH-88 : status.yMax+24;
+                    }
+                }
+            }
+            if (card.Overlaps(status) || !FieldTextClear(card,clearance,mini,s,height,scale))
+            {
+                // The narrow center lane is a last resort when the perimeter is occupied.
+                card.x = (width-cardWidth)*.5f;
+                card.y = player.y<height*.5f ? height-cardH-108 : 111;
+            }
+            if(card.Overlaps(status)||!FieldTextClear(card,clearance,mini,s,height,scale))
+            {
+                var folded=new GUIContent(actionH>0?context:objective);
+                float h=fieldBody.CalcHeight(folded,248)+18;
+                var side=new Rect(mini.x<100?16:width-296,mini.y<height/2?mini.yMax+8:mini.y-h-46,280,h);
+                if(!side.Overlaps(status)&&FieldTextClear(side,clearance,mini,s,height,scale))
+                {
+                    DrawFieldPlate(side,FieldCopper);
+                    GUI.Label(new Rect(side.x+16,side.y+8,248,h-12),folded,fieldBody);
+                }
+                return;
+            }
+            DrawFieldPlate(card,FieldCopper);
+            var row = new Rect(card.x+16,card.y+7,card.width-32,goalH);
+            GUI.Label(row,goal,fieldBody);
+            row.y += goalH;
+            if (actionH>0)
+            {
+                row.height = actionH;
+                PlanStyles();
+                fieldAction.normal.textColor = ReviewProfiles.HighContrast ? Color.white : FieldGold;
+                GUI.Label(row,action,fieldAction);
+                row.y += actionH;
+            }
+            if (messageH>0)
+            {
+                row.height = messageH;
+                GUI.Label(row,message,fieldBody);
+            }
         }
 
         void DrawRoomPlanThreshold(GameSession s, float width, float height, float scale)
@@ -804,6 +1350,14 @@ namespace NoSpark.Renacimiento.Unity
         {
             float size = Mathf.Clamp(small.CalcSize(new GUIContent(label)).x+22,120,width-44);
             var box = new Rect(Mathf.Clamp(x-size*.5f,10,width-size-10),Mathf.Clamp(y,145,height-136),size,28);
+            var minimap = RoomPlanMiniRect(width,147);
+            minimap.xMin -= 8;
+            minimap.yMax += 8;
+            if (box.Overlaps(minimap))
+            {
+                if (size <= minimap.xMin-10) box.x = minimap.xMin-size;
+                else box.y = minimap.yMax;
+            }
             Panel(box);
             ExpeditionMapFrame(box,objective ? Warm : PlanLine,1);
             GUI.Label(new Rect(box.x+8,box.y+2,box.width-16,25),label,small);

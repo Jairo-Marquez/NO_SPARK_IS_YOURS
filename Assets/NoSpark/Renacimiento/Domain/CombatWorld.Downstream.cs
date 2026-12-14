@@ -33,12 +33,16 @@ namespace NoSpark.Renacimiento
                     winch.AttackRemaining -= dt;
                     if (winch.AttackRemaining > 0) return;
                     winch.AttackState = 2;
-                    winch.AttackRemaining = CableTaut;
+                    headArmedSide=StaggeredHead && winch.LiveFollowUp && CablePartner!=null;
+                    winch.AttackRemaining = headArmedSide ? CableTaut+HeadSideTime : CableTaut;
                     winch.LiveContact = false;
                     Emit("enemy.cable.taut",winch.Id);
                     break;
                 case 2:
+                    bool firstBand=winch.AttackRemaining>HeadSideTime;
                     winch.AttackRemaining -= dt;
+                    if (headArmedSide && firstBand && winch.AttackRemaining<=HeadSideTime && CablePartner!=null)
+                        Emit("vivero.head.second",winch.Id);
                     if (winch.AttackRemaining <= 0)
                     {
                         winch.AttackState = 3;
@@ -55,20 +59,26 @@ namespace NoSpark.Renacimiento
                     winch.Recovery -= dt;
                     float y = N.Max(-4.9f,N.Min(4.9f,Player.Position.y));
                     if (winch.Recovery > 0 || !DistributionCanWarn(winch) || !ReturnCanWarn(winch) || Player.Position.x < -10.8f && (Player.Position-winch.Position).magnitude > 16) return;
-                    winch.AttackPoint = new V(0,y);
-                    winch.AttackState = 1;
-                    winch.AttackRemaining = CableWarning;
-                    PrepareCableSide(winch);
-                    DistributionWarned(winch);
-                    if (ReturnEncounter) returnProwlerTurn=true;
-                    Emit("enemy.warning",winch.Id);
+                    if (QueuePilotWarning(winch)) return;
+                    StartCableWarning(winch, y);
                     return;
             }
             ResolveCableSide(winch);
-            if (winch.LiveContact || Invulnerable || !CableLane(winch).Contains(Player.Position,Player.Radius)) return;
+            if (!ViveroPrimaryActive(winch) || winch.LiveContact || Invulnerable || !CableLane(winch).Contains(Player.Position,Player.Radius)) return;
             winch.LiveContact = true;
             DamagePlayer(ReturnEncounter ? 14 : DistributionEncounter ? 15 : 22);
             Emit("enemy.cable.contact",winch.Id);
+        }
+
+        void StartCableWarning(Combatant winch, float y)
+        {
+            winch.AttackPoint = new V(0,y);
+            winch.AttackState = 1;
+            winch.AttackRemaining = CableWarning;
+            PrepareCableSide(winch);
+            DistributionWarned(winch);
+            if (ReturnEncounter) returnProwlerTurn=true;
+            Emit("enemy.warning",winch.Id);
         }
     }
 }

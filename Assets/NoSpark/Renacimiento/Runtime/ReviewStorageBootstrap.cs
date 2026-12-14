@@ -12,6 +12,33 @@ namespace NoSpark.Renacimiento.Unity
         public static string Error {get;private set;}="";
         public static void ConfigureArguments(string[] args)
         {
+#if NOSPARK_V4_PLAYER && !UNITY_EDITOR
+            if (!FoundryExpeditionReview.RenacerOrientationSelected)
+                throw new InvalidOperationException("Edición no reconocida.");
+#if DEVELOPMENT_BUILD && NOSPARK_QA_BACKGROUND
+            if (Array.IndexOf(args,"--review-root")>=0)
+            {
+                int i=Array.IndexOf(args,"--review-root");
+                if(i+1>=args.Length || Array.LastIndexOf(args,"--review-root")!=i ||
+                    !System.IO.Path.GetFileName(args[i+1]).StartsWith("expedicion-fundicion-qa-orientacion-fondo-",StringComparison.Ordinal))
+                    throw new ArgumentException("Se requiere el perfil sintético de esta edición.");
+                string qaParent=System.IO.Path.Combine(Environment.GetEnvironmentVariable("LOCALAPPDATA"),
+                    "NoSparkPruebas","UmbralData","ReviewRuns");
+                ReviewRoot.UsePortableParent(qaParent);
+                FoundryExpeditionReview.ValidateCampaign(args[i+1]);
+                ReviewRoot.Configure(args[i+1],Array.IndexOf(args,"--review-reopen")>=0);
+                return;
+            }
+#endif
+            foreach(string arg in args)
+                if(arg.StartsWith("--",StringComparison.Ordinal)
+#if DEVELOPMENT_BUILD && NOSPARK_QA_BACKGROUND
+                    && arg!="--nosp-qa-background" && arg!="--nosp-qa-manifest"
+#endif
+                    )
+                    throw new ArgumentException("El juego solo admite su perfil local.");
+            ReviewRoot.ConfigurePlayer();
+#else
             string path=null;bool reopen=false;
             for(int i=0;i<args.Length;i++)
             {
@@ -26,6 +53,14 @@ if(CosturaReview.Selected){CosturaReview.Configure(args,path,reopen);return;}
 if(FaroReview.Selected&&path==null){if(reopen)throw new ArgumentException("Explicit root required for reopen");FaroReview.Configure(args);return;}
 if(UmbralReview.Selected){if(path==null){if(reopen)throw new ArgumentException("Explicit root required for reopen");UmbralReview.ConfigurePortable();}else{if(FaroReview.Selected&&!System.IO.Path.GetFileName(path.Replace('\\','/')).StartsWith("umbral-qa-faro-",StringComparison.Ordinal))throw new ArgumentException("Explicit FARO roots are reserved for synthetic QA");UmbralReview.Validate(path);ReviewRoot.Configure(path,reopen);}return;}
 #if !UNITY_EDITOR
+#if NOSPARK_FRIENDS_STORAGE
+            if (path == null && FoundryExpeditionReview.RenacerOrientationSelected)
+            {
+                if (reopen) throw new ArgumentException("Explicit root required for reopen");
+                ConfigureFriendsStorage();
+                return;
+            }
+#endif
             // Edition admission guard before ReviewRoot touches a campaign; storage contract remains unchanged.
             if(Application.productName.StartsWith("NoSparkDespertar",StringComparison.Ordinal))ValidateDespertarCampaign(path);
             if(SinergiaReview.IsEdition(Application.productName))SinergiaReview.ValidateCampaign(path);
@@ -35,7 +70,23 @@ if(UmbralReview.Selected){if(path==null){if(reopen)throw new ArgumentException("
 #endif
             if(UmbralReview.Selected&&path==null){if(reopen)throw new ArgumentException("Reopen requires an explicit root");UmbralReview.ConfigurePortable();}
             else {if(UmbralReview.Selected)UmbralReview.Validate(path);ReviewRoot.Configure(path,reopen);}
+#endif
         }
+#if NOSPARK_FRIENDS_STORAGE && !UNITY_EDITOR
+        static void ConfigureFriendsStorage()
+        {
+            const string campaign = "expedicion-fundicion-review-orientacion-amigos";
+            string localData = Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData);
+            if (string.IsNullOrEmpty(localData))
+                throw new InvalidOperationException("Windows no proporcionó una carpeta de datos para tu usuario.");
+
+            string parent = System.IO.Path.Combine(localData, "NoSparkPlaytest1211", "UmbralData", "ReviewRuns");
+            string profile = System.IO.Path.Combine(parent, campaign);
+            FoundryExpeditionReview.ValidateCampaign(profile);
+            ReviewRoot.UsePortableParent(parent);
+            ReviewRoot.Configure(profile, System.IO.Directory.Exists(profile));
+        }
+#endif
         public static void ValidateDespertarCampaign(string path)
         {
             string id=path==null?"":System.IO.Path.GetFileName(path.Replace('\\','/'));
@@ -58,6 +109,11 @@ if(UmbralReview.Selected){if(path==null){if(reopen)throw new ArgumentException("
             }
             catch(Exception e)
             {
+#if NOSPARK_V4_PLAYER && !UNITY_EDITOR
+                Error=ReviewRoot.Explain(e);
+                Debug.LogError(Error);
+                if (ReviewRoot.IsConfigured) ReviewRoot.Release();
+#else
                 Error="No se pudo abrir el almacenamiento: "+e.Message;Debug.LogError(Error);
 #if !UNITY_EDITOR
                 if(UmbralReview.Selected)UmbralPlatform.ShowStorageError(Error);
@@ -67,9 +123,16 @@ if(UmbralReview.Selected){if(path==null){if(reopen)throw new ArgumentException("
 #else
                 Application.Quit(2);
 #endif
+#endif
             }
         }
-        public static void Release(){if(UmbralReview.Selected)UmbralOptions.Save();foreach(var host in UnityEngine.Object.FindObjectsByType<R01Host>())host.ReleaseForReview();ReviewProfiles.Direct();R01Host.FixtureOverride=null;ReviewRoot.Release();}
+        public static void Release(){
+            if (ReviewRoot.IsConfigured && FoundryExpeditionReview.TramaSelected)
+            {
+                foreach (var menu in UnityEngine.Object.FindObjectsByType<R04Menu>()) menu.StoreArenaRecord();
+                UmbralOptions.Save();
+            }
+            if(UmbralReview.Selected)UmbralOptions.Save();foreach(var host in UnityEngine.Object.FindObjectsByType<R01Host>())host.ReleaseForReview();ReviewProfiles.Direct();R01Host.FixtureOverride=null;ReviewRoot.Release();}
     }
 }
 

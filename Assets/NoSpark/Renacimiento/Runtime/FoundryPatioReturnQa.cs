@@ -120,7 +120,7 @@ namespace NoSpark.Renacimiento.Unity
 
         void PrepareProfile()
         {
-            var data=FoundryExpeditionReview.InitialSnapshot();
+            var data=FoundryExpeditionReview.InitialSnapshot(airRestored:true);
             if(mode=="return")
             {
                 data.ExpeditionCount=1;

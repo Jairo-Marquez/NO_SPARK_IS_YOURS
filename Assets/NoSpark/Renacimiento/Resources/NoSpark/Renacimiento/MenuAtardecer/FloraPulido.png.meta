@@ -1,0 +1,3861 @@
+fileFormatVersion: 2
+guid: a691d0f0d8ec0784290366df5cead58b
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -276842499903825400
+    second: FloraPulido_0
+  - first:
+      213: 3967592488103365013
+    second: FloraPulido_1
+  - first:
+      213: 5091636223901627758
+    second: FloraPulido_2
+  - first:
+      213: 43234815756636172
+    second: FloraPulido_3
+  - first:
+      213: 1481288117406249173
+    second: FloraPulido_4
+  - first:
+      213: -4364526839724833167
+    second: FloraPulido_5
+  - first:
+      213: 102363497731521061
+    second: FloraPulido_6
+  - first:
+      213: 4002518023339205886
+    second: FloraPulido_7
+  - first:
+      213: -9007040214841184873
+    second: FloraPulido_8
+  - first:
+      213: -2886543192713157619
+    second: FloraPulido_9
+  - first:
+      213: -7196045373374564181
+    second: FloraPulido_10
+  - first:
+      213: -8020498848642261874
+    second: FloraPulido_11
+  - first:
+      213: -1155175066411985831
+    second: FloraPulido_12
+  - first:
+      213: -2241530023515753587
+    second: FloraPulido_13
+  - first:
+      213: 5026826027937361901
+    second: FloraPulido_14
+  - first:
+      213: 374981300995479282
+    second: FloraPulido_15
+  - first:
+      213: 1875846487711688649
+    second: FloraPulido_16
+  - first:
+      213: 7153356651748213696
+    second: FloraPulido_17
+  - first:
+      213: 3101454534523677159
+    second: FloraPulido_18
+  - first:
+      213: 2393592590194055078
+    second: FloraPulido_19
+  - first:
+      213: 4217935426050197822
+    second: FloraPulido_20
+  - first:
+      213: 6395092916854811857
+    second: FloraPulido_21
+  - first:
+      213: 6514052981127070217
+    second: FloraPulido_22
+  - first:
+      213: 3562560942285341462
+    second: FloraPulido_23
+  - first:
+      213: -2765432708588299725
+    second: FloraPulido_24
+  - first:
+      213: 2344371884585774867
+    second: FloraPulido_25
+  - first:
+      213: -3102813331959550623
+    second: FloraPulido_26
+  - first:
+      213: 2377475128861433290
+    second: FloraPulido_27
+  - first:
+      213: 4600318708322943561
+    second: FloraPulido_28
+  - first:
+      213: -1987741564987473636
+    second: FloraPulido_29
+  - first:
+      213: 7841142576994440289
+    second: FloraPulido_30
+  - first:
+      213: 3447371229894021865
+    second: FloraPulido_31
+  - first:
+      213: -2998601239219089984
+    second: FloraPulido_32
+  - first:
+      213: 2432445974658264851
+    second: FloraPulido_33
+  - first:
+      213: -7828459792874195681
+    second: FloraPulido_34
+  - first:
+      213: -800471457379067489
+    second: FloraPulido_35
+  - first:
+      213: -398472799637155929
+    second: FloraPulido_36
+  - first:
+      213: -1698487054851391326
+    second: FloraPulido_37
+  - first:
+      213: 1128883793667858404
+    second: FloraPulido_38
+  - first:
+      213: 748670787331461610
+    second: FloraPulido_39
+  - first:
+      213: -2852936986499682511
+    second: FloraPulido_40
+  - first:
+      213: 7988422770256578291
+    second: FloraPulido_41
+  - first:
+      213: 4144228392065412039
+    second: FloraPulido_42
+  - first:
+      213: 3758700777554198601
+    second: FloraPulido_43
+  - first:
+      213: -5005597985226370167
+    second: FloraPulido_44
+  - first:
+      213: -7251849170261214988
+    second: FloraPulido_45
+  - first:
+      213: -7532563270679179336
+    second: FloraPulido_46
+  - first:
+      213: -5832930256032088428
+    second: FloraPulido_47
+  - first:
+      213: -8688647963553190312
+    second: FloraPulido_48
+  - first:
+      213: 8961824876443055630
+    second: FloraPulido_49
+  - first:
+      213: 813695584849571561
+    second: FloraPulido_50
+  - first:
+      213: 8357358031817347525
+    second: FloraPulido_51
+  - first:
+      213: 3672444006059686902
+    second: FloraPulido_52
+  - first:
+      213: -5479522993419391252
+    second: FloraPulido_53
+  - first:
+      213: 3426913078807100977
+    second: FloraPulido_54
+  - first:
+      213: 4296833969601617157
+    second: FloraPulido_55
+  - first:
+      213: 312934654531123748
+    second: FloraPulido_56
+  - first:
+      213: -7505412606690528423
+    second: FloraPulido_57
+  - first:
+      213: -6849664766843558997
+    second: FloraPulido_58
+  - first:
+      213: 7963912232351285647
+    second: FloraPulido_59
+  - first:
+      213: 3342402797750976227
+    second: FloraPulido_60
+  - first:
+      213: 1497448776132374303
+    second: FloraPulido_61
+  - first:
+      213: 7422651129510444399
+    second: FloraPulido_62
+  - first:
+      213: -1720595689907422820
+    second: FloraPulido_63
+  - first:
+      213: -4065784296818782369
+    second: FloraPulido_64
+  - first:
+      213: 400571601985833787
+    second: FloraPulido_65
+  - first:
+      213: -1505079400595316609
+    second: FloraPulido_66
+  - first:
+      213: 6707116195985888192
+    second: FloraPulido_67
+  - first:
+      213: -4620902940098353906
+    second: FloraPulido_68
+  - first:
+      213: -7710447475640810580
+    second: FloraPulido_69
+  - first:
+      213: -239167163778384486
+    second: FloraPulido_70
+  - first:
+      213: -4487875245307933482
+    second: FloraPulido_71
+  - first:
+      213: -8090912237985070872
+    second: FloraPulido_72
+  - first:
+      213: -3879368081954258121
+    second: FloraPulido_73
+  - first:
+      213: -8887299444492188088
+    second: FloraPulido_74
+  - first:
+      213: -866584879699075985
+    second: FloraPulido_75
+  - first:
+      213: 7147267305250536542
+    second: FloraPulido_76
+  - first:
+      213: 4927221134322349689
+    second: FloraPulido_77
+  - first:
+      213: -958221340262470538
+    second: FloraPulido_78
+  - first:
+      213: -9189295586949171564
+    second: FloraPulido_79
+  - first:
+      213: 6432929557784311627
+    second: FloraPulido_80
+  - first:
+      213: 4151716564096893671
+    second: FloraPulido_81
+  - first:
+      213: 7140962759704593776
+    second: FloraPulido_82
+  - first:
+      213: 5531467489761658779
+    second: FloraPulido_83
+  - first:
+      213: -8662262873549329691
+    second: FloraPulido_84
+  - first:
+      213: 2537303587614040028
+    second: FloraPulido_85
+  - first:
+      213: -1955323298946363353
+    second: FloraPulido_86
+  - first:
+      213: 9141706893010607488
+    second: FloraPulido_87
+  - first:
+      213: 3396109198080645934
+    second: FloraPulido_88
+  - first:
+      213: -2694203970580419467
+    second: FloraPulido_89
+  - first:
+      213: 2357929438722358932
+    second: FloraPulido_90
+  - first:
+      213: 7937731687267999561
+    second: FloraPulido_91
+  - first:
+      213: 327652688239351428
+    second: FloraPulido_92
+  - first:
+      213: 1594163139644440081
+    second: FloraPulido_93
+  - first:
+      213: -7796161766323698214
+    second: FloraPulido_94
+  - first:
+      213: 2821590178341685118
+    second: FloraPulido_95
+  - first:
+      213: 7699428223630083965
+    second: FloraPulido_96
+  - first:
+      213: 2619951303982278961
+    second: FloraPulido_97
+  - first:
+      213: -1171440565940137817
+    second: FloraPulido_98
+  - first:
+      213: -2947219385162112060
+    second: FloraPulido_99
+  - first:
+      213: 6171638636610669771
+    second: FloraPulido_100
+  - first:
+      213: -7441223879480247542
+    second: FloraPulido_101
+  - first:
+      213: -3186015614415754667
+    second: FloraPulido_102
+  - first:
+      213: 1166825307001595614
+    second: FloraPulido_103
+  - first:
+      213: 8528209046528368450
+    second: FloraPulido_104
+  - first:
+      213: -8530304452241385024
+    second: FloraPulido_105
+  - first:
+      213: 1908396015103844822
+    second: FloraPulido_106
+  - first:
+      213: -4209044378717061369
+    second: FloraPulido_107
+  - first:
+      213: -6847118395961750739
+    second: FloraPulido_108
+  - first:
+      213: 181011702850167743
+    second: FloraPulido_109
+  - first:
+      213: -2849739046488565338
+    second: FloraPulido_110
+  - first:
+      213: 6653489971371016490
+    second: FloraPulido_111
+  - first:
+      213: 8159384018314276462
+    second: FloraPulido_112
+  - first:
+      213: 2551041053317872235
+    second: FloraPulido_113
+  - first:
+      213: -7361982719846680403
+    second: FloraPulido_114
+  - first:
+      213: -882836225472173765
+    second: FloraPulido_115
+  - first:
+      213: -1700817825742310348
+    second: FloraPulido_116
+  - first:
+      213: -707360805144353433
+    second: FloraPulido_117
+  - first:
+      213: 3459095095076269753
+    second: FloraPulido_118
+  - first:
+      213: -7152507866058594593
+    second: FloraPulido_119
+  - first:
+      213: 3075491517699549839
+    second: FloraPulido_120
+  - first:
+      213: -9129937412860461634
+    second: FloraPulido_121
+  - first:
+      213: 5698222668493930218
+    second: FloraPulido_122
+  - first:
+      213: 7691547868356008887
+    second: FloraPulido_123
+  - first:
+      213: -6488527552180473406
+    second: FloraPulido_124
+  - first:
+      213: 8832661891027900080
+    second: FloraPulido_125
+  - first:
+      213: -8112144241480638616
+    second: FloraPulido_126
+  - first:
+      213: -4730273875539315012
+    second: FloraPulido_127
+  - first:
+      213: -4308233000770421788
+    second: FloraPulido_128
+  - first:
+      213: 8399135584419855923
+    second: FloraPulido_129
+  - first:
+      213: 1402918878628480079
+    second: FloraPulido_130
+  - first:
+      213: -5215630848716607192
+    second: FloraPulido_131
+  - first:
+      213: 1664701752995572375
+    second: FloraPulido_132
+  - first:
+      213: -7437337648024346308
+    second: FloraPulido_133
+  - first:
+      213: 4680173954868733637
+    second: FloraPulido_134
+  - first:
+      213: 1396170006691012511
+    second: FloraPulido_135
+  - first:
+      213: -763101616841419006
+    second: FloraPulido_136
+  - first:
+      213: -1034408141313509568
+    second: FloraPulido_137
+  - first:
+      213: 7292168120003310405
+    second: FloraPulido_138
+  - first:
+      213: -2028585279113513352
+    second: FloraPulido_139
+  - first:
+      213: -2967163961099495179
+    second: FloraPulido_140
+  - first:
+      213: -8097235356526172621
+    second: FloraPulido_141
+  - first:
+      213: 5548588401404757732
+    second: FloraPulido_142
+  - first:
+      213: -5022246996737065078
+    second: FloraPulido_143
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 0
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: FloraPulido_0
+      rect:
+        serializedVersion: 2
+        x: 6
+        y: 396
+        width: 112
+        height: 112
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 80a508e8635782cf0800000000000000
+      internalID: -276842499903825400
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FloraPulido_1
+      rect:
+        serializedVersion: 2
+        x: 134
+        y: 396
+        width: 112
+        height: 112
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 599c8e2c858bf0730800000000000000
+      internalID: 3967592488103365013
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FloraPulido_2
+      rect:
+        serializedVersion: 2
+        x: 262
+        y: 396
+        width: 112
+        height: 112
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e65fa234b2029a640800000000000000
+      internalID: 5091636223901627758
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FloraPulido_3
+      rect:
+        serializedVersion: 2
+        x: 390
+        y: 396
+        width: 112
+        height: 112
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c009a1bf5d9999000800000000000000
+      internalID: 43234815756636172
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FloraPulido_4
+      rect:
+        serializedVersion: 2
+        x: 6
+        y: 268
+        width: 112
+        height: 112
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5d0b100d1b79e8410800000000000000
+      internalID: 1481288117406249173
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FloraPulido_5
+      rect:
+        serializedVersion: 2
+        x: 134
+        y: 268
+        width: 112
+        height: 112
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1760b89a6f51e63c0800000000000000
+      internalID: -4364526839724833167
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FloraPulido_6
+      rect:
+        serializedVersion: 2
+        x: 262
+        y: 268
+        width: 112
+        height: 112
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 52af0401f0bab6100800000000000000
+      internalID: 102363497731521061
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FloraPulido_7
+      rect:
+        serializedVersion: 2
+        x: 390
+        y: 268
+        width: 112
+        height: 112
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ef46b3c9feccb8730800000000000000
+      internalID: 4002518023339205886
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FloraPulido_8
+      rect:
+        serializedVersion: 2
+        x: 16
+        y: 214
+        width: 14
+        height: 30
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 79dabbc55a0900380800000000000000
+      internalID: -9007040214841184873
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FloraPulido_9
+      rect:
+        serializedVersion: 2
+        x: 41
+        y: 225
+        width: 13
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d04a2818240f0f7d0800000000000000
+      internalID: -2886543192713157619
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FloraPulido_10
+      rect:
+        serializedVersion: 2
+        x: 47
+        y: 238
+        width: 9
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ba87a64fbd2822c90800000000000000
+      internalID: -7196045373374564181
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FloraPulido_11
+      rect:
+        serializedVersion: 2
+        x: 54
+        y: 231
+        width: 9
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e8c9f35aac671b090800000000000000
+      internalID: -8020498848642261874
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FloraPulido_12
+      rect:
+        serializedVersion: 2
+        x: 73
+        y: 229
+        width: 7
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9541021c56ef7ffe0800000000000000
+      internalID: -1155175066411985831
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FloraPulido_13
+      rect:
+        serializedVersion: 2
+        x: 84
+        y: 201
+        width: 36
+        height: 40
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d8378fad15c74e0e0800000000000000
+      internalID: -2241530023515753587
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FloraPulido_14
+      rect:
+        serializedVersion: 2
+        x: 144
+        y: 214
+        width: 14
+        height: 30
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: defe4ee93afd2c540800000000000000
+      internalID: 5026826027937361901
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FloraPulido_15
+      rect:
+        serializedVersion: 2
+        x: 169
+        y: 225
+        width: 13
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2f6df3ba183343500800000000000000
+      internalID: 374981300995479282
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FloraPulido_16
+      rect:
+        serializedVersion: 2
+        x: 175
+        y: 238
+        width: 9
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9c728312178580a10800000000000000
+      internalID: 1875846487711688649
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FloraPulido_17
+      rect:
+        serializedVersion: 2
+        x: 182
+        y: 231
+        width: 9
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0c3412389f3d54360800000000000000
+      internalID: 7153356651748213696
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FloraPulido_18
+      rect:
+        serializedVersion: 2
+        x: 201
+        y: 229
+        width: 7
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7e9ee4987749a0b20800000000000000
+      internalID: 3101454534523677159
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FloraPulido_19
+      rect:
+        serializedVersion: 2
+        x: 212
+        y: 201
+        width: 36
+        height: 40
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6a7168b67cfb73120800000000000000
+      internalID: 2393592590194055078
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FloraPulido_20
+      rect:
+        serializedVersion: 2
+        x: 272
+        y: 214
+        width: 14
+        height: 30
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e3902432ced198a30800000000000000
+      internalID: 4217935426050197822
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FloraPulido_21
+      rect:
+        serializedVersion: 2
+        x: 297
+        y: 225
+        width: 13
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1dc6fbe002fefb850800000000000000
+      internalID: 6395092916854811857
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FloraPulido_22
+      rect:
+        serializedVersion: 2
+        x: 303
+        y: 238
+        width: 9
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 90247246ca0966a50800000000000000
+      internalID: 6514052981127070217
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FloraPulido_23
+      rect:
+        serializedVersion: 2
+        x: 310
+        y: 231
+        width: 9
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 613499f3d42c07130800000000000000
+      internalID: 3562560942285341462
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FloraPulido_24
+      rect:
+        serializedVersion: 2
+        x: 329
+        y: 229
+        width: 7
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 33a195a7a953f99d0800000000000000
+      internalID: -2765432708588299725
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FloraPulido_25
+      rect:
+        serializedVersion: 2
+        x: 340
+        y: 201
+        width: 36
+        height: 40
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 31fe52adec1e88020800000000000000
+      internalID: 2344371884585774867
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FloraPulido_26
+      rect:
+        serializedVersion: 2
+        x: 400
+        y: 214
+        width: 14
+        height: 30
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 16d6438c6b790f4d0800000000000000
+      internalID: -3102813331959550623
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FloraPulido_27
+      rect:
+        serializedVersion: 2
+        x: 425
+        y: 225
+        width: 13
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: acd9c16880d7ef020800000000000000
+      internalID: 2377475128861433290
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FloraPulido_28
+      rect:
+        serializedVersion: 2
+        x: 431
+        y: 238
+        width: 9
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9424c2fdd7d97df30800000000000000
+      internalID: 4600318708322943561
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FloraPulido_29
+      rect:
+        serializedVersion: 2
+        x: 438
+        y: 231
+        width: 9
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c1184a1049f1a64e0800000000000000
+      internalID: -1987741564987473636
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FloraPulido_30
+      rect:
+        serializedVersion: 2
+        x: 457
+        y: 229
+        width: 7
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 164d1fe21a551dc60800000000000000
+      internalID: 7841142576994440289
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FloraPulido_31
+      rect:
+        serializedVersion: 2
+        x: 468
+        y: 201
+        width: 36
+        height: 40
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9e21cbe5ed587df20800000000000000
+      internalID: 3447371229894021865
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FloraPulido_32
+      rect:
+        serializedVersion: 2
+        x: 39
+        y: 208
+        width: 20
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0cdcc496f04d266d0800000000000000
+      internalID: -2998601239219089984
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FloraPulido_33
+      rect:
+        serializedVersion: 2
+        x: 71
+        y: 215
+        width: 6
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 31fa5dee9b8c1c120800000000000000
+      internalID: 2432445974658264851
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FloraPulido_34
+      rect:
+        serializedVersion: 2
+        x: 167
+        y: 208
+        width: 20
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f153e4b9b49bb5390800000000000000
+      internalID: -7828459792874195681
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FloraPulido_35
+      rect:
+        serializedVersion: 2
+        x: 199
+        y: 215
+        width: 6
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f99d41a537724e4f0800000000000000
+      internalID: -800471457379067489
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FloraPulido_36
+      rect:
+        serializedVersion: 2
+        x: 295
+        y: 208
+        width: 20
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7afc8f49917587af0800000000000000
+      internalID: -398472799637155929
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FloraPulido_37
+      rect:
+        serializedVersion: 2
+        x: 327
+        y: 215
+        width: 6
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2a0cbf7c503cd68e0800000000000000
+      internalID: -1698487054851391326
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FloraPulido_38
+      rect:
+        serializedVersion: 2
+        x: 423
+        y: 208
+        width: 20
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4ef944a44d99aaf00800000000000000
+      internalID: 1128883793667858404
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FloraPulido_39
+      rect:
+        serializedVersion: 2
+        x: 455
+        y: 215
+        width: 6
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ae19a9c4d10d36a00800000000000000
+      internalID: 748670787331461610
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FloraPulido_40
+      rect:
+        serializedVersion: 2
+        x: 21
+        y: 191
+        width: 18
+        height: 23
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 13fec112de45868d0800000000000000
+      internalID: -2852936986499682511
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FloraPulido_41
+      rect:
+        serializedVersion: 2
+        x: 33
+        y: 176
+        width: 19
+        height: 30
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3f609c06f249cde60800000000000000
+      internalID: 7988422770256578291
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FloraPulido_42
+      rect:
+        serializedVersion: 2
+        x: 36
+        y: 201
+        width: 7
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7cba529f3c1438930800000000000000
+      internalID: 4144228392065412039
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FloraPulido_43
+      rect:
+        serializedVersion: 2
+        x: 51
+        y: 198
+        width: 21
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9404a175176992430800000000000000
+      internalID: 3758700777554198601
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FloraPulido_44
+      rect:
+        serializedVersion: 2
+        x: 104
+        y: 178
+        width: 15
+        height: 23
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 983db2a372b888ab0800000000000000
+      internalID: -5005597985226370167
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FloraPulido_45
+      rect:
+        serializedVersion: 2
+        x: 149
+        y: 191
+        width: 18
+        height: 23
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4f87ed10a914c5b90800000000000000
+      internalID: -7251849170261214988
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FloraPulido_46
+      rect:
+        serializedVersion: 2
+        x: 161
+        y: 176
+        width: 19
+        height: 30
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8bf43035d95f67790800000000000000
+      internalID: -7532563270679179336
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FloraPulido_47
+      rect:
+        serializedVersion: 2
+        x: 164
+        y: 201
+        width: 7
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 49e349916d44d0fa0800000000000000
+      internalID: -5832930256032088428
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FloraPulido_48
+      rect:
+        serializedVersion: 2
+        x: 179
+        y: 198
+        width: 21
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 85eadf926b8bb6780800000000000000
+      internalID: -8688647963553190312
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FloraPulido_49
+      rect:
+        serializedVersion: 2
+        x: 232
+        y: 178
+        width: 15
+        height: 23
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e06b5ab4e3cce5c70800000000000000
+      internalID: 8961824876443055630
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FloraPulido_50
+      rect:
+        serializedVersion: 2
+        x: 277
+        y: 191
+        width: 18
+        height: 23
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9ee2342c2d3da4b00800000000000000
+      internalID: 813695584849571561
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FloraPulido_51
+      rect:
+        serializedVersion: 2
+        x: 289
+        y: 176
+        width: 19
+        height: 30
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5c11b3bc9dc4bf370800000000000000
+      internalID: 8357358031817347525
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FloraPulido_52
+      rect:
+        serializedVersion: 2
+        x: 292
+        y: 201
+        width: 7
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6fb33b6bd5427f230800000000000000
+      internalID: 3672444006059686902
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FloraPulido_53
+      rect:
+        serializedVersion: 2
+        x: 307
+        y: 198
+        width: 21
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ceee6a68ed2d4f3b0800000000000000
+      internalID: -5479522993419391252
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FloraPulido_54
+      rect:
+        serializedVersion: 2
+        x: 360
+        y: 178
+        width: 15
+        height: 23
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 13eff62e947de8f20800000000000000
+      internalID: 3426913078807100977
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FloraPulido_55
+      rect:
+        serializedVersion: 2
+        x: 405
+        y: 191
+        width: 18
+        height: 23
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 50d9fe0dabb61ab30800000000000000
+      internalID: 4296833969601617157
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FloraPulido_56
+      rect:
+        serializedVersion: 2
+        x: 417
+        y: 176
+        width: 19
+        height: 30
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 42abc390964c75400800000000000000
+      internalID: 312934654531123748
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FloraPulido_57
+      rect:
+        serializedVersion: 2
+        x: 420
+        y: 201
+        width: 7
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 953f875effa67d790800000000000000
+      internalID: -7505412606690528423
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FloraPulido_58
+      rect:
+        serializedVersion: 2
+        x: 435
+        y: 198
+        width: 21
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ba3e7c58f2a11f0a0800000000000000
+      internalID: -6849664766843558997
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FloraPulido_59
+      rect:
+        serializedVersion: 2
+        x: 488
+        y: 178
+        width: 15
+        height: 23
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f81cfaf0bff758e60800000000000000
+      internalID: 7963912232351285647
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FloraPulido_60
+      rect:
+        serializedVersion: 2
+        x: 27
+        y: 182
+        width: 6
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3eef730c2a9926e20800000000000000
+      internalID: 3342402797750976227
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FloraPulido_61
+      rect:
+        serializedVersion: 2
+        x: 37
+        y: 141
+        width: 81
+        height: 52
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f1fa6b26ab108c410800000000000000
+      internalID: 1497448776132374303
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FloraPulido_62
+      rect:
+        serializedVersion: 2
+        x: 52
+        y: 185
+        width: 11
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f6d3f1a10ed820760800000000000000
+      internalID: 7422651129510444399
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FloraPulido_63
+      rect:
+        serializedVersion: 2
+        x: 88
+        y: 188
+        width: 17
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c99fffc06573f18e0800000000000000
+      internalID: -1720595689907422820
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FloraPulido_64
+      rect:
+        serializedVersion: 2
+        x: 155
+        y: 182
+        width: 6
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f5f41c639be6397c0800000000000000
+      internalID: -4065784296818782369
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FloraPulido_65
+      rect:
+        serializedVersion: 2
+        x: 165
+        y: 141
+        width: 81
+        height: 52
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b3b897befbd1f8500800000000000000
+      internalID: 400571601985833787
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FloraPulido_66
+      rect:
+        serializedVersion: 2
+        x: 180
+        y: 185
+        width: 11
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f7022c86242ec1be0800000000000000
+      internalID: -1505079400595316609
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FloraPulido_67
+      rect:
+        serializedVersion: 2
+        x: 216
+        y: 188
+        width: 17
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0c31209f4a6741d50800000000000000
+      internalID: 6707116195985888192
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FloraPulido_68
+      rect:
+        serializedVersion: 2
+        x: 283
+        y: 182
+        width: 6
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e0521e132414fdfb0800000000000000
+      internalID: -4620902940098353906
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FloraPulido_69
+      rect:
+        serializedVersion: 2
+        x: 293
+        y: 141
+        width: 81
+        height: 52
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ca34f136fdcfef490800000000000000
+      internalID: -7710447475640810580
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FloraPulido_70
+      rect:
+        serializedVersion: 2
+        x: 308
+        y: 185
+        width: 11
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a9d3d015bbe4eacf0800000000000000
+      internalID: -239167163778384486
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FloraPulido_71
+      rect:
+        serializedVersion: 2
+        x: 344
+        y: 188
+        width: 17
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6dcc62ffd3dd7b1c0800000000000000
+      internalID: -4487875245307933482
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FloraPulido_72
+      rect:
+        serializedVersion: 2
+        x: 411
+        y: 182
+        width: 6
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8e00a02ef2e47bf80800000000000000
+      internalID: -8090912237985070872
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FloraPulido_73
+      rect:
+        serializedVersion: 2
+        x: 421
+        y: 141
+        width: 81
+        height: 52
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 733c0228847b92ac0800000000000000
+      internalID: -3879368081954258121
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FloraPulido_74
+      rect:
+        serializedVersion: 2
+        x: 436
+        y: 185
+        width: 11
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 846448efd38f9a480800000000000000
+      internalID: -8887299444492188088
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FloraPulido_75
+      rect:
+        serializedVersion: 2
+        x: 472
+        y: 188
+        width: 17
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f6cdfcda4a549f3f0800000000000000
+      internalID: -866584879699075985
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FloraPulido_76
+      rect:
+        serializedVersion: 2
+        x: 16
+        y: 86
+        width: 14
+        height: 30
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e5cb83c0fb1303360800000000000000
+      internalID: 7147267305250536542
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FloraPulido_77
+      rect:
+        serializedVersion: 2
+        x: 41
+        y: 97
+        width: 13
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 976b4112481016440800000000000000
+      internalID: 4927221134322349689
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FloraPulido_78
+      rect:
+        serializedVersion: 2
+        x: 47
+        y: 110
+        width: 9
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 67ce47594c6b3b2f0800000000000000
+      internalID: -958221340262470538
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FloraPulido_79
+      rect:
+        serializedVersion: 2
+        x: 54
+        y: 103
+        width: 9
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 49674d3c950197080800000000000000
+      internalID: -9189295586949171564
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FloraPulido_80
+      rect:
+        serializedVersion: 2
+        x: 73
+        y: 101
+        width: 7
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b4738d4895b564950800000000000000
+      internalID: 6432929557784311627
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FloraPulido_81
+      rect:
+        serializedVersion: 2
+        x: 84
+        y: 73
+        width: 36
+        height: 40
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7e2c913e73cdd9930800000000000000
+      internalID: 4151716564096893671
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FloraPulido_82
+      rect:
+        serializedVersion: 2
+        x: 144
+        y: 86
+        width: 14
+        height: 30
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0754c76abcbc91360800000000000000
+      internalID: 7140962759704593776
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FloraPulido_83
+      rect:
+        serializedVersion: 2
+        x: 169
+        y: 97
+        width: 13
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b978dddff58b3cc40800000000000000
+      internalID: 5531467489761658779
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FloraPulido_84
+      rect:
+        serializedVersion: 2
+        x: 175
+        y: 110
+        width: 9
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5eaa907afc579c780800000000000000
+      internalID: -8662262873549329691
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FloraPulido_85
+      rect:
+        serializedVersion: 2
+        x: 182
+        y: 103
+        width: 9
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cdf1f037b20563320800000000000000
+      internalID: 2537303587614040028
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FloraPulido_86
+      rect:
+        serializedVersion: 2
+        x: 201
+        y: 101
+        width: 7
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 720d141c1db4dd4e0800000000000000
+      internalID: -1955323298946363353
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FloraPulido_87
+      rect:
+        serializedVersion: 2
+        x: 212
+        y: 73
+        width: 36
+        height: 40
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 08d13aefbfdddde70800000000000000
+      internalID: 9141706893010607488
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FloraPulido_88
+      rect:
+        serializedVersion: 2
+        x: 272
+        y: 86
+        width: 14
+        height: 30
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e2b98028257612f20800000000000000
+      internalID: 3396109198080645934
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FloraPulido_89
+      rect:
+        serializedVersion: 2
+        x: 297
+        y: 97
+        width: 13
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 57c6b1563c34c9ad0800000000000000
+      internalID: -2694203970580419467
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FloraPulido_90
+      rect:
+        serializedVersion: 2
+        x: 303
+        y: 110
+        width: 9
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 49e7b78e45c09b020800000000000000
+      internalID: 2357929438722358932
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FloraPulido_91
+      rect:
+        serializedVersion: 2
+        x: 310
+        y: 103
+        width: 9
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 94f98f5e9ec782e60800000000000000
+      internalID: 7937731687267999561
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FloraPulido_92
+      rect:
+        serializedVersion: 2
+        x: 329
+        y: 101
+        width: 7
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 486553c426e0c8400800000000000000
+      internalID: 327652688239351428
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FloraPulido_93
+      rect:
+        serializedVersion: 2
+        x: 340
+        y: 73
+        width: 36
+        height: 40
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 11e3784edea9f1610800000000000000
+      internalID: 1594163139644440081
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FloraPulido_94
+      rect:
+        serializedVersion: 2
+        x: 400
+        y: 86
+        width: 14
+        height: 30
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ad54bcaed287ec390800000000000000
+      internalID: -7796161766323698214
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FloraPulido_95
+      rect:
+        serializedVersion: 2
+        x: 425
+        y: 97
+        width: 13
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e7789c9515d482720800000000000000
+      internalID: 2821590178341685118
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FloraPulido_96
+      rect:
+        serializedVersion: 2
+        x: 431
+        y: 110
+        width: 9
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d7786131d2dd9da60800000000000000
+      internalID: 7699428223630083965
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FloraPulido_97
+      rect:
+        serializedVersion: 2
+        x: 438
+        y: 103
+        width: 9
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1396fa274dfeb5420800000000000000
+      internalID: 2619951303982278961
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FloraPulido_98
+      rect:
+        serializedVersion: 2
+        x: 457
+        y: 101
+        width: 7
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7a0d7a703053ebfe0800000000000000
+      internalID: -1171440565940137817
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FloraPulido_99
+      rect:
+        serializedVersion: 2
+        x: 468
+        y: 73
+        width: 36
+        height: 40
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4c36440959f5917d0800000000000000
+      internalID: -2947219385162112060
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FloraPulido_100
+      rect:
+        serializedVersion: 2
+        x: 39
+        y: 80
+        width: 20
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bcc414924a016a550800000000000000
+      internalID: 6171638636610669771
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FloraPulido_101
+      rect:
+        serializedVersion: 2
+        x: 71
+        y: 87
+        width: 6
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a0bfc619e467bb890800000000000000
+      internalID: -7441223879480247542
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FloraPulido_102
+      rect:
+        serializedVersion: 2
+        x: 167
+        y: 80
+        width: 20
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 55aa6edcdaff8c3d0800000000000000
+      internalID: -3186015614415754667
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FloraPulido_103
+      rect:
+        serializedVersion: 2
+        x: 199
+        y: 87
+        width: 6
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ed624c24f65613010800000000000000
+      internalID: 1166825307001595614
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FloraPulido_104
+      rect:
+        serializedVersion: 2
+        x: 295
+        y: 80
+        width: 20
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 24f989481f84a5670800000000000000
+      internalID: 8528209046528368450
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FloraPulido_105
+      rect:
+        serializedVersion: 2
+        x: 327
+        y: 87
+        width: 6
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0c91832db454e9980800000000000000
+      internalID: -8530304452241385024
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FloraPulido_106
+      rect:
+        serializedVersion: 2
+        x: 423
+        y: 80
+        width: 20
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6d1290b801cfb7a10800000000000000
+      internalID: 1908396015103844822
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FloraPulido_107
+      rect:
+        serializedVersion: 2
+        x: 455
+        y: 87
+        width: 6
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 70ff6b220787695c0800000000000000
+      internalID: -4209044378717061369
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FloraPulido_108
+      rect:
+        serializedVersion: 2
+        x: 21
+        y: 63
+        width: 18
+        height: 23
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d2b48a1b8162af0a0800000000000000
+      internalID: -6847118395961750739
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FloraPulido_109
+      rect:
+        serializedVersion: 2
+        x: 33
+        y: 48
+        width: 19
+        height: 30
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fb3a2984f25138200800000000000000
+      internalID: 181011702850167743
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FloraPulido_110
+      rect:
+        serializedVersion: 2
+        x: 36
+        y: 73
+        width: 7
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6a91d7f8f61b378d0800000000000000
+      internalID: -2849739046488565338
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FloraPulido_111
+      rect:
+        serializedVersion: 2
+        x: 51
+        y: 70
+        width: 21
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a21813490e1f55c50800000000000000
+      internalID: 6653489971371016490
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FloraPulido_112
+      rect:
+        serializedVersion: 2
+        x: 104
+        y: 50
+        width: 15
+        height: 23
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e6e2f9dc884fb3170800000000000000
+      internalID: 8159384018314276462
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FloraPulido_113
+      rect:
+        serializedVersion: 2
+        x: 149
+        y: 63
+        width: 18
+        height: 23
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b6a337e625e176320800000000000000
+      internalID: 2551041053317872235
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FloraPulido_114
+      rect:
+        serializedVersion: 2
+        x: 161
+        y: 48
+        width: 19
+        height: 30
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: da879f4c8bbf4d990800000000000000
+      internalID: -7361982719846680403
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FloraPulido_115
+      rect:
+        serializedVersion: 2
+        x: 164
+        y: 73
+        width: 7
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b3962e161298fb3f0800000000000000
+      internalID: -882836225472173765
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FloraPulido_116
+      rect:
+        serializedVersion: 2
+        x: 179
+        y: 70
+        width: 21
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4343af4e23b7568e0800000000000000
+      internalID: -1700817825742310348
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FloraPulido_117
+      rect:
+        serializedVersion: 2
+        x: 232
+        y: 50
+        width: 15
+        height: 23
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 76526517813fe26f0800000000000000
+      internalID: -707360805144353433
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FloraPulido_118
+      rect:
+        serializedVersion: 2
+        x: 277
+        y: 63
+        width: 18
+        height: 23
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9be215279ac210030800000000000000
+      internalID: 3459095095076269753
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FloraPulido_119
+      rect:
+        serializedVersion: 2
+        x: 289
+        y: 48
+        width: 19
+        height: 30
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fd6e36ecdff2dbc90800000000000000
+      internalID: -7152507866058594593
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FloraPulido_120
+      rect:
+        serializedVersion: 2
+        x: 292
+        y: 73
+        width: 7
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f8a653e9d375eaa20800000000000000
+      internalID: 3075491517699549839
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FloraPulido_121
+      rect:
+        serializedVersion: 2
+        x: 307
+        y: 70
+        width: 21
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ebd37e4ab42fb4180800000000000000
+      internalID: -9129937412860461634
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FloraPulido_122
+      rect:
+        serializedVersion: 2
+        x: 360
+        y: 50
+        width: 15
+        height: 23
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: aeeb8a69357241f40800000000000000
+      internalID: 5698222668493930218
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FloraPulido_123
+      rect:
+        serializedVersion: 2
+        x: 405
+        y: 63
+        width: 18
+        height: 23
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7bbd542e80eddba60800000000000000
+      internalID: 7691547868356008887
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FloraPulido_124
+      rect:
+        serializedVersion: 2
+        x: 417
+        y: 48
+        width: 19
+        height: 30
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2c1b2f8a19e14f5a0800000000000000
+      internalID: -6488527552180473406
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FloraPulido_125
+      rect:
+        serializedVersion: 2
+        x: 420
+        y: 73
+        width: 7
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0b619d3413be39a70800000000000000
+      internalID: 8832661891027900080
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FloraPulido_126
+      rect:
+        serializedVersion: 2
+        x: 435
+        y: 70
+        width: 21
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 86fd0d7dacfdb6f80800000000000000
+      internalID: -8112144241480638616
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FloraPulido_127
+      rect:
+        serializedVersion: 2
+        x: 488
+        y: 50
+        width: 15
+        height: 23
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cb63b26e8f0ba5eb0800000000000000
+      internalID: -4730273875539315012
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FloraPulido_128
+      rect:
+        serializedVersion: 2
+        x: 27
+        y: 54
+        width: 6
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4ebb67b69e41634c0800000000000000
+      internalID: -4308233000770421788
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FloraPulido_129
+      rect:
+        serializedVersion: 2
+        x: 37
+        y: 13
+        width: 81
+        height: 52
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 33e30b14059bf8470800000000000000
+      internalID: 8399135584419855923
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FloraPulido_130
+      rect:
+        serializedVersion: 2
+        x: 52
+        y: 57
+        width: 11
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f440751894b287310800000000000000
+      internalID: 1402918878628480079
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FloraPulido_131
+      rect:
+        serializedVersion: 2
+        x: 88
+        y: 60
+        width: 17
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8217dae606b5e97b0800000000000000
+      internalID: -5215630848716607192
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FloraPulido_132
+      rect:
+        serializedVersion: 2
+        x: 155
+        y: 54
+        width: 6
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 79a6544ac653a1710800000000000000
+      internalID: 1664701752995572375
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FloraPulido_133
+      rect:
+        serializedVersion: 2
+        x: 165
+        y: 13
+        width: 81
+        height: 52
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c31aed650d449c890800000000000000
+      internalID: -7437337648024346308
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FloraPulido_134
+      rect:
+        serializedVersion: 2
+        x: 180
+        y: 57
+        width: 11
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5c66cf25a6153f040800000000000000
+      internalID: 4680173954868733637
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FloraPulido_135
+      rect:
+        serializedVersion: 2
+        x: 216
+        y: 60
+        width: 17
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f9f5fde4931306310800000000000000
+      internalID: 1396170006691012511
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FloraPulido_136
+      rect:
+        serializedVersion: 2
+        x: 283
+        y: 54
+        width: 6
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 20714a06f1be865f0800000000000000
+      internalID: -763101616841419006
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FloraPulido_137
+      rect:
+        serializedVersion: 2
+        x: 293
+        y: 13
+        width: 81
+        height: 52
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0477c38a64b05a1f0800000000000000
+      internalID: -1034408141313509568
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FloraPulido_138
+      rect:
+        serializedVersion: 2
+        x: 308
+        y: 57
+        width: 11
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 543b933054cf23560800000000000000
+      internalID: 7292168120003310405
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FloraPulido_139
+      rect:
+        serializedVersion: 2
+        x: 344
+        y: 60
+        width: 17
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8763ad1cf6409d3e0800000000000000
+      internalID: -2028585279113513352
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FloraPulido_140
+      rect:
+        serializedVersion: 2
+        x: 411
+        y: 54
+        width: 6
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5f8d25c191482d6d0800000000000000
+      internalID: -2967163961099495179
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FloraPulido_141
+      rect:
+        serializedVersion: 2
+        x: 421
+        y: 13
+        width: 81
+        height: 52
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 336268f1857d0af80800000000000000
+      internalID: -8097235356526172621
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FloraPulido_142
+      rect:
+        serializedVersion: 2
+        x: 436
+        y: 57
+        width: 11
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4e6459ed0cb800d40800000000000000
+      internalID: 5548588401404757732
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FloraPulido_143
+      rect:
+        serializedVersion: 2
+        x: 472
+        y: 60
+        width: 17
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a8ff63927f46d4ab0800000000000000
+      internalID: -5022246996737065078
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      FloraPulido_0: -276842499903825400
+      FloraPulido_1: 3967592488103365013
+      FloraPulido_10: -7196045373374564181
+      FloraPulido_100: 6171638636610669771
+      FloraPulido_101: -7441223879480247542
+      FloraPulido_102: -3186015614415754667
+      FloraPulido_103: 1166825307001595614
+      FloraPulido_104: 8528209046528368450
+      FloraPulido_105: -8530304452241385024
+      FloraPulido_106: 1908396015103844822
+      FloraPulido_107: -4209044378717061369
+      FloraPulido_108: -6847118395961750739
+      FloraPulido_109: 181011702850167743
+      FloraPulido_11: -8020498848642261874
+      FloraPulido_110: -2849739046488565338
+      FloraPulido_111: 6653489971371016490
+      FloraPulido_112: 8159384018314276462
+      FloraPulido_113: 2551041053317872235
+      FloraPulido_114: -7361982719846680403
+      FloraPulido_115: -882836225472173765
+      FloraPulido_116: -1700817825742310348
+      FloraPulido_117: -707360805144353433
+      FloraPulido_118: 3459095095076269753
+      FloraPulido_119: -7152507866058594593
+      FloraPulido_12: -1155175066411985831
+      FloraPulido_120: 3075491517699549839
+      FloraPulido_121: -9129937412860461634
+      FloraPulido_122: 5698222668493930218
+      FloraPulido_123: 7691547868356008887
+      FloraPulido_124: -6488527552180473406
+      FloraPulido_125: 8832661891027900080
+      FloraPulido_126: -8112144241480638616
+      FloraPulido_127: -4730273875539315012
+      FloraPulido_128: -4308233000770421788
+      FloraPulido_129: 8399135584419855923
+      FloraPulido_13: -2241530023515753587
+      FloraPulido_130: 1402918878628480079
+      FloraPulido_131: -5215630848716607192
+      FloraPulido_132: 1664701752995572375
+      FloraPulido_133: -7437337648024346308
+      FloraPulido_134: 4680173954868733637
+      FloraPulido_135: 1396170006691012511
+      FloraPulido_136: -763101616841419006
+      FloraPulido_137: -1034408141313509568
+      FloraPulido_138: 7292168120003310405
+      FloraPulido_139: -2028585279113513352
+      FloraPulido_14: 5026826027937361901
+      FloraPulido_140: -2967163961099495179
+      FloraPulido_141: -8097235356526172621
+      FloraPulido_142: 5548588401404757732
+      FloraPulido_143: -5022246996737065078
+      FloraPulido_15: 374981300995479282
+      FloraPulido_16: 1875846487711688649
+      FloraPulido_17: 7153356651748213696
+      FloraPulido_18: 3101454534523677159
+      FloraPulido_19: 2393592590194055078
+      FloraPulido_2: 5091636223901627758
+      FloraPulido_20: 4217935426050197822
+      FloraPulido_21: 6395092916854811857
+      FloraPulido_22: 6514052981127070217
+      FloraPulido_23: 3562560942285341462
+      FloraPulido_24: -2765432708588299725
+      FloraPulido_25: 2344371884585774867
+      FloraPulido_26: -3102813331959550623
+      FloraPulido_27: 2377475128861433290
+      FloraPulido_28: 4600318708322943561
+      FloraPulido_29: -1987741564987473636
+      FloraPulido_3: 43234815756636172
+      FloraPulido_30: 7841142576994440289
+      FloraPulido_31: 3447371229894021865
+      FloraPulido_32: -2998601239219089984
+      FloraPulido_33: 2432445974658264851
+      FloraPulido_34: -7828459792874195681
+      FloraPulido_35: -800471457379067489
+      FloraPulido_36: -398472799637155929
+      FloraPulido_37: -1698487054851391326
+      FloraPulido_38: 1128883793667858404
+      FloraPulido_39: 748670787331461610
+      FloraPulido_4: 1481288117406249173
+      FloraPulido_40: -2852936986499682511
+      FloraPulido_41: 7988422770256578291
+      FloraPulido_42: 4144228392065412039
+      FloraPulido_43: 3758700777554198601
+      FloraPulido_44: -5005597985226370167
+      FloraPulido_45: -7251849170261214988
+      FloraPulido_46: -7532563270679179336
+      FloraPulido_47: -5832930256032088428
+      FloraPulido_48: -8688647963553190312
+      FloraPulido_49: 8961824876443055630
+      FloraPulido_5: -4364526839724833167
+      FloraPulido_50: 813695584849571561
+      FloraPulido_51: 8357358031817347525
+      FloraPulido_52: 3672444006059686902
+      FloraPulido_53: -5479522993419391252
+      FloraPulido_54: 3426913078807100977
+      FloraPulido_55: 4296833969601617157
+      FloraPulido_56: 312934654531123748
+      FloraPulido_57: -7505412606690528423
+      FloraPulido_58: -6849664766843558997
+      FloraPulido_59: 7963912232351285647
+      FloraPulido_6: 102363497731521061
+      FloraPulido_60: 3342402797750976227
+      FloraPulido_61: 1497448776132374303
+      FloraPulido_62: 7422651129510444399
+      FloraPulido_63: -1720595689907422820
+      FloraPulido_64: -4065784296818782369
+      FloraPulido_65: 400571601985833787
+      FloraPulido_66: -1505079400595316609
+      FloraPulido_67: 6707116195985888192
+      FloraPulido_68: -4620902940098353906
+      FloraPulido_69: -7710447475640810580
+      FloraPulido_7: 4002518023339205886
+      FloraPulido_70: -239167163778384486
+      FloraPulido_71: -4487875245307933482
+      FloraPulido_72: -8090912237985070872
+      FloraPulido_73: -3879368081954258121
+      FloraPulido_74: -8887299444492188088
+      FloraPulido_75: -866584879699075985
+      FloraPulido_76: 7147267305250536542
+      FloraPulido_77: 4927221134322349689
+      FloraPulido_78: -958221340262470538
+      FloraPulido_79: -9189295586949171564
+      FloraPulido_8: -9007040214841184873
+      FloraPulido_80: 6432929557784311627
+      FloraPulido_81: 4151716564096893671
+      FloraPulido_82: 7140962759704593776
+      FloraPulido_83: 5531467489761658779
+      FloraPulido_84: -8662262873549329691
+      FloraPulido_85: 2537303587614040028
+      FloraPulido_86: -1955323298946363353
+      FloraPulido_87: 9141706893010607488
+      FloraPulido_88: 3396109198080645934
+      FloraPulido_89: -2694203970580419467
+      FloraPulido_9: -2886543192713157619
+      FloraPulido_90: 2357929438722358932
+      FloraPulido_91: 7937731687267999561
+      FloraPulido_92: 327652688239351428
+      FloraPulido_93: 1594163139644440081
+      FloraPulido_94: -7796161766323698214
+      FloraPulido_95: 2821590178341685118
+      FloraPulido_96: 7699428223630083965
+      FloraPulido_97: 2619951303982278961
+      FloraPulido_98: -1171440565940137817
+      FloraPulido_99: -2947219385162112060
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

@@ -1,0 +1,798 @@
+<?xml version='1.0' encoding='utf-8'?>
+<svg xmlns="http://www.w3.org/2000/svg" width="576" height="64" viewBox="0 0 576 64" shape-rendering="crispEdges">
+  <title>Tesa P-09 · nueve cuadros de pixel art</title>
+  <desc>Capas por cuadro. Cuadrícula 64 × 64. Coordenadas en píxeles del atlas.</desc>
+  <g id="tesa-00-humeda-reposo" transform="translate(0 0)">
+    <g id="tesa-00-humeda-reposo-anclaje" transform="translate(0 0)">
+      <g id="tesa-00-humeda-reposo-anclaje-sombra" transform="translate(0 0)">
+        <polygon fill="#111b25" points="9,52 14,49 38,49 46,50 51,52 48,55 40,57 17,57 9,55" fill-opacity="0.45" />
+        <polygon fill="#111b25" points="16,53 21,51 38,51 45,53 40,56 20,56" fill-opacity="0.34" />
+      </g>
+      <g id="tesa-00-humeda-reposo-anclaje-pies" transform="translate(0 0)">
+        <polygon fill="#202932" points="19,48 28,48 30,52 29,55 25,56 18,56 16,54 16,51" />
+        <polygon fill="#202932" points="32,47 39,47 42,51 41,54 38,55 31,55 29,53 29,50" />
+        <polygon fill="#753f37" points="17,51 21,49 26,50 28,53 27,54 18,55" />
+        <polygon fill="#753f37" points="31,50 35,49 39,50 40,53 32,54" />
+        <rect fill="#b46e50" x="19" y="52" width="5" height="1" />
+        <rect fill="#b46e50" x="33" y="51" width="5" height="1" />
+      </g>
+      <g id="tesa-00-humeda-reposo-anclaje-apoyo" transform="translate(0 0)">
+        <polygon fill="#202932" points="43,49 46,48 49,49 51,51 51,53 48,54 42,54 40,52" />
+        <polygon fill="#425453" points="43,50 46,49 48,50 50,52 46,53 42,52" />
+        <rect fill="#caa182" x="44" y="50" width="2" height="1" />
+        <rect fill="#849b89" x="47" y="52" width="2" height="1" />
+      </g>
+      <g id="tesa-00-humeda-reposo-anclaje-manto" transform="translate(0 0)">
+        <polygon fill="#202932" points="16,34 22,32 31,32 37,34 43,39 44,44 40,50 32,54 21,54 12,52 10,49 10,44" />
+        <polygon fill="#203e43" points="17,35 24,34 34,34 39,37 42,42 42,45 38,50 30,53 20,53 13,51 11,48 12,42" />
+        <polygon fill="#2e605e" points="16,38 23,35 34,36 39,39 40,44 35,48 29,51 22,52 16,50 17,46 12,48 13,43" />
+        <polygon fill="#417d74" points="15,41 20,37 27,37 30,39 25,42 20,42 16,46 13,45" />
+        <polygon fill="#417d74" points="23,45 28,46 31,45 29,48 24,49 22,51 20,50" />
+        <polygon fill="#77a99a" points="17,48 19,49 19,50 16,50 14,49 14,48" />
+        <rect fill="#b6c9a7" x="20" y="49" width="2" height="1" />
+        <rect fill="#77a99a" x="23" y="48" width="2" height="1" />
+        <rect fill="#77a99a" x="27" y="47" width="2" height="1" />
+      </g>
+      <g id="tesa-00-humeda-reposo-anclaje-broche" transform="translate(0 0)">
+        <polygon fill="#753f37" points="18,39 22,38 24,40 23,42 19,42 17,41" />
+        <rect fill="#b46e50" x="19" y="39" width="3" height="2" />
+        <rect fill="#e9a771" x="19" y="39" width="2" height="1" />
+      </g>
+      <g id="tesa-00-humeda-reposo-anclaje-ceramica" transform="translate(1 0)">
+        <polygon fill="#202932" points="15,20 19,16 24,14 31,14 36,16 39,19 41,24 41,30 39,35 35,38 29,40 23,39 18,36 14,32 13,27" />
+        <polygon fill="#a77e67" points="16,20 20,17 25,15 31,15 36,17 39,21 40,25 40,30 38,34 34,37 29,39 23,38 19,35 15,31 14,27" />
+        <polygon fill="#e7cba5" points="17,21 22,17 27,16 33,16 37,18 39,22 40,27 38,32 34,36 29,37 23,36 19,33 16,29" />
+        <polygon fill="#caa182" points="16,28 20,31 25,34 31,35 37,32 35,36 29,39 23,37 18,34" />
+        <polygon fill="#f6e1b8" points="17,22 21,19 25,17 30,17 31,18 26,20 22,20 20,22 18,25" />
+        <rect fill="#2e605e" x="17" y="33" width="3" height="2" />
+        <rect fill="#e9a771" x="18" y="33" width="2" height="1" />
+      </g>
+      <g id="tesa-00-humeda-reposo-anclaje-rostro-y-grieta" transform="translate(1 0)">
+        <polygon fill="#a77e67" points="22,18 23,18 24,20 23,22 24,24 23,25 22,22 23,20" />
+        <rect fill="#b46e50" x="23" y="20" width="1" height="2" />
+        <rect fill="#e9a771" x="24" y="22" width="1" height="1" />
+        <rect fill="#cf9071" x="23" y="32" width="3" height="1" />
+        <rect fill="#cf9071" x="37" y="30" width="2" height="1" />
+        <rect fill="#202932" x="26" y="27" width="3" height="3" />
+        <rect fill="#202932" x="34" y="26" width="3" height="3" />
+        <rect fill="#f6e1b8" x="26" y="27" width="1" height="1" />
+        <rect fill="#f6e1b8" x="34" y="26" width="1" height="1" />
+        <rect fill="#543830" x="31" y="33" width="2" height="1" />
+        <rect fill="#a77e67" x="30" y="34" width="1" height="1" />
+      </g>
+      <g id="tesa-00-humeda-reposo-anclaje-manga-derecha" transform="translate(0 0)">
+        <polygon fill="#202932" points="38,34 42,35 47,38 49,42 47,46 43,45 43,42 38,40 36,37" />
+        <polygon fill="#2e605e" points="39,35 43,37 47,40 47,43 44,43 42,40 38,39" />
+        <rect fill="#77a99a" x="43" y="40" width="2" height="1" />
+        <rect fill="#b46e50" x="45" y="42" width="2" height="2" />
+      </g>
+      <g id="tesa-00-humeda-reposo-anclaje-cuenco" transform="translate(0 0)">
+        <polygon fill="#202932" points="37,40 41,38 47,38 51,40 51,43 49,47 46,49 41,49 38,47 36,43" />
+        <polygon fill="#753f37" points="37,42 42,40 48,40 50,42 49,45 46,48 41,48 38,46" />
+        <polygon fill="#b46e50" points="38,43 43,44 49,42 48,45 45,47 41,47 39,46" />
+        <polygon fill="#e9a771" points="37,41 41,39 47,39 50,40 50,42 47,44 41,44 37,43" />
+        <polygon fill="#543830" points="39,41 42,40 47,40 49,41 47,42 42,43 39,42" />
+        <rect fill="#f6e1b8" x="40" y="40" width="3" height="1" />
+        <rect fill="#e9a771" x="44" y="46" width="2" height="1" />
+      </g>
+      <g id="tesa-00-humeda-reposo-anclaje-mano-izquierda" transform="translate(0 0)">
+        <polygon fill="#202932" points="23,40 26,39 30,41 33,43 37,43 39,44 39,47 36,49 32,48 29,47 25,46 22,44" />
+        <polygon fill="#417d74" points="24,41 27,41 30,43 33,44 32,47 29,46 25,45 23,43" />
+        <rect fill="#77a99a" x="28" y="44" width="2" height="1" />
+        <polygon fill="#b46e50" points="32,44 35,44 36,47 33,47 31,46" />
+        <polygon fill="#a77e67" points="35,44 37,44 38,45 38,47 36,48 34,47" />
+        <rect fill="#e7cba5" x="35" y="45" width="2" height="1" />
+      </g>
+      <g id="tesa-00-humeda-reposo-anclaje-mano-derecha" transform="translate(0 0)">
+        <polygon fill="#202932" points="48,39 50,39 51,41 51,43 49,45 47,43 47,41" />
+        <rect fill="#caa182" x="48" y="41" width="2" height="2" />
+        <rect fill="#e7cba5" x="48" y="41" width="1" height="1" />
+      </g>
+    </g>
+  </g>
+  <g id="tesa-01-humeda-ajusta" transform="translate(64 0)">
+    <g id="tesa-01-humeda-ajusta-anclaje" transform="translate(0 0)">
+      <g id="tesa-01-humeda-ajusta-anclaje-sombra" transform="translate(0 0)">
+        <polygon fill="#111b25" points="9,52 14,49 38,49 46,50 51,52 48,55 40,57 17,57 9,55" fill-opacity="0.45" />
+        <polygon fill="#111b25" points="16,53 21,51 38,51 45,53 40,56 20,56" fill-opacity="0.34" />
+      </g>
+      <g id="tesa-01-humeda-ajusta-anclaje-pies" transform="translate(0 0)">
+        <polygon fill="#202932" points="19,48 28,48 30,52 29,55 25,56 18,56 16,54 16,51" />
+        <polygon fill="#202932" points="32,47 39,47 42,51 41,54 38,55 31,55 29,53 29,50" />
+        <polygon fill="#753f37" points="17,51 21,49 26,50 28,53 27,54 18,55" />
+        <polygon fill="#753f37" points="31,50 35,49 39,50 40,53 32,54" />
+        <rect fill="#b46e50" x="19" y="52" width="5" height="1" />
+        <rect fill="#b46e50" x="33" y="51" width="5" height="1" />
+      </g>
+      <g id="tesa-01-humeda-ajusta-anclaje-apoyo" transform="translate(0 0)">
+        <polygon fill="#202932" points="43,49 46,48 49,49 51,51 51,53 48,54 42,54 40,52" />
+        <polygon fill="#425453" points="43,50 46,49 48,50 50,52 46,53 42,52" />
+        <rect fill="#caa182" x="44" y="50" width="2" height="1" />
+        <rect fill="#849b89" x="47" y="52" width="2" height="1" />
+      </g>
+      <g id="tesa-01-humeda-ajusta-anclaje-manto" transform="translate(0 0)">
+        <polygon fill="#202932" points="16,34 22,32 31,32 37,34 43,39 44,44 40,50 32,54 21,54 12,52 10,49 10,44" />
+        <polygon fill="#203e43" points="17,35 24,34 34,34 39,37 42,42 42,45 38,50 30,53 20,53 13,51 11,48 12,42" />
+        <polygon fill="#2e605e" points="16,38 23,35 34,36 39,39 40,44 35,48 29,51 22,52 16,50 17,46 12,48 13,43" />
+        <polygon fill="#417d74" points="15,41 20,37 27,37 30,39 25,42 20,42 16,46 13,45" />
+        <polygon fill="#417d74" points="23,45 28,46 31,45 29,48 24,49 22,51 20,50" />
+        <polygon fill="#77a99a" points="17,48 19,49 19,50 16,50 14,49 14,48" />
+        <rect fill="#b6c9a7" x="20" y="49" width="2" height="1" />
+        <rect fill="#77a99a" x="23" y="48" width="2" height="1" />
+        <rect fill="#77a99a" x="27" y="47" width="2" height="1" />
+      </g>
+      <g id="tesa-01-humeda-ajusta-anclaje-broche" transform="translate(0 0)">
+        <polygon fill="#753f37" points="18,39 22,38 24,40 23,42 19,42 17,41" />
+        <rect fill="#b46e50" x="19" y="39" width="3" height="2" />
+        <rect fill="#e9a771" x="19" y="39" width="2" height="1" />
+      </g>
+      <g id="tesa-01-humeda-ajusta-anclaje-ceramica" transform="translate(1 0)">
+        <polygon fill="#202932" points="15,20 19,16 24,14 31,14 36,16 39,19 41,24 41,30 39,35 35,38 29,40 23,39 18,36 14,32 13,27" />
+        <polygon fill="#a77e67" points="16,20 20,17 25,15 31,15 36,17 39,21 40,25 40,30 38,34 34,37 29,39 23,38 19,35 15,31 14,27" />
+        <polygon fill="#e7cba5" points="17,21 22,17 27,16 33,16 37,18 39,22 40,27 38,32 34,36 29,37 23,36 19,33 16,29" />
+        <polygon fill="#caa182" points="16,28 20,31 25,34 31,35 37,32 35,36 29,39 23,37 18,34" />
+        <polygon fill="#f6e1b8" points="17,22 21,19 25,17 30,17 31,18 26,20 22,20 20,22 18,25" />
+        <rect fill="#2e605e" x="17" y="33" width="3" height="2" />
+        <rect fill="#e9a771" x="18" y="33" width="2" height="1" />
+      </g>
+      <g id="tesa-01-humeda-ajusta-anclaje-rostro-y-grieta" transform="translate(1 0)">
+        <polygon fill="#a77e67" points="22,18 23,18 24,20 23,22 24,24 23,25 22,22 23,20" />
+        <rect fill="#b46e50" x="23" y="20" width="1" height="2" />
+        <rect fill="#e9a771" x="24" y="22" width="1" height="1" />
+        <rect fill="#cf9071" x="23" y="32" width="3" height="1" />
+        <rect fill="#cf9071" x="37" y="30" width="2" height="1" />
+        <rect fill="#202932" x="26" y="27" width="3" height="3" />
+        <rect fill="#202932" x="34" y="26" width="3" height="3" />
+        <rect fill="#f6e1b8" x="26" y="27" width="1" height="1" />
+        <rect fill="#f6e1b8" x="34" y="26" width="1" height="1" />
+        <rect fill="#543830" x="31" y="33" width="2" height="1" />
+        <rect fill="#a77e67" x="30" y="34" width="1" height="1" />
+      </g>
+      <g id="tesa-01-humeda-ajusta-anclaje-manga-derecha" transform="translate(0 1)">
+        <polygon fill="#202932" points="38,34 42,35 47,38 49,42 47,46 43,45 43,42 38,40 36,37" />
+        <polygon fill="#2e605e" points="39,35 43,37 47,40 47,43 44,43 42,40 38,39" />
+        <rect fill="#77a99a" x="43" y="40" width="2" height="1" />
+        <rect fill="#b46e50" x="45" y="42" width="2" height="2" />
+      </g>
+      <g id="tesa-01-humeda-ajusta-anclaje-cuenco" transform="translate(0 1)">
+        <polygon fill="#202932" points="37,40 41,38 47,38 51,40 51,43 49,47 46,49 41,49 38,47 36,43" />
+        <polygon fill="#753f37" points="37,42 42,40 48,40 50,42 49,45 46,48 41,48 38,46" />
+        <polygon fill="#b46e50" points="38,43 43,44 49,42 48,45 45,47 41,47 39,46" />
+        <polygon fill="#e9a771" points="37,41 41,39 47,39 50,40 50,42 47,44 41,44 37,43" />
+        <polygon fill="#543830" points="39,41 42,40 47,40 49,41 47,42 42,43 39,42" />
+        <rect fill="#f6e1b8" x="40" y="40" width="3" height="1" />
+        <rect fill="#e9a771" x="44" y="46" width="2" height="1" />
+      </g>
+      <g id="tesa-01-humeda-ajusta-anclaje-mano-izquierda" transform="translate(0 1)">
+        <polygon fill="#202932" points="23,40 26,39 30,41 33,43 37,43 39,44 39,47 36,49 32,48 29,47 25,46 22,44" />
+        <polygon fill="#417d74" points="24,41 27,41 30,43 33,44 32,47 29,46 25,45 23,43" />
+        <rect fill="#77a99a" x="28" y="44" width="2" height="1" />
+        <polygon fill="#b46e50" points="32,44 35,44 36,47 33,47 31,46" />
+        <polygon fill="#a77e67" points="35,44 37,44 38,45 38,47 36,48 34,47" />
+        <rect fill="#e7cba5" x="35" y="45" width="2" height="1" />
+      </g>
+      <g id="tesa-01-humeda-ajusta-anclaje-mano-derecha" transform="translate(0 1)">
+        <polygon fill="#202932" points="48,39 50,39 51,41 51,43 49,45 47,43 47,41" />
+        <rect fill="#caa182" x="48" y="41" width="2" height="2" />
+        <rect fill="#e7cba5" x="48" y="41" width="1" height="1" />
+      </g>
+    </g>
+  </g>
+  <g id="tesa-02-humeda-parpadea" transform="translate(128 0)">
+    <g id="tesa-02-humeda-parpadea-anclaje" transform="translate(0 0)">
+      <g id="tesa-02-humeda-parpadea-anclaje-sombra" transform="translate(0 0)">
+        <polygon fill="#111b25" points="9,52 14,49 38,49 46,50 51,52 48,55 40,57 17,57 9,55" fill-opacity="0.45" />
+        <polygon fill="#111b25" points="16,53 21,51 38,51 45,53 40,56 20,56" fill-opacity="0.34" />
+      </g>
+      <g id="tesa-02-humeda-parpadea-anclaje-pies" transform="translate(0 0)">
+        <polygon fill="#202932" points="19,48 28,48 30,52 29,55 25,56 18,56 16,54 16,51" />
+        <polygon fill="#202932" points="32,47 39,47 42,51 41,54 38,55 31,55 29,53 29,50" />
+        <polygon fill="#753f37" points="17,51 21,49 26,50 28,53 27,54 18,55" />
+        <polygon fill="#753f37" points="31,50 35,49 39,50 40,53 32,54" />
+        <rect fill="#b46e50" x="19" y="52" width="5" height="1" />
+        <rect fill="#b46e50" x="33" y="51" width="5" height="1" />
+      </g>
+      <g id="tesa-02-humeda-parpadea-anclaje-apoyo" transform="translate(0 0)">
+        <polygon fill="#202932" points="43,49 46,48 49,49 51,51 51,53 48,54 42,54 40,52" />
+        <polygon fill="#425453" points="43,50 46,49 48,50 50,52 46,53 42,52" />
+        <rect fill="#caa182" x="44" y="50" width="2" height="1" />
+        <rect fill="#849b89" x="47" y="52" width="2" height="1" />
+      </g>
+      <g id="tesa-02-humeda-parpadea-anclaje-manto" transform="translate(0 0)">
+        <polygon fill="#202932" points="16,34 22,32 31,32 37,34 43,39 44,44 40,50 32,54 21,54 12,52 10,49 10,44" />
+        <polygon fill="#203e43" points="17,35 24,34 34,34 39,37 42,42 42,45 38,50 30,53 20,53 13,51 11,48 12,42" />
+        <polygon fill="#2e605e" points="16,38 23,35 34,36 39,39 40,44 35,48 29,51 22,52 16,50 17,46 12,48 13,43" />
+        <polygon fill="#417d74" points="15,41 20,37 27,37 30,39 25,42 20,42 16,46 13,45" />
+        <polygon fill="#417d74" points="23,45 28,46 31,45 29,48 24,49 22,51 20,50" />
+        <polygon fill="#77a99a" points="17,48 19,49 19,50 16,50 14,49 14,48" />
+        <rect fill="#b6c9a7" x="20" y="49" width="2" height="1" />
+        <rect fill="#77a99a" x="23" y="48" width="2" height="1" />
+        <rect fill="#77a99a" x="27" y="47" width="2" height="1" />
+      </g>
+      <g id="tesa-02-humeda-parpadea-anclaje-broche" transform="translate(0 0)">
+        <polygon fill="#753f37" points="18,39 22,38 24,40 23,42 19,42 17,41" />
+        <rect fill="#b46e50" x="19" y="39" width="3" height="2" />
+        <rect fill="#e9a771" x="19" y="39" width="2" height="1" />
+      </g>
+      <g id="tesa-02-humeda-parpadea-anclaje-ceramica" transform="translate(1 0)">
+        <polygon fill="#202932" points="15,20 19,16 24,14 31,14 36,16 39,19 41,24 41,30 39,35 35,38 29,40 23,39 18,36 14,32 13,27" />
+        <polygon fill="#a77e67" points="16,20 20,17 25,15 31,15 36,17 39,21 40,25 40,30 38,34 34,37 29,39 23,38 19,35 15,31 14,27" />
+        <polygon fill="#e7cba5" points="17,21 22,17 27,16 33,16 37,18 39,22 40,27 38,32 34,36 29,37 23,36 19,33 16,29" />
+        <polygon fill="#caa182" points="16,28 20,31 25,34 31,35 37,32 35,36 29,39 23,37 18,34" />
+        <polygon fill="#f6e1b8" points="17,22 21,19 25,17 30,17 31,18 26,20 22,20 20,22 18,25" />
+        <rect fill="#2e605e" x="17" y="33" width="3" height="2" />
+        <rect fill="#e9a771" x="18" y="33" width="2" height="1" />
+      </g>
+      <g id="tesa-02-humeda-parpadea-anclaje-rostro-y-grieta" transform="translate(1 0)">
+        <polygon fill="#a77e67" points="22,18 23,18 24,20 23,22 24,24 23,25 22,22 23,20" />
+        <rect fill="#b46e50" x="23" y="20" width="1" height="2" />
+        <rect fill="#e9a771" x="24" y="22" width="1" height="1" />
+        <rect fill="#cf9071" x="23" y="32" width="3" height="1" />
+        <rect fill="#cf9071" x="37" y="30" width="2" height="1" />
+        <rect fill="#202932" x="26" y="29" width="3" height="1" />
+        <rect fill="#202932" x="34" y="28" width="3" height="1" />
+        <rect fill="#543830" x="31" y="33" width="2" height="1" />
+        <rect fill="#a77e67" x="30" y="34" width="1" height="1" />
+      </g>
+      <g id="tesa-02-humeda-parpadea-anclaje-manga-derecha" transform="translate(0 0)">
+        <polygon fill="#202932" points="38,34 42,35 47,38 49,42 47,46 43,45 43,42 38,40 36,37" />
+        <polygon fill="#2e605e" points="39,35 43,37 47,40 47,43 44,43 42,40 38,39" />
+        <rect fill="#77a99a" x="43" y="40" width="2" height="1" />
+        <rect fill="#b46e50" x="45" y="42" width="2" height="2" />
+      </g>
+      <g id="tesa-02-humeda-parpadea-anclaje-cuenco" transform="translate(0 0)">
+        <polygon fill="#202932" points="37,40 41,38 47,38 51,40 51,43 49,47 46,49 41,49 38,47 36,43" />
+        <polygon fill="#753f37" points="37,42 42,40 48,40 50,42 49,45 46,48 41,48 38,46" />
+        <polygon fill="#b46e50" points="38,43 43,44 49,42 48,45 45,47 41,47 39,46" />
+        <polygon fill="#e9a771" points="37,41 41,39 47,39 50,40 50,42 47,44 41,44 37,43" />
+        <polygon fill="#543830" points="39,41 42,40 47,40 49,41 47,42 42,43 39,42" />
+        <rect fill="#f6e1b8" x="40" y="40" width="3" height="1" />
+        <rect fill="#e9a771" x="44" y="46" width="2" height="1" />
+      </g>
+      <g id="tesa-02-humeda-parpadea-anclaje-mano-izquierda" transform="translate(0 0)">
+        <polygon fill="#202932" points="23,40 26,39 30,41 33,43 37,43 39,44 39,47 36,49 32,48 29,47 25,46 22,44" />
+        <polygon fill="#417d74" points="24,41 27,41 30,43 33,44 32,47 29,46 25,45 23,43" />
+        <rect fill="#77a99a" x="28" y="44" width="2" height="1" />
+        <polygon fill="#b46e50" points="32,44 35,44 36,47 33,47 31,46" />
+        <polygon fill="#a77e67" points="35,44 37,44 38,45 38,47 36,48 34,47" />
+        <rect fill="#e7cba5" x="35" y="45" width="2" height="1" />
+      </g>
+      <g id="tesa-02-humeda-parpadea-anclaje-mano-derecha" transform="translate(0 0)">
+        <polygon fill="#202932" points="48,39 50,39 51,41 51,43 49,45 47,43 47,41" />
+        <rect fill="#caa182" x="48" y="41" width="2" height="2" />
+        <rect fill="#e7cba5" x="48" y="41" width="1" height="1" />
+      </g>
+    </g>
+  </g>
+  <g id="tesa-03-aire-reposo" transform="translate(192 0)">
+    <g id="tesa-03-aire-reposo-anclaje" transform="translate(0 0)">
+      <g id="tesa-03-aire-reposo-anclaje-sombra" transform="translate(0 0)">
+        <polygon fill="#111b25" points="9,52 14,49 38,49 46,50 51,52 48,55 40,57 17,57 9,55" fill-opacity="0.45" />
+        <polygon fill="#111b25" points="16,53 21,51 38,51 45,53 40,56 20,56" fill-opacity="0.34" />
+      </g>
+      <g id="tesa-03-aire-reposo-anclaje-pies" transform="translate(0 0)">
+        <polygon fill="#202932" points="19,48 28,48 30,52 29,55 25,56 18,56 16,54 16,51" />
+        <polygon fill="#202932" points="32,47 39,47 42,51 41,54 38,55 31,55 29,53 29,50" />
+        <polygon fill="#753f37" points="17,51 21,49 26,50 28,53 27,54 18,55" />
+        <polygon fill="#753f37" points="31,50 35,49 39,50 40,53 32,54" />
+        <rect fill="#b46e50" x="19" y="52" width="5" height="1" />
+        <rect fill="#b46e50" x="33" y="51" width="5" height="1" />
+      </g>
+      <g id="tesa-03-aire-reposo-anclaje-apoyo" transform="translate(0 0)">
+        <polygon fill="#202932" points="43,49 46,48 49,49 51,51 51,53 48,54 42,54 40,52" />
+        <polygon fill="#425453" points="43,50 46,49 48,50 50,52 46,53 42,52" />
+        <rect fill="#caa182" x="44" y="50" width="2" height="1" />
+        <rect fill="#849b89" x="47" y="52" width="2" height="1" />
+      </g>
+      <g id="tesa-03-aire-reposo-anclaje-manto" transform="translate(0 0)">
+        <polygon fill="#202932" points="16,34 22,32 31,32 37,34 43,39 44,44 40,50 32,54 21,54 12,52 10,49 10,44" />
+        <polygon fill="#203e43" points="17,35 24,34 34,34 39,37 42,42 42,45 38,50 30,53 20,53 13,51 11,48 12,42" />
+        <polygon fill="#2e605e" points="16,38 23,35 34,36 39,39 40,44 35,48 29,51 22,52 16,50 17,46 12,48 13,43" />
+        <polygon fill="#417d74" points="15,41 20,37 27,37 30,39 25,42 20,42 16,46 13,45" />
+        <polygon fill="#417d74" points="23,45 28,46 31,45 29,48 24,49 22,51 20,50" />
+        <polygon fill="#77a99a" points="17,48 19,49 19,50 16,50 14,49 14,48" />
+        <rect fill="#b6c9a7" x="20" y="49" width="2" height="1" />
+        <rect fill="#77a99a" x="23" y="48" width="2" height="1" />
+        <rect fill="#77a99a" x="27" y="47" width="2" height="1" />
+      </g>
+      <g id="tesa-03-aire-reposo-anclaje-broche" transform="translate(0 0)">
+        <polygon fill="#753f37" points="18,39 22,38 24,40 23,42 19,42 17,41" />
+        <rect fill="#b46e50" x="19" y="39" width="3" height="2" />
+        <rect fill="#e9a771" x="19" y="39" width="2" height="1" />
+      </g>
+      <g id="tesa-03-aire-reposo-anclaje-ceramica" transform="translate(1 0)">
+        <polygon fill="#202932" points="15,20 19,16 24,14 31,14 36,16 39,19 41,24 41,30 39,35 35,38 29,40 23,39 18,36 14,32 13,27" />
+        <polygon fill="#a77e67" points="16,20 20,17 25,15 31,15 36,17 39,21 40,25 40,30 38,34 34,37 29,39 23,38 19,35 15,31 14,27" />
+        <polygon fill="#e7cba5" points="17,21 22,17 27,16 33,16 37,18 39,22 40,27 38,32 34,36 29,37 23,36 19,33 16,29" />
+        <polygon fill="#caa182" points="16,28 20,31 25,34 31,35 37,32 35,36 29,39 23,37 18,34" />
+        <polygon fill="#f6e1b8" points="17,22 21,19 25,17 30,17 31,18 26,20 22,20 20,22 18,25" />
+        <rect fill="#2e605e" x="17" y="33" width="3" height="2" />
+        <rect fill="#e9a771" x="18" y="33" width="2" height="1" />
+      </g>
+      <g id="tesa-03-aire-reposo-anclaje-rostro-y-grieta" transform="translate(1 0)">
+        <polygon fill="#a77e67" points="22,18 23,18 24,20 23,22 24,24 23,25 22,22 23,20" />
+        <rect fill="#b46e50" x="23" y="20" width="1" height="2" />
+        <rect fill="#e9a771" x="24" y="22" width="1" height="1" />
+        <rect fill="#cf9071" x="23" y="32" width="3" height="1" />
+        <rect fill="#cf9071" x="37" y="30" width="2" height="1" />
+        <rect fill="#202932" x="26" y="27" width="3" height="3" />
+        <rect fill="#202932" x="34" y="26" width="3" height="3" />
+        <rect fill="#f6e1b8" x="26" y="27" width="1" height="1" />
+        <rect fill="#f6e1b8" x="34" y="26" width="1" height="1" />
+        <rect fill="#543830" x="31" y="33" width="2" height="1" />
+        <rect fill="#a77e67" x="30" y="34" width="1" height="1" />
+      </g>
+      <g id="tesa-03-aire-reposo-anclaje-manga-derecha" transform="translate(0 0)">
+        <polygon fill="#202932" points="38,34 42,35 47,38 49,42 47,46 43,45 43,42 38,40 36,37" />
+        <polygon fill="#2e605e" points="39,35 43,37 47,40 47,43 44,43 42,40 38,39" />
+        <rect fill="#77a99a" x="43" y="40" width="2" height="1" />
+        <rect fill="#b46e50" x="45" y="42" width="2" height="2" />
+      </g>
+      <g id="tesa-03-aire-reposo-anclaje-cuenco" transform="translate(0 0)">
+        <polygon fill="#202932" points="37,40 41,38 47,38 51,40 51,43 49,47 46,49 41,49 38,47 36,43" />
+        <polygon fill="#753f37" points="37,42 42,40 48,40 50,42 49,45 46,48 41,48 38,46" />
+        <polygon fill="#b46e50" points="38,43 43,44 49,42 48,45 45,47 41,47 39,46" />
+        <polygon fill="#e9a771" points="37,41 41,39 47,39 50,40 50,42 47,44 41,44 37,43" />
+        <polygon fill="#543830" points="39,41 42,40 47,40 49,41 47,42 42,43 39,42" />
+        <rect fill="#f6e1b8" x="40" y="40" width="3" height="1" />
+        <rect fill="#e9a771" x="44" y="46" width="2" height="1" />
+      </g>
+      <g id="tesa-03-aire-reposo-anclaje-mano-izquierda" transform="translate(0 0)">
+        <polygon fill="#202932" points="23,40 26,39 30,41 33,43 37,43 39,44 39,47 36,49 32,48 29,47 25,46 22,44" />
+        <polygon fill="#417d74" points="24,41 27,41 30,43 33,44 32,47 29,46 25,45 23,43" />
+        <rect fill="#77a99a" x="28" y="44" width="2" height="1" />
+        <polygon fill="#b46e50" points="32,44 35,44 36,47 33,47 31,46" />
+        <polygon fill="#a77e67" points="35,44 37,44 38,45 38,47 36,48 34,47" />
+        <rect fill="#e7cba5" x="35" y="45" width="2" height="1" />
+      </g>
+      <g id="tesa-03-aire-reposo-anclaje-mano-derecha" transform="translate(0 0)">
+        <polygon fill="#202932" points="48,39 50,39 51,41 51,43 49,45 47,43 47,41" />
+        <rect fill="#caa182" x="48" y="41" width="2" height="2" />
+        <rect fill="#e7cba5" x="48" y="41" width="1" height="1" />
+      </g>
+    </g>
+  </g>
+  <g id="tesa-04-aire-liviana" transform="translate(256 0)">
+    <g id="tesa-04-aire-liviana-anclaje" transform="translate(0 0)">
+      <g id="tesa-04-aire-liviana-anclaje-sombra" transform="translate(0 0)">
+        <polygon fill="#111b25" points="9,52 14,49 38,49 46,50 51,52 48,55 40,57 17,57 9,55" fill-opacity="0.45" />
+        <polygon fill="#111b25" points="16,53 21,51 38,51 45,53 40,56 20,56" fill-opacity="0.34" />
+      </g>
+      <g id="tesa-04-aire-liviana-anclaje-pies" transform="translate(0 0)">
+        <polygon fill="#202932" points="19,48 28,48 30,52 29,55 25,56 18,56 16,54 16,51" />
+        <polygon fill="#202932" points="32,47 39,47 42,51 41,54 38,55 31,55 29,53 29,50" />
+        <polygon fill="#753f37" points="17,51 21,49 26,50 28,53 27,54 18,55" />
+        <polygon fill="#753f37" points="31,50 35,49 39,50 40,53 32,54" />
+        <rect fill="#b46e50" x="19" y="52" width="5" height="1" />
+        <rect fill="#b46e50" x="33" y="51" width="5" height="1" />
+      </g>
+      <g id="tesa-04-aire-liviana-anclaje-apoyo" transform="translate(0 0)">
+        <polygon fill="#202932" points="43,49 46,48 49,49 51,51 51,53 48,54 42,54 40,52" />
+        <polygon fill="#425453" points="43,50 46,49 48,50 50,52 46,53 42,52" />
+        <rect fill="#caa182" x="44" y="50" width="2" height="1" />
+        <rect fill="#849b89" x="47" y="52" width="2" height="1" />
+      </g>
+      <g id="tesa-04-aire-liviana-anclaje-manto" transform="translate(0 0)">
+        <polygon fill="#202932" points="16,34 22,32 31,32 37,34 43,39 44,44 40,50 32,54 21,54 12,52 10,49 10,44" />
+        <polygon fill="#203e43" points="17,35 24,34 34,34 39,37 42,42 42,45 38,50 30,53 20,53 13,51 11,48 12,42" />
+        <polygon fill="#2e605e" points="16,38 23,35 34,36 39,39 40,44 35,48 29,51 22,52 16,50 17,46 12,48 13,43" />
+        <polygon fill="#417d74" points="15,41 20,37 27,37 30,39 25,42 20,42 16,46 13,45" />
+        <polygon fill="#417d74" points="23,45 28,46 31,45 29,48 24,49 22,51 20,50" />
+        <polygon fill="#77a99a" points="17,48 19,49 19,50 16,50 14,49 14,48" />
+        <rect fill="#b6c9a7" x="20" y="49" width="2" height="1" />
+        <rect fill="#77a99a" x="23" y="48" width="2" height="1" />
+        <rect fill="#77a99a" x="27" y="47" width="2" height="1" />
+      </g>
+      <g id="tesa-04-aire-liviana-anclaje-broche" transform="translate(0 0)">
+        <polygon fill="#753f37" points="18,39 22,38 24,40 23,42 19,42 17,41" />
+        <rect fill="#b46e50" x="19" y="39" width="3" height="2" />
+        <rect fill="#e9a771" x="19" y="39" width="2" height="1" />
+      </g>
+      <g id="tesa-04-aire-liviana-anclaje-ceramica" transform="translate(1 0)">
+        <polygon fill="#202932" points="15,20 19,16 24,14 31,14 36,16 39,19 41,24 41,30 39,35 35,38 29,40 23,39 18,36 14,32 13,27" />
+        <polygon fill="#a77e67" points="16,20 20,17 25,15 31,15 36,17 39,21 40,25 40,30 38,34 34,37 29,39 23,38 19,35 15,31 14,27" />
+        <polygon fill="#e7cba5" points="17,21 22,17 27,16 33,16 37,18 39,22 40,27 38,32 34,36 29,37 23,36 19,33 16,29" />
+        <polygon fill="#caa182" points="16,28 20,31 25,34 31,35 37,32 35,36 29,39 23,37 18,34" />
+        <polygon fill="#f6e1b8" points="17,22 21,19 25,17 30,17 31,18 26,20 22,20 20,22 18,25" />
+        <rect fill="#2e605e" x="17" y="33" width="3" height="2" />
+        <rect fill="#e9a771" x="18" y="33" width="2" height="1" />
+      </g>
+      <g id="tesa-04-aire-liviana-anclaje-rostro-y-grieta" transform="translate(1 0)">
+        <polygon fill="#a77e67" points="22,18 23,18 24,20 23,22 24,24 23,25 22,22 23,20" />
+        <rect fill="#b46e50" x="23" y="20" width="1" height="2" />
+        <rect fill="#e9a771" x="24" y="22" width="1" height="1" />
+        <rect fill="#cf9071" x="23" y="32" width="3" height="1" />
+        <rect fill="#cf9071" x="37" y="30" width="2" height="1" />
+        <rect fill="#202932" x="26" y="27" width="3" height="3" />
+        <rect fill="#202932" x="34" y="26" width="3" height="3" />
+        <rect fill="#f6e1b8" x="26" y="27" width="1" height="1" />
+        <rect fill="#f6e1b8" x="34" y="26" width="1" height="1" />
+        <rect fill="#543830" x="31" y="33" width="2" height="1" />
+        <rect fill="#a77e67" x="30" y="34" width="1" height="1" />
+      </g>
+      <g id="tesa-04-aire-liviana-anclaje-manga-derecha" transform="translate(0 -1)">
+        <polygon fill="#202932" points="38,34 42,35 47,38 49,42 47,46 43,45 43,42 38,40 36,37" />
+        <polygon fill="#2e605e" points="39,35 43,37 47,40 47,43 44,43 42,40 38,39" />
+        <rect fill="#77a99a" x="43" y="40" width="2" height="1" />
+        <rect fill="#b46e50" x="45" y="42" width="2" height="2" />
+      </g>
+      <g id="tesa-04-aire-liviana-anclaje-cuenco" transform="translate(0 -1)">
+        <polygon fill="#202932" points="37,40 41,38 47,38 51,40 51,43 49,47 46,49 41,49 38,47 36,43" />
+        <polygon fill="#753f37" points="37,42 42,40 48,40 50,42 49,45 46,48 41,48 38,46" />
+        <polygon fill="#b46e50" points="38,43 43,44 49,42 48,45 45,47 41,47 39,46" />
+        <polygon fill="#e9a771" points="37,41 41,39 47,39 50,40 50,42 47,44 41,44 37,43" />
+        <polygon fill="#543830" points="39,41 42,40 47,40 49,41 47,42 42,43 39,42" />
+        <rect fill="#f6e1b8" x="40" y="40" width="3" height="1" />
+        <rect fill="#e9a771" x="44" y="46" width="2" height="1" />
+      </g>
+      <g id="tesa-04-aire-liviana-anclaje-mano-izquierda" transform="translate(0 -1)">
+        <polygon fill="#202932" points="23,40 26,39 30,41 33,43 37,43 39,44 39,47 36,49 32,48 29,47 25,46 22,44" />
+        <polygon fill="#417d74" points="24,41 27,41 30,43 33,44 32,47 29,46 25,45 23,43" />
+        <rect fill="#77a99a" x="28" y="44" width="2" height="1" />
+        <polygon fill="#b46e50" points="32,44 35,44 36,47 33,47 31,46" />
+        <polygon fill="#a77e67" points="35,44 37,44 38,45 38,47 36,48 34,47" />
+        <rect fill="#e7cba5" x="35" y="45" width="2" height="1" />
+      </g>
+      <g id="tesa-04-aire-liviana-anclaje-mano-derecha" transform="translate(0 -1)">
+        <polygon fill="#202932" points="48,39 50,39 51,41 51,43 49,45 47,43 47,41" />
+        <rect fill="#caa182" x="48" y="41" width="2" height="2" />
+        <rect fill="#e7cba5" x="48" y="41" width="1" height="1" />
+      </g>
+    </g>
+  </g>
+  <g id="tesa-05-aire-mira" transform="translate(320 0)">
+    <g id="tesa-05-aire-mira-anclaje" transform="translate(0 0)">
+      <g id="tesa-05-aire-mira-anclaje-sombra" transform="translate(0 0)">
+        <polygon fill="#111b25" points="9,52 14,49 38,49 46,50 51,52 48,55 40,57 17,57 9,55" fill-opacity="0.45" />
+        <polygon fill="#111b25" points="16,53 21,51 38,51 45,53 40,56 20,56" fill-opacity="0.34" />
+      </g>
+      <g id="tesa-05-aire-mira-anclaje-pies" transform="translate(0 0)">
+        <polygon fill="#202932" points="19,48 28,48 30,52 29,55 25,56 18,56 16,54 16,51" />
+        <polygon fill="#202932" points="32,47 39,47 42,51 41,54 38,55 31,55 29,53 29,50" />
+        <polygon fill="#753f37" points="17,51 21,49 26,50 28,53 27,54 18,55" />
+        <polygon fill="#753f37" points="31,50 35,49 39,50 40,53 32,54" />
+        <rect fill="#b46e50" x="19" y="52" width="5" height="1" />
+        <rect fill="#b46e50" x="33" y="51" width="5" height="1" />
+      </g>
+      <g id="tesa-05-aire-mira-anclaje-apoyo" transform="translate(0 0)">
+        <polygon fill="#202932" points="43,49 46,48 49,49 51,51 51,53 48,54 42,54 40,52" />
+        <polygon fill="#425453" points="43,50 46,49 48,50 50,52 46,53 42,52" />
+        <rect fill="#caa182" x="44" y="50" width="2" height="1" />
+        <rect fill="#849b89" x="47" y="52" width="2" height="1" />
+      </g>
+      <g id="tesa-05-aire-mira-anclaje-manto" transform="translate(0 0)">
+        <polygon fill="#202932" points="16,34 22,32 31,32 37,34 43,39 44,44 40,50 32,54 21,54 12,52 10,49 10,44" />
+        <polygon fill="#203e43" points="17,35 24,34 34,34 39,37 42,42 42,45 38,50 30,53 20,53 13,51 11,48 12,42" />
+        <polygon fill="#2e605e" points="16,38 23,35 34,36 39,39 40,44 35,48 29,51 22,52 16,50 17,46 12,48 13,43" />
+        <polygon fill="#417d74" points="15,41 20,37 27,37 30,39 25,42 20,42 16,46 13,45" />
+        <polygon fill="#417d74" points="23,45 28,46 31,45 29,48 24,49 22,51 20,50" />
+        <polygon fill="#77a99a" points="17,48 19,49 19,50 16,50 14,49 14,48" />
+        <rect fill="#b6c9a7" x="20" y="49" width="2" height="1" />
+        <rect fill="#77a99a" x="23" y="48" width="2" height="1" />
+        <rect fill="#77a99a" x="27" y="47" width="2" height="1" />
+      </g>
+      <g id="tesa-05-aire-mira-anclaje-broche" transform="translate(0 0)">
+        <polygon fill="#753f37" points="18,39 22,38 24,40 23,42 19,42 17,41" />
+        <rect fill="#b46e50" x="19" y="39" width="3" height="2" />
+        <rect fill="#e9a771" x="19" y="39" width="2" height="1" />
+      </g>
+      <g id="tesa-05-aire-mira-anclaje-ceramica" transform="translate(1 0)">
+        <polygon fill="#202932" points="15,20 19,16 24,14 31,14 36,16 39,19 41,24 41,30 39,35 35,38 29,40 23,39 18,36 14,32 13,27" />
+        <polygon fill="#a77e67" points="16,20 20,17 25,15 31,15 36,17 39,21 40,25 40,30 38,34 34,37 29,39 23,38 19,35 15,31 14,27" />
+        <polygon fill="#e7cba5" points="17,21 22,17 27,16 33,16 37,18 39,22 40,27 38,32 34,36 29,37 23,36 19,33 16,29" />
+        <polygon fill="#caa182" points="16,28 20,31 25,34 31,35 37,32 35,36 29,39 23,37 18,34" />
+        <polygon fill="#f6e1b8" points="17,22 21,19 25,17 30,17 31,18 26,20 22,20 20,22 18,25" />
+        <rect fill="#2e605e" x="17" y="33" width="3" height="2" />
+        <rect fill="#e9a771" x="18" y="33" width="2" height="1" />
+      </g>
+      <g id="tesa-05-aire-mira-anclaje-rostro-y-grieta" transform="translate(1 0)">
+        <polygon fill="#a77e67" points="22,18 23,18 24,20 23,22 24,24 23,25 22,22 23,20" />
+        <rect fill="#b46e50" x="23" y="20" width="1" height="2" />
+        <rect fill="#e9a771" x="24" y="22" width="1" height="1" />
+        <rect fill="#cf9071" x="23" y="32" width="3" height="1" />
+        <rect fill="#cf9071" x="37" y="30" width="2" height="1" />
+        <rect fill="#202932" x="26" y="26" width="3" height="3" />
+        <rect fill="#202932" x="34" y="25" width="3" height="3" />
+        <rect fill="#f6e1b8" x="26" y="26" width="1" height="1" />
+        <rect fill="#f6e1b8" x="34" y="25" width="1" height="1" />
+        <rect fill="#543830" x="31" y="33" width="2" height="1" />
+      </g>
+      <g id="tesa-05-aire-mira-anclaje-manga-derecha" transform="translate(0 0)">
+        <polygon fill="#202932" points="38,34 42,35 47,38 49,42 47,46 43,45 43,42 38,40 36,37" />
+        <polygon fill="#2e605e" points="39,35 43,37 47,40 47,43 44,43 42,40 38,39" />
+        <rect fill="#77a99a" x="43" y="40" width="2" height="1" />
+        <rect fill="#b46e50" x="45" y="42" width="2" height="2" />
+      </g>
+      <g id="tesa-05-aire-mira-anclaje-cuenco" transform="translate(0 0)">
+        <polygon fill="#202932" points="37,40 41,38 47,38 51,40 51,43 49,47 46,49 41,49 38,47 36,43" />
+        <polygon fill="#753f37" points="37,42 42,40 48,40 50,42 49,45 46,48 41,48 38,46" />
+        <polygon fill="#b46e50" points="38,43 43,44 49,42 48,45 45,47 41,47 39,46" />
+        <polygon fill="#e9a771" points="37,41 41,39 47,39 50,40 50,42 47,44 41,44 37,43" />
+        <polygon fill="#543830" points="39,41 42,40 47,40 49,41 47,42 42,43 39,42" />
+        <rect fill="#f6e1b8" x="40" y="40" width="3" height="1" />
+        <rect fill="#e9a771" x="44" y="46" width="2" height="1" />
+      </g>
+      <g id="tesa-05-aire-mira-anclaje-mano-izquierda" transform="translate(0 0)">
+        <polygon fill="#202932" points="23,40 26,39 30,41 33,43 37,43 39,44 39,47 36,49 32,48 29,47 25,46 22,44" />
+        <polygon fill="#417d74" points="24,41 27,41 30,43 33,44 32,47 29,46 25,45 23,43" />
+        <rect fill="#77a99a" x="28" y="44" width="2" height="1" />
+        <polygon fill="#b46e50" points="32,44 35,44 36,47 33,47 31,46" />
+        <polygon fill="#a77e67" points="35,44 37,44 38,45 38,47 36,48 34,47" />
+        <rect fill="#e7cba5" x="35" y="45" width="2" height="1" />
+      </g>
+      <g id="tesa-05-aire-mira-anclaje-mano-derecha" transform="translate(0 0)">
+        <polygon fill="#202932" points="48,39 50,39 51,41 51,43 49,45 47,43 47,41" />
+        <rect fill="#caa182" x="48" y="41" width="2" height="2" />
+        <rect fill="#e7cba5" x="48" y="41" width="1" height="1" />
+      </g>
+    </g>
+  </g>
+  <g id="tesa-06-apoyo-prueba" transform="translate(384 0)">
+    <g id="tesa-06-apoyo-prueba-anclaje" transform="translate(8 -10)">
+      <g id="tesa-06-apoyo-prueba-anclaje-sombra" transform="translate(0 0)">
+        <polygon fill="#111b25" points="9,52 14,49 38,49 46,50 51,52 48,55 40,57 17,57 9,55" fill-opacity="0.45" />
+        <polygon fill="#111b25" points="16,53 21,51 38,51 45,53 40,56 20,56" fill-opacity="0.34" />
+      </g>
+      <g id="tesa-06-apoyo-prueba-anclaje-pies" transform="translate(0 0)">
+        <polygon fill="#202932" points="19,48 28,48 30,52 29,55 25,56 18,56 16,54 16,51" />
+        <polygon fill="#202932" points="32,47 39,47 42,51 41,54 38,55 31,55 29,53 29,50" />
+        <polygon fill="#753f37" points="17,51 21,49 26,50 28,53 27,54 18,55" />
+        <polygon fill="#753f37" points="31,50 35,49 39,50 40,53 32,54" />
+        <rect fill="#b46e50" x="19" y="52" width="5" height="1" />
+        <rect fill="#b46e50" x="33" y="51" width="5" height="1" />
+      </g>
+      <g id="tesa-06-apoyo-prueba-anclaje-apoyo" transform="translate(0 0)">
+        <polygon fill="#202932" points="40,44 46,43 50,45 51,50 49,54 40,55 37,52 38,48" />
+        <polygon fill="#425453" points="41,46 47,45 50,48 49,52 41,54 39,51" />
+        <polygon fill="#849b89" points="41,45 47,44 49,46 46,49 40,50 39,48" />
+        <rect fill="#b6c9a7" x="41" y="46" width="4" height="1" />
+        <rect fill="#2e605e" x="44" y="50" width="2" height="3" />
+        <rect fill="#a77e67" x="46" y="52" width="2" height="1" />
+      </g>
+      <g id="tesa-06-apoyo-prueba-anclaje-manto" transform="translate(0 0)">
+        <polygon fill="#202932" points="17,32 22,29 34,29 40,33 44,40 43,47 39,51 29,54 19,53 12,51 10,47 11,40" />
+        <polygon fill="#203e43" points="17,34 23,31 34,31 39,34 42,40 41,46 37,51 28,53 18,52 12,50 11,46 13,39" />
+        <polygon fill="#2e605e" points="18,35 23,32 34,32 38,35 39,42 36,48 29,51 21,51 16,49 18,44 13,46 13,41" />
+        <polygon fill="#417d74" points="18,36 24,34 31,35 29,39 23,40 18,44 14,43" />
+        <polygon fill="#417d74" points="23,45 28,46 31,45 29,48 24,49 22,51 20,50" />
+        <polygon fill="#77a99a" points="17,48 19,49 19,50 16,50 14,49 14,48" />
+        <rect fill="#b6c9a7" x="20" y="49" width="2" height="1" />
+        <rect fill="#77a99a" x="23" y="48" width="2" height="1" />
+        <rect fill="#77a99a" x="27" y="47" width="2" height="1" />
+      </g>
+      <g id="tesa-06-apoyo-prueba-anclaje-broche" transform="translate(0 0)">
+        <polygon fill="#753f37" points="18,37 22,36 24,38 23,40 19,40 17,39" />
+        <rect fill="#b46e50" x="19" y="37" width="3" height="2" />
+        <rect fill="#e9a771" x="19" y="37" width="2" height="1" />
+      </g>
+      <g id="tesa-06-apoyo-prueba-anclaje-ceramica" transform="translate(0 0)">
+        <polygon fill="#202932" points="16,19 19,16 25,14 31,14 37,16 40,20 41,25 40,32 36,36 30,38 23,37 17,34 14,30 13,25" />
+        <polygon fill="#a77e67" points="17,19 22,16 30,15 36,17 39,20 40,25 39,31 35,35 30,37 23,36 18,33 15,29 14,25" />
+        <polygon fill="#e7cba5" points="17,21 21,18 27,16 33,16 37,18 39,21 39,27 36,32 31,35 24,34 19,31 16,27" />
+        <polygon fill="#caa182" points="18,27 22,30 28,32 34,31 38,28 36,33 30,36 24,35 19,32" />
+        <polygon fill="#f6e1b8" points="18,23 20,20 24,18 29,17 32,18 26,20 22,20 20,23" />
+        <rect fill="#2e605e" x="16" y="30" width="3" height="2" />
+        <rect fill="#e9a771" x="17" y="31" width="2" height="1" />
+      </g>
+      <g id="tesa-06-apoyo-prueba-anclaje-rostro-y-grieta" transform="translate(0 0)">
+        <polygon fill="#a77e67" points="22,18 23,18 24,20 23,22 24,24 23,25 22,22 23,20" />
+        <rect fill="#b46e50" x="23" y="20" width="1" height="2" />
+        <rect fill="#e9a771" x="24" y="22" width="1" height="1" />
+        <rect fill="#cf9071" x="23" y="29" width="3" height="1" />
+        <rect fill="#cf9071" x="36" y="27" width="2" height="1" />
+        <rect fill="#202932" x="26" y="24" width="3" height="4" />
+        <rect fill="#202932" x="34" y="23" width="3" height="4" />
+        <rect fill="#f6e1b8" x="26" y="24" width="1" height="1" />
+        <rect fill="#f6e1b8" x="34" y="23" width="1" height="1" />
+        <rect fill="#543830" x="30" y="30" width="3" height="1" />
+        <rect fill="#543830" x="33" y="29" width="1" height="1" />
+      </g>
+      <g id="tesa-06-apoyo-prueba-anclaje-manga-derecha" transform="translate(0 1)">
+        <polygon fill="#202932" points="38,34 42,35 47,38 49,42 47,46 43,45 43,42 38,40 36,37" />
+        <polygon fill="#2e605e" points="39,35 43,37 47,40 47,43 44,43 42,40 38,39" />
+        <rect fill="#77a99a" x="43" y="40" width="2" height="1" />
+        <rect fill="#b46e50" x="45" y="42" width="2" height="2" />
+      </g>
+      <g id="tesa-06-apoyo-prueba-anclaje-cuenco" transform="translate(0 1)">
+        <polygon fill="#202932" points="37,40 41,38 47,38 51,40 51,43 49,47 46,49 41,49 38,47 36,43" />
+        <polygon fill="#753f37" points="37,42 42,40 48,40 50,42 49,45 46,48 41,48 38,46" />
+        <polygon fill="#b46e50" points="38,43 43,44 49,42 48,45 45,47 41,47 39,46" />
+        <polygon fill="#e9a771" points="37,41 41,39 47,39 50,40 50,42 47,44 41,44 37,43" />
+        <polygon fill="#543830" points="39,41 42,40 47,40 49,41 47,42 42,43 39,42" />
+        <rect fill="#f6e1b8" x="40" y="40" width="3" height="1" />
+        <rect fill="#e9a771" x="44" y="46" width="2" height="1" />
+      </g>
+      <g id="tesa-06-apoyo-prueba-anclaje-mano-izquierda" transform="translate(0 1)">
+        <polygon fill="#202932" points="23,40 26,39 30,41 33,43 37,43 39,44 39,47 36,49 32,48 29,47 25,46 22,44" />
+        <polygon fill="#417d74" points="24,41 27,41 30,43 33,44 32,47 29,46 25,45 23,43" />
+        <rect fill="#77a99a" x="28" y="44" width="2" height="1" />
+        <polygon fill="#b46e50" points="32,44 35,44 36,47 33,47 31,46" />
+        <polygon fill="#a77e67" points="35,44 37,44 38,45 38,47 36,48 34,47" />
+        <rect fill="#e7cba5" x="35" y="45" width="2" height="1" />
+      </g>
+      <g id="tesa-06-apoyo-prueba-anclaje-mano-derecha" transform="translate(0 1)">
+        <polygon fill="#202932" points="47,42 49,42 51,44 51,46 49,48 47,47 46,45" />
+        <rect fill="#caa182" x="48" y="43" width="2" height="3" />
+        <rect fill="#e7cba5" x="48" y="43" width="1" height="1" />
+      </g>
+    </g>
+  </g>
+  <g id="tesa-07-apoyo-carga" transform="translate(448 0)">
+    <g id="tesa-07-apoyo-carga-anclaje" transform="translate(8 -10)">
+      <g id="tesa-07-apoyo-carga-anclaje-sombra" transform="translate(0 0)">
+        <polygon fill="#111b25" points="9,52 14,49 38,49 46,50 51,52 48,55 40,57 17,57 9,55" fill-opacity="0.45" />
+        <polygon fill="#111b25" points="16,53 21,51 38,51 45,53 40,56 20,56" fill-opacity="0.34" />
+      </g>
+      <g id="tesa-07-apoyo-carga-anclaje-pies" transform="translate(0 0)">
+        <polygon fill="#202932" points="19,48 28,48 30,52 29,55 25,56 18,56 16,54 16,51" />
+        <polygon fill="#202932" points="32,47 39,47 42,51 41,54 38,55 31,55 29,53 29,50" />
+        <polygon fill="#753f37" points="17,51 21,49 26,50 28,53 27,54 18,55" />
+        <polygon fill="#753f37" points="31,50 35,49 39,50 40,53 32,54" />
+        <rect fill="#b46e50" x="19" y="52" width="5" height="1" />
+        <rect fill="#b46e50" x="33" y="51" width="5" height="1" />
+      </g>
+      <g id="tesa-07-apoyo-carga-anclaje-apoyo" transform="translate(0 0)">
+        <polygon fill="#202932" points="40,44 46,43 50,45 51,50 49,54 40,55 37,52 38,48" />
+        <polygon fill="#425453" points="41,46 47,45 50,48 49,52 41,54 39,51" />
+        <polygon fill="#849b89" points="41,45 47,44 49,46 46,49 40,50 39,48" />
+        <rect fill="#b6c9a7" x="41" y="46" width="4" height="1" />
+        <rect fill="#2e605e" x="44" y="50" width="2" height="3" />
+        <rect fill="#a77e67" x="46" y="52" width="2" height="1" />
+      </g>
+      <g id="tesa-07-apoyo-carga-anclaje-manto" transform="translate(0 0)">
+        <polygon fill="#202932" points="17,32 22,29 34,29 40,33 44,40 43,47 39,51 29,54 19,53 12,51 10,47 11,40" />
+        <polygon fill="#203e43" points="17,34 23,31 34,31 39,34 42,40 41,46 37,51 28,53 18,52 12,50 11,46 13,39" />
+        <polygon fill="#2e605e" points="18,35 23,32 34,32 38,35 39,42 36,48 29,51 21,51 16,49 18,44 13,46 13,41" />
+        <polygon fill="#417d74" points="18,36 24,34 31,35 29,39 23,40 18,44 14,43" />
+        <polygon fill="#417d74" points="23,45 28,46 31,45 29,48 24,49 22,51 20,50" />
+        <polygon fill="#77a99a" points="17,48 19,49 19,50 16,50 14,49 14,48" />
+        <rect fill="#b6c9a7" x="20" y="49" width="2" height="1" />
+        <rect fill="#77a99a" x="23" y="48" width="2" height="1" />
+        <rect fill="#77a99a" x="27" y="47" width="2" height="1" />
+      </g>
+      <g id="tesa-07-apoyo-carga-anclaje-broche" transform="translate(0 0)">
+        <polygon fill="#753f37" points="18,37 22,36 24,38 23,40 19,40 17,39" />
+        <rect fill="#b46e50" x="19" y="37" width="3" height="2" />
+        <rect fill="#e9a771" x="19" y="37" width="2" height="1" />
+      </g>
+      <g id="tesa-07-apoyo-carga-anclaje-ceramica" transform="translate(0 0)">
+        <polygon fill="#202932" points="16,19 19,16 25,14 31,14 37,16 40,20 41,25 40,32 36,36 30,38 23,37 17,34 14,30 13,25" />
+        <polygon fill="#a77e67" points="17,19 22,16 30,15 36,17 39,20 40,25 39,31 35,35 30,37 23,36 18,33 15,29 14,25" />
+        <polygon fill="#e7cba5" points="17,21 21,18 27,16 33,16 37,18 39,21 39,27 36,32 31,35 24,34 19,31 16,27" />
+        <polygon fill="#caa182" points="18,27 22,30 28,32 34,31 38,28 36,33 30,36 24,35 19,32" />
+        <polygon fill="#f6e1b8" points="18,23 20,20 24,18 29,17 32,18 26,20 22,20 20,23" />
+        <rect fill="#2e605e" x="16" y="30" width="3" height="2" />
+        <rect fill="#e9a771" x="17" y="31" width="2" height="1" />
+      </g>
+      <g id="tesa-07-apoyo-carga-anclaje-rostro-y-grieta" transform="translate(0 0)">
+        <polygon fill="#a77e67" points="22,18 23,18 24,20 23,22 24,24 23,25 22,22 23,20" />
+        <rect fill="#b46e50" x="23" y="20" width="1" height="2" />
+        <rect fill="#e9a771" x="24" y="22" width="1" height="1" />
+        <rect fill="#cf9071" x="23" y="29" width="3" height="1" />
+        <rect fill="#cf9071" x="36" y="27" width="2" height="1" />
+        <rect fill="#202932" x="26" y="26" width="3" height="1" />
+        <rect fill="#202932" x="34" y="25" width="3" height="1" />
+        <rect fill="#543830" x="30" y="30" width="3" height="1" />
+        <rect fill="#543830" x="33" y="29" width="1" height="1" />
+      </g>
+      <g id="tesa-07-apoyo-carga-anclaje-manga-derecha" transform="translate(0 0)">
+        <polygon fill="#202932" points="38,34 42,35 47,38 49,42 47,46 43,45 43,42 38,40 36,37" />
+        <polygon fill="#2e605e" points="39,35 43,37 47,40 47,43 44,43 42,40 38,39" />
+        <rect fill="#77a99a" x="43" y="40" width="2" height="1" />
+        <rect fill="#b46e50" x="45" y="42" width="2" height="2" />
+      </g>
+      <g id="tesa-07-apoyo-carga-anclaje-cuenco" transform="translate(0 0)">
+        <polygon fill="#202932" points="37,40 41,38 47,38 51,40 51,43 49,47 46,49 41,49 38,47 36,43" />
+        <polygon fill="#753f37" points="37,42 42,40 48,40 50,42 49,45 46,48 41,48 38,46" />
+        <polygon fill="#b46e50" points="38,43 43,44 49,42 48,45 45,47 41,47 39,46" />
+        <polygon fill="#e9a771" points="37,41 41,39 47,39 50,40 50,42 47,44 41,44 37,43" />
+        <polygon fill="#543830" points="39,41 42,40 47,40 49,41 47,42 42,43 39,42" />
+        <rect fill="#f6e1b8" x="40" y="40" width="3" height="1" />
+        <rect fill="#e9a771" x="44" y="46" width="2" height="1" />
+      </g>
+      <g id="tesa-07-apoyo-carga-anclaje-mano-izquierda" transform="translate(0 0)">
+        <polygon fill="#202932" points="23,40 26,39 30,41 33,43 37,43 39,44 39,47 36,49 32,48 29,47 25,46 22,44" />
+        <polygon fill="#417d74" points="24,41 27,41 30,43 33,44 32,47 29,46 25,45 23,43" />
+        <rect fill="#77a99a" x="28" y="44" width="2" height="1" />
+        <polygon fill="#b46e50" points="32,44 35,44 36,47 33,47 31,46" />
+        <polygon fill="#a77e67" points="35,44 37,44 38,45 38,47 36,48 34,47" />
+        <rect fill="#e7cba5" x="35" y="45" width="2" height="1" />
+      </g>
+      <g id="tesa-07-apoyo-carga-anclaje-mano-derecha" transform="translate(0 0)">
+        <polygon fill="#202932" points="47,42 49,42 51,44 51,46 49,48 47,47 46,45" />
+        <rect fill="#caa182" x="48" y="43" width="2" height="3" />
+        <rect fill="#e7cba5" x="48" y="43" width="1" height="1" />
+      </g>
+    </g>
+  </g>
+  <g id="tesa-08-apoyo-firme" transform="translate(512 0)">
+    <g id="tesa-08-apoyo-firme-anclaje" transform="translate(8 -10)">
+      <g id="tesa-08-apoyo-firme-anclaje-sombra" transform="translate(0 0)">
+        <polygon fill="#111b25" points="9,52 14,49 38,49 46,50 51,52 48,55 40,57 17,57 9,55" fill-opacity="0.45" />
+        <polygon fill="#111b25" points="16,53 21,51 38,51 45,53 40,56 20,56" fill-opacity="0.34" />
+      </g>
+      <g id="tesa-08-apoyo-firme-anclaje-pies" transform="translate(0 0)">
+        <polygon fill="#202932" points="19,48 28,48 30,52 29,55 25,56 18,56 16,54 16,51" />
+        <polygon fill="#202932" points="32,47 39,47 42,51 41,54 38,55 31,55 29,53 29,50" />
+        <polygon fill="#753f37" points="17,51 21,49 26,50 28,53 27,54 18,55" />
+        <polygon fill="#753f37" points="31,50 35,49 39,50 40,53 32,54" />
+        <rect fill="#b46e50" x="19" y="52" width="5" height="1" />
+        <rect fill="#b46e50" x="33" y="51" width="5" height="1" />
+      </g>
+      <g id="tesa-08-apoyo-firme-anclaje-apoyo" transform="translate(0 0)">
+        <polygon fill="#202932" points="40,44 46,43 50,45 51,50 49,54 40,55 37,52 38,48" />
+        <polygon fill="#425453" points="41,46 47,45 50,48 49,52 41,54 39,51" />
+        <polygon fill="#849b89" points="41,45 47,44 49,46 46,49 40,50 39,48" />
+        <rect fill="#b6c9a7" x="41" y="46" width="4" height="1" />
+        <rect fill="#2e605e" x="44" y="50" width="2" height="3" />
+        <rect fill="#a77e67" x="46" y="52" width="2" height="1" />
+      </g>
+      <g id="tesa-08-apoyo-firme-anclaje-manto" transform="translate(0 0)">
+        <polygon fill="#202932" points="17,32 22,29 34,29 40,33 44,40 43,47 39,51 29,54 19,53 12,51 10,47 11,40" />
+        <polygon fill="#203e43" points="17,34 23,31 34,31 39,34 42,40 41,46 37,51 28,53 18,52 12,50 11,46 13,39" />
+        <polygon fill="#2e605e" points="18,35 23,32 34,32 38,35 39,42 36,48 29,51 21,51 16,49 18,44 13,46 13,41" />
+        <polygon fill="#417d74" points="18,36 24,34 31,35 29,39 23,40 18,44 14,43" />
+        <polygon fill="#417d74" points="23,45 28,46 31,45 29,48 24,49 22,51 20,50" />
+        <polygon fill="#77a99a" points="17,48 19,49 19,50 16,50 14,49 14,48" />
+        <rect fill="#b6c9a7" x="20" y="49" width="2" height="1" />
+        <rect fill="#77a99a" x="23" y="48" width="2" height="1" />
+        <rect fill="#77a99a" x="27" y="47" width="2" height="1" />
+      </g>
+      <g id="tesa-08-apoyo-firme-anclaje-broche" transform="translate(0 0)">
+        <polygon fill="#753f37" points="18,37 22,36 24,38 23,40 19,40 17,39" />
+        <rect fill="#b46e50" x="19" y="37" width="3" height="2" />
+        <rect fill="#e9a771" x="19" y="37" width="2" height="1" />
+      </g>
+      <g id="tesa-08-apoyo-firme-anclaje-ceramica" transform="translate(0 0)">
+        <polygon fill="#202932" points="16,19 19,16 25,14 31,14 37,16 40,20 41,25 40,32 36,36 30,38 23,37 17,34 14,30 13,25" />
+        <polygon fill="#a77e67" points="17,19 22,16 30,15 36,17 39,20 40,25 39,31 35,35 30,37 23,36 18,33 15,29 14,25" />
+        <polygon fill="#e7cba5" points="17,21 21,18 27,16 33,16 37,18 39,21 39,27 36,32 31,35 24,34 19,31 16,27" />
+        <polygon fill="#caa182" points="18,27 22,30 28,32 34,31 38,28 36,33 30,36 24,35 19,32" />
+        <polygon fill="#f6e1b8" points="18,23 20,20 24,18 29,17 32,18 26,20 22,20 20,23" />
+        <rect fill="#2e605e" x="16" y="30" width="3" height="2" />
+        <rect fill="#e9a771" x="17" y="31" width="2" height="1" />
+      </g>
+      <g id="tesa-08-apoyo-firme-anclaje-rostro-y-grieta" transform="translate(0 0)">
+        <polygon fill="#a77e67" points="22,18 23,18 24,20 23,22 24,24 23,25 22,22 23,20" />
+        <rect fill="#b46e50" x="23" y="20" width="1" height="2" />
+        <rect fill="#e9a771" x="24" y="22" width="1" height="1" />
+        <rect fill="#cf9071" x="23" y="29" width="3" height="1" />
+        <rect fill="#cf9071" x="36" y="27" width="2" height="1" />
+        <rect fill="#202932" x="26" y="24" width="3" height="4" />
+        <rect fill="#202932" x="34" y="23" width="3" height="4" />
+        <rect fill="#f6e1b8" x="26" y="24" width="1" height="1" />
+        <rect fill="#f6e1b8" x="34" y="23" width="1" height="1" />
+        <rect fill="#543830" x="30" y="30" width="3" height="1" />
+        <rect fill="#543830" x="33" y="29" width="1" height="1" />
+      </g>
+      <g id="tesa-08-apoyo-firme-anclaje-manga-derecha" transform="translate(0 0)">
+        <polygon fill="#202932" points="38,34 42,35 47,38 49,42 47,46 43,45 43,42 38,40 36,37" />
+        <polygon fill="#2e605e" points="39,35 43,37 47,40 47,43 44,43 42,40 38,39" />
+        <rect fill="#77a99a" x="43" y="40" width="2" height="1" />
+        <rect fill="#b46e50" x="45" y="42" width="2" height="2" />
+      </g>
+      <g id="tesa-08-apoyo-firme-anclaje-cuenco" transform="translate(0 0)">
+        <polygon fill="#202932" points="37,40 41,38 47,38 51,40 51,43 49,47 46,49 41,49 38,47 36,43" />
+        <polygon fill="#753f37" points="37,42 42,40 48,40 50,42 49,45 46,48 41,48 38,46" />
+        <polygon fill="#b46e50" points="38,43 43,44 49,42 48,45 45,47 41,47 39,46" />
+        <polygon fill="#e9a771" points="37,41 41,39 47,39 50,40 50,42 47,44 41,44 37,43" />
+        <polygon fill="#543830" points="39,41 42,40 47,40 49,41 47,42 42,43 39,42" />
+        <rect fill="#f6e1b8" x="40" y="40" width="3" height="1" />
+        <rect fill="#e9a771" x="44" y="46" width="2" height="1" />
+      </g>
+      <g id="tesa-08-apoyo-firme-anclaje-mano-izquierda" transform="translate(0 0)">
+        <polygon fill="#202932" points="23,40 26,39 30,41 33,43 37,43 39,44 39,47 36,49 32,48 29,47 25,46 22,44" />
+        <polygon fill="#417d74" points="24,41 27,41 30,43 33,44 32,47 29,46 25,45 23,43" />
+        <rect fill="#77a99a" x="28" y="44" width="2" height="1" />
+        <polygon fill="#b46e50" points="32,44 35,44 36,47 33,47 31,46" />
+        <polygon fill="#a77e67" points="35,44 37,44 38,45 38,47 36,48 34,47" />
+        <rect fill="#e7cba5" x="35" y="45" width="2" height="1" />
+      </g>
+      <g id="tesa-08-apoyo-firme-anclaje-mano-derecha" transform="translate(0 0)">
+        <polygon fill="#202932" points="47,42 49,42 51,44 51,46 49,48 47,47 46,45" />
+        <rect fill="#caa182" x="48" y="43" width="2" height="3" />
+        <rect fill="#e7cba5" x="48" y="43" width="1" height="1" />
+      </g>
+    </g>
+  </g>
+</svg>

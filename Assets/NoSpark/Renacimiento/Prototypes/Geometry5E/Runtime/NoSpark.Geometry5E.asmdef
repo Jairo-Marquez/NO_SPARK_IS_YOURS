@@ -1,0 +1,9 @@
+{
+  "name": "NoSpark.Geometry5E",
+  "references": [
+    "NoSpark.Renacimiento.Domain",
+    "NoSpark.Renacimiento.Persistence",
+    "NoSpark.Renacimiento.Runtime"
+  ],
+  "autoReferenced": false
+}

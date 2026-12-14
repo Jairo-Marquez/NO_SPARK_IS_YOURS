@@ -1,0 +1,41 @@
+{
+  "variants": [
+    {
+      "sector": "PatioLavadero",
+      "ornament": "PatioLavadero",
+      "cue": "r05_discovery_PatioLavadero",
+      "accent": "#c3a36d"
+    },
+    {
+      "sector": "Foundry",
+      "ornament": "Foundry",
+      "cue": "r05_discovery_Foundry",
+      "accent": "#eba568"
+    },
+    {
+      "sector": "Canal",
+      "ornament": "Canal",
+      "cue": "r05_discovery_Canal",
+      "accent": "#92c8c1"
+    },
+    {
+      "sector": "Nursery",
+      "ornament": "Nursery",
+      "cue": "r05_discovery_Nursery",
+      "accent": "#bec281"
+    },
+    {
+      "sector": "Archive",
+      "ornament": "Archive",
+      "cue": "r05_discovery_Archive",
+      "accent": "#ddc48f"
+    },
+    {
+      "sector": "Dispatch",
+      "ornament": "Dispatch",
+      "cue": "r05_discovery_Dispatch",
+      "accent": "#ecb490"
+    }
+  ],
+  "introCue": "r05_discovery_PatioIntro"
+}

@@ -1,0 +1,186 @@
+{
+  "version": 1,
+  "id": "trama-menu-panorama-bloque-a",
+  "fecha": "2026-11-25",
+  "proyecto": "D:/Unity/NO SPARK IS YOURS",
+  "rama_inicial": "desarrollo/fundicion-base-saneada-20261124",
+  "head_inicial": "9d047af574ca6e7cfbbe9f1bdb54c084b8d485a1",
+  "estado": "Arte de produccion, pendiente de revision de Direccion. Importacion Unity preparada en manifiesto.",
+  "archivos": [
+    {
+      "ruta": "ArtSources/Menu/BloqueA/Trama_Panorama_Menu.png",
+      "formato": "PNG RGB8",
+      "dimensiones_px": [
+        1920,
+        1080
+      ],
+      "bytes": 3470321,
+      "sha256": "a593c998fef5335131504f5d3865b8f6b11f5fdd92c338e3e323477e8383a4c0",
+      "procedencia": "ImageGen_Origen.png; muestreo puntual sin recorte.",
+      "importacion_unity": {
+        "Texture Type": "Default",
+        "Texture Shape": "2D",
+        "sRGB (Color Texture)": true,
+        "Alpha Source": "None",
+        "Alpha Is Transparency": false,
+        "Non Power of 2": "None",
+        "Filter Mode": "Point",
+        "Wrap Mode": "Clamp",
+        "Generate Mip Maps": false,
+        "Read/Write": false,
+        "Max Size": 2048,
+        "Compression": "None",
+        "Platform Override": false
+      }
+    },
+    {
+      "ruta": "ArtSources/Menu/BloqueA/Trama_Panorama_Fuente.ora",
+      "formato": "OpenRaster 0.0.3",
+      "dimensiones_px": [
+        1920,
+        1080
+      ],
+      "bytes": 7399374,
+      "sha256": "ae66d974ef4bb6872db74569ea78e38d7a17f7de0b0aecca0fb5f98b9eeec9ea",
+      "procedencia": "Cuatro selecciones rasterizadas. Guia y prueba de rueda C03 en capas ocultas.",
+      "importacion_unity": null
+    },
+    {
+      "ruta": "ArtSources/Menu/BloqueA/Vista_previa.png",
+      "formato": "PNG RGB8",
+      "dimensiones_px": [
+        960,
+        540
+      ],
+      "bytes": 1113664,
+      "sha256": "4d85e91862789c9bf4ed43439ed0d8e57558e50554363b154d4723a7628e6197",
+      "procedencia": "Reduccion 2:1 del master con muestreo puntual.",
+      "importacion_unity": null
+    },
+    {
+      "ruta": "ArtSources/Menu/BloqueA/Guia_alineacion.png",
+      "formato": "PNG RGB8",
+      "dimensiones_px": [
+        1920,
+        1080
+      ],
+      "bytes": 3361542,
+      "sha256": "329f491121b848474d1dec5a9fbbbdeb0f6f0294311d80db6321847771c4ab27",
+      "procedencia": "Composicion tecnica del master, la rueda C03 y las guias de alineacion.",
+      "importacion_unity": null
+    },
+    {
+      "ruta": "ArtSources/Menu/BloqueA/Alineacion.json",
+      "formato": "JSON UTF-8",
+      "dimensiones_px": null,
+      "bytes": 3177,
+      "sha256": "a24c223b98f6246cb9dfb4dd44a9750087645d2435fb755ec40a0b63d4e27abc",
+      "procedencia": "Medicion de los recursos actuales y puntos de la composicion nueva.",
+      "importacion_unity": null
+    },
+    {
+      "ruta": "ArtSources/Menu/BloqueA/Materiales/ImageGen_Origen.png",
+      "formato": "PNG RGB8",
+      "dimensiones_px": [
+        1672,
+        941
+      ],
+      "bytes": 2317252,
+      "sha256": "846f0c49016557933793fbf4d5401150b09ccf080cb050fad0f5132fb0e2825c",
+      "procedencia": "Salida original de la herramienta integrada ImageGen.",
+      "importacion_unity": null
+    },
+    {
+      "ruta": "ArtSources/Menu/BloqueA/Materiales/Procedencia_ImageGen.txt",
+      "formato": "Texto UTF-8",
+      "dimensiones_px": null,
+      "bytes": 4736,
+      "sha256": "b6675488d1991cb4c28e252551e3379cc33d7a68c0fc1d598b28aef612029ea2",
+      "procedencia": "Metodologia, roles de las referencias y prompt exacto.",
+      "importacion_unity": null
+    },
+    {
+      "ruta": "ArtSources/Menu/BloqueA/INFORME.md",
+      "formato": "Markdown UTF-8",
+      "dimensiones_px": null,
+      "bytes": 4140,
+      "sha256": "6bc3090ba1b09ab557be6fccfb39e0a198c24fc254e3ece16644a1dde77a1c6a",
+      "procedencia": "Cierre artistico y tecnico del Bloque A.",
+      "importacion_unity": null
+    }
+  ],
+  "recursos_c03_inspeccionados": [
+    {
+      "ruta": "Assets/NoSpark/Renacimiento/Resources/NoSpark/Renacimiento/TramaC03/roofs.png",
+      "dimensiones_px": [
+        1672,
+        941
+      ],
+      "sha256": "cbae34b3539ac0db76a91caeb0d10d401d6ab498c514bfae5fe22e565c22905d",
+      "sha256_meta": "49d4f557a3245170e0884e0b85d2cb61062cbf9bade2587c4aee1133eb2a411c"
+    },
+    {
+      "ruta": "Assets/NoSpark/Renacimiento/Resources/NoSpark/Renacimiento/TramaC03/flow.png",
+      "dimensiones_px": [
+        960,
+        540
+      ],
+      "sha256": "42c530bf557dfbd2f749dc8b2c67197e6bce972b3a1005a669f76bbbadcef4e2",
+      "sha256_meta": "67024a312904545cb0523a3b85ed7e4738343f14c8281cbca1e779484a5c1775"
+    },
+    {
+      "ruta": "Assets/NoSpark/Renacimiento/Resources/NoSpark/Renacimiento/TramaC03/wheel.png",
+      "dimensiones_px": [
+        120,
+        120
+      ],
+      "sha256": "2997e64fe4d05154fa264f39398ceb489f78f26b326dc49b05b71dd250e39aea",
+      "sha256_meta": "198722a855c30611505fbc53f5a2cec79b31ad2e13b395abc4cf98fc67373a9c"
+    }
+  ],
+  "referencias_zip": {
+    "ruta": "C:/Users/jairi/Downloads/NO_SPARK_ART_DIRECTION_REFERENCES_2026-11-25.zip",
+    "sha256": "25a97a2c9e9ee073909fc6e169c0f49a4fa7dcdaf68cc4a0724a9ba022a16fee",
+    "miembros": [
+      {
+        "miembro": "Menu/01_Menu_Principal_Estados_Nueva_Continuar.png",
+        "sha256": "51435493884680a853a8f0d3fd495c6b786a51110fde0a145eda40c817be5284"
+      },
+      {
+        "miembro": "Menu/02_Menu_Principal_Identidad_Botones.png",
+        "sha256": "d893e46a0268758f832e57b64a9deef97a9c0403d6a6b5c0048a91827e5065f5"
+      },
+      {
+        "miembro": "Palette/01_Paleta_Aproximada.png",
+        "sha256": "60998f9994195a7e9416a3df135dfeac97f637ff808cfc51a8ef7bc34c71ebb2"
+      },
+      {
+        "miembro": "Design_Notes/DIRECCION_VISUAL_MENU_v0.2.md",
+        "sha256": "a6bd4a6e64dbbe2c2ab4498339c2fdc2a53e2011c5b1ecf88401fdc1ed61b116"
+      },
+      {
+        "miembro": "ASSET_MANIFEST.md",
+        "sha256": "69c7e33f796a8baed02f89da6a97fe64e5c4e5c9fa0a64a9497fb5607d7480ba"
+      }
+    ]
+  },
+  "verificacion": {
+    "metodo": "Cotejo del muestreo puntual y reconstruccion por pixel con capas visibles. CRC PNG, CRC ORA y copia exacta del master consolidado.",
+    "resultado": {
+      "pixels": 2073600,
+      "diferencias": 0,
+      "sin_cobertura": 0,
+      "solapes": 0,
+      "pixeles_por_capa": [
+        673559,
+        385818,
+        490972,
+        523251
+      ],
+      "azul_B_mayor_R_10": 1714528,
+      "calido_R_mayor_B_10": 191860,
+      "luma_izquierda_0_255": 17,
+      "luma_centro_derecha_0_255": 58
+    }
+  }
+}

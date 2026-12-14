@@ -34,7 +34,7 @@ namespace NoSpark.Renacimiento.Unity
             floorSurface.sprite=Asset("NoSpark/Renacimiento/Trama/"+(patio?"patio":"hornos"));Fit(floorSurface,patio?new V(19,9):new V(26,14));
             // Facings and shadows use the exact existing collider footprints; no new solid.
             foreach(var solid in host.GetComponentsInChildren<SolidTag>()){
-                if(solid.name=="Carro"||solid.name.StartsWith("V01 ·",System.StringComparison.Ordinal))continue;
+                if(solid.name=="Carro"||solid.name==R01Host.ExpeditionCoverName||solid.name.StartsWith("V01 ·",System.StringComparison.Ordinal))continue;
                 var box=solid.GetComponent<BoxCollider2D>();if(!box)continue;
                 var p=UnityPhysics.ToDomain(solid.transform.position);var size=new V(solid.transform.lossyScale.x*box.size.x,solid.transform.lossyScale.y*box.size.y);
                 var shade=Image("TRAMA · sombra de sólido",null,p+new V(.08f,-.10f),size+new V(.08f,.10f),1);shade.color=new Color(.05f,.07f,.10f,.6f);tramaDecor.Add(shade);

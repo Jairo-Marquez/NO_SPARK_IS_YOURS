@@ -60,6 +60,8 @@ namespace NoSpark.Renacimiento.Unity
                 else if(IntegratedArcComplete){FinalLabel(new Rect(18,h-126,760,56),"El Patio respira, conserva calor y recibe agua. Tesa remienda; Jun vuelve a sembrar. La ciudad aún guarda silencios.");}
             }
             if(!map&&!bank&&!s.Paused&&!s.Defeated){DrawCosturaHints(w,h,scale);DrawTesituraHints(w,h,scale);}
+            DrawDefenseHUD(w,h);
+            DrawCampanaHUD(w,h);
             DrawNavigationDoors(w,h,scale);if(!map&&!bank&&!s.Defeated)DrawFinalMinimap(w);if(!map&&!bank)DrawRhythm(w);
             if(map){if(navigation)DrawNavigationMap(w,h);else if(s.Costura)DrawCosturaMap(w,h);else DrawIntegratedMap(w,h);}
             if(bank&&s.Safe){Panel(new Rect(w/2-300,160,600,310));FinalLabel(new Rect(w/2-280,175,560,43),"Banco de preparación",true);FinalLabel(new Rect(w/2-280,223,560,73),s.Costura?"Cercana: arco de 90°, varios blancos y recuperación breve. Lanzada: 4,5 unidades, primer contacto y más espera. La cobertura también detiene tu disparo.":"Dos herramientas, el mismo latido. Elige antes de dejar el refugio.");

@@ -39,13 +39,28 @@ namespace NoSpark.Renacimiento.Unity
             BuildVinculoAdventure();BuildTesaNarrative();
             if(host.Session.RegulatorMechanism!=null){
                 foreach(var tag in host.GetComponentsInChildren<SolidTag>())if(tag.name.StartsWith("V01 ·")&&tag.name!="V01 · panel físico"&&tag.name!="V01 · retorno físico"){
-                    var box=tag.GetComponent<BoxCollider2D>();var r=Image("Cobre del recinto · "+tag.name,null,UnityPhysics.ToDomain(tag.transform.position),UnityPhysics.ToDomain(box.size),5);r.color=Copper;
+                    var box=tag.GetComponent<BoxCollider2D>();
+                    V center=UnityPhysics.ToDomain(tag.transform.position), size=UnityPhysics.ToDomain(box.size);
+                    if (PaintedVentilation) VentilationDuct(tag.name,center,size,5);
+                    else Image("Cobre del recinto · "+tag.name,null,center,size,5).color=Copper;
                 }
-                panelCloth=VinculoTile("V01 · panel tejido",0,VinculoMechanism.PanelPosition,VinculoMechanism.PanelSize,10);
-                panelRoll=VinculoTile("V01 · pliegue del panel",4,new V(-1,2.05f),new V(.45f,.16f),11);
-                returnGate=VinculoTile("V01 · paso peatonal",1,VinculoMechanism.ReturnPosition,VinculoMechanism.ReturnSize,10);
-                latch=VinculoTile("V01 · pestillo interior",2,VinculoMechanism.LatchPosition,new V(.35f,.28f),10);
-                closure=VinculoTile("V01 · cierre de regulación",3,VinculoMechanism.ClosurePosition,new V(.55f,.55f),10);
+                if (PaintedVentilation)
+                {
+                    panelCloth = VentilationDuct("V01 · panel tejido",VinculoMechanism.PanelPosition,VinculoMechanism.PanelSize,10);
+                    panelRoll = VentilationDuct("V01 · pliegue del panel",new V(-1,2.05f),new V(.45f,.16f),11);
+                    returnGate = VentilationDuct("V01 · paso peatonal",VinculoMechanism.ReturnPosition,VinculoMechanism.ReturnSize,10);
+                }
+                else
+                {
+                    panelCloth=VinculoTile("V01 · panel tejido",0,VinculoMechanism.PanelPosition,VinculoMechanism.PanelSize,10);
+                    panelRoll=VinculoTile("V01 · pliegue del panel",4,new V(-1,2.05f),new V(.45f,.16f),11);
+                    returnGate=VinculoTile("V01 · paso peatonal",1,VinculoMechanism.ReturnPosition,VinculoMechanism.ReturnSize,10);
+                }
+                if(!host.Session.FoundryExpedition)
+                {
+                    latch=VinculoTile("V01 · pestillo interior",2,VinculoMechanism.LatchPosition,new V(.35f,.28f),10);
+                    closure=VinculoTile("V01 · cierre de regulación",3,VinculoMechanism.ClosurePosition,new V(.55f,.55f),10);
+                }
                 airRibbon=VinculoTile("V01 · cinta de aire",4,new V(-1.6f,1.25f),new V(.35f,.5f),10);
             }
         }
@@ -75,8 +90,9 @@ namespace NoSpark.Renacimiento.Unity
                 // The full closed silhouette remains until the collider actually releases.
                 panelCloth.enabled=!m.Open;panelRoll.transform.position=UnityPhysics.ToUnity(new V(-1,2.05f+m.Lift*.14f));
                 panelRoll.color=m.WindDriving||m.Restored?Warm:Copper;
-                returnGate.enabled=!m.ReturnOpen;latch.transform.localRotation=Quaternion.Euler(0,0,m.ReturnOpen?90:0);
-                closure.color=m.Restored?Cyan:m.Prepared?Warm:Color.white;
+                returnGate.enabled=!m.ReturnOpen;
+                if(latch)latch.transform.localRotation=Quaternion.Euler(0,0,m.ReturnOpen?90:0);
+                if(closure)closure.color=m.Restored?Cyan:m.Prepared?Warm:Color.white;
                 airRibbon.transform.localRotation=Quaternion.Euler(0,0,(m.WindDriving||m.Restored)&&!ReviewProfiles.ReducedMotion?Mathf.Sin(clock*6)*30:0);
                 airRibbon.color=m.WindDriving||m.Restored?Warm:new Color(.45f,.56f,.57f);
             }

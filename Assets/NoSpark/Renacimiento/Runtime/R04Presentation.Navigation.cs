@@ -25,39 +25,80 @@ namespace NoSpark.Renacimiento.Unity
                 ? session.DoorDestination(nearest) : ExplorationMapView.District(nearest.To);
             string block = session.FoundryExpedition ? ExpeditionDoorBlock(session, nearest)
                 : !session.RouteOpen(nearest) ? "Cerrado: " + ExplorationMapView.Requirement(nearest) : string.Empty;
+            string dungeon = session.DungeonAccessName(nearest);
+            bool prompt = session.ArchiveDoorPrompt(nearest) != ArchivePrompt.None;
             string action = block != "" ? block
                 : session.FoundryExpedition && distance >= GameSession.DoorUseRadius ? "Acércate"
-                 :session.ArchiveRun&&(nearest.Id==WorldGraph.ArchiveEntry||session.ArchiveRetreat(nearest))?"E / X · abrir aviso"
-                : session.FoundryExpedition && !session.Combat.ClocksReady ? "Espera a terminar la acción"
+                : prompt ? "E / X · abrir aviso"
                 : "E / X · cruzar";
-            string label = FoundryExpeditionReview.RoomPlanSelected ? RoomPlanDoorLabel(nearest)
+            string label = dungeon != null ? WorldGraph.Direction(nearest) + " → Mazmorra · " + dungeon
+                : FoundryExpeditionReview.RoomPlanSelected ? RoomPlanDoorLabel(nearest)
                 : session.ArchiveRun ? session.ExpeditionDoorLabel(nearest) : WorldGraph.Direction(nearest) + " · " + destination;
             return label + " · " + action;
         }
 
         static string ExpeditionDoorBlock(GameSession session, Connection edge)
         {
-            if (!session.RouteOpen(edge))
+            var block = session.DoorInteractionBlock(edge);
+            if (block == DoorAccessBlock.Condition)
             {
                 string prerequisite = session.ExpeditionDoorPrerequisite(edge);
                 if (prerequisite != null) return "Falta riego. " + prerequisite;
                 return "Cerrado: " + (edge.RequiredRoute == WorldGraph.InternalShortcut
                     ? "circuito" : ExplorationMapView.Requirement(edge));
             }
-            return ExpeditionEncounterBlocksDoor(session, edge) ? "Despeja la sala" : string.Empty;
+            return block switch
+            {
+                DoorAccessBlock.Combat => "Despeja la sala",
+                DoorAccessBlock.Action => "Espera a terminar la acción",
+                DoorAccessBlock.Escort => "Espera a que llegue la niña",
+                DoorAccessBlock.Confirmation => "Resuelve el aviso abierto",
+                DoorAccessBlock.Inactive => "Paso temporalmente no disponible",
+                _ => string.Empty
+            };
         }
 
-        static bool ExpeditionEncounterBlocksDoor(GameSession session, Connection edge) => !session.Calm && !session.Combat.Completed && !session.CanalReturn(edge)&&!session.ArchiveRetreat(edge);
+        // Only the world tint holds its last settled reading during a short action.
+        // Never feed this visual state back to interaction, map or prompts.
+        readonly HashSet<Connection> litDoors = new HashSet<Connection>();
+        int tintGeneration = -1;
+        bool tintInCombat;
+
+        internal bool WorldDoorLit(GameSession session, Connection edge)
+        {
+            if (!session.FoundryExpedition) return session.RouteOpen(edge);
+            bool fighting = session.Ending==StoryEnding.Fight || !session.Calm && !session.Combat.Completed;
+            if (tintGeneration != session.Generation || (fighting && !tintInCombat))
+            {
+                litDoors.Clear();
+                tintGeneration = session.Generation;
+            }
+            tintInCombat = fighting;
+            var reason = session.DoorInteractionBlock(edge);
+            if (reason == DoorAccessBlock.Action)
+                return litDoors.Contains(edge) && session.RescueEscortReady(edge);
+            if (reason == DoorAccessBlock.None) litDoors.Add(edge);
+            else litDoors.Remove(edge);
+            return reason == DoorAccessBlock.None;
+        }
 
         internal static bool NavigationDoorOpen(GameSession session, Connection edge) =>
-            session.RouteOpen(edge) && (!session.FoundryExpedition || edge.From != session.State.Temporary.Space ||
-                !ExpeditionEncounterBlocksDoor(session, edge));
+            session.FoundryExpedition ? session.DoorInteractionBlock(edge) == DoorAccessBlock.None : session.RouteOpen(edge);
 
         static string ExpeditionMapDoorStatus(GameSession session, Connection edge)
         {
             string block = ExpeditionDoorBlock(session, edge);
-            return block == "" ? "Puerta abierta" : block;
+            if (block != "") return block;
+            if (edge.From != session.State.Temporary.Space) return "Permiso confirmado · comprueba al llegar";
+            return PassageAvailableReading(session.ArchiveDoorPrompt(edge));
         }
+
+        static string PassageAvailableReading(ArchivePrompt prompt) => prompt switch
+        {
+            ArchivePrompt.Enter => "Disponible · entrada con confirmación",
+            ArchivePrompt.Leave => "Disponible · retirada con confirmación",
+            _ => "Disponible"
+        };
 
         static void NavigationLine(Vector2 from, Vector2 to, Color color, bool dashed)
         {
@@ -415,7 +456,7 @@ namespace NoSpark.Renacimiento.Unity
                     ?(edge.Id==WorldGraph.ArchiveEntry?session.DoorDestination(edge):ExpeditionMapLabel(edge.To))
                     :"Sala conocida sin visitar";
                 string code=codes.TryGetValue(edge,out string value)?$" [{value}]":"";
-                string route=(edge.Id==WorldGraph.ArchiveEntry?"Noroeste":WorldGraph.Direction(edge))+" · "+WorldGraph.TransitionKind(edge)+code+" · "+destination;
+                string route=(GameSession.PatioDoorDirection(edge)??WorldGraph.Direction(edge))+" · "+WorldGraph.TransitionKind(edge)+code+" · "+destination;
                 string status=ExpeditionMapDoorStatus(session,edge);
                 float routeHeight=labelStyle.CalcHeight(new GUIContent(route),width);
                 float statusHeight=statusStyle.CalcHeight(new GUIContent(status),width);

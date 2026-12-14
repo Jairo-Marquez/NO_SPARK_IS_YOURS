@@ -1,0 +1,3289 @@
+fileFormatVersion: 2
+guid: 373a2c7893a2bf14aafff80bf5958423
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -2962152650882639360
+    second: Reflejos_0
+  - first:
+      213: -1582244025639816113
+    second: Reflejos_1
+  - first:
+      213: 155036142454742232
+    second: Reflejos_2
+  - first:
+      213: -5832120133540465178
+    second: Reflejos_3
+  - first:
+      213: 6197011028419846301
+    second: Reflejos_4
+  - first:
+      213: -5114813807527392265
+    second: Reflejos_5
+  - first:
+      213: -6388867017699149164
+    second: Reflejos_6
+  - first:
+      213: -6597093067145455603
+    second: Reflejos_7
+  - first:
+      213: 7413568324518979702
+    second: Reflejos_8
+  - first:
+      213: -8820506518280997915
+    second: Reflejos_9
+  - first:
+      213: -5690312341427544293
+    second: Reflejos_10
+  - first:
+      213: -8387334355434123890
+    second: Reflejos_11
+  - first:
+      213: -855505258627836948
+    second: Reflejos_12
+  - first:
+      213: -323711809279155223
+    second: Reflejos_13
+  - first:
+      213: 8904396512680017902
+    second: Reflejos_14
+  - first:
+      213: -3585142620615255961
+    second: Reflejos_15
+  - first:
+      213: 8018595776703437127
+    second: Reflejos_16
+  - first:
+      213: 7288204074475546785
+    second: Reflejos_17
+  - first:
+      213: -7798050256281269089
+    second: Reflejos_18
+  - first:
+      213: -8229145243920001232
+    second: Reflejos_19
+  - first:
+      213: -4366266722590119648
+    second: Reflejos_20
+  - first:
+      213: 2245131238498127679
+    second: Reflejos_21
+  - first:
+      213: 5336790115317778427
+    second: Reflejos_22
+  - first:
+      213: 5407324362357337381
+    second: Reflejos_23
+  - first:
+      213: 8624294976352550333
+    second: Reflejos_24
+  - first:
+      213: -7972273077888430736
+    second: Reflejos_25
+  - first:
+      213: 2872885176956948244
+    second: Reflejos_26
+  - first:
+      213: 3491397723254855885
+    second: Reflejos_27
+  - first:
+      213: -7591440589599399140
+    second: Reflejos_28
+  - first:
+      213: -8371727494914347966
+    second: Reflejos_29
+  - first:
+      213: 4121878958324732917
+    second: Reflejos_30
+  - first:
+      213: -817587839861492687
+    second: Reflejos_31
+  - first:
+      213: -7493669039643732266
+    second: Reflejos_32
+  - first:
+      213: 3470225973922130339
+    second: Reflejos_33
+  - first:
+      213: 4558529981558073198
+    second: Reflejos_34
+  - first:
+      213: -2258294607700763104
+    second: Reflejos_35
+  - first:
+      213: -1828357723975947976
+    second: Reflejos_36
+  - first:
+      213: 3962240602760424898
+    second: Reflejos_37
+  - first:
+      213: -8874375830180547704
+    second: Reflejos_38
+  - first:
+      213: 3588709148535726328
+    second: Reflejos_39
+  - first:
+      213: 1500166579976271966
+    second: Reflejos_40
+  - first:
+      213: -6646689098898453880
+    second: Reflejos_41
+  - first:
+      213: 1197595327723500684
+    second: Reflejos_42
+  - first:
+      213: -9135106847284485906
+    second: Reflejos_43
+  - first:
+      213: -3450292078657533048
+    second: Reflejos_44
+  - first:
+      213: -2243676929031837800
+    second: Reflejos_45
+  - first:
+      213: 420701966875638021
+    second: Reflejos_46
+  - first:
+      213: -1594637159701811758
+    second: Reflejos_47
+  - first:
+      213: 196197700048490806
+    second: Reflejos_48
+  - first:
+      213: 3729382076083671935
+    second: Reflejos_49
+  - first:
+      213: 3651877142775170971
+    second: Reflejos_50
+  - first:
+      213: 4878186874624276254
+    second: Reflejos_51
+  - first:
+      213: -6977639355249919822
+    second: Reflejos_52
+  - first:
+      213: -4024279823360609115
+    second: Reflejos_53
+  - first:
+      213: -1823048698471017982
+    second: Reflejos_54
+  - first:
+      213: -6135273732995318531
+    second: Reflejos_55
+  - first:
+      213: 942078505009127112
+    second: Reflejos_56
+  - first:
+      213: -8729598112263599357
+    second: Reflejos_57
+  - first:
+      213: -220582959259388253
+    second: Reflejos_58
+  - first:
+      213: 8768116471075313264
+    second: Reflejos_59
+  - first:
+      213: 6063786652525419003
+    second: Reflejos_60
+  - first:
+      213: -6500816998785366159
+    second: Reflejos_61
+  - first:
+      213: 8575032557401463561
+    second: Reflejos_62
+  - first:
+      213: -2992498802882147492
+    second: Reflejos_63
+  - first:
+      213: -9178944419485085045
+    second: Reflejos_64
+  - first:
+      213: -5754093676658050015
+    second: Reflejos_65
+  - first:
+      213: 5058092345593250112
+    second: Reflejos_66
+  - first:
+      213: 2691524063228491542
+    second: Reflejos_67
+  - first:
+      213: -7154653023403044891
+    second: Reflejos_68
+  - first:
+      213: 411374695613801174
+    second: Reflejos_69
+  - first:
+      213: -2142189643524013714
+    second: Reflejos_70
+  - first:
+      213: -8142931689585697224
+    second: Reflejos_71
+  - first:
+      213: 5630913755696512271
+    second: Reflejos_72
+  - first:
+      213: -6888177126803673104
+    second: Reflejos_73
+  - first:
+      213: -8430651582890533605
+    second: Reflejos_74
+  - first:
+      213: 3434997412385425560
+    second: Reflejos_75
+  - first:
+      213: -1686085241920202171
+    second: Reflejos_76
+  - first:
+      213: 8583216004848143239
+    second: Reflejos_77
+  - first:
+      213: -212583596041724575
+    second: Reflejos_78
+  - first:
+      213: -7737445324470013530
+    second: Reflejos_79
+  - first:
+      213: 4678150659476798624
+    second: Reflejos_80
+  - first:
+      213: -3025274478356848615
+    second: Reflejos_81
+  - first:
+      213: -8546072087743002788
+    second: Reflejos_82
+  - first:
+      213: -7673668801024761658
+    second: Reflejos_83
+  - first:
+      213: -2463043095633359568
+    second: Reflejos_84
+  - first:
+      213: 5234331078222478510
+    second: Reflejos_85
+  - first:
+      213: -6148896017397072213
+    second: Reflejos_86
+  - first:
+      213: 8632831901216890805
+    second: Reflejos_87
+  - first:
+      213: -538998549559389513
+    second: Reflejos_88
+  - first:
+      213: -4017367108686622267
+    second: Reflejos_89
+  - first:
+      213: -8465582984687881569
+    second: Reflejos_90
+  - first:
+      213: -503070360619440598
+    second: Reflejos_91
+  - first:
+      213: -7836096994368606445
+    second: Reflejos_92
+  - first:
+      213: -7490874424985283372
+    second: Reflejos_93
+  - first:
+      213: -7306637493482211566
+    second: Reflejos_94
+  - first:
+      213: -6453281864825950805
+    second: Reflejos_95
+  - first:
+      213: 2231241472970029727
+    second: Reflejos_96
+  - first:
+      213: 3157423631199014878
+    second: Reflejos_97
+  - first:
+      213: -17881607490707837
+    second: Reflejos_98
+  - first:
+      213: 3131674476881997171
+    second: Reflejos_99
+  - first:
+      213: -3470309734089933624
+    second: Reflejos_100
+  - first:
+      213: 7370532921690317596
+    second: Reflejos_101
+  - first:
+      213: 5318160737783361202
+    second: Reflejos_102
+  - first:
+      213: -459530828410981650
+    second: Reflejos_103
+  - first:
+      213: -1693034350082965318
+    second: Reflejos_104
+  - first:
+      213: 5258437505771046245
+    second: Reflejos_105
+  - first:
+      213: 595605087367857067
+    second: Reflejos_106
+  - first:
+      213: -7358466661135938986
+    second: Reflejos_107
+  - first:
+      213: 6967433504505726456
+    second: Reflejos_108
+  - first:
+      213: 9076272258006455071
+    second: Reflejos_109
+  - first:
+      213: -1060431040746576003
+    second: Reflejos_110
+  - first:
+      213: 805450317160240903
+    second: Reflejos_111
+  - first:
+      213: 8705915808452095676
+    second: Reflejos_112
+  - first:
+      213: 7662180635585741104
+    second: Reflejos_113
+  - first:
+      213: -7012551601606840720
+    second: Reflejos_114
+  - first:
+      213: -6248928733109144633
+    second: Reflejos_115
+  - first:
+      213: -72852859652244235
+    second: Reflejos_116
+  - first:
+      213: -438821134278760807
+    second: Reflejos_117
+  - first:
+      213: -6075448164645551264
+    second: Reflejos_118
+  - first:
+      213: -6219544523808081711
+    second: Reflejos_119
+  - first:
+      213: 8356470045214302907
+    second: Reflejos_120
+  - first:
+      213: 2359640161314100926
+    second: Reflejos_121
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 0
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: Reflejos_0
+      rect:
+        serializedVersion: 2
+        x: 142
+        y: 220
+        width: 206
+        height: 24
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 00a98a1bbd154e6d0800000000000000
+      internalID: -2962152650882639360
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Reflejos_1
+      rect:
+        serializedVersion: 2
+        x: 183
+        y: 238
+        width: 107
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f4431c7117dba0ae0800000000000000
+      internalID: -1582244025639816113
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Reflejos_2
+      rect:
+        serializedVersion: 2
+        x: 676
+        y: 208
+        width: 222
+        height: 30
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8dc9c56dc8cc62200800000000000000
+      internalID: 155036142454742232
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Reflejos_3
+      rect:
+        serializedVersion: 2
+        x: 677
+        y: 230
+        width: 154
+        height: 26
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6e5bae073a5201fa0800000000000000
+      internalID: -5832120133540465178
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Reflejos_4
+      rect:
+        serializedVersion: 2
+        x: 724
+        y: 229
+        width: 73
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d90a42a72b4300650800000000000000
+      internalID: 6197011028419846301
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Reflejos_5
+      rect:
+        serializedVersion: 2
+        x: 103
+        y: 213
+        width: 51
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7fb011601f78409b0800000000000000
+      internalID: -5114813807527392265
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Reflejos_6
+      rect:
+        serializedVersion: 2
+        x: 228
+        y: 213
+        width: 73
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 49a35dc0c4f2657a0800000000000000
+      internalID: -6388867017699149164
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Reflejos_7
+      rect:
+        serializedVersion: 2
+        x: 337
+        y: 212
+        width: 80
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d085a9eeeca6274a0800000000000000
+      internalID: -6597093067145455603
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Reflejos_8
+      rect:
+        serializedVersion: 2
+        x: 374
+        y: 225
+        width: 17
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 678aa05cc1942e660800000000000000
+      internalID: 7413568324518979702
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Reflejos_9
+      rect:
+        serializedVersion: 2
+        x: 596
+        y: 213
+        width: 96
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5e3f7defd04479580800000000000000
+      internalID: -8820506518280997915
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Reflejos_10
+      rect:
+        serializedVersion: 2
+        x: 886
+        y: 211
+        width: 52
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b1f9034f213f701b0800000000000000
+      internalID: -5690312341427544293
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Reflejos_11
+      rect:
+        serializedVersion: 2
+        x: 38
+        y: 174
+        width: 102
+        height: 34
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e8d4beb77d33a9b80800000000000000
+      internalID: -8387334355434123890
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Reflejos_12
+      rect:
+        serializedVersion: 2
+        x: 77
+        y: 204
+        width: 65
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ce3520cff72a024f0800000000000000
+      internalID: -855505258627836948
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Reflejos_13
+      rect:
+        serializedVersion: 2
+        x: 109
+        y: 199
+        width: 86
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9e3215613d1f18bf0800000000000000
+      internalID: -323711809279155223
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Reflejos_14
+      rect:
+        serializedVersion: 2
+        x: 156
+        y: 208
+        width: 89
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: eeff4856375c29b70800000000000000
+      internalID: 8904396512680017902
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Reflejos_15
+      rect:
+        serializedVersion: 2
+        x: 169
+        y: 198
+        width: 70
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7685d1d08c30f3ec0800000000000000
+      internalID: -3585142620615255961
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Reflejos_16
+      rect:
+        serializedVersion: 2
+        x: 242
+        y: 196
+        width: 93
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7491bd3ef56c74f60800000000000000
+      internalID: 8018595776703437127
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Reflejos_17
+      rect:
+        serializedVersion: 2
+        x: 243
+        y: 206
+        width: 38
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1a86badbdf6e42560800000000000000
+      internalID: 7288204074475546785
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Reflejos_18
+      rect:
+        serializedVersion: 2
+        x: 281
+        y: 196
+        width: 231
+        height: 22
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f9c06b59b92c7c390800000000000000
+      internalID: -7798050256281269089
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Reflejos_19
+      rect:
+        serializedVersion: 2
+        x: 572
+        y: 205
+        width: 30
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0379d0320043ccd80800000000000000
+      internalID: -8229145243920001232
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Reflejos_20
+      rect:
+        serializedVersion: 2
+        x: 594
+        y: 165
+        width: 430
+        height: 46
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 029286d9c87e763c0800000000000000
+      internalID: -4366266722590119648
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Reflejos_21
+      rect:
+        serializedVersion: 2
+        x: 611
+        y: 205
+        width: 61
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f3f40d857fe482f10800000000000000
+      internalID: 2245131238498127679
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Reflejos_22
+      rect:
+        serializedVersion: 2
+        x: 780
+        y: 205
+        width: 66
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bf705589556101a40800000000000000
+      internalID: 5336790115317778427
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Reflejos_23
+      rect:
+        serializedVersion: 2
+        x: 824
+        y: 205
+        width: 89
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 52def9bbbdcaa0b40800000000000000
+      internalID: 5407324362357337381
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Reflejos_24
+      rect:
+        serializedVersion: 2
+        x: 905
+        y: 196
+        width: 119
+        height: 20
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dbdfda76696afa770800000000000000
+      internalID: 8624294976352550333
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Reflejos_25
+      rect:
+        serializedVersion: 2
+        x: 86
+        y: 166
+        width: 426
+        height: 35
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 07dcc04efdbcc5190800000000000000
+      internalID: -7972273077888430736
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Reflejos_26
+      rect:
+        serializedVersion: 2
+        x: 349
+        y: 194
+        width: 39
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 41f0105e8d98ed720800000000000000
+      internalID: 2872885176956948244
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Reflejos_27
+      rect:
+        serializedVersion: 2
+        x: 393
+        y: 195
+        width: 52
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dc896382bbfe37030800000000000000
+      internalID: 3491397723254855885
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Reflejos_28
+      rect:
+        serializedVersion: 2
+        x: 550
+        y: 176
+        width: 60
+        height: 25
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c1322734109c5a690800000000000000
+      internalID: -7591440589599399140
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Reflejos_29
+      rect:
+        serializedVersion: 2
+        x: 563
+        y: 200
+        width: 38
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 24c624dd236a1db80800000000000000
+      internalID: -8371727494914347966
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Reflejos_30
+      rect:
+        serializedVersion: 2
+        x: 42
+        y: 151
+        width: 144
+        height: 27
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5f35a1ee21bd33930800000000000000
+      internalID: 4121878958324732917
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Reflejos_31
+      rect:
+        serializedVersion: 2
+        x: 143
+        y: 156
+        width: 300
+        height: 20
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1347060013857a4f0800000000000000
+      internalID: -817587839861492687
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Reflejos_32
+      rect:
+        serializedVersion: 2
+        x: 365
+        y: 158
+        width: 147
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6d651bb26b3210890800000000000000
+      internalID: -7493669039643732266
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Reflejos_33
+      rect:
+        serializedVersion: 2
+        x: 554
+        y: 157
+        width: 221
+        height: 21
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3a966f12328b82030800000000000000
+      internalID: 3470225973922130339
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Reflejos_34
+      rect:
+        serializedVersion: 2
+        x: 741
+        y: 154
+        width: 176
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e67acb8bdd6234f30800000000000000
+      internalID: 4558529981558073198
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Reflejos_35
+      rect:
+        serializedVersion: 2
+        x: 769
+        y: 163
+        width: 89
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 02ed0dde40de8a0e0800000000000000
+      internalID: -2258294607700763104
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Reflejos_36
+      rect:
+        serializedVersion: 2
+        x: 861
+        y: 162
+        width: 94
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 839621c465e50a6e0800000000000000
+      internalID: -1828357723975947976
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Reflejos_37
+      rect:
+        serializedVersion: 2
+        x: 941
+        y: 149
+        width: 83
+        height: 23
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2cd2a2ad5d4bcf630800000000000000
+      internalID: 3962240602760424898
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Reflejos_38
+      rect:
+        serializedVersion: 2
+        x: 71
+        y: 138
+        width: 222
+        height: 20
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 883b6ce6332e7d480800000000000000
+      internalID: -8874375830180547704
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Reflejos_39
+      rect:
+        serializedVersion: 2
+        x: 299
+        y: 148
+        width: 47
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8f0aaa0f4f7adc130800000000000000
+      internalID: 3588709148535726328
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Reflejos_40
+      rect:
+        serializedVersion: 2
+        x: 366
+        y: 149
+        width: 36
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e58f5676e89a1d410800000000000000
+      internalID: 1500166579976271966
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Reflejos_41
+      rect:
+        serializedVersion: 2
+        x: 389
+        y: 151
+        width: 51
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 88a42bfea7732c3a0800000000000000
+      internalID: -6646689098898453880
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Reflejos_42
+      rect:
+        serializedVersion: 2
+        x: 438
+        y: 153
+        width: 50
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c8470adfa96be9010800000000000000
+      internalID: 1197595327723500684
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Reflejos_43
+      rect:
+        serializedVersion: 2
+        x: 565
+        y: 136
+        width: 217
+        height: 22
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ee0ae56e8b4993180800000000000000
+      internalID: -9135106847284485906
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Reflejos_44
+      rect:
+        serializedVersion: 2
+        x: 767
+        y: 143
+        width: 49
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 88b064882a91e10d0800000000000000
+      internalID: -3450292078657533048
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Reflejos_45
+      rect:
+        serializedVersion: 2
+        x: 821
+        y: 147
+        width: 25
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 897615678bbdcd0e0800000000000000
+      internalID: -2243676929031837800
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Reflejos_46
+      rect:
+        serializedVersion: 2
+        x: 856
+        y: 147
+        width: 78
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5093eebb532a6d500800000000000000
+      internalID: 420701966875638021
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Reflejos_47
+      rect:
+        serializedVersion: 2
+        x: 925
+        y: 153
+        width: 52
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2dde556b3f5bed9e0800000000000000
+      internalID: -1594637159701811758
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Reflejos_48
+      rect:
+        serializedVersion: 2
+        x: 202
+        y: 139
+        width: 99
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6319329c4c809b200800000000000000
+      internalID: 196197700048490806
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Reflejos_49
+      rect:
+        serializedVersion: 2
+        x: 267
+        y: 144
+        width: 35
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f731da43d3d61c330800000000000000
+      internalID: 3729382076083671935
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Reflejos_50
+      rect:
+        serializedVersion: 2
+        x: 324
+        y: 127
+        width: 188
+        height: 24
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b978b72b9e21ea230800000000000000
+      internalID: 3651877142775170971
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Reflejos_51
+      rect:
+        serializedVersion: 2
+        x: 696
+        y: 132
+        width: 131
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e17f3f1ed1dc2b340800000000000000
+      internalID: 4878186874624276254
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Reflejos_52
+      rect:
+        serializedVersion: 2
+        x: 834
+        y: 127
+        width: 190
+        height: 23
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2b8fa8bb9f17a2f90800000000000000
+      internalID: -6977639355249919822
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Reflejos_53
+      rect:
+        serializedVersion: 2
+        x: 64
+        y: 127
+        width: 137
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5a4b1db72d2e628c0800000000000000
+      internalID: -4024279823360609115
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Reflejos_54
+      rect:
+        serializedVersion: 2
+        x: 172
+        y: 133
+        width: 80
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 202956f1eda33b6e0800000000000000
+      internalID: -1823048698471017982
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Reflejos_55
+      rect:
+        serializedVersion: 2
+        x: 222
+        y: 127
+        width: 141
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dfc7701cb012bdaa0800000000000000
+      internalID: -6135273732995318531
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Reflejos_56
+      rect:
+        serializedVersion: 2
+        x: 578
+        y: 127
+        width: 40
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8ce9991b86fe21d00800000000000000
+      internalID: 942078505009127112
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Reflejos_57
+      rect:
+        serializedVersion: 2
+        x: 604
+        y: 127
+        width: 150
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 30b8b9ea4cc3ad680800000000000000
+      internalID: -8729598112263599357
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Reflejos_58
+      rect:
+        serializedVersion: 2
+        x: 762
+        y: 123
+        width: 134
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3a6f6dd97f450fcf0800000000000000
+      internalID: -220582959259388253
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Reflejos_59
+      rect:
+        serializedVersion: 2
+        x: 147
+        y: 99
+        width: 176
+        height: 27
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 07612b7997b9ea970800000000000000
+      internalID: 8768116471075313264
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Reflejos_60
+      rect:
+        serializedVersion: 2
+        x: 181
+        y: 85
+        width: 139
+        height: 25
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bf9588945d5e62450800000000000000
+      internalID: 6063786652525419003
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Reflejos_61
+      rect:
+        serializedVersion: 2
+        x: 310
+        y: 91
+        width: 79
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 177c395e16578c5a0800000000000000
+      internalID: -6500816998785366159
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Reflejos_62
+      rect:
+        serializedVersion: 2
+        x: 658
+        y: 90
+        width: 169
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 90bd251bda2a00770800000000000000
+      internalID: 8575032557401463561
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Reflejos_63
+      rect:
+        serializedVersion: 2
+        x: 676
+        y: 102
+        width: 152
+        height: 21
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c5b8d6791328876d0800000000000000
+      internalID: -2992498802882147492
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Reflejos_64
+      rect:
+        serializedVersion: 2
+        x: 802
+        y: 93
+        width: 73
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b82998fbea6dd9080800000000000000
+      internalID: -9178944419485085045
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Reflejos_65
+      rect:
+        serializedVersion: 2
+        x: 80
+        y: 83
+        width: 31
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 12cb97e994a5520b0800000000000000
+      internalID: -5754093676658050015
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Reflejos_66
+      rect:
+        serializedVersion: 2
+        x: 95
+        y: 85
+        width: 89
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 041453c7034f13640800000000000000
+      internalID: 5058092345593250112
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Reflejos_67
+      rect:
+        serializedVersion: 2
+        x: 163
+        y: 79
+        width: 103
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 617762d00e63a5520800000000000000
+      internalID: 2691524063228491542
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Reflejos_68
+      rect:
+        serializedVersion: 2
+        x: 246
+        y: 69
+        width: 261
+        height: 20
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5ef03e07bf095bc90800000000000000
+      internalID: -7154653023403044891
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Reflejos_69
+      rect:
+        serializedVersion: 2
+        x: 369
+        y: 84
+        width: 53
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6d225a92b1f75b500800000000000000
+      internalID: 411374695613801174
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Reflejos_70
+      rect:
+        serializedVersion: 2
+        x: 605
+        y: 84
+        width: 60
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e610b387ed96542e0800000000000000
+      internalID: -2142189643524013714
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Reflejos_71
+      rect:
+        serializedVersion: 2
+        x: 664
+        y: 80
+        width: 85
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 83e19fb75ce7efe80800000000000000
+      internalID: -8142931689585697224
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Reflejos_72
+      rect:
+        serializedVersion: 2
+        x: 735
+        y: 77
+        width: 56
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f0db6291a36052e40800000000000000
+      internalID: 5630913755696512271
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Reflejos_73
+      rect:
+        serializedVersion: 2
+        x: 751
+        y: 86
+        width: 51
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0ff65e6f5674860a0800000000000000
+      internalID: -6888177126803673104
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Reflejos_74
+      rect:
+        serializedVersion: 2
+        x: 768
+        y: 69
+        width: 250
+        height: 20
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b1d99b88d0f400b80800000000000000
+      internalID: -8430651582890533605
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Reflejos_75
+      rect:
+        serializedVersion: 2
+        x: 850
+        y: 85
+        width: 82
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8988e9972ff8baf20800000000000000
+      internalID: 3434997412385425560
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Reflejos_76
+      rect:
+        serializedVersion: 2
+        x: 38
+        y: 35
+        width: 474
+        height: 43
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 54a515ed762d998e0800000000000000
+      internalID: -1686085241920202171
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Reflejos_77
+      rect:
+        serializedVersion: 2
+        x: 55
+        y: 76
+        width: 16
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 78bcb670b75bd1770800000000000000
+      internalID: 8583216004848143239
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Reflejos_78
+      rect:
+        serializedVersion: 2
+        x: 84
+        y: 69
+        width: 71
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 16d9bd08850cc0df0800000000000000
+      internalID: -212583596041724575
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Reflejos_79
+      rect:
+        serializedVersion: 2
+        x: 151
+        y: 73
+        width: 50
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6a135fdd8721f9490800000000000000
+      internalID: -7737445324470013530
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Reflejos_80
+      rect:
+        serializedVersion: 2
+        x: 550
+        y: 66
+        width: 85
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0acbfd72d312ce040800000000000000
+      internalID: 4678150659476798624
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Reflejos_81
+      rect:
+        serializedVersion: 2
+        x: 551
+        y: 33
+        width: 473
+        height: 47
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9102c79f3e01406d0800000000000000
+      internalID: -3025274478356848615
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Reflejos_82
+      rect:
+        serializedVersion: 2
+        x: 576
+        y: 68
+        width: 109
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c57823917b0466980800000000000000
+      internalID: -8546072087743002788
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Reflejos_83
+      rect:
+        serializedVersion: 2
+        x: 477
+        y: 59
+        width: 35
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6c0ebeed1e6a18590800000000000000
+      internalID: -7673668801024761658
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Reflejos_84
+      rect:
+        serializedVersion: 2
+        x: 988
+        y: 46
+        width: 36
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 03d8b42ba5381ddd0800000000000000
+      internalID: -2463043095633359568
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Reflejos_85
+      rect:
+        serializedVersion: 2
+        x: 989
+        y: 59
+        width: 35
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: eacfc3a026414a840800000000000000
+      internalID: 5234331078222478510
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Reflejos_86
+      rect:
+        serializedVersion: 2
+        x: 40
+        y: 50
+        width: 34
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: baebb3286abbaaaa0800000000000000
+      internalID: -6148896017397072213
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Reflejos_87
+      rect:
+        serializedVersion: 2
+        x: 41
+        y: 44
+        width: 53
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5bf51bd10eafdc770800000000000000
+      internalID: 8632831901216890805
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Reflejos_88
+      rect:
+        serializedVersion: 2
+        x: 433
+        y: 28
+        width: 79
+        height: 22
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7b2df07cca71588f0800000000000000
+      internalID: -538998549559389513
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Reflejos_89
+      rect:
+        serializedVersion: 2
+        x: 458
+        y: 50
+        width: 50
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5c1556a46e17f38c0800000000000000
+      internalID: -4017367108686622267
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Reflejos_90
+      rect:
+        serializedVersion: 2
+        x: 552
+        y: 46
+        width: 63
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f927615c025348a80800000000000000
+      internalID: -8465582984687881569
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Reflejos_91
+      rect:
+        serializedVersion: 2
+        x: 42
+        y: 18
+        width: 100
+        height: 30
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a2620422c2cb409f0800000000000000
+      internalID: -503070360619440598
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Reflejos_92
+      rect:
+        serializedVersion: 2
+        x: 101
+        y: 32
+        width: 160
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 31f27211d47904390800000000000000
+      internalID: -7836096994368606445
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Reflejos_93
+      rect:
+        serializedVersion: 2
+        x: 250
+        y: 25
+        width: 166
+        height: 20
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4d491b916611b0890800000000000000
+      internalID: -7490874424985283372
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Reflejos_94
+      rect:
+        serializedVersion: 2
+        x: 554
+        y: 28
+        width: 245
+        height: 21
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 217317279eb999a90800000000000000
+      internalID: -7306637493482211566
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Reflejos_95
+      rect:
+        serializedVersion: 2
+        x: 792
+        y: 28
+        width: 95
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bad249bb5565176a0800000000000000
+      internalID: -6453281864825950805
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Reflejos_96
+      rect:
+        serializedVersion: 2
+        x: 811
+        y: 38
+        width: 77
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f9a7f7c4c46f6fe10800000000000000
+      internalID: 2231241472970029727
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Reflejos_97
+      rect:
+        serializedVersion: 2
+        x: 892
+        y: 36
+        width: 75
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: edf8a07501c61db20800000000000000
+      internalID: 3157423631199014878
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Reflejos_98
+      rect:
+        serializedVersion: 2
+        x: 92
+        y: 10
+        width: 205
+        height: 23
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 38ed081d5c870cff0800000000000000
+      internalID: -17881607490707837
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Reflejos_99
+      rect:
+        serializedVersion: 2
+        x: 379
+        y: 20
+        width: 46
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 37d65ba2851f57b20800000000000000
+      internalID: 3131674476881997171
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Reflejos_100
+      rect:
+        serializedVersion: 2
+        x: 428
+        y: 24
+        width: 53
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8cc3dfeeeabf6dfc0800000000000000
+      internalID: -3470309734089933624
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Reflejos_101
+      rect:
+        serializedVersion: 2
+        x: 564
+        y: 17
+        width: 43
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c136caa34a4694660800000000000000
+      internalID: 7370532921690317596
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Reflejos_102
+      rect:
+        serializedVersion: 2
+        x: 612
+        y: 16
+        width: 281
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2bea102a307edc940800000000000000
+      internalID: 5318160737783361202
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Reflejos_103
+      rect:
+        serializedVersion: 2
+        x: 870
+        y: 27
+        width: 67
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ee2f831752b6f99f0800000000000000
+      internalID: -459530828410981650
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Reflejos_104
+      rect:
+        serializedVersion: 2
+        x: 909
+        y: 22
+        width: 72
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ab045ca8a322188e0800000000000000
+      internalID: -1693034350082965318
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Reflejos_105
+      rect:
+        serializedVersion: 2
+        x: 975
+        y: 27
+        width: 48
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 56503151d09b9f840800000000000000
+      internalID: 5258437505771046245
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Reflejos_106
+      rect:
+        serializedVersion: 2
+        x: 64
+        y: 8
+        width: 31
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ba30afadba3044800800000000000000
+      internalID: 595605087367857067
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Reflejos_107
+      rect:
+        serializedVersion: 2
+        x: 148
+        y: 0
+        width: 127
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 65a007bfe8971e990800000000000000
+      internalID: -7358466661135938986
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Reflejos_108
+      rect:
+        serializedVersion: 2
+        x: 230
+        y: 3
+        width: 136
+        height: 22
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8f508387bdb41b060800000000000000
+      internalID: 6967433504505726456
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Reflejos_109
+      rect:
+        serializedVersion: 2
+        x: 297
+        y: 0
+        width: 136
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f13153fc78565fd70800000000000000
+      internalID: 9076272258006455071
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Reflejos_110
+      rect:
+        serializedVersion: 2
+        x: 374
+        y: 10
+        width: 49
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d77a08b36979841f0800000000000000
+      internalID: -1060431040746576003
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Reflejos_111
+      rect:
+        serializedVersion: 2
+        x: 377
+        y: 11
+        width: 135
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 707df86cbc88d2b00800000000000000
+      internalID: 805450317160240903
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Reflejos_112
+      rect:
+        serializedVersion: 2
+        x: 442
+        y: 0
+        width: 70
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cbeae374d40a1d870800000000000000
+      internalID: 8705915808452095676
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Reflejos_113
+      rect:
+        serializedVersion: 2
+        x: 573
+        y: 5
+        width: 100
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 03107fc21b8855a60800000000000000
+      internalID: 7662180635585741104
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Reflejos_114
+      rect:
+        serializedVersion: 2
+        x: 624
+        y: 0
+        width: 127
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 07ea021f8796eae90800000000000000
+      internalID: -7012551601606840720
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Reflejos_115
+      rect:
+        serializedVersion: 2
+        x: 669
+        y: 0
+        width: 242
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7c33c4cec685749a0800000000000000
+      internalID: -6248928733109144633
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Reflejos_116
+      rect:
+        serializedVersion: 2
+        x: 878
+        y: 11
+        width: 54
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5fc7e8bc5bc2dfef0800000000000000
+      internalID: -72852859652244235
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Reflejos_117
+      rect:
+        serializedVersion: 2
+        x: 897
+        y: 5
+        width: 127
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 996616bd08ef8e9f0800000000000000
+      internalID: -438821134278760807
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Reflejos_118
+      rect:
+        serializedVersion: 2
+        x: 64
+        y: 4
+        width: 12
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 063c007551cafaba0800000000000000
+      internalID: -6075448164645551264
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Reflejos_119
+      rect:
+        serializedVersion: 2
+        x: 74
+        y: 0
+        width: 74
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1d871b9453dbfa9a0800000000000000
+      internalID: -6219544523808081711
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Reflejos_120
+      rect:
+        serializedVersion: 2
+        x: 580
+        y: 0
+        width: 36
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bb2e03d4b3528f370800000000000000
+      internalID: 8356470045214302907
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Reflejos_121
+      rect:
+        serializedVersion: 2
+        x: 918
+        y: 0
+        width: 106
+        height: 5
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: eb65fdc89302fb020800000000000000
+      internalID: 2359640161314100926
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      Reflejos_0: -2962152650882639360
+      Reflejos_1: -1582244025639816113
+      Reflejos_10: -5690312341427544293
+      Reflejos_100: -3470309734089933624
+      Reflejos_101: 7370532921690317596
+      Reflejos_102: 5318160737783361202
+      Reflejos_103: -459530828410981650
+      Reflejos_104: -1693034350082965318
+      Reflejos_105: 5258437505771046245
+      Reflejos_106: 595605087367857067
+      Reflejos_107: -7358466661135938986
+      Reflejos_108: 6967433504505726456
+      Reflejos_109: 9076272258006455071
+      Reflejos_11: -8387334355434123890
+      Reflejos_110: -1060431040746576003
+      Reflejos_111: 805450317160240903
+      Reflejos_112: 8705915808452095676
+      Reflejos_113: 7662180635585741104
+      Reflejos_114: -7012551601606840720
+      Reflejos_115: -6248928733109144633
+      Reflejos_116: -72852859652244235
+      Reflejos_117: -438821134278760807
+      Reflejos_118: -6075448164645551264
+      Reflejos_119: -6219544523808081711
+      Reflejos_12: -855505258627836948
+      Reflejos_120: 8356470045214302907
+      Reflejos_121: 2359640161314100926
+      Reflejos_13: -323711809279155223
+      Reflejos_14: 8904396512680017902
+      Reflejos_15: -3585142620615255961
+      Reflejos_16: 8018595776703437127
+      Reflejos_17: 7288204074475546785
+      Reflejos_18: -7798050256281269089
+      Reflejos_19: -8229145243920001232
+      Reflejos_2: 155036142454742232
+      Reflejos_20: -4366266722590119648
+      Reflejos_21: 2245131238498127679
+      Reflejos_22: 5336790115317778427
+      Reflejos_23: 5407324362357337381
+      Reflejos_24: 8624294976352550333
+      Reflejos_25: -7972273077888430736
+      Reflejos_26: 2872885176956948244
+      Reflejos_27: 3491397723254855885
+      Reflejos_28: -7591440589599399140
+      Reflejos_29: -8371727494914347966
+      Reflejos_3: -5832120133540465178
+      Reflejos_30: 4121878958324732917
+      Reflejos_31: -817587839861492687
+      Reflejos_32: -7493669039643732266
+      Reflejos_33: 3470225973922130339
+      Reflejos_34: 4558529981558073198
+      Reflejos_35: -2258294607700763104
+      Reflejos_36: -1828357723975947976
+      Reflejos_37: 3962240602760424898
+      Reflejos_38: -8874375830180547704
+      Reflejos_39: 3588709148535726328
+      Reflejos_4: 6197011028419846301
+      Reflejos_40: 1500166579976271966
+      Reflejos_41: -6646689098898453880
+      Reflejos_42: 1197595327723500684
+      Reflejos_43: -9135106847284485906
+      Reflejos_44: -3450292078657533048
+      Reflejos_45: -2243676929031837800
+      Reflejos_46: 420701966875638021
+      Reflejos_47: -1594637159701811758
+      Reflejos_48: 196197700048490806
+      Reflejos_49: 3729382076083671935
+      Reflejos_5: -5114813807527392265
+      Reflejos_50: 3651877142775170971
+      Reflejos_51: 4878186874624276254
+      Reflejos_52: -6977639355249919822
+      Reflejos_53: -4024279823360609115
+      Reflejos_54: -1823048698471017982
+      Reflejos_55: -6135273732995318531
+      Reflejos_56: 942078505009127112
+      Reflejos_57: -8729598112263599357
+      Reflejos_58: -220582959259388253
+      Reflejos_59: 8768116471075313264
+      Reflejos_6: -6388867017699149164
+      Reflejos_60: 6063786652525419003
+      Reflejos_61: -6500816998785366159
+      Reflejos_62: 8575032557401463561
+      Reflejos_63: -2992498802882147492
+      Reflejos_64: -9178944419485085045
+      Reflejos_65: -5754093676658050015
+      Reflejos_66: 5058092345593250112
+      Reflejos_67: 2691524063228491542
+      Reflejos_68: -7154653023403044891
+      Reflejos_69: 411374695613801174
+      Reflejos_7: -6597093067145455603
+      Reflejos_70: -2142189643524013714
+      Reflejos_71: -8142931689585697224
+      Reflejos_72: 5630913755696512271
+      Reflejos_73: -6888177126803673104
+      Reflejos_74: -8430651582890533605
+      Reflejos_75: 3434997412385425560
+      Reflejos_76: -1686085241920202171
+      Reflejos_77: 8583216004848143239
+      Reflejos_78: -212583596041724575
+      Reflejos_79: -7737445324470013530
+      Reflejos_8: 7413568324518979702
+      Reflejos_80: 4678150659476798624
+      Reflejos_81: -3025274478356848615
+      Reflejos_82: -8546072087743002788
+      Reflejos_83: -7673668801024761658
+      Reflejos_84: -2463043095633359568
+      Reflejos_85: 5234331078222478510
+      Reflejos_86: -6148896017397072213
+      Reflejos_87: 8632831901216890805
+      Reflejos_88: -538998549559389513
+      Reflejos_89: -4017367108686622267
+      Reflejos_9: -8820506518280997915
+      Reflejos_90: -8465582984687881569
+      Reflejos_91: -503070360619440598
+      Reflejos_92: -7836096994368606445
+      Reflejos_93: -7490874424985283372
+      Reflejos_94: -7306637493482211566
+      Reflejos_95: -6453281864825950805
+      Reflejos_96: 2231241472970029727
+      Reflejos_97: 3157423631199014878
+      Reflejos_98: -17881607490707837
+      Reflejos_99: 3131674476881997171
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

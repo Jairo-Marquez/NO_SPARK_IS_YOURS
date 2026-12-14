@@ -1,0 +1,134 @@
+{
+  "assets": [
+    {
+      "path": "ArtSources/Menu/BloqueC3_2/AjusteR4/CieloMaestro.png",
+      "bytes": 1935260,
+      "sha256": "8bfe4f5987a984c72c07a54845e92c71c0fbc9a553f4033f9064d0df1d6b3493"
+    },
+    {
+      "path": "ArtSources/Menu/BloqueC3_2/AjusteR4/Fluidos.py",
+      "bytes": 2928,
+      "sha256": "c6bc666ef668dcfdc1b4b1a9d0a37eb2c82a6fc620cad183e88ab73e93fe4f88"
+    },
+    {
+      "path": "ArtSources/Menu/BloqueC3_2/AjusteR4/FUENTES.md",
+      "bytes": 1975,
+      "sha256": "c50af5a317e420010ac76ff84f8c09b5eca25671b8137892aa519df236b59102"
+    },
+    {
+      "path": "ArtSources/Menu/BloqueC3_2/AjusteR4/LatonTrama.cs",
+      "bytes": 5540,
+      "sha256": "1bba41c27999c043c633c72a3a6a2db5062d6229feb14533ba81f7eb716c49e8"
+    },
+    {
+      "path": "ArtSources/Menu/BloqueC3_2/AjusteR4/SelloMaestro.png",
+      "bytes": 1501486,
+      "sha256": "7783dcec370547ac9ed4f79f634a456a373df512ebe81fe162e5cbeb796b3dd6"
+    },
+    {
+      "path": "ArtSources/Menu/BloqueC3_2/AjusteR4/TallerTrama.cs",
+      "bytes": 12016,
+      "sha256": "4ba84d96ad04bce8d6a47798ae6f17705680c7ca7aa585b5d9cbf08dc6543e46"
+    },
+    {
+      "path": "Assets/NoSpark/Renacimiento/Resources/NoSpark/Renacimiento/MenuAtardecer/AnclajeAcabado.png",
+      "bytes": 50615,
+      "sha256": "a30fa8466c7cc814015e1561337515d7479fb4d21c0a0d00f0b3bddcc10a201c"
+    },
+    {
+      "path": "Assets/NoSpark/Renacimiento/Resources/NoSpark/Renacimiento/MenuAtardecer/AnclajeAcabado.png.meta",
+      "bytes": 4517,
+      "sha256": "c9a0791f0f5a7a929d493971341286c0a8d63633e9f690962dd23c9f6c858d90"
+    },
+    {
+      "path": "Assets/NoSpark/Renacimiento/Resources/NoSpark/Renacimiento/MenuAtardecer/CieloAcabado.png",
+      "bytes": 602068,
+      "sha256": "56925e4af62fa435cf34384724d8947bf0f25ba5904b449183fcbcf06e3872ac"
+    },
+    {
+      "path": "Assets/NoSpark/Renacimiento/Resources/NoSpark/Renacimiento/MenuAtardecer/CieloAcabado.png.meta",
+      "bytes": 3262,
+      "sha256": "17baec0b6992c21bb82f4ebf32befa95a97ac60e1dde53e74630594aa7419dcb"
+    },
+    {
+      "path": "Assets/NoSpark/Renacimiento/Resources/NoSpark/Renacimiento/MenuAtardecer/ComposicionAcabado.json",
+      "bytes": 1918,
+      "sha256": "79192dcbcfbdacd47c67870513111e9c5d0bfb6469d5c9b2ac6b1e8a204f37ea"
+    },
+    {
+      "path": "Assets/NoSpark/Renacimiento/Resources/NoSpark/Renacimiento/MenuAtardecer/ComposicionAcabado.json.meta",
+      "bytes": 158,
+      "sha256": "abb53b6d887219e7ef2ecba19e5822dccdaeda0c9fb3d10f4d83b77745251815"
+    },
+    {
+      "path": "Assets/NoSpark/Renacimiento/Resources/NoSpark/Renacimiento/MenuAtardecer/CorrienteAcabado.png",
+      "bytes": 494748,
+      "sha256": "b1e6e6b6603ab868ede5ed37b088c12211ef93b83966e6b9c9bde45b13f4b2c3"
+    },
+    {
+      "path": "Assets/NoSpark/Renacimiento/Resources/NoSpark/Renacimiento/MenuAtardecer/CorrienteAcabado.png.meta",
+      "bytes": 5168,
+      "sha256": "7d30ddb0346e35e02dd2b15932171eec34f088a996621abae12aabf37dd2aa12"
+    },
+    {
+      "path": "Assets/NoSpark/Renacimiento/Resources/NoSpark/Renacimiento/MenuAtardecer/DistritoAcabado.png",
+      "bytes": 816911,
+      "sha256": "13bbe71a70492654dbd374c420ee4d23b2e3f2eaaaf9dcfc0a78f51ce9589993"
+    },
+    {
+      "path": "Assets/NoSpark/Renacimiento/Resources/NoSpark/Renacimiento/MenuAtardecer/DistritoAcabado.png.meta",
+      "bytes": 3271,
+      "sha256": "9d29bc2c5cfb6f05a25059e2fbe0f4d9dd4648da09fc18d94da670fda0d4f19a"
+    },
+    {
+      "path": "Assets/NoSpark/Renacimiento/Resources/NoSpark/Renacimiento/MenuAtardecer/FluidosAcabado.png",
+      "bytes": 235740,
+      "sha256": "7bf2aa43880778e3db29e8827c413cc1980a6748dae675465bbbded368d65307"
+    },
+    {
+      "path": "Assets/NoSpark/Renacimiento/Resources/NoSpark/Renacimiento/MenuAtardecer/FluidosAcabado.png.meta",
+      "bytes": 9531,
+      "sha256": "3ae6641e33749968b648c0ed8f595a051faadf17172d0cc8ffd040b274c44b41"
+    },
+    {
+      "path": "Assets/NoSpark/Renacimiento/Resources/NoSpark/Renacimiento/MenuAtardecer/LatonAcabado.png",
+      "bytes": 38110,
+      "sha256": "8752aeea5f4bb56fb701c3b58b98f5f86825755b9791142875f11046d401ef93"
+    },
+    {
+      "path": "Assets/NoSpark/Renacimiento/Resources/NoSpark/Renacimiento/MenuAtardecer/LatonAcabado.png.meta",
+      "bytes": 10683,
+      "sha256": "5c9ce7f13f427f44d8a71fd245ffd49b89b2ff81656025b0c27e001ad79ebba7"
+    },
+    {
+      "path": "Assets/NoSpark/Renacimiento/Resources/NoSpark/Renacimiento/MenuAtardecer/RotorAcabado.png",
+      "bytes": 168279,
+      "sha256": "11f21a1ac0d275b20d373ae472c134cf11e1db75871e2dc64205482d2e614631"
+    },
+    {
+      "path": "Assets/NoSpark/Renacimiento/Resources/NoSpark/Renacimiento/MenuAtardecer/RotorAcabado.png.meta",
+      "bytes": 3880,
+      "sha256": "7faa334b1c998b5dc567717660ecbac35519c04f53874c3eecc558f378880c0a"
+    },
+    {
+      "path": "Assets/NoSpark/Renacimiento/Resources/NoSpark/Renacimiento/MenuAtardecer/SelloAcabado.png",
+      "bytes": 537717,
+      "sha256": "1a6bf1e8b4c43d6b37124d1f8dcb0de03f4b9726a563ebe82a95479da7d9377c"
+    },
+    {
+      "path": "Assets/NoSpark/Renacimiento/Resources/NoSpark/Renacimiento/MenuAtardecer/SelloAcabado.png.meta",
+      "bytes": 4492,
+      "sha256": "c7423344f5007e5ca08fc88941244f45f6afff94e6caa97d2b088be5c823ca1a"
+    },
+    {
+      "path": "Assets/NoSpark/Renacimiento/Resources/NoSpark/Renacimiento/MenuAtardecer/TramaAcabado.png",
+      "bytes": 4692785,
+      "sha256": "c3ad3bbaab785b0215f114ed7f215e4129467a2980b40b042457617ab2290797"
+    },
+    {
+      "path": "Assets/NoSpark/Renacimiento/Resources/NoSpark/Renacimiento/MenuAtardecer/TramaAcabado.png.meta",
+      "bytes": 3261,
+      "sha256": "1c220563e145d76e11f410cb98e0f57d678395c16f41ff8156b6be88cc22e1f9"
+    }
+  ]
+}

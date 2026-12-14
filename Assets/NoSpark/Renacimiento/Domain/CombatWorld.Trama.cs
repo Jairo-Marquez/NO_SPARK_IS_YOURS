@@ -9,7 +9,10 @@ namespace NoSpark.Renacimiento
         const float SlagOpeningSeconds = 2.15f;
         public const float SlagFloorRadius = 2.15f;
 
-        public Influence SlagLane(Combatant enemy)
+        public Influence SlagLane(Combatant enemy) => RenacerOvens && renacerSlagLane != null
+            ? renacerSlagLane : ComputeSlagLane(enemy);
+
+        Influence ComputeSlagLane(Combatant enemy)
         {
             var origin = enemy.Position + enemy.Aim * .50f;
             var stop = physics.SolidEntry(origin, origin + enemy.Aim * SlagReach, .055f);
@@ -22,7 +25,7 @@ namespace NoSpark.Renacimiento
             {
                 enemy.Recovery = N.Max(0, enemy.Recovery - dt);
                 V delta = Player.Position - enemy.Position;
-                if (enemy.Recovery > 0 || delta.magnitude > SlagReach) return;
+                if (enemy.Recovery > 0 || delta.magnitude > SlagReach || !OvenAttackAvailable(enemy)) return;
                 bool visible = physics.Visible(enemy.Position, Player.Position);
                 if (!visible && !ArchiveRunEnabled) return;
                 enemy.Aim = delta.sqrMagnitude > .01f ? delta.normalized : -V.right;
@@ -31,6 +34,11 @@ namespace NoSpark.Renacimiento
                 enemy.AttackRemaining = SlagWarningSeconds;
                 enemy.AttackState = 1;
                 enemy.LiveContact = false;
+                if (RenacerOvens)
+                {
+                    if (!enemy.LiveFollowUp) renacerSlagLane = ComputeSlagLane(enemy);
+                    RenacerWarned(enemy);
+                }
                 Emit(enemy.LiveFollowUp ? "enemy.steam.floor.warning" : "enemy.warning", enemy.Id);
                 return;
             }
@@ -60,6 +68,7 @@ namespace NoSpark.Renacimiento
             if (enemy.AttackRemaining > 0) return;
             enemy.AttackState = 3;
             enemy.Recovery = SlagOpeningSeconds;
+            if (RenacerOvens) RenacerAttackReleased();
             Emit("enemy.opening", enemy.Id);
         }
 
